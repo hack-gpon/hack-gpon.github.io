@@ -135,7 +135,9 @@ async function inspectDevice(serial) {
     const settings = await readEnvironment(serial);
     for (const command of ['loady', 'sf', 'crc32']) {
         const response = await serial.command(`help ${command}`);
-        if (commandFailed(response) || !new RegExp(`\\b${command}\\b`).test(response)) {
+        const helpText = normalize(response);
+        if (/\b(?:error|failed|failure|bad crc|unknown command|timeout|timed out)\b/i.test(helpText) ||
+            !new RegExp(`^\\s*${command}\\s+-\\s+`, 'm').test(helpText)) {
             throw problem('CAPABILITY', `The bootloader does not expose the required ${command} command.`);
         }
     }

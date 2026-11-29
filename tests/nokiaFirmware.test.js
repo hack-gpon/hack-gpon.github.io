@@ -106,7 +106,7 @@ class FakeFalcon {
             const key = command.slice(5);
             response = this.options.missingCapability === key
                 ? `Unknown command '${key}' - try 'help'`
-                : `${key} - supported command`;
+                : `${key} - supported command\n\nUsage:\n${key} [args]`;
         } else if (command === 'bdinfo') {
             response = this.options.memory ?? 'memstart    = 0x80000000\nmemsize     = 0x04000000';
         } else if (command === 'sf probe 0') {

@@ -9,7 +9,7 @@ parent: Nokia G-010S-A
 This tool transfers a supported Nokia firmware image over UART using YMODEM. It writes the slot opposite the committed image and verifies the complete slot before changing any boot selection. It runs locally in your browser; the selected image and boot-settings backup are not uploaded to a server.
 
 ::: warning Hardware validation
-This implementation has automated protocol and failure-path tests and was checked against firmware binaries and a matching public U-Boot image. End-to-end validation on physical G-010S-A hardware is still pending. Keep a complete backup and an available UART recovery connection before using it.
+This implementation has automated protocol and failure-path tests and has been validated end-to-end on physical Nokia G-010S-A hardware (`U-Boot 2015.04-lantiq-gpon-1.3.6.1`, flashing and booting the supported 2026-08-14 image with trial fallback and committed-slot verification). Always keep a complete backup and an available UART recovery connection before flashing.
 :::
 
 ## Before starting
@@ -69,7 +69,7 @@ If an unknown layout, image or boot script is reported, collect the bootloader v
 
 ## Technical references
 
-The public comparison covered a complete 16 MiB Alcatel G-010S-P SPI dump, rooted Huawei firmware-partition dumps, and Nokia firmware partitions, bootloader binaries and environment transcripts. An independent complete Huawei or Nokia SPI dump was not validated. These artifacts corroborate the formats, flash layouts and boot scripts; they do not replace a physical flashing test.
+The public comparison covered a complete 16 MiB Alcatel G-010S-P SPI dump, rooted Huawei firmware-partition dumps, and Nokia firmware partitions, bootloader binaries and environment transcripts. End-to-end flashing, full-slot readback verification, boot-script migration, trial fallback and committed boot were then verified on physical Nokia G-010S-A hardware.
 
 The published Nokia 2018 bootloader is byte-for-byte identical to the supplied Nokia U-Boot partition. The inspected legacy `select_image` script also exactly matches wteiken's owner-uploaded environment, including whitespace. The separate [codekow environment transcript](https://github.com/codekow/G-010S-AP/blob/65c7b2a72de79b8450702bf6cd74240a48434955/convert/G-010S-A.env.txt) contains a different selector variant and is not the source of that exact match.
 
