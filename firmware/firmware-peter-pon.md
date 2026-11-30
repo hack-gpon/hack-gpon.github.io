@@ -12,7 +12,7 @@ Peter-Pon is a modern OpenWrt firmware for the GPON SFP sticks built on the [Lan
 - [Project page](https://metal-stress.github.io/peter-pon-falcon/)
 - [Source code on GitHub](https://github.com/metal-stress/peter-pon-openwrt-falcon)
 
-Peter-Pon started from the userland of the [China firmware (right.com.cn)](/firmware-right-com-cn) by Wacke Cao, whose `omcid` was the base of the new OMCI engine (`omci-utils-ng`). Now everything has been rewritten except the firmware of the packet engine (PE) of the SoC, which will be rewritten as well.
+Peter-Pon started with the idea of using a SFP stick with an up-to-date version of Linux and OpenWRT of [Pedro Teixeira (@metal-stress](https://github.com/metal-stress) and from the userland of the [China firmware (right.com.cn)](/firmware-right-com-cn) by Wacke Cao, whose `omcid` was the base of the new OMCI engine (`omci-utils-ng`). Now everything has been rewritten except the firmware of the packet engine (PE) of the SoC, which will be rewritten as well.
 
 # What changes from the original firmware
 
