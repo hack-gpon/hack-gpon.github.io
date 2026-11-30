@@ -50,7 +50,7 @@ The project names three board designs and five models: one image runs on all of 
 | Board design | Devices | Flash | Installation |
 | --- | --- | --- | --- |
 | Huawei / Source Photonics | [Huawei MA5671A](/ont-huawei-ma5671a), [Nokia G-010S-P](/ont-nokia-g-010s-p), [FS.com GPON-ONU-34-20BI](/ont-fs-com-gpon-onu-stick-with-mac) | 16 MiB | [Directly](#installing) |
-| Nokia G-010S-A | [Nokia G-010S-A](/ont-nokia-g-010s-a) | 16 MiB | [With the converter `g010sa.sh`](/firmware-peter-pon-nokia-g-010s-a) (experimental, few modules) |
+| Nokia G-010S-A | [Nokia G-010S-A](/ont-nokia-g-010s-a) | 16 MiB | [With the converter `g010sa.sh`](/firmware-peter-pon-nokia-g-010s-a) |
 | T&W TW2362H-CDEL | [Zyxel PMG3000-D20B](/ont-zyxel-pmg3000-d20b) | 8 MiB | [After merging the two image partitions](/firmware-peter-pon-zyxel-pmg3000-d20b) (single report) |
 
 The other FALC ON sticks with 64 MB of RAM can technically run it, but nobody tried yet:

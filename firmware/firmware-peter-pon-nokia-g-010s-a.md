@@ -6,9 +6,7 @@ parent: Peter-Pon
 
 The [Nokia G-010S-A](/ont-nokia-g-010s-a) (CIG board) is supported by [Peter-Pon](/firmware-peter-pon), but its flash has a different layout from the one of the Huawei MA5671A / Nokia G-010S-P and a different U-Boot (`U-Boot 2015.04-lantiq-gpon-1.3.6.1`). The release includes a converter, `g010sa.sh`, with its PC side `g010sa_pc.sh` and the instructions in `G010SA.txt`: it converts the flash to the two-slot layout of the G-010S-P and installs Peter-Pon in one step, and it can undo everything from a backup kept on the PC.
 
-::: danger Experimental
-The conversion is new and has run on few real modules: it was tested on a simulated module that models the boot loader and the partitions needed by the original firmware. Do it only with a 3.3 V USB-TTL adapter connected to the UART pins of the stick, so that the U-Boot prompt can still be reached if it does not start.
-
+::: warning
 The conversion keeps the laser calibration (`goi_config`, in the U-Boot environment), but it overwrites the identity partitions (`ri`, `sfp`, `ribackup`) and the Nokia settings (`configfs`, `logfs`): from then on they exist only in the backup on the PC. Write down the GPON serial number and the PLOAM password before starting: Peter-Pon asks for them.
 :::
 
