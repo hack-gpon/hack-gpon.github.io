@@ -8,6 +8,8 @@ How [Peter-Pon](/firmware-peter-pon) `r684` was installed on a [Zyxel PMG3000-D2
 
 ::: danger Experimental procedure
 This is a single report, not a tested conversion: the installer of the release does not support the Zyxel and refuses its layout. The procedure loses the dual image: if Peter-Pon does not boot, only the serial console (U-Boot prompt) and the backup can bring the stick back. Do it only if you have a 3.3 V USB-TTL adapter and you can open the stick.
+
+Even then the stick is not lost: from the U-Boot prompt an image (Peter-Pon again, or the original images from the backup) can always be sent over the serial line with YMODEM and written to the flash, see [Recovery via serial (YMODEM)](#recovery-via-serial-ymodem).
 :::
 
 # Why the layout must change
@@ -256,4 +258,26 @@ mtd write /tmp/mtd1.bin uboot_env
 mtd write /tmp/stock-images.bin linux
 ```
 
-If the stick does not boot at all, restore `fullflash.bin` from the U-Boot prompt through the serial console.
+If the stick does not boot at all, use the serial console, see below.
+
+# Recovery via serial (YMODEM)
+
+Only an outline, not a tested procedure: the same idea as the [Huawei MA5671A YMODEM flash](/ont-huawei-ma5671a-ymodem), with the offsets of the Zyxel. Connect the USB-TTL adapter (115200 8N1), stop U-Boot at power on to get the `FALCON =>` prompt, and send the file with the YMODEM function of the terminal (e.g. Tera Term *File › Transfer › YMODEM › Send*, or `sb` from `lrzsz`). At 115200 baud a 7 MiB image takes more than 10 minutes. `loadx` (XMODEM) works the same way, but it is slower.
+
+Peter-Pon again, over the merged `linux` partition (`0x070000`, `0x720000` bytes):
+
+```
+loady 0x80800000
+sf probe 0 && sf erase 0x70000 0x720000 && sf write 0x80800000 0x70000 ${filesize} && reset
+```
+
+Back to the original firmware, from the backup of step 2: first the two images (`mtd2.bin` + `mtd3.bin` joined, `0x720000` bytes), then the original environment (`mtd1.bin`, `0x10000` bytes at `0x060000`), which brings back `bootcmd=tw_boot` and the original offsets:
+
+```
+loady 0x80800000
+sf probe 0 && sf erase 0x70000 0x720000 && sf write 0x80800000 0x70000 0x720000
+loady 0x80800000
+sf erase 0x60000 0x10000 && sf write 0x80800000 0x60000 0x10000 && reset
+```
+
+The environment is written raw and followed by `reset`, without `saveenv`, so that the copy in RAM of U-Boot does not overwrite it. Never erase or write below `0x60000` (U-Boot) or from `0x790000` (`Config`, `SECTION_EGIS`).

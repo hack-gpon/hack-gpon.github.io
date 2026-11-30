@@ -4,7 +4,7 @@ has_children: true
 badge: foss
 platform: OpenWrt (Lantiq FALC ON)
 source: https://github.com/metal-stress/peter-pon-openwrt-falcon
-devices: ont-huawei-ma5671a:works, ont-nokia-g-010s-p:works, ont-fs-com-gpon-onu-stick-with-mac:works, ont-zyxel-pmg3000-d20b:reported, ont-nokia-g-010s-a:procedure, ont-hilink-hl23446:untested, ont-halny-hl-gsfp:untested, ont-zisa-op151s:untested, ont-d-link-dpn-100-rev-a2:untested
+devices: ont-huawei-ma5671a:works, ont-nokia-g-010s-p:works, ont-fs-com-gpon-onu-stick-with-mac:works, ont-zyxel-pmg3000-d20b:reported, ont-nokia-g-010s-a:works, ont-hilink-hl23446:untested, ont-halny-hl-gsfp:untested, ont-zisa-op151s:untested, ont-d-link-dpn-100-rev-a2:untested
 ---
 
 Peter-Pon is a modern OpenWrt firmware for the GPON SFP sticks built on the [Lantiq FALC ON](/chipset-lantiq-falc-on) SoC: the [Huawei MA5671A](/ont-huawei-ma5671a) and its siblings. It replaces the OpenWrt 14.07 / Linux 3.10 system of the original firmwares with current OpenWrt and Linux, with the GPON drivers ported to the new kernel and a new OMCI engine.
@@ -12,11 +12,7 @@ Peter-Pon is a modern OpenWrt firmware for the GPON SFP sticks built on the [Lan
 - [Project page](https://metal-stress.github.io/peter-pon-falcon/)
 - [Source code on GitHub](https://github.com/metal-stress/peter-pon-openwrt-falcon)
 
-::: warning Source code not published yet
-The GitHub repository announces the source code, but it does not contain it yet, and the release images are not published there either: so far the releases (e.g. `r682`, `r684`) circulate as `7z` archives. The badge of this page is provisional: it requires the public source code.
-:::
-
-Peter-Pon is built on the userland of the [China firmware (right.com.cn)](/firmware-right-com-cn) by Wacke Cao, whose `omcid` is the base of the new OMCI engine (`omci-utils-ng`).
+Peter-Pon started from the userland of the [China firmware (right.com.cn)](/firmware-right-com-cn) by Wacke Cao, whose `omcid` was the base of the new OMCI engine (`omci-utils-ng`). Now everything has been rewritten except the firmware of the packet engine (PE) of the SoC, which will be rewritten as well.
 
 # What changes from the original firmware
 
