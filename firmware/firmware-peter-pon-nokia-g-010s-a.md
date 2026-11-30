@@ -112,6 +112,23 @@ flowchart LR
 
 You need a PC on the network of the stick with `ssh` and `scp`, the files `g010sa.sh`, `g010sa_pc.sh` and `*sysupgrade.bin` of the release, and about 20 minutes. The stick must be running from its first slot (`image0`), the normal case. `<user>` is the login of the stick: `ONTUSER` on the Nokia firmware, `root` on the other ones.
 
+::: warning Legacy SSH algorithms
+The SSH server (Dropbear) of the original Nokia firmware only offers the legacy `ssh-rsa` host key, which the recent OpenSSH clients disable: `ssh` and `scp` then fail with `no matching host key type found. Their offer: ssh-rsa`. Enable it for the stick on every command:
+
+```sh
+ssh -o HostKeyAlgorithms=+ssh-rsa <user>@<module>
+scp -O -o HostKeyAlgorithms=+ssh-rsa FILE <user>@<module>:/tmp/
+```
+
+For the PC script, pass it with `SSH_OPTS`:
+
+```sh
+SSH_OPTS='-o HostKeyAlgorithms=+ssh-rsa' sh images/g010sa_pc.sh backup <user>@<module> g010sa_backup
+```
+
+`-O` makes `scp` use the legacy SCP protocol, because the stick has no SFTP server.
+:::
+
 ```mermaid
 flowchart TD
   A["1. backup: g010sa_pc.sh copies the nine partitions<br/>to the PC, each copy verified on the stick"] --> B["2. convert --dry-run: every check, the plan, no writes"]
@@ -169,10 +186,6 @@ ssh <user>@<module> "sh /tmp/g010sa.sh verify-backup NAME"
 ```
 
 If a check fails, read that partition again and repeat the other two commands. Then continue with step 2.
-
-::: tip
-If `ssh` says `no matching host key type`, add `-o HostKeyAlgorithms=+ssh-rsa` to `ssh` and `scp` (for the PC script: `SSH_OPTS='-o HostKeyAlgorithms=+ssh-rsa' sh images/g010sa_pc.sh ...`).
-:::
 
 # Going back to the original firmware
 
