@@ -42,6 +42,12 @@ From the SDX 630 series datasheet:
 | Relative humidity      | up to 95%, non-condensing                                            |
 | Mounting               | Desk, wall, fiber tray, wall mount box, DIN rail                     |
 
+## System Information
+
+::: details Boot log (SDX 631q)
+<<< ./serial_dump/adtran-sdx-631q/sdx-631q-bootlog.txt
+:::
+
 # Miscellaneous Links
 
 - [Adtran SDX 630 Series](https://www.adtran.com/en/products-and-services/sdx-630-series-for-standard-deployments)
