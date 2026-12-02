@@ -48,7 +48,7 @@ The name printed on the chip does not always match the die inside it: several RT
 - The RTL9601D of the [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2) turned out to be an RTL9602C die, and the Realtek vendor tools list the RTL9601C as another variant of the same die[^rtl9602c-die].
 - The boot log of the [Nokia G-010G-R](/ont-nokia-g-010g-r#boot-log), listed with an RTL9601B, prints `RTL9602C PLL`.
 
-For the block diagram of the RTL9601D see [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#architecture) (SFP stick) and [CIG G-97CP](/ont-cig-g-97cp#architecture) / [ZTE F6005](/ont-zte-f6005#architecture) / [Nokia G-010G-T](/ont-nokia-g-010g-t#architecture) (box ONT with RTL8221B 2.5G PHY). For the RTL9601CI on the HiSense LTE3415-SH+ board see [Vantiva AFM0003](/ont-technicolor-afm0003#architecture).
+For the block diagram of the RTL9601D see [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#architecture) (SFP stick) and [CIG G-97CP](/ont-cig-g-97cp#architecture) (box ONT with RTL8221B 2.5G PHY). For the RTL9601CI on the HiSense LTE3415-SH+ board see [Vantiva AFM0003](/ont-technicolor-afm0003#architecture).
 
 The Chipset column below lists the name printed on the chip. The drivers and the firmwares of one variant can often be ported to the others, but the boards (flash, GPIOs, optics) still differ.
 

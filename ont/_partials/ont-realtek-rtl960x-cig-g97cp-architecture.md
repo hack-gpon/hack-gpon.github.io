@@ -1,15 +1,16 @@
 ## Architecture
 
-Block diagram of the CIG G-97CP (ZTE F6005, Nokia G-010G-T) box ONT. The SoC is a Realtek RTL9601D (die RTL9602C, Lexra RLX5281 CPU), the same die used in the GPON SFP sticks, but here it drives a 2.5GBaseT copper port through an external Realtek PHY instead of a direct HSGMII SFP edge. The laser driver (LDD) and the limiting amplifier (LA) are not integrated in the SoC: on the ZTE F6005 they are in an external CIG BOB30 BOSA module (driver M02099), controlled by the SoC through a dedicated interface; on the Nokia G-010G-T they are in an external Semtech GN25L95 combo chip, as in the SFP sticks. The four LEDs are on dedicated PAD_LED pads of the SoC: POWER and LAN are hardware-controlled (always on / PHY link), PON (LED index 1, `operation` type, green) and LOS (LED index 2, alarm-driven, red) are software-controlled.
+Block diagram of the CIG G-97CP board (Realtek RTL9601D, die RTL9602C, Lexra RLX5281 CPU), used by the [CIG G-97CP](/ont-cig-g-97cp), the [Nokia G-010G-T](/ont-nokia-g-010g-t) and the [ZTE F6005](/ont-zte-f6005). The laser driver (LDD) and the limiting amplifier (LA) are in an external Semtech GN25L95 combo chip, which also provides the SFF-8472 diagnostics (A0h/A2h) and is controlled by the SoC through I2C. A Realtek RTL8221B 2.5G Ethernet PHY converts the HSGMII interface from the SoC to 2.5GBASE-T for the RJ45 port.
 
 ```mermaid
 %%{ init: { 'flowchart': { 'htmlLabels': false, 'curve': 'stepBefore' } } }%%
 flowchart LR
   Z[" "] <-- GPON ODN --> A(BOSA)
 
-  subgraph OPT ["Optics (CIG BOB30 / Semtech GN25L95)"]
+  subgraph OPT [Semtech GN25L95]
     B("LDD") ~~~
-    C("LA/TIA")
+    C("LA") ~~~
+    M("DDM")
   end
 
   subgraph SOC [Realtek RTL9601D]
@@ -18,8 +19,7 @@ flowchart LR
     F("Switch<br/>core") <-->
     G("UNI<br/>SERDES")
     N("CPU port<br/>NIC") <--> P("Lexra<br/>RLX5281")
-    H("MDIO<br/>master")
-    T("PAD_LED")
+    H("I2C<br/>master")
     F <--> N
   end
 
@@ -27,21 +27,14 @@ flowchart LR
   A --> C
   D --> B
   C --> D
+  M <-- I2C --> H
 
-  G <-- HSGMII --> PHY
-  H <-- "MDIO<br/>(PAD_LED14/15)" --> PHY
+  G <-- HSGMII --> PHY("Realtek<br/>RTL8221B<br/>2.5G PHY")
+  PHY <-- 2.5GBASE-T --> X[" "]
 
-  subgraph PHY [Realtek RTL8226B]
-    Q("2.5GBASE-T<br/>PHY")
-  end
-
-  Q <-- 2.5GBaseT --> X[" "]
-
-  SOC ~~~ I("SPI NOR<br/>Flash 16 MB")
+  SOC ~~~ I("SPI NOR<br/>Flash<br/>16 MB")
   SOC ~~~ R("DRAM<br/>32 MB")
 
   classDef ghost fill:transparent,stroke:transparent,color:transparent
   class Z,X ghost
 ```
-
-The Nokia G-010G-T uses an RTL8221B PHY instead of the RTL8226B; the rest of the architecture is the same. The MDIO bus to the PHY is active on PAD_LED14 and PAD_LED15, which are therefore not available for LED functions.
