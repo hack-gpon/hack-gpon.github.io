@@ -16,7 +16,7 @@
     "liquidjs": "^10.30.1",
     "markdown-it-footnote": "^4.0.0",
     "mermaid": "^12.3.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "vitepress": "^1.6.4",
     "vue": "^3.5.46"
   },
