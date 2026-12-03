@@ -33,7 +33,7 @@ parent: Free/Iliad
 
 The F-MDCONU3A is a standalone 10G-EPON ONU in a metal enclosure, powered from 12 V DC (0.45 A on the label). It is built around the BCM55030, a 10G-EPON DPoE (DOCSIS Provisioning over EPON) ONU chip. The PON transceiver is a pluggable module in the board's own SFP+ cage. Free runs the PON in asymmetric mode: 10G downstream, 1G upstream. See [Free/Iliad network](/epon/free_iliad) for the OLT and OAM dialogue, and the [router page](/router/free_iliad) for the WAN configuration behind the user port.
 
-No Broadcom documentation was available. The boot, memory, CLI, flash and 10G descriptions of this page come from measurements on two units, from the serial console and from reverse engineering of the vendor firmware. Registers are given by address, because their official names are not known.
+The boot, memory, CLI, flash and 10G descriptions of this page come from measurements on two units, from the serial console and from reverse engineering of the vendor firmware. Registers are given by address, because their official names are not known.
 
 The BCM55030's UNI (User Network Interface) side should be capable of 4xSGMII (1 GbE) or 1xXAUI (10 GbE) or 1xXFI (10 GbE SFP) or 1xRGMII, but only one channel is actually routed: one differential pair per direction. The pairs leave the board through a short cable to a small adapter board with SFP+ male fingers and a 24C02 EEPROM (see [EEPROM](#eeprom)). In the factory configuration the port runs 1000BASE-X with clause 37 auto-negotiation. The same channel can run 10GBASE-R, but not over the original cable (see [10G on the UNI](#uni-10g)).
 

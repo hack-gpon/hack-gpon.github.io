@@ -11,12 +11,12 @@ Using a Xilinx Kintex 7 FPGA with an integrated logic analyzer, an optical modul
 
 As an example, a packet starts with `55 d5 55 1b 3c 07 5f` in hex, which corresponds to a DPoE (10G) preamble (actually it's missing one starting `0x55` byte but the CRC8 at the end is correct nonetheless).
 
-## Free (France) — replacing the Freebox
+## Replacing the box
 
 Once an ONU is registered and provisioned on the Free OLT (see [Free/Iliad network](/epon/free_iliad) for that dialogue), the router behind the user port still has to bring up the WAN itself. This is what a router replacing the Freebox has to do.
 
 ::: info Note
-Identity values (the Freebox MAC, the IPv6 prefix, the line's IPv4, relay addresses) are shown as placeholders. Supply your own line's values.
+Measured on a Free line in France. Identity values (the Freebox MAC, the IPv6 prefix, the line's IPv4, relay addresses) are shown as placeholders. Supply your own line's values.
 :::
 
 ### VLANs

@@ -11,14 +11,14 @@ Using a Xilinx Kintex 7 FPGA with an integrated logic analyzer, an optical modul
 
 As an example, a packet starts with `55 d5 55 1b 3c 07 5f` in hex, which corresponds to a DPoE (10G) preamble (actually it's missing one starting `0x55` byte but the CRC8 at the end is correct nonetheless).
 
-## Free (France) — 10G-EPON / DPoE
+## The 10G-EPON / DPoE network
 
-Free runs a 10G-EPON network managed with DPoE (SIEPON Package-A, see [EPON standard](/epon-standard)). This section describes that network as it looks to an ONU on the line: MPCP, the DPoE OAM dialogue, a Free-specific OAM, the downstream encryption, and the firmware the OLT pushes.
+The EPON network is 10G-EPON managed with DPoE (SIEPON Package-A, see [EPON standard](/epon-standard)), the same in Free's network in France and Iliad's in Italy. The difference is in the access: in some areas Iliad does not use its own EPON but the GPON of Open Fiber or FiberCop. This section describes the EPON network as it looks to an ONU on the line: MPCP, the DPoE OAM dialogue, a Free-specific OAM, the downstream encryption, and the firmware the OLT pushes.
 
 What a router replacing the Freebox needs (VLANs, DHCPv6, IPv4) is on the [router page](/router/free_iliad). Chip-level facts (registers, CLI, flash) are on the device page of the ONU used for these measurements, the [F-MDCONU3A](/epon/free_iliad_F-MDCONU3A).
 
 ::: info Note
-Everything below was observed on a live Free line. The attribute, field and frame names come from reverse engineering, not from a Free or Broadcom document; they are described by their value and behaviour. Items from a published standard (IEEE 802.3av, DPoE) are marked as such. Identity values (MAC addresses, LLIDs, serial numbers, IPv6 prefixes, the line's IPv4, the OLT name) are shown as placeholders such as `<Freebox MAC>`. Encryption keys are never given, only the mechanism. Readings that are not proven are collected under [Open questions](#open-questions).
+Everything below was observed on a live Free line in France. The attribute, field and frame names come from reverse engineering, not from a Free or Broadcom document; they are described by their value and behaviour. Items from a published standard (IEEE 802.3av, DPoE) are marked as such. Identity values (MAC addresses, LLIDs, serial numbers, IPv6 prefixes, the line's IPv4, the OLT name) are shown as placeholders such as `<Freebox MAC>`. Encryption keys are never given, only the mechanism. Readings that are not proven are collected under [Open questions](#open-questions).
 :::
 
 ### Physical layer and MPCP
