@@ -84,7 +84,7 @@ Some USB TTL adapters label TX and RX pins the other way around: try to swap the
 
 This stick supports dual boot, as visible from the presence of `ImageA` and `ImageB`, which contain the kernel (uImage) and read-only rootfs (SquashFS).
 
-To install [Peter-Pon](/firmware-peter-pon), `ImageA` and `ImageB` are merged into a single 7296 KiB partition, losing the dual boot: see [Peter-Pon on the Zyxel PMG3000-D20B](/firmware-peter-pon-zyxel-pmg3000-d20b).
+To install [Peter-Pon](/firmware-peter-pon), its converter `pmg3000.sh` merges `ImageA`, `ImageB` and `Config` into a single 7680 KiB partition, losing the dual boot (`SECTION_EGIS`, with the calibration, is never written): see [Peter-Pon on the Zyxel PMG3000-D20B](/firmware-peter-pon-zyxel-pmg3000-d20b).
 
 
 # Useful files and binaries

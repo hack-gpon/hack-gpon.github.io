@@ -14,7 +14,7 @@ The conversion keeps the laser calibration (`goi_config`, in the U-Boot environm
 
 # Flash layout before and after
 
-The original layout has two 6 MiB firmware slots, followed by the Nokia partitions. The Peter-Pon image (6.75 MiB for `r684`) does not fit in a 6 MiB slot. The conversion moves the slot boundaries to the ones of the G-010S-P (`0x0C0000` and `0x800000`): boot loader and environment do not move, the original firmware stays in the new `image0` for the way back, and Peter-Pon is written in the new `image1`, over the end of the old `image1`, `configfs` and `logfs`.
+The original layout has two 6 MiB firmware slots, followed by the Nokia partitions. The Peter-Pon image (6.5 MiB for `r696`) does not fit in a 6 MiB slot. The conversion moves the slot boundaries to the ones of the G-010S-P (`0x0C0000` and `0x800000`): boot loader and environment do not move, the original firmware stays in the new `image0` for the way back, and Peter-Pon is written in the new `image1`, over the end of the old `image1`, `configfs` and `logfs`.
 
 <svg viewBox="0 0 740 330" width="100%" role="img" aria-label="Flash layout of the Nokia G-010S-A before and after g010sa.sh. Before: uboot, uboot_env, linux 6 MiB at 0x0C0000, image1 6 MiB at 0x6C0000, configfs at 0xCC0000, logfs at 0xDC0000, ri, sfp and ribackup from 0xFD0000. After: image0 of 7424 KiB at 0x0C0000 holds the original Nokia firmware followed by 1.25 MiB erased; image1 of 8192 KiB at 0x800000 holds Peter-Pon, written over the end of the old image1, configfs and logfs; ri, sfp and ribackup become part of the Peter-Pon settings area at its first start" style="font-family:var(--vp-font-family-mono);font-size:13px">
   <text x="10" y="16" style="fill:var(--vp-c-text-1);font-weight:600">Original G-010S-A layout (16 MiB)</text>
@@ -159,11 +159,7 @@ ssh <user>@<module> 'sh /tmp/g010sa.sh convert /tmp/<the .bin file>'
 ssh <user>@<module> reboot
 ```
 
-On the Nokia firmware, first stop the processes that use the two partitions that are going to be overwritten (the script refuses while they are mounted):
-
-```sh
-ssh <user>@<module> 'killall syslogd; umount /logs; umount /configs'
-```
+On the Nokia firmware, `convert` stops the log service and unmounts `/configs` and `/logs` by itself (since `r696`; with `r684` this had to be done by hand with `killall syslogd; umount /logs; umount /configs`). It leaves the serial console off, so that the router sees the module.
 
 The stick keeps its network until Peter-Pon is written. After the reboot Peter-Pon runs from `image1`; the next versions are installed with `install.sh` like on the G-010S-P.
 
@@ -204,7 +200,7 @@ flowchart LR
   C --> D["flash equal to the backup"]
 ```
 
-On the Nokia firmware run the `umount` line of step 2 before stage 2. `sh images/g010sa_pc.sh compare <user>@<module> g010sa_backup` reads every partition again and compares it with the folder (`logfs` differs, as expected).
+Stage 2 also unmounts `/configs` and `/logs` by itself. `sh images/g010sa_pc.sh compare <user>@<module> g010sa_backup` reads every partition again and compares it with the folder (`logfs` differs, as expected).
 
 On Windows: copy `g010sa.sh` to the stick again, upload `image0.bin` and `uboot_env.bin` to `/tmp/g010sa/`, run `sh /tmp/g010sa.sh restore`, reboot, then copy `g010sa.sh` again, upload `image1`, `configfs`, `logfs`, `ri`, `sfp`, `ribackup` and `uboot_env` and run it again.
 

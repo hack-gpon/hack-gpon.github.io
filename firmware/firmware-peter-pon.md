@@ -47,18 +47,18 @@ The project names three board designs and five models: one image runs on all of 
 | --- | --- | --- | --- |
 | Huawei / Source Photonics | [Huawei MA5671A](/ont-huawei-ma5671a), [Nokia G-010S-P](/ont-nokia-g-010s-p), [FS.com GPON-ONU-34-20BI](/ont-fs-com-gpon-onu-stick-with-mac) | 16 MiB | [Directly](#installing) |
 | Nokia G-010S-A | [Nokia G-010S-A](/ont-nokia-g-010s-a) | 16 MiB | [With the converter `g010sa.sh`](/firmware-peter-pon-nokia-g-010s-a) |
-| T&W TW2362H-CDEL | [Zyxel PMG3000-D20B](/ont-zyxel-pmg3000-d20b) | 8 MiB | [After merging the two image partitions](/firmware-peter-pon-zyxel-pmg3000-d20b) (single report) |
+| T&W TW2362H-CDEL | [Zyxel PMG3000-D20B](/ont-zyxel-pmg3000-d20b) | 8 MiB | [With the converter `pmg3000.sh`](/firmware-peter-pon-zyxel-pmg3000-d20b) (experimental, single slot) |
 
 The other FALC ON sticks with 64 MB of RAM can technically run it, but nobody tried yet:
 
 - the [Hilink HL23446](/ont-hilink-hl23446) has the same flash layout as the MA5671A;
-- the [HALNy HL-GSFP](/ont-halny-hl-gsfp), the [Zisa OP151S](/ont-zisa-op151s) and the [D-LINK DPN-100 Rev A2](/ont-d-link-dpn-100-rev-a2) are T&W sticks with 8 MiB of flash like the Zyxel, but their partitions are not always the same: the offsets of the [Zyxel procedure](/firmware-peter-pon-zyxel-pmg3000-d20b) must be adapted to the layout of the stick.
+- the [HALNy HL-GSFP](/ont-halny-hl-gsfp), the [Zisa OP151S](/ont-zisa-op151s) and the [D-LINK DPN-100 Rev A2](/ont-d-link-dpn-100-rev-a2) are T&W sticks with 8 MiB of flash like the Zyxel, but their partitions and boot loaders are not always the same: `pmg3000.sh` accepts only the Zyxel layout and its known boot loader builds, so on these sticks it refuses without writing anything.
 
 The [Sercomm FGS202](/ont-sercomm-fgs202) cannot run it: it has 1 MiB of RAM.
 
 # Flash layout
 
-Peter-Pon keeps the layout of the Huawei MA5671A: the boot loader, its environment (which also holds the serial number, the PLOAM password and the optical calibration) and two firmware slots. The image of `r684` is 6.75 MiB (7,078,534 bytes), so it does not fit in the 6 MiB slots of the original Nokia G-010S-A layout nor in the 3.56 MiB slots of the Zyxel: this is why these sticks need their layout changed.
+Peter-Pon keeps the layout of the Huawei MA5671A: the boot loader, its environment (which also holds the serial number, the PLOAM password and the optical calibration) and two firmware slots. The image of `r696` is 6.5 MiB (6,816,390 bytes), so it does not fit in the 6 MiB slots of the original Nokia G-010S-A layout nor in the 3.56 MiB slots of the Zyxel: this is why these sticks need their layout changed. The Zyxel, with 8 MiB of flash, ends up with a single slot.
 
 <svg viewBox="0 0 740 148" width="100%" role="img" aria-label="Flash layout of Peter-Pon on the Huawei MA5671A: uboot 256 KiB at 0x000000, uboot_env 512 KiB at 0x040000, image0 7424 KiB at 0x0C0000, image1 8192 KiB at 0x800000" style="font-family:var(--vp-font-family-mono);font-size:13px">
   <text x="10" y="16" style="fill:var(--vp-c-text-1);font-weight:600">Huawei MA5671A / Nokia G-010S-P / FS.com: 16 MiB</text>
@@ -92,7 +92,7 @@ The slot that is running is called `linux`, the other one `image0` or `image1`. 
 - Do not connect the fibre before the first boot has been checked.
 :::
 
-The release archive contains the image (`openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin`), the installer `install.sh`, the Nokia G-010S-A converter (`g010sa.sh`, `g010sa_pc.sh`, `G010SA.txt`), the language packages of the web UI (`lang/*.apk`), `README.txt` and `CHANGELOG.txt`.
+The release archive contains the image (`openwrt-lantiq-falcon-huawei_ma5671a-erofs-sysupgrade.bin`), the installer `install.sh`, the Nokia G-010S-A converter (`g010sa.sh`, `g010sa_pc.sh`, `G010SA.txt`), the Zyxel PMG3000-D20B converter (`pmg3000.sh`, `pmg3000_pc.sh`, `PMG3000.txt`), the language packages of the web UI (`lang/*.apk`), `README.txt` and `CHANGELOG.txt`.
 
 ## Huawei MA5671A, Nokia G-010S-P, FS.com
 
@@ -126,11 +126,11 @@ The first install is made by the converter `g010sa.sh`, not by `install.sh` (whi
 
 ## Zyxel PMG3000-D20B
 
-See [Peter-Pon on the Zyxel PMG3000-D20B](/firmware-peter-pon-zyxel-pmg3000-d20b).
+The first install is made by the converter `pmg3000.sh` (experimental, have a serial adapter at hand), which merges the two firmware slots and `Config` into a single slot: see [Peter-Pon on the Zyxel PMG3000-D20B](/firmware-peter-pon-zyxel-pmg3000-d20b). The next upgrades are made in place and keep the settings.
 
 # Usage
 
-Peter-Pon takes the management (LCT) address that U-Boot passes to the kernel (`ip=`, added by `addip` from the `ipaddr` variable) when the boot command of its slot does it, e.g. `10.10.1.1` on the Zyxel PMG3000-D20B; otherwise it answers on the OpenWrt default `192.168.1.1`. `install.sh` prints the address before rebooting. SSH and the web UI (LuCI, port 80) use the `root` user without a password: set one with `passwd`.
+Peter-Pon takes the management (LCT) address that U-Boot passes to the kernel (`ip=`, added by `addip` from the `ipaddr` variable) when the boot command of its slot does it; otherwise it answers on the OpenWrt default `192.168.1.1` (this is the case of the Zyxel PMG3000-D20B after `pmg3000.sh`). `install.sh` prints the address before rebooting. SSH and the web UI (LuCI, port 80) use the `root` user without a password: set one with `passwd`.
 
 Every setting is stored in UCI (`/etc/config/gpon`, `/etc/config/sfp_eeprom`, `/etc/config/network`): the web UI, the shell and the agent API change the same options, e.g.:
 
@@ -163,7 +163,7 @@ For the generic commands of the Lantiq sticks see [Lantiq SDK (OpenWrt)](/firmwa
 
 `install.sh` keeps the old firmware in the other slot and prints, with the real slot numbers, the command to boot it again: it is `fw_setenv committed_image 0|1` followed by a reboot (see [Huawei MA5671A: booting to a different image](/ont-huawei-ma5671a#booting-to-a-different-image)); the slot can also be chosen from the *Flash* page. If the old firmware has been overwritten, write back the backup made before installing.
 
-On the Nokia G-010S-A the way back is made by `g010sa_pc.sh restore`, see [Peter-Pon on the Nokia G-010S-A](/firmware-peter-pon-nokia-g-010s-a#going-back-to-the-original-firmware).
+On the Nokia G-010S-A the way back is made by `g010sa_pc.sh restore`, see [Peter-Pon on the Nokia G-010S-A](/firmware-peter-pon-nokia-g-010s-a#going-back-to-the-original-firmware); on the Zyxel PMG3000-D20B by `pmg3000_pc.sh restore`, see [Peter-Pon on the Zyxel PMG3000-D20B](/firmware-peter-pon-zyxel-pmg3000-d20b#going-back-to-the-original-firmware).
 
 Problems are reported from *GPON › PON Logger*: *Download* saves the report, *Report to the project* opens an issue on GitHub.
 
@@ -171,7 +171,8 @@ Problems are reported from *GPON › PON Logger*: *Download* saves the report, *
 
 | Version | Notes |
 | ------- | ----- |
-| r684 | Image of 7,078,534 bytes, Linux 6.18.55; first version reported working on the Zyxel PMG3000-D20B |
+| r696 | Image of 6,816,390 bytes; Zyxel PMG3000-D20B converter `pmg3000.sh` (experimental), the Zyxel calibration is read from its factory record (`SECTION_EGIS`) and its single copy of the U-Boot environment is read correctly; the G-010S-A `convert` unmounts `/configs` and `/logs` by itself; ONT profile editor, more ONT models |
+| r684 | Image of 7,078,534 bytes, Linux 6.18.55; first version reported working on the Zyxel PMG3000-D20B (installed by hand) |
 | r682 | Image of 6,816,390 bytes, Linux 6.18.55 |
 | r681 | 87 devices in 6 families in the OMCI library |
 | r650 | Bench version used for the boot time comparison of the project page |
