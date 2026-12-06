@@ -2,6 +2,8 @@
 
 Block diagram of the CIG G-97CP board (Realtek RTL9601D, die RTL9602C, Lexra RLX5281 CPU), used by the [CIG G-97CP](/ont-cig-g-97cp), the [Nokia G-010G-T](/ont-nokia-g-010g-t) and the [ZTE F6005](/ont-zte-f6005). The laser driver (LDD) and the limiting amplifier (LA) are in an external Semtech GN25L95 combo chip, which also provides the SFF-8472 diagnostics (A0h/A2h) and is controlled by the SoC through I2C. A Realtek RTL8221B 2.5G Ethernet PHY converts the HSGMII interface from the SoC to 2.5GBASE-T for the RJ45 port.
 
+The [TP-Link XZ005-G6](/ont-tplink-xz005-g6#architecture) uses the same RTL9601D + RTL8221B architecture but with a UX3320S BOSA controller instead of the Semtech GN25L95, and 4 MB SPI NOR flash instead of 16 MB.
+
 ```mermaid
 %%{ init: { 'flowchart': { 'htmlLabels': false, 'curve': 'stepBefore' } } }%%
 flowchart LR
