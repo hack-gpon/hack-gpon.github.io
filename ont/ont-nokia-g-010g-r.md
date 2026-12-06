@@ -38,6 +38,8 @@ The enable password generator may not work on all variants. If the `ONT>` consol
 ## List of software versions
 - 3FE49717AOCK12 
 - 3FE49717AOCK38
+- 3FE49717AOCK55
+- 3FE49717AOCK67
 
 ## List of partitions
 
