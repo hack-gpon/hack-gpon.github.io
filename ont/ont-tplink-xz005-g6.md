@@ -256,79 +256,62 @@ flowchart LR
 
 # GPON/OMCI settings
 
-::: info Note
-All commands in this section require a [root shell](#root-shell) (not the TP-Link CLI). The `mib set` and `flash set` commands write to persistent flash; changes take effect after reboot.
-:::
+All commands in this section require a [root shell](#root-shell).
 
-## Setting OMCI OLT mode to customized
-
-This prevents the firmware from resetting custom OMCI values on boot:
-
+## Set OMCI mode to customized so versions don't reset
 ```
 mib set OMCI_OLT_MODE 3
 ```
 
 ## Setting OMCI software version (ME 7)
-
 ```
 mib set OMCI_SW_VER1 YOURSWVER
 mib set OMCI_SW_VER2 YOURSWVER
 ```
 
 ## Setting OMCI vendor ID (ME 256)
-
 ```
 flash set PON_VENDOR_ID VEND
 ```
 
 ## Setting ONU GPON Serial Number
-
 ```
 flash set GPON_SN VEND1234ABCD
 ```
 
 ## Setting OMCI hardware version (ME 256)
-
 ```
-mib set HW_HWVER YOURHWVER
-```
-
-## Setting OMCI equipment ID (ME 257)
-
-```
-mib set GPON_ONU_MODEL YOUREQUIPMENTID
+flash set HW_HWVER YOURHWVER
 ```
 
 ## Setting OMCC version (ME 257)
-
 ```
 mib set OMCC_VER 0xa0
 ```
 
-## Setting GPON PLOAM password
+## Setting OMCI equipment ID (ME 257)
+```
+flash set GPON_ONU_MODEL YOUREQUIPMENTID
+```
 
+## Setting GPON PLOAM password
 ```
 flash set GPON_PLOAM_PASSWD 1234567890
 ```
 
-# Verification commands
-
-All persistent settings take a reboot to apply. After rebooting, verify OMCI identity from the root shell:
+# Verification commands for settings changed above (all settings take a reboot to apply)
 
 ## Verify SwVer (ME 7)
-
 ```
 omcicli mib get 7
 ```
 
 ## Verify Vendor ID, HwVer, and G984 Serial (ME 256)
-
 ```
 omcicli mib get 256
 ```
 
 ## Verify OMCC version and Equipment ID (ME 257)
-
 ```
 omcicli mib get 257
 ```
