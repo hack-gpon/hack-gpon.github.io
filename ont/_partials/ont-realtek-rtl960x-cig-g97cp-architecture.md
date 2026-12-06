@@ -1,6 +1,8 @@
 ## Architecture
 
-Block diagram of the CIG G-97CP (ZTE F6005, Nokia G-010G-T) box ONT. The SoC is a Realtek RTL9601D (die RTL9602C, Lexra RLX5281 CPU), the same die used in the GPON SFP sticks, but here it drives a 2.5GBaseT copper port through an external Realtek PHY instead of a direct HSGMII SFP edge. The laser driver (LDD) and the limiting amplifier (LA) are not integrated in the SoC: on the ZTE F6005 they are in an external CIG BOB30 BOSA module (driver M02099), controlled by the SoC through a dedicated interface; on the Nokia G-010G-T they are in an external Semtech GN25L95 combo chip, as in the SFP sticks. The four LEDs are on dedicated PAD_LED pads of the SoC: POWER and LAN are hardware-controlled (always on / PHY link), PON (LED index 1, `operation` type, green) and LOS (LED index 2, alarm-driven, red) are software-controlled.
+Block diagram of the CIG G-97CP board (Realtek RTL9601D, die RTL9602C, Lexra RLX5281 CPU), used by the [CIG G-97CP](/ont-cig-g-97cp), the [Nokia G-010G-T](/ont-nokia-g-010g-t) and the [ZTE F6005](/ont-zte-f6005). The laser driver (LDD) and the limiting amplifier (LA) are not integrated in the SoC: on the ZTE F6005 they are in an external CIG BOB30 BOSA module (driver M02099), controlled by the SoC through a dedicated interface; on the Nokia G-010G-T they are in an external Semtech GN25L95 combo chip, which also provides the SFF-8472 diagnostics (A0h/A2h) and is controlled by the SoC through I2C. The four LEDs are on dedicated PAD_LED pads of the SoC: POWER and LAN are hardware-controlled (always on / PHY link), PON (LED index 1, `operation` type, green) and LOS (LED index 2, alarm-driven, red) are software-controlled.
+
+The [TP-Link XZ005-G6](/ont-tplink-xz005-g6#architecture) uses the same RTL9601D + RTL8221B architecture but with a UX3320S BOSA controller instead of the Semtech GN25L95, and 4 MB SPI NOR flash instead of 16 MB.
 
 ```mermaid
 %%{ init: { 'flowchart': { 'htmlLabels': false, 'curve': 'stepBefore' } } }%%
@@ -9,7 +11,8 @@ flowchart LR
 
   subgraph OPT ["Optics (CIG BOB30 / Semtech GN25L95)"]
     B("LDD") ~~~
-    C("LA/TIA")
+    C("LA/TIA") ~~~
+    M("DDM")
   end
 
   subgraph SOC [Realtek RTL9601D]
@@ -27,6 +30,7 @@ flowchart LR
   A --> C
   D --> B
   C --> D
+  M <-- I2C --> H
 
   G <-- HSGMII --> PHY
   H <-- "MDIO<br/>(PAD_LED14/15)" --> PHY
