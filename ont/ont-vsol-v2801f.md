@@ -106,6 +106,19 @@ You should use the VID/VLAN shown by executing the command `omcicli mib get 84` 
 
 With the stock firmwares the stick works as a 1000BASE-X fiber transceiver (`LAN_SDS_MODE` `1`), which is not supported by some hosts: on MikroTik the SFP port settings must match, and some models (RB4011, RB5009) have issues and may require to reinsert the stick[^rtl960x_twc].
 
+# OMCI Issues
+
+Nokia / Airtel OLTs for this line ask for:
+
+VEIP entity 0x0001
+
+Mac bridge UNI port entity 0x0001 (TPType 0x0b)
+
+Then again Mac bridge internet mapper entity 0x0001 (TPType 0x03)
+
+Fix : https://github.com/sumitvibecoder/V2801F-XPON-Firmware
+
+
 # Miscellaneous Links
 
 - [Hacking RTL960x](https://github.com/Anime4000/RTL960x)
@@ -113,6 +126,7 @@ With the stock firmwares the stick works as a 1000BASE-X fiber transceiver (`LAN
 - [V2801F Firmware_Mod (Bootstrap WebGUI)](https://github.com/Anime4000/RTL960x/tree/main/Firmware_Mod/V2801F)
 - [SFP GPON ONU](https://github.com/zry98/SFP-GPON-ONU)
 - [forum lowyat](https://forum.lowyat.net/topic/4925452/+460)
+- [V2801F-XPON-Firmware](https://github.com/sumitvibecoder/V2801F-XPON-Firmware)
 
 [^rtl960x]: *Hacking RTL960x*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x
 [^rtl960x_v2801f_fw]: *V2801F firmware*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/tree/main/Firmware/V2801F
