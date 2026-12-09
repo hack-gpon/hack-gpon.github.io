@@ -187,16 +187,21 @@ This has been tested on the following firmware versions:
 
 Requires prior access via UART console or Telnet.
 
-After a reboot, SSH will be permantly enabled with the username `root` and a password generated from the serial number, same as [CIG G97-CP](/ont-cig-g-97cp#login-and-enable).
+After a reboot, SSH will be permantly enabled with the username `root` and a password generated from the serial number, using the same algorithm as [CIG G97-CP](/ont-cig-g-97cp#login-and-enable).
 
 The password can be generated using the following form:
 
-<CigPassword username="root" />
+<CigPassword username="ont" />
 
 ```sh
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>
+#ONT/system/misc>ssh_en ?      
+Read or write eeprom : EEPROM_RW_CMD
+Example: ssh_en get
+       : ssh_en set 0/1 
+---ATECMDRESULT--- OK
 #ONT/system/misc>ssh_en set 2 
 ---ATECMDRESULT--- OK
 #ONT/system/misc>ssh_en get
@@ -207,6 +212,7 @@ ssh_en: 02
 This has been tested on the following firmware versions:
 - V6.0.10N20 (TIM)
 - V6.0.10P4N03 (Fiberhost)
+- V6.0.10P2N19 (OpenFiber)
 
 # Known Bugs
 
