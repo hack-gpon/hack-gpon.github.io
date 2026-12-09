@@ -19,8 +19,6 @@ The data below was extracted from a Huawei ONT firmware binary (V300R015C10SPC10
 | 373      | Extended ONT2 Ability             | `omci_me_extend_ont2_ability.c`  | 14    | 1             | GET                |
 | 375      | HW Extended Ethernet Bundle       | `omci_me_extend-eth-bundle.c`    | 17    | dynamic       | GET, SET, CREATE, DELETE |
 
-Classes 353–369, 371–372, 374, 376–399 are **not registered** in this firmware version.
-
 # Vendor-Specific MEs (65280–65535)
 
 | Class ID | Name                              | Source file                               | Notes |
