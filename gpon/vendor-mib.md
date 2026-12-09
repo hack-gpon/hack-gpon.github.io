@@ -1,5 +1,5 @@
 ---
-title: Huawei Vendor-Specific MIBs
+title: Vendor-Specific MIBs
 has_children: false
 nav_order: 5
 ---
