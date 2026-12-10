@@ -32,6 +32,7 @@ alias: CIG G-97C1/CIG G-97CU
 
 ## List of software versions
 
+- 3FE45655BOCK02
 - 3FE45655AOCK94
 - 3FE45655AOCK88
 
