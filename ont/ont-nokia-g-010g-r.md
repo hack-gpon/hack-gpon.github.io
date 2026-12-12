@@ -36,6 +36,7 @@ The enable password generator may not work on all variants. If the `ONT>` consol
 :::
 
 ## List of software versions
+- 3FE49717AOCK06
 - 3FE49717AOCK12 
 - 3FE49717AOCK38
 - 3FE49717AOCK55
@@ -305,3 +306,5 @@ Newly available login will be `ATE` / `CATS2388` with GponCLI shell.
 - [MIB file parser](https://github.com/nanomad/nokia-ont-mib-parser)  for NOKIA's GPON ONTs (*helps you parsing the .mib file located in `/mnt/rwdir`*)
 - [ispreview.co.uk](https://www.ispreview.co.uk/index.php/2022/09/pictured-openreachs-future-2-5gbps-ont-for-fttp-broadband.html)
 - [MIB file parser](https://github.com/nanomad/nokia-ont-mib-parser) for NOKIA's GPON ONTs (*helps you parsing the .mib file located in `/mnt/rwdir`*)
+- [Full 16MB SPI Flash Dump (3FE49717AOCK12 / 3FE49717AOCK67)](https://github.com/KYTECHNGAMING/gpon-ont-dumps/tree/main/Nokia/G-010G-R)
+
