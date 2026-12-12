@@ -45,6 +45,8 @@ Cross-flashing a firmware made for another stick is not recommended unless that 
 
 The firmwares that run on the [Nokia G-010S-P](/ont-nokia-g-010s-p) and on the [Huawei MA5671A](/ont-huawei-ma5671a) can be flashed on the Nokia G-010S-A, provided the MTD layout has been changed beforehand to match the new one. For the full procedure, see this post on [lafibre.info](https://lafibre.info/remplacer-livebox/guide-de-connexion-fibre-directement-sur-un-routeur-voire-meme-en-2gbps/msg870551/#msg870551).
 
+The [Peter-Pon](/firmware-peter-pon) release includes its own converter, see [Peter-Pon on the Nokia G-010S-A](/firmware-peter-pon-nokia-g-010s-a).
+
 <FirmwareList />
 
 ## List of software versions
