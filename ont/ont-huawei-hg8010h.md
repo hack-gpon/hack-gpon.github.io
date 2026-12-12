@@ -11,7 +11,7 @@ parent: Huawei
 | Vendor/Brand | Huawei                                                                                         |
 | Model        | HG8010H                                                                                        |
 | ODM          | ✅                                                                                             |
-| Chipset      | [HiSilicon SD5116](/chipset-hisilicon)                                                         |
+| Chipset      | [HiSilicon SD5116](/chipset-hisilicon)                                                         (v6: SD5117L) |
 | Flash        | 128MiB (SLC NAND DS35Q1GA-IB)                                                                  |
 | RAM          | 256MiB                                                                                         |
 | CPU          | Hisilicon A9 dual core (ARMv7)                                                                 |
@@ -22,9 +22,26 @@ parent: Huawei
 | Web Gui      | ✅ user `root`, password `admin` or `adminHW` and user `telecomadmin`, password `admintelecom` (see [Default credentials](#default-credentials)) |
 | SSH          |                                                                                                |
 | Telnet       | After Enabling user `root`, password `admin` or `adminHW` (see [Default credentials](#default-credentials)) |
-| Serial       |                                                                                                |
+| Serial | 5-pin header **J2** (unpopulated); see [Serial (UART)](#serial-uart) |
 | Form Factor  | ONT                                                                                            |
 
+## Serial (UART)
+
+The v6 board (**HG8010XGE03 VER.A**, HiSilicon **SD5117L**) has an unpopulated 5-pin serial header labelled **J2**, near the top-right corner of the PCB.
+
+<ImageFigure file="hg8010hv6_serial.jpg" alt="HG8010H v6 (HG8010XGE03) component side showing the J2 UART header" caption="HG8010H v6 component side (SD5117L). J2 is the unpopulated 5-pin header at the top-right. Serial-number sticker and data-matrix redacted." />
+
+::: warning Pin functions not yet verified on this board
+The header is silkscreened 1 to 5, with **pin 1 at the end farthest from the SoC** (toward the board corner / J2 label) and **pin 5 nearest the SoC**. Which pin carries TX / RX / GND / 3V3 / NC has **not been confirmed** on the HG8010XGE03 yet, so no per-pin mapping is given here.
+
+Note the numbering runs opposite to the sibling HiSilicon HG8245H (1=RX, 2=NC, 3=3V3, 4=GND, 5=TX, with pin 1 **nearest** the SoC), so that map cannot be applied pin-for-pin here - use it only as a starting point for probing, and verify each pin before relying on it.
+:::
+
+Expected settings, typical for the HiSilicon Huawei ONT family but not yet confirmed on this board: **115200 baud, 8N1**, **3.3 V TTL** - use a 3.3 V USB-UART adapter, never 5 V. Console is `ttyAMA1` on these SoCs.
+
+::: tip Getting the GPON SN / PLOAM password
+The GPON serial number and PLOAM password are not printed verbatim in the boot log. Over the serial console (or telnet) reach the Dopra Linux shell and read the device configuration - the privileged `telecomadmin` / `admintelecom` account can download the AES-encrypted config (per Marco d'Itri's [Exploring the Huawei HG8010H GPON ONT](https://www.linux.it/~md/text/gpon-sha2017.pdf) notes).
+:::
 
 ## Default credentials
 
