@@ -42,6 +42,24 @@ From the SDX 630 series datasheet:
 | Relative humidity      | up to 95%, non-condensing                                            |
 | Mounting               | Desk, wall, fiber tray, wall mount box, DIN rail                     |
 
+## Photos
+
+### Exterior
+
+<ImageFigure file="adtran-sdx-631q/top.jpg" alt="Top of the Adtran SDX 631q showing the four status indicators" caption="Top cover and status indicators" />
+
+<ImageFigure file="adtran-sdx-631q/ports.jpg" alt="Connector panel showing the optical port, 2.5GbE port, reset button and power input" caption="Connector panel with SC/APC optical port, 2.5GbE port, reset button and power input" />
+
+<ImageFigure file="adtran-sdx-631q/underside.jpg" alt="Underside showing wall-mount slots, rubber feet and a redacted product label" caption="Underside with wall-mount slots, 1 and 2 screws under pads" />
+
+### Interior
+
+<ImageFigure file="adtran-sdx-631q/open-enclosure.jpg" alt="Open enclosure showing the PCB and the fibre running to the optical connector" caption="Open enclosure and internal fibre routing" />
+
+<ImageFigure file="adtran-sdx-631q/pcb-component-side.jpg" alt="Component side of the PCB with the heatsink and optical assembly" caption="PCB component side" />
+
+<ImageFigure file="adtran-sdx-631q/pcb-reverse-side.jpg" alt="Reverse side of the Adtran SDX 631q PCB" caption="PCB reverse side" />
+
 ## System Information
 
 ::: details Boot log (SDX 631q)
