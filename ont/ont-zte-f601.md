@@ -42,6 +42,7 @@ parent: ZTE
 ### HW V7.0
 - V7.0.10P6N7 (OpenFiber)
 - V7.0.10P6T4 (Generic)
+- V7.0.10P1N37 (Türk Telekom)
 
 ### HW V9.0
 - V9.0.10P2N1 (OpenFiber)
@@ -517,6 +518,7 @@ Where X is the number of supported regioncode into file `/etc/init.d/regioncode`
 - [GPON module Dfp-34g-2c2 sfp](https://forum.openwrt.org/t/gpon-module-dfp-34g-2c2-sfp/51641)
 - [ZTE Telnet enabled](https://github.com/douniwan5788/zte_modem_tools)
 - [ZTE Firmware Mod Script](http://github.com/hack-gpon/ZTE-firmware-mod)
+- [Full 16MB SPI Flash Dump (V7.0 - V7.0.10P1N37 Türk Telekom)](https://github.com/KYTECHNGAMING/gpon-ont-dumps/tree/main/ZTE/F601)
 
 # Teardown and other photos
 
