@@ -22,6 +22,8 @@ The RTL960x family[^rtl960x]:
 | RTL9607DQ | ARM64        | SFU/HGU | All-in-one, 4 cores at 1 GHz, optional 2.5GbE and POTS      |
 | RTL9607F  | ARM64        | SFU/HGU | All-in-one, 2 cores at 1 GHz, optional USB and POTS         |
 
+The RTL9601D is also used in standalone GPON ONTs with a single Gigabit Ethernet port, such as the [Innbox G23+](/ont-iskratel-innbox-g23-plus/). Its [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) is marked `GP601R-V3 R1V1`.
+
 The most common RTL960x based SFP ONTs:
 
 | Stick                                                        | Chipset   | Flash  | UNI         | 4-port emulation | 2.5G               |

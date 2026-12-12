@@ -13,7 +13,7 @@ parent: Adtran
 | Chipset         | [MaxLinear PRX120](/chipset-maxlinear-prx) rev 2 ([U-Boot](#system-information)) |
 | Flash           |                                  |
 | RAM             |                                  |
-| System          |                                  |
+| System          | Linux 4.9.337                    |
 | 2.5GBaseT       | Yes (1x 10M/100M/1G/2.5G)        |
 | Optics          | SC/APC                           |
 | IP address      |                                  |
