@@ -10,7 +10,7 @@ parent: Adtran
 | --------------- | -------------------------------- |
 | Vendor/Brand    | Adtran                           |
 | Model           | SDX 631q                         |
-| Chipset         |                                  |
+| Chipset         | [MaxLinear PRX120](/chipset-maxlinear-prx) rev 2 ([U-Boot](#system-information)) |
 | Flash           |                                  |
 | RAM             |                                  |
 | System          |                                  |
