@@ -51,6 +51,10 @@ The same happens on other OLTs that support any ONU (e.g. Fiberhome, Calix and N
 
 On the Realtek based sticks, `OMCI_FAKE_OK` (reply OK to every OMCI message) and `OMCI_OLT_MODE` (vendor compatibility mode) can help, see for example the [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#gpon-omci-settings). Some ISPs keep the OMCI configuration in cache on the OLT: e.g. Chunghwa Telecom (Taiwan) can reset the line from its support. Some ISPs blacklist the PON port after a few failed attempts (e.g. Movistar Chile after 3 attempts), and the reset requires a technician[^anime4000].
 
+# Transition from `O5` to `O1`
+
+A ZTE C650 OLT can send an unregistered ONU a `Deactivate_ONU-ID` PLOAM message. The ONU can then return from `O5` (Operation) to `O1` (Initial) while remaining physically connected to the OLT.
+
 # `O2`-`O5` loop
 
 The ONU cycles between `O2` and `O5` without ever staying in `O5`[^rtl960x]:
