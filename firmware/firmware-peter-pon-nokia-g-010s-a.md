@@ -159,7 +159,7 @@ ssh <user>@<module> 'sh /tmp/g010sa.sh convert /tmp/<the .bin file>'
 ssh <user>@<module> reboot
 ```
 
-On the Nokia firmware, `convert` stops the log service and unmounts `/configs` and `/logs` by itself (since `r696`; with `r684` this had to be done by hand with `killall syslogd; umount /logs; umount /configs`). It leaves the serial console off, so that the router sees the module.
+On the Nokia firmware, `convert` stops the log service and unmounts `/configs` and `/logs` by itself (since `r696`; with `r684` this had to be done by hand with `killall syslogd; umount /logs; umount /configs`). It leaves the serial console off, so that the router sees the module. Since `r703` the serial console also goes quiet a few seconds after the start, as on the Nokia firmware: the module-present pin shares its pad and is set by Peter-Pon. U-Boot and the first lines of the start are still printed.
 
 The stick keeps its network until Peter-Pon is written. After the reboot Peter-Pon runs from `image1`; the next versions are installed with `install.sh` like on the G-010S-P.
 
