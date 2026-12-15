@@ -46,15 +46,38 @@ parent: Iskratel
 
 # Boot Information
 
-The Hyperoptic unit with hardware revision V1.0 reported the following versions on the JP1 serial console.
+The Hyperoptic unit (hardware revision V1.0) reported these versions over JP1.
 
-| Component  | Version                   |
-| ---------- | ------------------------- |
-| Firmware   | `V1.9.3-240919`            |
-| Preloader  | Bismarck 3.5              |
-| Bootloader | U-Boot 2011.12.NA-svn3180 |
+| Component  | Version                   | Build date |
+| ---------- | ------------------------- | ---------- |
+| Firmware   | `V1.9.3-240919`            | —          |
+| Preloader  | Bismarck 3.5              | —          |
+| Bootloader | U-Boot 2011.12.NA-svn3180 | 2024-09-27 |
+| Kernel     | Linux 2.6.30.9 (MIPS)     | 2024-09-27 |
+| Userspace  | BusyBox 1.12.4            | 2024-09-27 |
 
-The ONT has two kernel and root filesystem pairs. Both software image entries (ME 7) reported `V1.9.3-240919`. Only image 0 was active, committed and valid on the tested unit.
+With a CH340 USB-to-TTL adapter at 115200 baud, 8N1, U-Boot accepted input during its five-second countdown and displayed the `9601D#` prompt. After a normal reboot, the tester successfully logged in at the serial `login:` prompt.
+
+The optical driver (`rtkbosa`) detected the Semtech GN25L95 and completed initialisation. The same boot log also contained repeated `Error (0x10): The chip is not found` messages. Their cause remains unclear.
+
+# Flash Layout
+
+The first eight entries in `/proc/mtd` account for the 16 MiB SPI NOR flash.
+
+| MTD | Name | Size | Contents |
+| --- | --- | ---: | --- |
+| `mtd0` | `boot` | 256 KiB | Bootloader |
+| `mtd1` | `env` | 8 KiB | U-Boot environment |
+| `mtd2` | `env2` | 8 KiB | Second U-Boot environment |
+| `mtd3` | `config` | 240 KiB | Persistent configuration (JFFS2) |
+| `mtd4` | `k0` | 3 MiB | Kernel 0 |
+| `mtd5` | `r0` | 4864 KiB | Root filesystem 0 |
+| `mtd6` | `k1` | 3 MiB | Kernel 1 |
+| `mtd7` | `r1` | 4864 KiB | Root filesystem 1 |
+
+Both OMCI software image entries (ME 7) reported `V1.9.3-240919`. Image 0 was active, committed and valid. Image 1 had all three flags cleared.
+
+The running system used a read-only SquashFS root filesystem. At boot, the ONT mounted `/dev/mtdblock3` at `/var/config` and loaded `lastgood_hs.xml` and `lastgood.xml` from that directory.
 
 # Management
 
