@@ -100,6 +100,7 @@ The firmwares are either SFU (bridge only) or HGU/IGD (the stick reports itself 
 | `M114_sfp_ODI_hybrid_220916.tar` | HGU  | ❌               | Provided by [@lanseyujie](https://github.com/Anime4000/RTL960x/issues/24#issuecomment-1297975439)             |
 | `M110_sfp_ODI_220923.tar`        | SFU  | ✅               | Provided by [@lanseyujie](https://github.com/Anime4000/RTL960x/issues/24#issuecomment-1297975439)             |
 | `M114_sfp_ODI_hybrid_221209.tar` | HGU  | ❌               | HSGQ, provided by [@physx2494](https://github.com/Anime4000/RTL960x/discussions/148#discussioncomment-5802985) |
+| `M114_sfp_ODI_HGU_250620.tar`    | HGU  | ❌ ([via `omci_mib.cfg`](#omci-mib-customization)) | `V1.1.4-250620` (`HSGQ-XPON-Stick`), Telnet enabled, SSH disabled ([download](https://github.com/onetwo111/gpon-ont-dumps/tree/main/HSGQ/DFP-34X-2C2)) |
 
 The recommended versions are `M114_sfp_ODI_Vlan_220414.tar` (SFU), `M114_sfp_ODI_hybrid_220527.tar` or `M114_sfp_ODI_hybrid_220916.tar` (HGU), as these have working VLAN translation. Use an SFU firmware if the original ONT is a bridge, an HGU firmware if the original ONT is a router (some OLTs, e.g. PLDT, loop between `O2` and `O5` with a SFU firmware)[^rtl960x_isp].
 
@@ -264,6 +265,7 @@ In `ME 6` (`CircuitPack`), replace `0x454c545812345678` with the hex GPON serial
 - [Orange France at 2 Gbps with a MikroTik CCR2004](https://lafibre.info/remplacer-livebox/guide-de-connexion-fibre-directement-sur-un-routeur-voire-meme-en-2gbps/)
 - [Pururin Collective forum](https://pururin.moe/viewtopic.php?t=7)
 - [For the old model ODI ZTE DFP-34G-C2C](/ont-odi-zte-dfp-34g-2c2)
+- [Full 8MB SPI Flash Dump & Web-GUI Firmware (HSGQ-XPON-Stick V1.1.4-250620)](https://github.com/onetwo111/gpon-ont-dumps/tree/main/HSGQ/DFP-34X-2C2)
 
 [^rtl960x_odi_fw]: *ODI DFP-34X-2C2 firmware*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/tree/main/Firmware/DFP-34X-2C2
 [^rtl960x_isp]: *ISP specific configuration*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/blob/main/Docs/ISP_specific_configuration.md
