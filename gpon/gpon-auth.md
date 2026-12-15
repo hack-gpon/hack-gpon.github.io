@@ -53,7 +53,7 @@ On the Realtek based sticks, `OMCI_FAKE_OK` (reply OK to every OMCI message) and
 
 # Transition from `O5` to `O1`
 
-A ZTE C650 OLT can send an unregistered ONU a `Deactivate_ONU-ID` PLOAM message. The ONU can then return from `O5` (Operation) to `O1` (Initial) while remaining physically connected to the OLT.
+An OLT can send an unregistered ONU a `Deactivate_ONU-ID` PLOAM message. The ONU can then return from `O5` (Operation) to `O1` (Initial) while remaining physically connected to the OLT.
 
 # `O2`-`O5` loop
 
