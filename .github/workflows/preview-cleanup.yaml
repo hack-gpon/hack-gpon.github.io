@@ -2,20 +2,25 @@
 # its own branch (pr-<number>, see preview-deploy.yaml): only the newest
 # deployment of each open PR is kept, everything else is deleted (older
 # deployments of open PRs, closed PRs, previews of the old shared "preview"
-# branch). It never runs the PR code, so pull_request_target is safe here.
+# branch). It never runs the PR code.
+#
+# The close event uses pull_request, not pull_request_target: GitHub blocks
+# pull_request_target on public repositories by default. A PR closed from a
+# fork gets no secrets with pull_request, so it is skipped and its preview is
+# deleted by the next preview-deploy run or by the daily schedule.
 name: preview-cleanup
 
 on:
   # A PR is closed or merged: its preview is no longer needed
-  pull_request_target:
+  pull_request:
     types: [closed]
   # A new preview is published: the previous ones of the same PR are obsolete
   workflow_run:
     workflows: [preview-deploy]
     types: [completed]
-  # Catches up anything the events above missed
+  # Catches up anything the events above missed (fork PRs included)
   schedule:
-    - cron: "17 3 * * 0"
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       dry-run:
@@ -33,6 +38,10 @@ concurrency:
 
 jobs:
   cleanup:
+    # Fork PRs get no secrets on pull_request: leave them to the schedule
+    if: >-
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
       pull-requests: read
