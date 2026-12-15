@@ -20,6 +20,11 @@ parent: Iskratel
 | RAM               | 32 MB DDR2                                                          |
 | Flash             | 16 MB SPI NOR (Macronix, JEDEC ID 0xC22018)                         |
 | Optical driver IC | Semtech GN25L95                                                     |
+| System            | Linux 2.6.30.9 (BusyBox 1.12.4)                                     |
+| IP address        | `192.168.150.1/24` on `br0` (Hyperoptic firmware)                   |
+| Web GUI           | Boa on TCP 8044 and 18182, see [Management](#management)            |
+| SSH               | No listener on TCP 22 observed                                      |
+| Telnet            | TCP 23 via inetd, see [Management](#management)                     |
 | LAN               | 1 × Gigabit Ethernet (RJ-45)                                        |
 | 2.5GBaseT         | No                                                                  |
 | Power Supply      | 12 V DC, 0.5 A                                                      |
@@ -48,7 +53,34 @@ The Hyperoptic unit with hardware revision V1.0 reported the following versions 
 | Firmware   | `V1.9.3-240919`            |
 | Preloader  | Bismarck 3.5              |
 | Bootloader | U-Boot 2011.12.NA-svn3180 |
-| BusyBox    | 1.12.4                    |
+
+The ONT has two kernel and root filesystem pairs. Both software image entries (ME 7) reported `V1.9.3-240919`. Only image 0 was active, committed and valid on the tested unit.
+
+# Management
+
+On the Hyperoptic firmware above, the LAN bridge included `eth0.2`. A directly connected host on the same subnet received an ARP reply from `192.168.150.1`. TCP connections to the Telnet and Boa ports timed out with the fibre disconnected.
+
+The listening ports were identified locally through the serial console. LAN access and the protocols served by each Boa port remain unconfirmed.
+
+# OMCI
+
+The local OMCI tables reported these values before registration with an OLT.
+
+| Managed entity | Attribute | Value |
+| --- | --- | --- |
+| ONU-G (256) | Vendor ID | `ISKT` |
+| ONU-G (256) | Version | `ISKTG23V1.0-P` |
+| ONU-G (256) | Traffic management option | 2 (priority and rate controlled) |
+| ONU2-G (257) | Equipment ID | `G23` |
+| ONU2-G (257) | OMCC version | `0x80` |
+| ONU2-G (257) | Vendor product code | 3 |
+| ONU2-G (257) | Traffic schedulers | 16 |
+| ONU2-G (257) | GEM ports | 64 |
+| ANI-G (263) | T-CONTs | 16 |
+| Ethernet UNI (11) | Entity ID | `0x0101` (administratively enabled) |
+| VEIP (329) | Entity ID | `0x0601` (administratively disabled) |
+
+The Equipment ID contains `G23` followed by 17 zero bytes. The plus sign on the case label is absent from this field.
 
 # Miscellaneous Links
 
