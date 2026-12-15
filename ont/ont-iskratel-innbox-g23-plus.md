@@ -56,9 +56,7 @@ The Hyperoptic unit (hardware revision V1.0) reported these versions over JP1.
 | Kernel     | Linux 2.6.30.9 (MIPS)     | 2024-09-27 |
 | Userspace  | BusyBox 1.12.4            | 2024-09-27 |
 
-With a CH340 USB-to-TTL adapter at 115200 baud, 8N1, U-Boot accepted input during its five-second countdown and displayed the `9601D#` prompt. After a normal reboot, the tester successfully logged in at the serial `login:` prompt.
-
-The optical driver (`rtkbosa`) detected the Semtech GN25L95 and completed initialisation. The same boot log also contained repeated `Error (0x10): The chip is not found` messages. Their cause remains unclear.
+U-Boot accepted input during its five-second countdown and displayed the `9601D#` prompt.
 
 # Flash Layout
 
