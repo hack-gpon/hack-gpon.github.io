@@ -21,7 +21,7 @@ parent: HSGQ (formerly ODI)
 | IP address   | 192.168.1.1                       |
 | Web Gui      | ✅ user `admin`, password `admin` |
 | SSH          | ✅ user `admin`, password `admin` |
-| Telnet       |                                   |
+| Telnet       | ✅ user `admin`, password `admin` (on newer HSGQ firmwares where SSH is disabled) |
 | Serial       |                                   |
 | Form Factor  | miniONT SFP                       |
 
@@ -71,6 +71,7 @@ Besides `admin`/`admin`, the firmware has some system users[^rtl960x_reset]: `ad
 The defaults of the other ONTs that can be useful to clone are in the [configuration table](https://github.com/Anime4000/RTL960x/blob/main/Docs/FlashSetTable.md) and in the [list of stock ONUs](https://github.com/Anime4000/RTL960x/blob/main/Docs/Stock_ONU.md) of the RTL960x repository.
 
 ## List of software versions
+- V1.1.4-250620 (HGU, HSGQ-XPON-Stick, Telnet enabled, SSH disabled)
 - V1.0-221209 (hybrid, HSGQ)
 - V1.0-220923 (by @lanseyujie, also modded by @stich86)
 - V1.0-220916 (hybrid by @lanseyujie)
@@ -176,6 +177,71 @@ rtl960x: true
 macKey: "odi"
 -->
 
+# OMCI MIB Customization
+
+## 4-port emulation and `IpHostCfgData` on HGU firmwares (`omci_mib.cfg`)
+
+Stock HGU firmwares (such as `V1.1.4-250620` on the `HSGQ-XPON-Stick`) report `VEIP` (`ME 329`), `1` physical Ethernet UNI port, and omit `IpHostCfgData` (`ME 134`) in `MibUpload` by default. Some strict OLTs — notably **Eltex LTP** (`LTP-4X` / `LTP-8X`, e.g. on Rostelecom when replacing a 4-port HGU like the **Eltex `NTU-RG-5420G-Wac`**) — validate the uploaded MIB structure immediately after `MibUpload` and abort provisioning (`MIBDataSync` stays `0`, no GEM ports created) unless the stick advertises **both** HGU entities (`VEIP` + `ME 134`) and all **4** Ethernet UNI ports simultaneously.
+
+On Luna SDK firmwares, `/etc/runomci.sh` preserves `/var/config/omci_mib.cfg` across reboots whenever `# DEBUG_MODE=1` is set in its header:
+- Lines prefixed with `!` override existing MEs (or define internal MEs excluded from `MibUpload`).
+- Lines **without** `!` instantiate MEs and include them in `MibUpload`.
+
+### Example: Eltex LTP OLT (`NTU-RG-5420G-Wac` profile)
+
+1. Set the identity and hybrid management flags (replace placeholders with values from the original ONT; do **not** change `ELAN_MAC_ADDR` unless updating [`MAC_KEY`](#mac-key)):
+
+```sh
+flash set PON_MODE 1
+flash set GPON_SN ELTX12345678
+flash set PON_VENDOR_ID ELTX
+flash set GPON_ONU_MODEL NTU-RG-5420G-Wac
+flash set HW_HWVER 3v3
+flash set HW_SERIAL_NO GP56000000
+flash set OMCI_SW_VER1 2.9.3.4620
+flash set OMCI_SW_VER2 2.9.2.1375
+flash set LOID user
+flash set LOID_OLD user
+
+flash set DEVICE_TYPE 1
+flash set OMCI_PORT_TYPE 1
+flash set DUAL_MGMT_MODE 1
+flash set OMCI_VEIP_SLOT_ID 255
+flash set OMCI_TM_OPT 2
+flash set OMCC_VER 128
+flash set OMCI_OLT_MODE 0
+flash set OMCI_FAKE_OK 0
+flash set OMCI_CUSTOM_ME 32768
+```
+
+(`OMCI_CUSTOM_ME` `32768` / `0x8000` sets `disable_cardholder_actualType_avc`.)
+
+2. Enable `# DEBUG_MODE=1` in `/var/config/omci_mib.cfg`, override `Cardholder` (`ME 5`) and `CircuitPack` (`ME 6`) to 4 ports, and add `UNI-G` (`ME 264`), `PPTP Ethernet UNI` (`ME 11`) for ports `0x0102`–`0x0104`, plus `IpHostCfgData` (`ME 134`) carrying the original ONT WAN MAC (`0x6813e2aabbcc`):
+
+```sh
+sed "s/# DEBUG_MODE=0/# DEBUG_MODE=1/" /etc/omci_mib.cfg > /var/config/omci_mib.cfg
+
+echo "! 5 257 0x2f 0x2f 0x04 0x2020202020202020202020202020202020202020 0x2020202020202020202020202020202020202020 0x00 0x00 0x00 0x00" >> /var/config/omci_mib.cfg
+echo "! 6 257 0x2f 0x04 0x454c545812345678 0x322e392e332e3436323000000000 0x454c5458 0x00 0x00 0x00 0x2020202020202020202020202020202020202020 0x00 0x00 0x08 0x00 0x00000000" >> /var/config/omci_mib.cfg
+
+echo "264 258 0x0000 0x00 0x01 0x0000 0x0000" >> /var/config/omci_mib.cfg
+echo "264 259 0x0000 0x00 0x01 0x0000 0x0000" >> /var/config/omci_mib.cfg
+echo "264 260 0x0000 0x00 0x01 0x0000 0x0000" >> /var/config/omci_mib.cfg
+
+echo "11 258 0x2f 0x2f 0x00 0x00 0x00 0x00 0x03 0x05ee 0x00 0xffff 0x02 0x00 0x00 0x00 0x00" >> /var/config/omci_mib.cfg
+echo "11 259 0x2f 0x2f 0x00 0x00 0x00 0x00 0x03 0x05ee 0x00 0xffff 0x02 0x00 0x00 0x00 0x00" >> /var/config/omci_mib.cfg
+echo "11 260 0x2f 0x2f 0x00 0x00 0x00 0x00 0x03 0x05ee 0x00 0xffff 0x02 0x00 0x00 0x00 0x00" >> /var/config/omci_mib.cfg
+
+printf "134 1 0x01 0x6813e2aabbcc 0x00 0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 " >> /var/config/omci_mib.cfg
+printf "0x00000000 0x00000000 0x00000000 0x00000000 0x00000000 0x00 0x00 0x0000\n" >> /var/config/omci_mib.cfg
+```
+
+::: info Note
+In `ME 6` (`CircuitPack`), replace `0x454c545812345678` with the hex GPON serial (`454c5458` = `ELTX`) and `0x322e392e332e3436323000000000` with the 14-byte null-padded hex of `OMCI_SW_VER1`. The `ME 134` line is split across two `printf` statements to stay within BusyBox Telnet's 255-character line buffer.
+:::
+
+3. In the Web GUI (`192.168.1.1`), disable Spanning Tree (`Admin -> Bridging`), keep `VLAN` on `Auto`, configure `nas0_0` under `PON WAN` as **Bridged** with the ISP VLAN ID / 802.1p mapped to `LAN1`, then run `sync; reboot`. Set the original ONT's WAN MAC on the host router's SFP interface and dial PPPoE untagged. After reboot, `omcicli mib get 2` should report `MIBDataSync > 0` and `omcicli mib get 268` will list the OLT-provisioned GEM ports.
+
 # Known Bugs
 
 - Auto-sensing mode to switch between SGMII/HiSGMII
@@ -202,5 +268,4 @@ macKey: "odi"
 [^rtl960x_odi_fw]: *ODI DFP-34X-2C2 firmware*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/tree/main/Firmware/DFP-34X-2C2
 [^rtl960x_isp]: *ISP specific configuration*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/blob/main/Docs/ISP_specific_configuration.md
 [^rtl960x_uart]: *UART*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/blob/main/Docs/UART.md
-
 
