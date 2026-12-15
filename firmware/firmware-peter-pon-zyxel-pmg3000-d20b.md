@@ -134,6 +134,10 @@ Every stick must use its own calibration: never copy the calibration or the `SEC
 
 # Procedure
 
+::: danger Use the converter of r704 or later
+The `pmg3000.sh` of `r696` to `r703` never finished the conversion, and the U-Boot lines it printed could leave the stick unbootable: use only the `pmg3000.sh`, `pmg3000_pc.sh` and `PMG3000.txt` of `r704` or a later release. A converted stick is upgraded with `sysupgrade /tmp/<the .bin file>` (or `install.sh`), which keeps the settings.
+:::
+
 You need a PC on the network of the stick, the files `pmg3000.sh`, `pmg3000_pc.sh` and `*sysupgrade.bin` of the release, and 30 minutes. `<user>` is the login on the stick, which must be `root`. Before starting, write down the GPON serial number and the PLOAM password used on your line (the original web UI shows them): Peter-Pon asks for them.
 
 ::: warning Legacy SSH algorithms
