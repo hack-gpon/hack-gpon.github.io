@@ -2,6 +2,7 @@
 title: Huawei HN8010Ts
 has_children: false
 parent: Huawei
+sdk: Huawei Dopra Linux
 ---
 
 # Hardware Specifications

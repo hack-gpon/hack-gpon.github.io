@@ -3,6 +3,8 @@ title: Sagemcom F@st 5684S
 has_children: false
 alias: TIM Sagemcom 10 Gb
 parent: Sagemcom
+sdk: Broadcom SDK
+kernel: 4.1.52
 ---
 
 # Hardware Specifications

@@ -2,6 +2,7 @@
 title: Adtran SDX 611
 has_children: false
 parent: Adtran
+sdk: Realtek Luna SDK
 ---
 
 # Hardware Specifications

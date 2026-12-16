@@ -2,6 +2,7 @@
 title: TP-Link XZ000-G7
 has_children: false
 parent: TP-Link
+kernel: 3.16.0
 ---
 
 # Hardware Specifications

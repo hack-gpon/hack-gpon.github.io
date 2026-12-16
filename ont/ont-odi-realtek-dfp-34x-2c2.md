@@ -4,6 +4,7 @@ description: New model 2022 - v05
 has_children: false
 alias: ODI DFP-34G-2C2, ODI DFP-34X-2C3, ODI DFP-34G-2C3, ODI DFP-34X-2IY3, HSGQ XPON stick, Luleey LL-XS2510
 parent: HSGQ (formerly ODI)
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications

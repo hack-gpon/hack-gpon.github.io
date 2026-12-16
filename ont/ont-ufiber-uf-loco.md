@@ -2,6 +2,8 @@
 title: UFiber Loco
 has_children: false
 parent: UFiber
+sdk: Broadcom SDK
+kernel: 3.4.11
 ---
 
 ::: danger Warning

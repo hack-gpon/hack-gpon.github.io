@@ -2,6 +2,8 @@
 title: FS.com ONU1710-1G
 has_children: false
 parent: FS.com
+sdk: Realtek Luna SDK
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications

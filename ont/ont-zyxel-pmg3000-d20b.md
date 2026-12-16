@@ -2,6 +2,8 @@
 title: Zyxel PMG3000-D20B
 has_children: false
 parent: Zyxel
+sdk: Lantiq FALC ON SDK
+kernel: 3.10.12, 3.10.49
 ---
 
 # Hardware Specifications

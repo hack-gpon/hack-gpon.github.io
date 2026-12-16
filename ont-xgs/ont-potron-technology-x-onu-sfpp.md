@@ -3,6 +3,7 @@ title: Potron Technology X-ONU-SFPP
 has_children: false
 alias: FiberMall XGSPON-ONU-STICK-V8, Full Vision FV-NS10S, H-COM SPP425H-GAB4, LuLeey LL-XS1025
 parent: Potron Technology
+sdk: MaxLinear PRX SDK
 ---
 
 # Hardware Specifications

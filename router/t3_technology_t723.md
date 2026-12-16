@@ -2,6 +2,8 @@
 title: T3 Technology T723
 has_children: false
 parent: T3 Technology
+sdk: Huawei Dopra Linux
+kernel: 5.10.0
 ---
 
 # Hardware Specifications

@@ -1,0 +1,20 @@
+---
+title: Statistics
+has_children: false
+nav_order: 3
+description: Linux kernels, SDKs and chipsets of the devices documented on Hack GPON
+---
+
+# Statistics
+
+Which Linux kernel, SDK and chipset the documented devices run, built from the `kernel`, `sdk` and `os` keys of
+the device pages and from the `Chipset` row of their specifications. The kernel versions are the ones found in the
+firmware images or in the boot logs, not the ones of the data sheets.
+
+When a page does not document its kernel but names an SDK whose devices all run the same kernel branch, the
+statistics use that branch and mark it as inferred. Upstream support dates are the release dates of the first and
+of the last version of each branch on [kernel.org](https://www.kernel.org/category/releases.html).
+
+To add a device, see [how to document the system of a device](https://github.com/hack-gpon/hack-gpon.github.io/blob/main/README.md#system-of-the-devices).
+
+<SystemStats />

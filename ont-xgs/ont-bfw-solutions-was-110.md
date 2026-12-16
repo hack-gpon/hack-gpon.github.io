@@ -3,6 +3,8 @@ title: BFW Solutions WAS-110
 has_children: false
 alias: Azores XSS, DZS 5311XP, E.C.I. Networks EN-XGSFPP-OMAC-V2, FiberMall XGSPON-ONU-STICK, Ascent Optics XSPU-P8T9R-NxCM, ZISA OP151XGS
 parent: BFW Solutions
+sdk: MaxLinear PRX SDK
+kernel: 4.9
 ---
 
 # Hardware Specifications

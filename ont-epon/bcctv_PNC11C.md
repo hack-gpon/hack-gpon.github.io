@@ -2,6 +2,7 @@
 title: BCCTV PNC11C
 has_children: false
 parent: BCCTV
+os: linux
 ---
 
 # Hardware Specifications

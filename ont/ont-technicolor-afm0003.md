@@ -3,6 +3,7 @@ title: Vantiva AFM0003 (formerly Technicolor AFM0003)
 has_children: false
 parent: Vantiva (formerly Technicolor)
 alias: HiSense LTE3415-SH+
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications

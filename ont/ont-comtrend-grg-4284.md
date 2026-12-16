@@ -2,6 +2,7 @@
 title: Comtrend GRG-4284
 has_children: false
 parent: Comtrend
+kernel: 3.10
 ---
 
 # Hardware Specifications

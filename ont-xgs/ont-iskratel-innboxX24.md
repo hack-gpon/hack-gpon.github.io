@@ -2,6 +2,7 @@
 title: Innbox X24
 has_children: false
 parent: Iskratel
+kernel: 4.4.115
 ---
 
 # Hardware Specifications

@@ -2,6 +2,8 @@
 title: FiberTwist G2110C-2.5G
 has_children: false
 parent: Genexis
+sdk: Realtek Luna SDK 3.3
+kernel: 3.18
 ---
 
 # Hardware Specifications

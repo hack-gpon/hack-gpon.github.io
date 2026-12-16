@@ -3,6 +3,7 @@ title: CIG G-97X2
 has_children: false
 parent: CIG
 alias: Frontier FOG421
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications

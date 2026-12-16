@@ -2,6 +2,8 @@
 title: KAON PM1191
 has_children: true
 parent: KAON
+sdk: Cortina Saturn SDK
+kernel: 4.14.275
 ---
 
 # Hardware Specifications

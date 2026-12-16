@@ -2,6 +2,7 @@
 title: Adtran SDX 631q
 has_children: false
 parent: Adtran
+kernel: 4.9.337
 ---
 
 # Hardware Specifications

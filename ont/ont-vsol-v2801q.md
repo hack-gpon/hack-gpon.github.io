@@ -2,6 +2,7 @@
 title: V-SOL V2802Q
 has_children: false
 parent: V-SOL
+sdk: Realtek Luna SDK
 ---
 
 # Hardware Specifications
