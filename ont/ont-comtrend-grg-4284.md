@@ -10,9 +10,8 @@ parent: Comtrend
 | --------------- | -------------------------------------------------------------------------- |
 | Vendor/Brand    | Comtrend                                                                   |
 | Model           | GRG-4284                                                                   |
-| ODM             | Unknown                                                                    |
-| Chipset         | [Realtek RTL9601D](/chipset-realtek-rtl960x)                               |
 | ODM             | [Comnect GP601R-V3](https://comnect.com/products/info.html?id=107)         |
+| Chipset         | [Realtek RTL9601D](/chipset-realtek-rtl960x)                               |
 | DRAM            | 32 MB                                                                      |
 | Flash Size      | 16 MB                                                                      |
 | CPU Arch        | MIPSBE Realtek Lexra                                                       |
