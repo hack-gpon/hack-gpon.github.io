@@ -10,7 +10,7 @@ parent: Comtrend
 | --------------- | -------------------------------------------------------------------------- |
 | Vendor/Brand    | Comtrend                                                                   |
 | Model           | GRG-4284                                                                   |
-| ODM             | Unknown                                                                    |
+| ODM             | [Comnect GP601R-V3](https://comnect.com/products/info.html?id=107)         |
 | Chipset         | [Realtek RTL9601D](/chipset-realtek-rtl960x)                               |
 | DRAM            | 32 MB                                                                      |
 | Flash Size      | 16 MB                                                                      |
@@ -34,7 +34,9 @@ parent: Comtrend
 - V1.0 
 # External/Internal Photo
 
-<ImageFigure file="comtrend_grg-4284_teardown_1.jpg" alt="Comtrend GRG-4284 PCB" caption="Comtrend GRG-4284 PCB" />
+<ImageFigure file="comtrend_grg-4284/comtrend_grg-4284_teardown_3.jpg" alt="Comtrend GRG-4284 Front cover" caption="Comtrend GRG-4284 Front cover" />
+<ImageFigure file="comtrend_grg-4284/comtrend_grg-4284_teardown_2.jpg" alt="Comtrend GRG-4284 Back Cover" caption="Comtrend GRG-4284 Back Cover" />
+<ImageFigure file="comtrend_grg-4284/comtrend_grg-4284_teardown_1.jpg" alt="Comtrend GRG-4284 PCB" caption="Comtrend GRG-4284 PCB" />
 
 ## List of software versions
 
@@ -106,5 +108,4 @@ tftp> quit
 
 # Miscellaneous Links
 
-- [Hacking RTL960x](https://github.com/Anime4000/RTL960x)
 - [Modded firmware for GRG4284](https://github.com/Troll338cz/CTN_GPON/tree/main/Comtrend_GRG-4284/)
