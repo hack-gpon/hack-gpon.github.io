@@ -32,6 +32,10 @@ The Tozed Kangwei ZLT G202 is a dual-band Wi-Fi 5 (AC1200) GPON Optical Network 
 | Serial encoding | 8-N-1                                                                                          |
 | Form Factor     | ONT(Can be change to EPON)                                                                     |
 
+::: details PGN6401V boot dump
+<<< ./serial_dump/g202.txt
+:::
+
 # List of partitions
 
 | MTD     | Partition Name   | Offset Range                | Size    |
@@ -55,13 +59,13 @@ The Tozed Kangwei ZLT G202 is a dual-band Wi-Fi 5 (AC1200) GPON Optical Network 
 
 ## Enabling/Accessing telnet
 
-Telnet access on this device is restricted by the firewall's `srvcntrl` (*ServCtrl*) chain—even after enabling Telnet in the configuration, incoming connections on port `23` are still dropped.
+Telnet access on this device is restricted by the firewall's `srvcntrl` (_ServCtrl_) chain—even after enabling Telnet in the configuration, incoming connections on port `23` are still dropped.
 
 ## Temporary Access (via UART)
 
 1. Connect to the device over **UART** (`115200 8N1`) and log in using the default credentials (these same credentials are used for Telnet):
-   * **Username:** `admin`
-   * **Password:** `stdONU101`
+   - **Username:** `admin`
+   - **Password:** `stdONU101`
 2. Flush the `srvcntrl` firewall chain to allow temporary Telnet access:
 
    ```bash

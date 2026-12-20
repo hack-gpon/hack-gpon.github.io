@@ -1,0 +1,4011 @@
+
+Boot SPI NAND
+start read bootheader
+start read secondboot
+non secure boot
+Jump
+ddr init enter, rate is 1600 mbps
+ddr size is 0x8000000
+
+
+U-Boot 2013.04 (Sep 09 2024 - 20:55:13)
+
+CPU  : ZX279128S@A9,1000MHZ
+Board: zx279128sevb
+CONFIG_SYS_SDRAM_SIZE = 0x8000000
+DRAM:  128 MiB
+NAND:  boot mode: 3
+is_two_plane[4]
+
+Manu ID: 0xa1, Chip ID: 0xe4 (FMSH SPI NAND FM25S01A 128MiB 3,3V )
+128 MiB
+<nand_read_skip_bad_,1324>!mtdpart=0x4,offset=0x0,mtdpartoffset=0xd00000,mtdPartsize=0x100000,length=0x1000
+PonmodeAutoSwEn=0x00000001,1
+[%~^#_gpio_init]g_is_auto_ponmode =1.CONFIG_SYS_SDRAM_SIZE = 0x8000000
+<nand_read_skip_bad_,1324>!mtdpart=0x4,offset=0x80000,mtdpartoffset=0xd00000,mtdPartsize=0x100000,length=0xc
+[ERROR]zx_vid_load magic_num check failed.
+[INFO] !~^#_SOFT_VID:0
+product_vid = 0
+(1327):invalid vid!!!! use default!!!
+board_index = 4, vid=70-F628S
+<nand_read_skip_bad_,1324>!mtdpart=0x1,offset=0x0,mtdpartoffset=0x180000,mtdPartsize=0x80000,length=0x20000
+In:    serial
+Out:   serial
+Err:   serial
+clk_pll env is not setted, core clk won't change
+Net:   enter ref_clk_set.. mode = 0 .
+enter pll_cfg_fractional
+ref_clk_set success!
+gpon serdes init
+tm_pon_tm_init
+after pon_tm_qmg_init
+auto switch.now the state is los.rx state = 0x30.
+use the last pon mode:gpon.
+Erasing 0x180000 - 0x200000:<nand_erase_skip_bad_,1522>!mtdpart=0x1,start=0x0,mtdpartoffset=0x180000,mtdPartsize=0x80000,length=0x80000
+                [Done]
+Writing to Nand:<nand_write_skip_bad_,1417>!mtdpart=0x1,offset=0x0,mtdpartoffset=0x180000,mtdPartsize=0x80000,length=0x20000
+                [Done]
+<nand_read_skip_bad_,1324>!mtdpart=0x4,offset=0x0,mtdpartoffset=0xd00000,mtdPartsize=0x100000,length=0x1000
+PonmodeCurrent=0x00000008,8
+ponmode: AUTOGPON
+innerGeLedPolarSet 0
+innerGeLedPolarSet 0
+innerGeLedPolarSet 0
+innerGeLedPolarSet 0
+eth0
+
+Hit 1 to upgrade software version
+Hit any key to stop autoboot:  0
+<nand_read_skip_bad_,1324>!mtdpart=0x4,offset=0x0,mtdpartoffset=0xd00000,mtdPartsize=0x100000,length=0x1000
+<nand_read_skip_bad_,1324>!mtdpart=0x4,offset=0x0,mtdpartoffset=0xd00000,mtdPartsize=0x100000,length=0x1000
+do_mcupg function enter..
+Using eth0 device
+multi upgrade check timeout.
+Wait for receive multicast packet (>.<)
+<nand_read_skip_bad_,1324>!mtdpart=0x4,offset=0x0,mtdpartoffset=0xd00000,mtdPartsize=0x100000,length=0x1000
+do_mcupg function enter..
+Using eth0 device
+multi upgrade check timeout.
+Wait for receive multicast packet (>.<)
+[DEBUG] setup_zxic_vid_param 159 ADDR:0x46ffc000
+addr=200000
+addr=580000
+select=0x0
+search=0x2
+<nand_read_skip_bad_,1324>!mtdpart=0x4,offset=0x0,mtdpartoffset=0xd00000,mtdPartsize=0x100000,length=0x1000
+BootImageNum=0x00000000,0
+select=0x0
+search=0x2
+search->result[select].entry=2001e0
+mtd_length=270fd0
+<nand_read_skip_bad_,1324>!mtdpart=0x2,offset=0x0,mtdpartoffset=0x200000,mtdPartsize=0x380000,length=0x270fd0
+<nand_read_skip_bad_,1324>!mtdpart=0x4,offset=0x0,mtdpartoffset=0xd00000,mtdPartsize=0x100000,length=0x1000
+<nand_read_skip_bad_,1324>!mtdpart=0x0,offset=0x0,mtdpartoffset=0x0,mtdPartsize=0x180000,length=0x80000
+lseek=0x45071000
+cmdline=U-Boot OSSHV1.1.0B04 20240909211000
+## Booting kernel from Legacy Image at 440001e0 ...
+   Image Name:   Linux Kernel Image
+   Image Type:   ARM Linux Kernel Image (uncompressed)
+   Data Size:    2559407 Bytes = 2.4 MiB
+   Load Address: 40008000
+   Entry Point:  40008000
+   Verifying Checksum ... OK
+   Loading Kernel Image ... OK
+OK
+----------------------
+|-->setup versioninfo tag...
+
+Starting kernel ...
+
+time is 200000 ms
+ticks=f8475800
+Booting Linux on physical CPU 0x0
+Initializing cgroup subsys cpuset
+Initializing cgroup subsys cpu
+Initializing cgroup subsys cpuacct
+Linux version 4.1.25+ (root@ict2) (gcc version 4.9.4 (Buildroot 2017.05-svn2186) ) #2 SMP PREEMPT Mon Sep 9 21:09:50 CST 2024
+CPU: ARMv7 Processor [414fc091] revision 1 (ARMv7), cr=18c5387d
+CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+Machine model: ZTE ZX279128S
+Ignoring memory range 0x0 - 0x40000000
+Ignoring memory block 0x0 - 0x20000000
+in function:early_mem line: 766 zxic_mem_size = 0x8000000
+Memory policy: Data cache writealloc
+======= zx_map_io pon =======
+======= zx_map_io =======
+acl length 0x100000
+opc length 0x100000
+PERCPU: Embedded 11 pages/cpu @c6dc0000 s12812 r8192 d24052 u45056
+Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 32480
+Kernel command line: console=ttyAMA0,115200n8 root=/dev/mtdblock8 ro rootfstype=jffs2 mem=128M; U-Boot OSSHV1.1.0B04 20240909211000 0x200000 0x0 0x83 0x82 AUTOGPON
+PID hash table entries: 512 (order: -1, 2048 bytes)
+Dentry cache hash table entries: 16384 (order: 4, 65536 bytes)
+Inode-cache hash table entries: 8192 (order: 3, 32768 bytes)
+Memory: 105420K/131072K available (4631K kernel code, 220K rwdata, 1604K rodata, 188K init, 196K bss, 25652K reserved, 0K cma-reserved)
+Virtual kernel memory layout:
+    vector  : 0xffff0000 - 0xffff1000   (   4 kB)
+    fixmap  : 0xffc00000 - 0xfff00000   (3072 kB)
+    vmalloc : 0xc8800000 - 0xff000000   ( 872 MB)
+    lowmem  : 0xc0000000 - 0xc8000000   ( 128 MB)
+    modules : 0xbf000000 - 0xc0000000   (  16 MB)
+      .text : 0xc0008000 - 0xc061efa8   (6236 kB)
+      .init : 0xc061f000 - 0xc064e000   ( 188 kB)
+      .data : 0xc064e000 - 0xc0685380   ( 221 kB)
+       .bss : 0xc0685380 - 0xc06b648c   ( 197 kB)
+SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+Preemptible hierarchical RCU implementation.
+        Additional per-CPU info printed with stalls.
+NR_IRQS:16 nr_irqs:16 16
+L2C: platform modifies aux control register: 0x02030000 -> 0x32430000
+L2C: platform provided aux values permit register corruption.
+L2C: DT/platform modifies aux control register: 0x02030000 -> 0x02430000
+L2C-310 enabling early BRESP for Cortex-A9
+L2C-310 full line of zeros enabled for Cortex-A9
+L2C-310 dynamic clock gating enabled, standby mode enabled
+L2C-310 cache controller enabled, 16 ways, 256 kB
+L2C-310: CACHE_ID 0x410000c9, AUX_CTRL 0x46430001
+sched_clock: 64 bits at 500MHz, resolution 2ns, wraps every 4398046511103ns
+clocksource arm_global_timer: mask: 0xffffffffffffffff max_cycles: 0xe6a171a037, max_idle_ns: 881590485102 ns
+Calibrating delay loop... 1987.37 BogoMIPS (lpj=9936896)
+pid_max: default: 4096 minimum: 301
+Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Initializing cgroup subsys blkio
+Initializing cgroup subsys memory
+Initializing cgroup subsys devices
+Initializing cgroup subsys freezer
+Initializing cgroup subsys net_cls
+Initializing cgroup subsys perf_event
+Initializing cgroup subsys net_prio
+CPU: Testing write buffer coherency: ok
+CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+Setting up static identity map for 0x400081e0 - 0x40008214
+CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+Brought up 2 CPUs
+SMP: Total of 2 processors activated (3981.31 BogoMIPS).
+CPU: All CPU(s) started in SVC mode.
+devtmpfs: initialized
+clocksource jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+pinctrl core: initialized pinctrl subsystem
+NET: Registered protocol family 16
+e8_arp_detect_init OK!
+DMA: preallocated 512 KiB pool for atomic coherent allocations
+cpuidle: using governor ladder
+cpuidle: using governor menu
+genirq: Setting trigger mode 8 for irq 51 failed (gic_set_type+0x0/0x48)
+genirq: Setting trigger mode 8 for irq 52 failed (gic_set_type+0x0/0x48)
+[zx279128_init_machine] num_online_cpus:2 num_possible_cpus:2 num_present_cpus:2 num_active_cpus:2
+hw-breakpoint: found 5 (+1 reserved) breakpoint and 1 watchpoint registers.
+hw-breakpoint: maximum watchpoint size is 4 bytes.
+Serial: AMBA PL011 UART driver
+94405000.serial: ttyAMA0 at MMIO 0x94404000 (irq = 24, base_baud = 0) is a
+console [ttyAMA0] enabled
+Serial: AMBA PL011 UART add port0 success
+[INFO]zxic_param_init
+[INFO] zxic_param_init zxic param addr:0xc6ffc000
+[ERROR]zx_vid_load magic_num check failed.
+[DEBUG]zxic_param_init zxic soft vid: 0
+[zxic_gpio_init]g_is_auto_ponmode =1.
+[INFO] ZXIC_SOFT_VID:0
+product_vid = 0
+<zxic_gpio_init>(1905):invalid vid!!!!use default!!!
+vid=70-F628S
+board id=70, hardversion=V6.0, boardname=F628S
+cpu id=0, vendor=ZX279128S
+mux=c157aa9
+mux=5eff165
+mux=555cccf
+mux=1f5f87
+gpio_nr=13
+led_nr=b
+i=0,address=0,attribute=1,bused=1,mode=1,realgpio=59
+i=1,address=1,attribute=1,bused=1,mode=1,realgpio=58
+i=2,address=2,attribute=1,bused=1,mode=1,realgpio=57
+i=3,address=3,attribute=1,bused=1,mode=1,realgpio=56
+i=4,address=5,attribute=1,bused=1,mode=1,realgpio=12
+i=5,address=6,attribute=1,bused=1,mode=1,realgpio=14
+i=6,address=4,attribute=1,bused=1,mode=1,realgpio=17
+i=7,address=25,attribute=1,bused=1,mode=1,realgpio=40
+i=8,address=26,attribute=1,bused=1,mode=1,realgpio=41
+i=9,address=80,attribute=1,bused=1,mode=1,realgpio=53
+i=10,address=81,attribute=1,bused=1,mode=1,realgpio=55
+i=11,address=69,attribute=1,bused=1,mode=1,realgpio=6
+i=12,address=40,attribute=0,bused=1,mode=0,realgpio=49
+i=13,address=41,attribute=0,bused=1,mode=1,realgpio=50
+i=14,address=37,attribute=1,bused=1,mode=1,realgpio=63
+i=15,address=49,attribute=0,bused=1,mode=1,realgpio=60
+i=16,address=32,attribute=0,bused=1,mode=0,realgpio=61
+i=17,address=47,attribute=0,bused=1,mode=0,realgpio=62
+i=18,address=33,attribute=0,bused=1,mode=0,realgpio=0
+i=4,17,1,0,1
+i=5,12,1,0,1
+i=6,14,1,1,1
+i=25,40,1,0,1
+i=26,41,1,0,1
+i=32,61,0,-1,1
+i=33,0,0,-1,1
+i=37,63,1,0,1
+i=40,49,0,-1,1
+i=41,50,1,1,1
+i=47,62,0,-1,1
+i=49,60,1,1,1
+i=69,6,1,1,1
+i=80,53,1,0,1
+i=81,55,1,0,1
+fe:0
+ge:4
+opti:0
+lan:4
+pots:1
+usb:1
+wifi:2
+ups:0
+catv:0
+uart:1
+moca:0
+e1:0
+xge:0
+bob:1
+sim:0
+enet:4
+eth_emac:0,eth_mode:1,eth_rate:0,eth_nego:1,eth_cmode:1,eth_port:3
+eth_emac:0,eth_mode:1,eth_rate:0,eth_nego:1,eth_cmode:1,eth_port:2
+eth_emac:0,eth_mode:1,eth_rate:0,eth_nego:1,eth_cmode:1,eth_port:1
+eth_emac:0,eth_mode:1,eth_rate:0,eth_nego:1,eth_cmode:1,eth_port:0
+optscheme:6,vendor=GN25L95
+input gpio:50
+SCSI subsystem initialized
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+Switched to clocksource arm_global_timer
+NET: Registered protocol family 2
+TCP established hash table entries: 1024 (order: 0, 4096 bytes)
+TCP bind hash table entries: 1024 (order: 1, 8192 bytes)
+TCP: Hash tables configured (established 1024 bind 1024)
+UDP hash table entries: 128 (order: 0, 4096 bytes)
+UDP-Lite hash table entries: 128 (order: 0, 4096 bytes)
+NET: Registered protocol family 1
+synopsys pcie probe enter!!!!!!
+pcie0 irq is 57
+pcie1 irq is 58
+pcie1 link down irq is 59
+pcie1 link down irq is 60
+Add synopsys PCIe port 0
+SYNOPSYS pcie port0 memory addr(PA): 0x10000000
+SYNOPSYS pcie port0 system control addr(VA): 0xf0500000
+SYNOPSYS pcie port0 reg addr(VA): 0xc8888000
+SYNOPSYS pcie port0 top crm addr(VA): 0xf0400000
+SYNOPSYS pcie port0 phy apb addr(VA): 0xc8890000
+SYNOPSYS pcie port0 cfg  addr(VA): 0xc88a0000
+SYNOPSYS pcie port0 local irq num: 57
+SYNOPSYS pcie port0 mem_offset: 0x0
+Add synopsys PCIe port 1
+SYNOPSYS pcie port1 memory addr(PA): 0x20000000
+SYNOPSYS pcie port1 system control addr(VA): 0xf0500000
+SYNOPSYS pcie port1 reg addr(VA): 0xc8898000
+SYNOPSYS pcie port1 top crm addr(VA): 0xf0400000
+SYNOPSYS pcie port1 phy apb addr(VA): 0xc88b8000
+SYNOPSYS pcie port1 cfg  addr(VA): 0xc88c0000
+SYNOPSYS pcie port1 local irq num: 58
+SYNOPSYS pcie port1 mem_offset: 0x0
+init synopsys pcie
+synopsys pcie driver preinit
+synopsys pcie  PreInit Controller 0
+synopsys pcie0 controller setting
+pinmux va base is 0xf0600000
+*0****pcie0 wifi reset pin(52)=1
+*1****pcie0 wifi reset pin(52)=0
+synopsys pcie  PreInit Controller 1
+synopsys pcie1 controller setting
+pinmux va base is 0xf0600000
+*0****pcie0 wifi reset pin(52)=0
+*1****pcie0 wifi reset pin(52)=1
+**********synopsys PCIe Setup*********
+synopsys pcie port0 controller root bus: 0
+**********synopsys PCI driver ScanBus************
+PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [mem 0x10000000-0x17ffffff]
+pci_bus 0000:00: root bus resource [io  0x1000-0xffff]
+pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+PCI: bus0: Fast back to back transfers disabled
+**********synopsys PCIe Setup*********
+synopsys pcie port1 controller root bus: 1
+**********synopsys PCI driver ScanBus************
+PCI host bridge to bus 0000:01
+pci_bus 0000:01: root bus resource [mem 0x20000000-0x27ffffff]
+pci_bus 0000:01: root bus resource [io  0x10000-0x1ffff]
+pci_bus 0000:01: No busn resource found for root bus, will use [bus 01-ff]
+PCI: bus1: Fast back to back transfers disabled
+synopsys pcie0 controller waitting L0 state
+pcie0 link up,cnt 1!
+synopsys pcie port0 windows map setting
+synopsys pcie controller0 enable
+synopsys pcie1 controller waitting L0 state
+pcie1 link up,cnt 1!
+synopsys pcie port1 windows map setting
+synopsys pcie controller1 enable
+synopsys pcie port0 irqs setting
+pcie0 irq is 57
+pcie0 link down irq is 59
+synopsys pcie port1 irqs setting
+pcie1 irq is 58
+pcie1 link down irq is 60
+pci 0000:01:00.0: BAR 0: assigned [mem 0x20000000-0x200fffff 64bit pref]
+pci 0000:01:00.0: BAR 2: assigned [mem 0x20100000-0x20103fff 64bit pref]
+pci 0000:01:00.0: BAR 4: assigned [mem 0x20104000-0x20104fff 64bit pref]
+pci 0000:00:00.0: BAR 0: assigned [mem 0x10000000-0x100fffff]
+tdm registered!
+zx_tdm2.0_probe!
+g_tdm_buf =c88b1000,46a18000
+remap tdm reg 9a106000 to f0806000
+tdm irq=30
+reg 0xf0800024 value is 0xb83f
+futex hash table entries: 16 (order: -3, 512 bytes)
+exFAT: Version 1.2.9
+ntfs: driver 2.1.32 [Flags: R/W].
+jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+fuse init (API version 7.23)
+io scheduler noop registered (default)
+no nand flash attach
+denali-nand-dt: probe of d80000.nand failed with error -1
+zte_spifc_reg:c68b5a9c
+spifc->io_base :f0706000
+is_two_plane: 4
+nand: device found, Manufacturer ID: 0xa1, Chip ID: 0xe4
+nand: PARAGON SPI NAND FM25S01A  128MiB 3,3V
+nand: 128 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 64
+Specmaf_id:a1,Specdev_id:e4
+NAND Chip: oobsize:0x40, pagesize:0x800, blocksize:0x20000, chipsize:0x8000000, ECC capbility is 8 bits, CRC protection is disabled is_two_plane[4]
+Scanning device for bad blocks
+Creating 14 MTD partitions on "ZX279127-ZX279131-spifc":
+0x000000000000-0x000008000000 : "whole flash"
+0x000000000000-0x000000200000 : "u-boot"
+0x000005c00000-0x000005e00000 : "parameter tags"
+0x000000200000-0x000000580000 : "kernel0"
+0x000000580000-0x000000900000 : "kernel1"
+0x000000900000-0x000000d00000 : "usercfg"
+0x000000d00000-0x000000e00000 : "others"
+0x000000e00000-0x000001000000 : "wlan"
+0x000001000000-0x000002e00000 : "rootfs0"
+0x000002e00000-0x000004c00000 : "rootfs1"
+0x000004c00000-0x000005400000 : "framework"
+0x000005400000-0x000005c00000 : "framework1"
+0x000005e00000-0x000007f00000 : "apps"
+0x000007f00000-0x000008000000 : "GN25L95_datas"
+zx_spi_probe...master->bus_num:0
+SPI0 probed
+PPP generic driver version 2.4.2
+PPP MPPE Compression module registered
+NET: Registered protocol family 24
+PPTP driver version 0.8.5
+ZX_VA_TOP_CRM+0x4C=0x3cfff
+**********TOP_CRM_BASE+0x08=0x1ff7ffff******
+dwc2 9000000.usb: 1792 invalid for host_rx_fifo_size. Check HW configuration.
+dwc2 9000000.usb: 1024 invalid for host_nperio_tx_fifo_size. Check HW configuration.
+dwc2 9000000.usb: 1024 invalid for max_packet_count. Check HW configuration.
+dwc2 9000000.usb: DWC OTG Controller
+dwc2 9000000.usb: new USB bus registered, assigned bus number 1
+dwc2 9000000.usb: irq 50, io mem 0x00000000
+usb usb1: New USB device found, idVendor=1d6b, idProduct=0002
+usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb1: Product: DWC OTG Controller
+usb usb1: Manufacturer: Linux 4.1.25+ dwc2_hsotg
+usb usb1: SerialNumber: 9000000.usb
+hub 1-0:1.0: USB hub found
+hub 1-0:1.0: 1 port detected
+xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 2
+xhci-hcd xhci-hcd.0.auto: hcc params 0x0220f66c hci version 0x100 quirks 0x00010010
+xhci-hcd xhci-hcd.0.auto: irq 64, io mem 0x09100000
+usb usb2: New USB device found, idVendor=1d6b, idProduct=0002
+usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb2: Product: xHCI Host Controller
+usb usb2: Manufacturer: Linux 4.1.25+ xhci-hcd
+usb usb2: SerialNumber: xhci-hcd.0.auto
+hub 2-0:1.0: USB hub found
+hub 2-0:1.0: 1 port detected
+xhci-hcd xhci-hcd.0.auto: xHCI Host Controller
+xhci-hcd xhci-hcd.0.auto: new USB bus registered, assigned bus number 3
+usb usb3: We don't know the algorithms for LPM for this host, disabling LPM.
+usb usb3: New USB device found, idVendor=1d6b, idProduct=0003
+usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+usb usb3: Product: xHCI Host Controller
+usb usb3: Manufacturer: Linux 4.1.25+ xhci-hcd
+usb usb3: SerialNumber: xhci-hcd.0.auto
+hub 3-0:1.0: USB hub found
+hub 3-0:1.0: 1 port detected
+usbcore: registered new interface driver usblp
+usbcore: registered new interface driver usb-storage
+I2C probe start!
+zx_i2c_probe i2c-1 i2c-1->clk is c69f14e0 ,clk rate is 100000000
+I2C probe successed!
+I2C probe start!
+zx_i2c_probe i2c-1 i2c-1->clk is c69f1620 ,clk rate is 100000000
+I2C probe successed!
+<pdt_wdt_init>(571):creat proc files for watchdog!!!
+<pdt_wdt_init>(575):Starting Watchdog Timer...
+wdt debug: nr_cpu_ids= 2
+zxwdt: heartbeat 8 msec, clock 500000000
+zx tempsensor: zx_bsp_tempsensor.regs = 0xf0500034,&(zx_bsp_tempsensor.regs->cfg)= 0xf0500034
+bsp_temp_start,val = 0x2f2
+<pdt_temp_init>(517):creat proc files for temper sensor!!!
+<pdt_temp_init>(522):temper sensor is running...
+zx tempsensor: work clock 0
+zx tempsensor: selector0's int num 32 allocated.
+zx tempsensor: selector1's int num 33 allocated.
+zx tempsensor: selector2's int num 34 allocated.
+nf_conntrack version 0.5.0 (1647 buckets, 18000 max)
+###tiger###-UserLimit_init:nUserLimit=0
+xt_time: kernel timezone is -0000
+zte--oss cpu usage module init
+11930:22:57 [Klogstdio][Info] [(882)LogStdioProcInit] LogStdioProcInit
+
+LogUdpWatchProcInit
+MAXNET DPI interface Loaded
+gre: GRE over IPv4 demultiplexor driver
+ip_gre: GRE over IPv4 tunneling driver
+ip_tables: (C) 2000-2006 Netfilter Core Team
+Initializing XFRM netlink socket
+NET: Registered protocol family 10
+ip6_tables: (C) 2000-2006 Netfilter Core Team
+sit: IPv6 over IPv4 tunneling driver
+NET: Registered protocol family 17
+NET: Registered protocol family 15
+bridge: automatic filtering via arp/ip/ip6tables has been deprecated. Update your scripts to load br_netfilter if you need this.
+Bridge firewalling registered
+Ebtables v2.0 registered
+l2tp_core: L2TP core driver, V2.0
+l2tp_ppp: PPPoL2TP kernel driver, V2.0
+Registering SWP/SWPB emulation handler
+DevBw module init
+
+==========zxic_notifier_init success=================
+FLowRL module init
+mounting root...
+VFS: Mounted root (jffs2 filesystem) readonly on device 31:8.
+Freeing unused kernel memory: 188K (c061f000 - c064e000)
+This architecture does not have kernel memory protection.
+/etc/init.d/rcS: line 5: pct: not found
+mounting /dev/mtdblock2 to /tagparam, wait ...
+  Mounting ramdisk at /var /mnt
+  Mounting devpts at /dev/pts
+  Mounting tmpfs at /run /lock /run/shm
+  Mounting /dev/mtdblock5 to /userconfig
+jffs2: Empty flash at 0x00069774 ends at 0x00069800
+jffs2: Empty flash at 0x0022742c ends at 0x00227800
+jffs2: Empty flash at 0x0027a77c ends at 0x0027a800
+jffs2: Empty flash at 0x0027b044 ends at 0x0027b800
+jffs2: Empty flash at 0x00280ad0 ends at 0x00281000
+  Mount ok!
+  Mounting /dev/mtdblock12 to /opt/upt/apps
+  Mount ok!
+chown: unknown user/group root:root
+  Mounting /dev/mtdblock10 to /customdir
+customdir Mount ok!
+  Mounting /dev/mtdblock13 to /GN25L95_datas
+  Mount ok!
+mounting /dev/mtdblock7 to /wlan, wait ...
+Configuring MAC interfaces
+ls: /etc/sysconfig/network-scripts/ifcfg-mii*: No such file or directory
+Bringing up interface lo
+[DEBUG]zxic_vid_init
+[gpio_module_init] gpio_elements:19 led_elements:11
+[INFO]zxic_slic_adapter_init init success.
+storage_wakeup_proc_create success!
+<verinfo_module_init>(1255)---->verinfo=U-Boot OSSHV1.1.0B04 20240909211000 0x200000 0x0 0x83 0x82 AUTOGPON
+verinfo: U-Boot OSSHV1.1.0B04 20240909211000 0x200000 0x0 0x83 0x82 AUTOGPON, u32CurrentSoftNumber: 0
+addr==200000
+<verinfo_module_init>(1260)---->s32Description is ZXIC 1GPON UNI GZTZ-V1.1.0B04
+s8VendorInfo is ZXIC
+flag is 0
+<verinfo_module_init>(1262)----><verinfo_module_init>(1264)---->bsp_i2c_probe_GN25L95_ZX279511_select table 2 success.
+jffs2: notice: (516) check_node_data: wrong data CRC in data node at 0x00338700: read 0x3395e6ec, calculated 0x9bdf3b3d.
+bob table 2 128-register to judge GN25L95(0xFF) or ZX279511(0xAA)! count=0,judge_reg=0xFF.
+bspdriver select bob chip is GN25L95.
+bsp_i2c_GN25L95_mcu_eeprom_mode_select read table 2 192-register success.
+bob table 2 192-register to judge GN25L95 select mcu(0x*0) or eeprom(0x*1) mode ! count=0,judge_reg=0x2.
+bsp_GN25L95_probe count=0,r_data=0x02.
+GN25L95 found.
+bspdriver select GN25L95 mode is MCU.
+=== verify slic info ===
+try mode: 1
+slic_mode_pinmux_init pinmux_set 0xf0600004 reg mod:1 old:0x00effd65 new:0x00c00000
+reg 0xf0800024 value is 0xb83f
+zx_axi_tdm_reset,TDM reset ok
+found a port:0 cs:0 ch:0
+Siliconlab chip id error! 0x0
+rcn:0x0 pcn:0x0
+can't found id.
+try mode: 2
+slic_mode_pinmux_init pinmux_set 0xf0600004 reg mod:2 old:0x00effd65 new:0x00e5dd65
+reg 0xf0800020 value is 0x20080b
+zx_axi_tdm_reset,TDM reset ok
+found a port:0 cs:0 ch:0
+Siliconlab chip id error! 0x0
+rcn:0x0 pcn:0x0
+can't found id.
+try mode: 3
+slic_mode_pinmux_init pinmux_set 0xf0600004 reg mod:3 old:0x00effd65 new:0x00eaad65
+reg 0xf080001c value is 0x13
+zx_axi_tdm_reset,TDM reset ok
+found a port:0 cs:0 ch:0
+Siliconlab chip id error! 0x0
+rcn:0x0 pcn:0x0
+can't found id.
+Lantiq chip dxs found!
+siliconlab_line_num: 0, zarlink_line_num: 0, lantiq_line_num: 1, slic total_line_num: 1
+qupengchao : pon0 create success
+register fpga driver success, major=222
+pon init
+the pon mode is 8
+enter ref_clk_set.. mode = 0 .
+enter pll_cfg_fractional
+random: stunnel urandom read with 23 bits of entropy available
+ref_clk_set success!
+rxpll_ready
+serdes band cpu_temper:37 coarse:0x2c
+band calc fin
+get tm irq succeed,g_tm_irq:42
+pon tm init
+enter pon_tm_bppe_pool_init
+bppe_va_addr = 0xc6f00000
+ZX_PA_BUF_BASE0 = 0x46f00000
+PON_TM_NORMAL_BP_BUF_BASE  =0xf43400f4    ZX_BP_BUFFER_BASE=0x47120000
+PON_TM_JUMBO_BP_BUF_BASE  =0xf43400f8    ZX_BP_BUFFER_BASE+NORMAL_BP_BUFFER_SIZE=0x47f20000
+PON_TM_NORMAL_BP_BASE  =0xf43400e8    ZX_BPPE_BASE=0x46f00000
+PON_TM_JUMBO_BP_BASE  =0xf43400ec    ZX_BPPE_BASE=0x46f00000
+netif_napi_add() called with weight 512 on device pon
+DMA_DN_DESC_CNT = 0x0
+DMA_UP_DESC_CNT = 0x0
+pon_tm net init ok,256/176
+get pp irq succeed,g_pp_irq:45
+pon_pp init
+get npp irq succeed,g_npp_irq:20
+pon_npp init
+idm_status_proc success!
+idm_desc_init c6228000/46228000
+request idm irq succeed
+idm net init ok
+mult pmau 0x3810
+mac 0 link down
+mac 1 link down
+mac 2 link down
+mac 3 link down
+get idm irq succeed,g_idm_irq:41
+<3000000008>11930:23:03 [Klogfile][Error] [(1203)CheckLogConfFile] CheckLogConfFile%CheckRestartCntConfFile
+
+= TM Module SYS FS Init ended successfully =
+tm_initModule begin...
+tm_pon_tm_initial----start
+tm_pon_tm_initial----finish
+tm_pon_pp_initial----start
+tm_pon_pp_initial----finish
+tm_pon_npp_initial----start
+tm_pon_npp_initial----finish
+tm_initial successed !!!
+enter tm_sdk_init
+modify acl hash when set extern acl hash
+tm_initModule end...
+iprt_data_init success!
+ethdriver_init....
+g_mii_dev_name[0]  sw
+g_mii_dev_name[1]  pon
+zteGpmac_devReg begin...
+zteGpmac_devReg end...
+enter zteGponCpuTypeAddrSet
+*
+asicGlbDb[97], 0x46,0x31007,0x0
+zteGpmac_initModule begin...
+##huoqf zteGponAsicStarttimeChkResultInit write cfg=10
+##huoqf zteGponAsicStarttimeChkResultInit read cfg=10
+= PON Module Operate ended successfully =
+DEbug: GPON PIN_MUX_REG3:(0x3f5f85)
+state o1 =>o2
+[yqs]set cpu queue rate limit to 4000pps
+state o2 =>o1
+rate limit is already set 1
+DEbug: GPON GPIO_PDD_REG:(0x90b4)
+DEbug: GPON GPIO_POSEDGE_REG:(0x4)
+create zteGpon_rei_task ok!
+= GMAC Module SYS FS Init ended successfully =
+zteGpmac_initModule end...
+zx279100_gpon_Init ok
+is auto ponmode
+Init switch module
+zy switch detected boardtype:192
+sw_cap.SW_ETH_UNI[1] = 3.
+sw_cap.SW_ETH_UNI[2] = 2.
+sw_cap.SW_ETH_UNI[3] = 1.
+sw_cap.SW_ETH_UNI[4] = 0.
+zy uni num:4
+zy switch all port count:7
+switch config 9127/9128 GPON  mode!
+[SW][sw_init_switch] reg hff
+rate limit is already set 1
+[SW][sw_init_switch] reg get statistics
+Init switch module Success
+bsp_i2c_GN25L95_mcu_eeprom_mode_select read table 2 192-register success.
+bob table 2 192-register to judge GN25L95 select mcu(0x*0) or eeprom(0x*1) mode ! count=0,judge_reg=0x2.
+bsp_GN25L95_probe count=0,r_data=0x02.
+GN25L95 found.
+bsp_GN25L95_probe 0x51 success!
+Optical select GN25L95 mode is MCU.
+vendor name = ZTE_B+_G
+ optical PN(0x60) =
+ optical PN(0x28) = GN25L95
+external_voip_init
+udpwatchd inited!
+kudp  inited!
+Init codec v2.5(2019-09-18)!
+P_2833: Setup 0
+DSP device setup OK!
+bsp_bob_probe_GN25L95_ZX279511_select table 2 success.
+bob table 2 128-register to judge GN25L95(0xFF) or ZX279511(0xAA)! count=0,judge_reg=0xFF.
+bob chip select GN25L95.
+bsp_bob_GN25L95_mcu_eeprom_mode_select read table 2 192-register success.
+bob table 2 192-register to judge GN25L95 select mcu(0x*0) or eeprom(0x*1) mode ! count=0,judge_reg=0x2.
+bsp_bob_GN25L95_probe count=0,r_data=0x02.
+GN25L95 found.
+bob select GN25L95 mode is MCU.
+Kmodule GN25L95.ko insmod successfully !
+GPON MCU MODE
+Bob chip_type: GN25L95
+bobtest write_all_datas_to_GN25L95
+filename=/userconfig/GN25L95_datas_backup/A2_Lower.txt
+g_data_count=123
+bobtest write_data_to_GN25L95 162 0 123
+filename=/userconfig/GN25L95_datas_backup/Modualtion_LUT.txt
+g_data_count=128
+bobtest table_select_GN25L95 4 OK
+bobtest write_data_to_GN25L95 162 128 128
+filename=/userconfig/GN25L95_datas_backup/Bias_LUT.txt
+g_data_count=128
+bobtest table_select_GN25L95 5 OK
+bobtest write_data_to_GN25L95 162 128 128
+filename=/userconfig/GN25L95_datas_backup/APD_LUT.txt
+g_data_count=64
+bobtest table_select_GN25L95 6 OK
+bobtest write_data_to_GN25L95 162 192 64
+read_bob_data_from_file_a2_table2 filename=/userconfig/GN25L95_datas_backup/A2_Table_2.txt
+g_data_count=128
+bobtest table_select_GN25L95 2 OK
+bobtest write_data_to_GN25L95 162 128 128
+bobtest write_data_to_GN25L95 NG,addr=41(0xA9),data=67(0x43)
+bobtest write_data_to_GN25L95 NG,addr=42(0xAA),data=128(0x80)
+bobtest write_data_to_GN25L95 NG,addr=43(0xAB),data=85(0x55)
+bobtest table_select_GN25L95 2 OK
+bobtest write_all_datas_to_GN25L95 duration: 0.711377
+write_all_datas_to_GN25L95 finish!!!
+Flash VID get : 0
+TAG VID get : 0
+ success : download_init 1045
+insmod: can't insert '/kmodule/qos_mod.ko': File exists
+insmod: can't insert '/kmodule/wan_bridge.ko': File exists
+insmod: can't insert '/kmodule/zx_ponreg.ko': File exists
+insmod: can't insert '/kmodule/plat-zxic_128s.ko': File exists
+insmod: can't insert '/kmodule/tm_128s.ko': File exists
+insmod: can't insert '/kmodule/iprt.ko': File exists
+insmod: can't insert '/kmodule/ffe.ko': File exists
+insmod: can't insert '/kmodule/netdriver.ko': File exists
+insmod: can't insert '/kmodule/zte_gpon_12x_12xs.ko': File exists
+insmod: can't insert '/kmodule/gpondrv.ko': File exists
+insmod: can't insert '/kmodule/multicast.ko': File exists
+insmod: can't insert '/kmodule/switch.ko': File exists
+insmod: can't read '/kmodule/rtl8367rb.ko': No such file or directory
+insmod: can't insert '/kmodule/optical.ko': File exists
+insmod: can't insert '/kmodule/external_voip.ko': File exists
+insmod: can't insert '/kmodule/kudp.ko': File exists
+insmod: can't insert '/kmodule/voip_codec.ko': File exists
+insmod: can't insert '/kmodule/dsp_dev.ko': File exists
+insmod: can't insert '/kmodule/rtsp_alg.ko': File exists
+insmod: can't insert '/kmodule/GN25L95.ko': File exists
+GPON MCU MODE
+Bob chip_type: GN25L95
+bobtest write_all_datas_to_GN25L95
+filename=/userconfig/GN25L95_datas_backup/A2_Lower.txt
+g_data_count=123
+bobtest write_data_to_GN25L95 162 0 123
+filename=/userconfig/GN25L95_datas_backup/Modualtion_LUT.txt
+g_data_count=128
+bobtest table_select_GN25L95 4 OK
+bobtest write_data_to_GN25L95 162 128 128
+filename=/userconfig/GN25L95_datas_backup/Bias_LUT.txt
+g_data_count=128
+bobtest table_select_GN25L95 5 OK
+bobtest write_data_to_GN25L95 162 128 128
+filename=/userconfig/GN25L95_datas_backup/APD_LUT.txt
+g_data_count=64
+bobtest table_select_GN25L95 6 OK
+bobtest write_data_to_GN25L95 162 192 64
+read_bob_data_from_file_a2_table2 filename=/userconfig/GN25L95_datas_backup/A2_Table_2.txt
+g_data_count=128
+bobtest table_select_GN25L95 2 OK
+bobtest write_data_to_GN25L95 162 128 128
+bobtest write_data_to_GN25L95 NG,addr=41(0xA9),data=67(0x43)
+bobtest write_data_to_GN25L95 NG,addr=42(0xAA),data=128(0x80)
+bobtest write_data_to_GN25L95 NG,addr=43(0xAB),data=85(0x55)
+bobtest write_data_to_GN25L95 NG,addr=44(0xAC),data=0(0x0)
+bobtest table_select_GN25L95 2 OK
+bobtest write_all_datas_to_GN25L95 duration: 0.708884
+write_all_datas_to_GN25L95 finish!!!
+Flash VID get : 0
+TAG VID get : 0
+===================================================================
+region code:0
+region name:
+USER_CFG is same as ETC_CFG, donot need copy
+  Database default setting is [current : 0]
+*****************pc start********************
+*****************echo 5000 > /proc/sys/vm/min_free_kbytes********************
+/etc/init.d/rcS: line 303: pct: not found
+11930:23:08 [wlan_adapter][Alert] [pon_wlan_adapte(68)Get_Wifi_Type] Get_Wifi_Type:e_wifi_type WIFI_TYPE_MTK7603  =0x1
+11930:23:08 [wlan_adapter][Alert] [pon_wlan_adapte(80)Get_Wifi_Type] Get_Wifi_Type:e_wifi_type WIFI_TYPE_MTK7613  =0x5
+11930:23:08 [wlan_adapter][Alert] [pon_wlan_adapte(131)Get_Wifi_Type] Get_Wifi_Type:e_wifi_type=0x5
+11930:23:08 [wlan_adapter][Alert] [pon_wlan_adapte(202)wlan_adapter_ma] wlan_adapter_main:g_wifi_type=0x5
+11930:23:08 [wlan_adapter][Alert] [pon_wlan_adapte(529)rlk_wlan_adapte] rlk_wlan_adapter_main, g_WifiType=5, g_Wlan_Card_Max=2
+11930:23:08 [DB][Error] [dbc_mgr_tbl.c(855)dbSetDmDefault] val() table(VoIPExternVoIPCfg) domain(EchoIP)
+11930:23:08 [DB][Error] [dbc_mgr_tbl.c(855)dbSetDmDefault] val(0) table(VoIPExternVoIPCfg) domain(RtpServerIP)
+11930:23:08 [DB][Error] [dbc_mgr_tbl.c(855)dbSetDmDefault] val(0) table(VoIPExternVoIPCfg) domain(RemoteVoIPIP)
+11930:23:09 [DB][Error] [dbc_mgr_file_xm(3173)zxicDbXMLCreate] zxicDbXMLCreateTblLoad tblname(DNSPlcCfg) ptViewParamFun is NULL error.
+11930:23:09 [DB][Error] [dbc_mgr_tbl.c(1399)dbSetValCommByR] NO_ROW RowNo(0) table(DevName)
+11930:23:09 [DB][Error] [dbc_mgr_tbl.c(1399)dbSetValCommByR] NO_ROW RowNo(0) table(DevName)
+11930:23:09 [DB][Error] [dbc_mgr_tbl.c(1399)dbSetValCommByR] NO_ROW RowNo(0) table(DevName)
+11930:23:09 [DB][Error] [dbc_mgr_tbl.c(1399)dbSetValCommByR] NO_ROW RowNo(0) table(DevName)
+11930:23:09 [DB][Error] [dbc_mgr_tbl.c(1399)dbSetValCommByR] NO_ROW RowNo(0) table(DevName)
+11930:23:09 [DB][Error] [dbc_mgr_tbl.c(1399)dbSetValCommByR] NO_ROW RowNo(0) table(DevName)
+11930:23:09 [DB][Error] [dbc_mgr_tbl.c(1399)dbSetValCommByR] NO_ROW RowNo(0) table(DevName)
+11930:23:09 [DB][Error] [dbc_mgr_tbl.c(1399)dbSetValCommByR] NO_ROW RowNo(0) table(DevName)
+11930:23:09 [DB][Warn] [dbc_mgr_tag_par(380)zxic_db_init_ta] RegisterID not set!
+11930:23:09 [DB][Warn] [dbc_mgr_tag_par(232)zxic_db_init_ta] ProtocolSet not set!
+net_ratelimit: 1 callbacks suppressed
+11930:23:09 [DB][Warn] [dbc_mgr_tag_par(232)zxic_db_init_ta] ProtocolSet not set!
+iptables: Index of insertion too big.
+
+11930:23:13 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[firewall] Event[0x1100] dwUsedTicks[454]
+11930:23:13 [dss_mgr][Warn] [dss_lla.c(946)si_dss_lla_main] The Dss' lpMsg is null.
+[si_lan_eth_filter_init 69] start.
+11930:23:13 [wlan_adapter][Alert] [pon_wlan_adapte(529)rlk_wlan_adapte] rlk_wlan_adapter_main, g_WifiType=5, g_Wlan_Card_Max=2
+chpasswd: password for 'admin' changed
+CustomFunc Adapt_custom_function_para
+CustomFunc Adapt_custom_wlan_default 13-13
+CustomFunc Adapt_custom_RstBtnDis
+CustomFunc Adapt_custom_RstTimeLevel
+11930:23:13 [U_cspd][Warn] [mtduserbr_dev_setup not br0, dev is
+api.c(471)GetPrivateProfi] start pKeyName=PonmodeCurrent, value=ffffff01!
+11930:23:13 [U_cspd][Warn] [mtduserapi.c(585)GetPrivateProfi] end value=8!
+[pm_pon_get_ponmode_current] ponmode=8
+11930:23:13 [U_cspd][Warn] [zxicd_main.c(1938)ut_main] This ver Skip usb printer start
+IPv6: ADDRCONF(NETDEV_UP): br0: link is not ready
+11930:23:13 [OSS_cspd][Error] [oss_common.c(522)ASEND] [][00010000] ASEND task Message[0XA5C2] to [00011301] failed INVALID_MSGQID !!!
+brctl: br0: Numerical result out of range
+ethdrv_dev_ioctl  ,brdev_set.port_id 0 ,brdev_set.name eth0 ,brdev_set.flag 0
+ethdrv_dev_ioctl  ,brdev_set.port_id 1 ,brdev_set.name eth1 ,brdev_set.flag 0
+ethdrv_dev_ioctl  ,brdev_set.port_id 2 ,brdev_set.name eth2 ,brdev_set.flag 0
+ethdrv_dev_ioctl  ,brdev_set.port_id 3 ,brdev_set.name eth3 ,brdev_set.flag 0
+11930:23:14 [U_busybox][Warn] [ifconfig.c(989)ifconfig] SIOCGIFFLAGS
+[ADAPTER]set sn:GZTZ00dcd819, pwd:1234567890
+gpondrvCfgXGRegInfoAdapter not support now!
+11930:23:14 [gpon_mgr][Wo7_flag = 0,arg_o7_Flag->ctl=0
+arn] [mtduserapi[zte_api_sw_lan_up_pon_set]lan_up is 0.lan_up_port is 4.
+.c(471)GetPrivatThe mode is pon up
+eProfi] start pKzte_api_sw_lan_up_pon_set done
+eyName=O7State, value=ffffff01!
+11930:23:14 [gpon_mgr][Warn] [mtduserapi.c(585)GetPrivateProfi] end value=0!
+11930:23:14 [gpon_mgr][Error] [pon_gpon_adapte(199)si_gpon_comm_st] before si_gpon_lanup_set_db  lan_up_mode=0x0 lan_up_port=4
+si_prefix_config_ipaddr: ip -6 address add local fe80::9aa9:42ff:fedc:dregistering usb led module!
+819/64 dev br0 valid_lft forever preferred_lft foreverlan_up_mode:0,lan_up_port:4
+sh: /etc/spare_description.sh: not found
+mount: mounting none on /proc/bus/usb failed: No such file or directory
+11930:23:14 [route_mgr][Error] [route_mgr.c(2267)si_db_init_defg] si_db_qry_default_rt: no default RT
+11930:23:14 [route_mgr][Warn] [route6_mgr.c(229)si_db_v6_init_d] si_db_qry_default_rt6: no default RT
+====================gpon_omci start======================
+Omci get Byte Order is Little-Endian
+Process_Perf's Event(4352) is not support !!
+g_bByteSort(0)
+OA_Sysdrv_GetTcontBufferSize: value(0) is out of range, use def value:256
+11930:23:15 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+Call pm_wlan_list_config error, ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+ g_MeCtr_Configure=0x00000000,g_MeCtr_CreateMark1=0x00000000,g_MeCtr_CreateMark2=0x00000000
+[OA_Chip_Get_Chip_Info] get chipinstance for (4) failed!!!
+<zxic_omci_mng_event_callback>pChipIns==ZXIC_OMCI_NULL or pChipIns->pFuncMng==ZXIC_OMCI_NULL
+[zxic_omci_mng_event_config] Event (0x0500000c) no found!
+[zxic_omci_mng_event_config] Event (0x0500000c) no found!
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=2
+g_uAvailableVoipCfgMethods_sem init success
+OA_Pondrv_GetTcontMax result:0 tcontmax:7
+OA_Pondrv_GetTcontQueueMax result:0 tcontqueuemax:8
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+[GoldenSea]TcontID[1], policy:0, pqinfo:0
+[GoldenSea]TcontID[2], policy:0, pqinfo:0
+[GoldenSea]TcontID[3], policy:0, pqinfo:0
+[GoldenSea]TcontID[4], policy:0, pqinfo:0
+[GoldenSea]TcontID[5], policy:0, pqinfo:0
+[GoldenSea]TcontID[6], policy:0, pqinfo:0
+[GoldenSea]TcontID[7], policy:0, pqinfo:0
+[zxic_omci_mng_event_config] Event (0x05010010) no found!
+[zxic_omci_mng_event_config] Event (0x05010003) no found!
+[zxic_omci_mng_event_config] Event (0x0501000d) no found!
+[zxic_omci_mng_event_config] Event (0x05010005) no found!
+[zxic_omci_mng_event_config] Event (0x05010006) no found!
+[zxic_omci_mng_event_config] Event (0x05010005) no found!
+[zxic_omci_mng_event_config] Event (0x05010006) no found!
+[zxic_omci_mng_event_config] Event (0x05010002) no found!
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(20) VN(IGD.WD1.WCD2.WCIP1) Err(-5)
+Get WANCPPPView Failed
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [genewOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEregister mt_drv7603
+ffect][Error] [winit the wifi hardware forward handler(to idm0)
+lan_pmapi.c(1554init the wifi hardware forward handler(to idm1)
+5)pm_wlan_get_camt_drv7603 0000:00:00.0: enabling device (0140 -> 0142)
+r] pm_send_msg_2mm(LINE(
+
+=== pAd = cbb01000, size = 1533320 ===
+
+15545)) fail=-51<-- RTMPAllocTxRxRingMemory, Status=0, ErrorValue=0x
+4
+11930:23:15 <-- RTMPAllocAdapterBlock, Status=0
+[vsOmciEffect][EpAd->CSRBaseAddress =0xcba00000, csr_addr=0xcba00000!
+rror] [wlan_pmapdevice_id =0x7603
+i.c(5872)pm_wlanRtmpChipOpsHook(474): Not support for HIF_MT yet!
+_list_co] error:mt7603_init()-->
+pm_wlan_get_cardmt_bcn_buf_init(224): Not support for HIF_MT yet!
+_max failed, ret<--mt7603_init()
+ = -514.
+11930load_dev_l1profile()-->
+:23:15 [vsOmciEfmatch_index_by_chipname() MT7603 found as INDEX0
+fect][Warn] [dbll1set_profile_path() profile update from /etc/Wireless/RT2860/RT2860.dat to /etc/wireless/mt7603e/mt7603e.2.dat
+_api.c(397)zxicD[axi_err]dwIntStatus:0x1e0c
+bGetView] dbAPIGzx_axi_tdm_reset,TDM reset ok
+etView VID(20) Vl1set_eeprom_offset() eeprom offset update from 0x40000 to 0x0
+N(IGD.WD1.WCD4.Wl1set_eeprom_size() eeprom size update from 0x200 to 0x4000
+CIP1) Err(-5)
+Gl1set_ifname() ifname rename from wlan0 to wlan
+et WANCPPPView Fl1set_ifname() ifname remain wlan
+ailed
+11930:23l1set_ifname() ifname remain wlan
+:15 [vsOmciEffecl1set_ifname() ifname remain apcli
+t][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-514
+11930:23:15 [vsOmciEffect][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, re7603 DiagProcInit pAd:cbb01000
+t = -514.
+11937603 DiagProcDirInit, start
+0:23:15 [vsOmciEDiagProcDirInit, DIAG_STATUS_FILE size is 0
+ffect][Error] [w7603 DiagProcDirInit  dir ctcwifi  may not exist, create it
+lan_pmapi.c(1554load_dev_l1profile()-->
+5)pm_wlan_get_cal1set_profile_path() profile remain /etc/wireless/mt7603e/mt7603e.2.dat
+r] pm_send_msg_2l1set_eeprom_offset() eeprom offset remain 0x0
+mm(LINE(15545)) l1set_eeprom_size() eeprom size remain 0x4000
+fail=-514
+1193l1set_ifname() ifname rename from wlan0 to wlan
+0:23:15 [vsOmciEl1set_ifname() ifname remain wlan
+ffect][Error] [wl1set_ifname() ifname remain wlan
+lan_pmapi.c(5872l1set_ifname() ifname remain apcli
+)pm_wlan_list_coTX_BCN DESC c60c5000 size = 320
+] error:pm_wlan_RX[0] DESC c5644000 size = 2048
+get_card_max faiRX[1] DESC c627f800 size = 2048
+led, ret = -514.
+11930:23:15 [vsOmciEfE2pAccessMode=4
+fect][Error] [wlcfg_mode=9
+an_pmapi.c(15545cfg_mode=9
+)pm_wlan_get_carwmode_band_equal(): Band Equal!
+] pm_send_msg_2mm(LINE(15545)) fail=-514MAP_MODE=1
+
+11930:23:15 [vsOmciEfKey1Str is Invalid key length(0) or Type(0)
+fect][Error] [wlKey1Str is Invalid key length(0) or Type(0)
+an_pmapi.c(5872)Key1Str is Invalid key length(0) or Type(0)
+pm_wlan_list_co]Key1Str is Invalid key length(0) or Type(0)
+ error:pm_wlan_gKey2Str is Invalid key length(0) or Type(0)
+et_card_max failKey2Str is Invalid key length(0) or Type(0)
+Key2Str is Invalid key length(0) or Type(0)
+
+11930:23:15 [vKey2Str is Invalid key length(0) or Type(0)
+sOmciEffect][ErrKey3Str is Invalid key length(0) or Type(0)
+or] [wlan_pmapi.Key3Str is Invalid key length(0) or Type(0)
+c(15545)pm_wlan_Key3Str is Invalid key length(0) or Type(0)
+get_car] pm_sendKey3Str is Invalid key length(0) or Type(0)
+_msg_2mm(LINE(15Key4Str is Invalid key length(0) or Type(0)
+Key4Str is Invalid key length(0) or Type(0)
+
+11930:23:15 [vKey4Str is Invalid key length(0) or Type(0)
+sOmciEffect][ErrKey4Str is Invalid key length(0) or Type(0)
+or] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -514.
+11930:23:15 [vsOmciEffect][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN() Err(-5)
+getWa[PMF]Set_PMFMFPC_Proc:: apidx=0, Desired MFPC=0
+nPortBindFromDB([PMF]Set_PMFMFPR_Proc:: apidx=0, Desired MFPR=0
+) Get WANCView F[PMF]Set_PMFSHA256_Proc:: apidx=0, Desired PMFSHA256=0
+ailed
+11930:23ed_th_nonCE = 34
+:15 [vsOmciEffecFalseCCATh = 1500
+t][Warn] [dbl_apFW Version:i.c(397)zxicDbGe1tView] dbAPIGetView VID(17) VN() Err(-5)
+Get DBVIEW_WANC Failed
+11930:23:15 [vsOmciEffect][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN() Err(
+-5)
+0etWanPortBFW Build Date:indFromDB() Get 2WANCView Failed
+11930:23:15 [v1sOmciEffect][War6n] [dbl_api.c(3917)zxicDbGetView]0 dbAPIGetView VI2D(17) VN() Err(-75)
+Get DBVIEW_W1ANC Failed
+119630:23:15 [vsOmci4Effect][Warn] [d3bl_api.c(397)zxi5cDbGetView] dbAP5IGetView VID(17) VN() Err(-5)
+g
+etWanPortBindFroCmdAddressLenReq:(ret = 0)
+mDB() Get WANCView FaileCmdFwStartReq: override = 1, address = 1048576
+d
+11930:23:15 CmdStartDLRsp: WiFI FW Download Success
+[vsOmciEffect][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN() Err(-5)
+Get DBVIEW_WANC Failed
+11930:23:15 [vsOmciEffect][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN() Err(-5)
+getWanPortBindFromDB() Get WANCAsicDMASchedulerInit(): DMA Scheduler Mode=0(LMAC)
+View Failed
+11FwloadFlag=0
+930:23:15 [vsOmcefuse_probe: efuse = 10000002
+iEffect][Warn] [RtmpChipOpsEepromHook::e2p_type=4, inf_Type=5
+dbl_api.c(397)zxRtmpEepromGetDefault::e2p_dafault=1
+icDbGetView] dbARtmpChipOpsEepromHook: E2P type(4), E2pAccessMode = 4, E2P default = 1
+PIGetView VID(17NVM is BIN mode
+) VN() Err(-5)
+1. Phy Mode = 14
+Get DBVIEW_WANC Cal Free IC!!
+Failed
+11930:2@@@  NICReadEEPROMParameters : pAd->FWLoad=0
+3:16 [vsOmciEffect][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(103) VN(IGD.SV.VS1.VP1.VL2.LS) Err(-5)
+11930:23:16 [vsOmciEffect][Error] [zxic_omci_vs_ch(89)getvsPotsFromDB] pm_voip_get_sip_line return error
+Country Region from e2p = ffff
+tssi_1_target_pwr_g_band = 38
+2. Phy Mode = 14
+3. Phy Mode = 14
+NICInitPwrPinCfg(14): Not support for HIF_MT yet!
+NICInitializeAsic(588): Not support rtmp_mac_sys_reset () for HIF_MT yet!
+mt_mac_init()-->
+mt7603_init_mac_cr()-->
+AsicSetMacMaxLen(1927): Set the Max RxPktLen=1024!
+<--mt_mac_init()
+        WTBL Segment 1 info:
+                MemBaseAddr/FID:0x28000/0
+                EntrySize/Cnt:32/128
+        WTBL Segment 2 info:
+                MemBaseAddr/FID:0x40000/0
+                EntrySize/Cnt:64/128
+        WTBL Segment 3 info:
+                MemBaseAddr/FID:0x42000/64
+                EntrySize/Cnt:64/128
+        WTBL Segment 4 info:
+                MemBaseAddr/FID:0x44000/128
+                EntrySize/Cnt:32/128
+AntCfgInit(2752): Not support for HIF_MT yet!
+MCS Set = ff ff 00 00 01
+<4000000008>11930:23:17 [Klogfile][Warn] [(1718)KLogThread] KLogThread,dwHalfFilePos:ERR
+11930:23:18 [samba][Warn] [samba_mgr.c(477)sambaIgdServerI] added one igd samba account instance success(1)!
+11930:23:18 [fm_mgr][Warn] [fm_mgr.c(5795)si_fm_igd_serve] added one igd ftp account instance success(1)!
+insmod: can't insert '/kmodule/GN25L95.ko': File exists
+11930:23:18 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[LongLaser_mgr] Event[0x1103] dwUsedTicks[503]
+mt7603_switch_channel(): Switch to Ch#4(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#5(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+11930:23:21 [OSS_gpon_omci][Error] [oss_comm.c(2541)SocketSynSendMs] SocketSynSendMsg s32ActCount = 0  errno=[0:Success] !!!
+11930:23:21 [OSS_gpon_omci][Error] [oss_comm.c(2544)SocketSynSendMs] APPID[0x84] send EVENT[0x2402] to APPID[0x1] dwUsedTicks[602] timeout !!!
+11930:23:21 [OSS_gpon_omci][Error] [oss_common.c(840)SSEND] [omci][00840101] SSEND Send Message[0X2402] to [00010183] socket failed
+11930:23:21 [omci][Error] [pon_switch_pmap(329)pm_eth_get_port] pm_send_msg_2mm failed!
+(Slot:0, Port:0)Call CmUniGetPortConfig error, iRet = -3
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+mt7603_switch_channel(): Switch to Ch#6(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#7(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#8(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#9(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#10(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#12(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#13(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+random: nonblocking pool is initialized
+mt7603_switch_channel(): Switch to Ch#14(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+[PMF]ap_pmf_init:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=1, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=2, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=3, MFPC=0, MFPR=0, SHA256=0
+AsicSetRalinkBurstMode(4343): Not support for HIF_MT yet!
+RTMPSetPiggyBack(961): Not support for HIF_MT yet!
+mt7603_switch_channel(): Switch to Ch#9(2T2R), BBP_BW=1
+AsicSetTxPreamble(4330): Not support for HIF_MT yet!
+The 8-BSSID mode is enabled, the BSSID byte5 MUST be the multiple of 8
+AsicSetPreTbtt(): bss_idx=0, PreTBTT timeout = 0xa0
+ap_ftkd> Initialize FT KDP Module...
+Main bssid = 98:a9:42:dc:d8:1f
+<==== rt28xx_init, Status=0
+@@@ ed_monitor_init : ===>
+@@@ ed_monitor_init : <===
+mt7603_set_ed_cca: NON-CE Region,60200618=d7c8340f,ed_th=34
+mt7603_set_ed_cca: TURN ON EDCCA mac 0x10618 = 0xd7c8340f
+WiFi Startup Cost (wlan0): 9.720s
+11930:23:25 [wlan_config][Warn] [pon_wlan_adapte(6024)rlk_set_bin] /wlan/MT7613EB_EEPROM.bin
+11930:23:25 [wlan_config][Warn] [pon_wlan_adapte(6024)rlk_set_bin] /wlan/MT7613E_B26_EEPROM.bin
+register mt_drv7613
+mt_drv7613 0000:01:00.0: enabling device (0140 -> 0142)
+
+
+=== pAd = cb001000, size = 3709024 ===
+
+<-- RTMPAllocAdapterBlock, Status=0
+pAd->PciHif.CSRBaseAddress =0xc8e00000, csr_addr=0xc8e00000!
+RTMPInitPCIeDevice():device_id=0x7663
+mt_pci_chip_cfg(): HWVer=0x8b10, FWVer=0x8a01, pAd->ChipID=0x7663
+mt7663_init()-->
+<--mt7663_init()
+[mtk_netlink_exit_dev] do not delete mtk_nl_sock netlink,just return.
+[mtk_netlink_init_dev] init mtk_nl_sock netlink succeed.
+<-- RTMPAllocTxRxRingMemory, Status=0
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+DiagCtrlAlloc pAd:cb001000
+wlan4: ===> main_virtual_if_open
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+load l1profile succeed!
+get_wdev_by_idx: invalid idx(0)
+get_wdev_by_idx: invalid idx(0)
+driver_own()::Try to Clear FW Own...
+11930:23:27 [OSS_gpon_omci][Error] [oss_comm.c(2541)SocketSynSendMs] SocketSynSendMsg s32ActCount = 0  errno=[0:Success] !!!
+11930:23:27 [OSS_gpon_omci][Error] [oss_comm.c(2544)SocketSynSendMs] APPID[0x84] send EVENT[0x2402] to APPID[0x1] dwUsedTicks[601] timeout !!!
+11930:23:27 [OSS_gpon_omci][Error] [oss_common.c(840)SSEND] [omci][00840101] SSEND Send Message[0X2402] to [00010183] socket failed
+11930:23:27 [omci][Error] [pon_switch_pmap(329)pm_eth_get_port] pm_send_msg_2mm failed!
+(Slot:0, Port:1)Call CmUniGetPortConfig error, iRet = -3
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+driver_own()::Success to clear FW Own
+__RtmpOSTaskAttach RtmpCmdQTask_5 end 0
+DiagAddPid, add PID=1016, name=RtmpCmdQTask_5, total_num=1
+__RtmpOSTaskAttach RtmpWscTask_5 end 0
+DiagAddPid, add PID=1017, name=RtmpWscTask_5, total_num=2
+__RtmpOSTaskAttach HwCtrlTask_5 end 0
+DiagAddPid, add PID=1018, name=HwCtrlTask_5, total_num=3
+__RtmpOSTaskAttach ser_task_5 end 0
+DiagAddPid, add PID=1019, name=ser_task_5, total_num=4
+APWdsInitialize():WdsEntry[0]
+APWdsInitialize():WdsEntry[1]
+APWdsInitialize():WdsEntry[2]
+APWdsInitialize():WdsEntry[3]
+E2pAccessMode=4
+SSID[0]=MT7613E, EdcaIdx=0
+SSID[1]=, EdcaIdx=0
+SSID[2]=, EdcaIdx=0
+SSID[3]=, EdcaIdx=0
+cfg_mode=14
+cfg_mode=14
+cfg_mode=14
+wmode_band_equal(): Band Equal!
+auto_ch_select_set_cfg(): BandIdx0, AutoChannelAtBootup=0, AutoChannelAlg = 0
+BssIdx(0) wdev->channel=36
+BssIdx(1) wdev->channel=36
+BssIdx(2) wdev->channel=36
+BssIdx(3) wdev->channel=36
+Index0 Channel=36
+[TxPower] BAND0: 100
+[PERCENTAGEenable] BAND0: 1
+[BFBACKOFFenable] BAND0: 0
+LinkTestSupport = 0
+profile: FragThreshold[0]=2346
+APEdca0
+APEdca1
+APEdca2
+APEdca3
+DfsZeroWait Support=0/0
+DfsZeroWaitCacTime=255/255
+read_itxbf: ITxBfEn = 0
+read_itxbf: BSSID[0]
+read_itxbf: MBSS[0] ITxBfEn = 0
+read_itxbf: More BSSID[1]
+read_itxbf: More MBSS[1] ITxBfEn = 0
+read_itxbf: More BSSID[2]
+read_itxbf: More MBSS[2] ITxBfEn = 0
+read_itxbf: More BSSID[3]
+read_itxbf: More MBSS[3] ITxBfEn = 0
+read_itxbf: Common.ITxBfEn = 0
+read_etxbf: ETxBfEnCond = 0
+read_etxbf: BSSID[0]
+read_etxbf: MBSS[0] ETxBfEnCond = 0
+read_etxbf: More BSSID[1]
+read_etxbf: More MBSS[1] ETxBfEnCond = 0
+read_etxbf: More BSSID[2]
+read_etxbf: More MBSS[2] ETxBfEnCond = 0
+read_etxbf: More BSSID[3]
+read_etxbf: More MBSS[3] ETxBfEnCond = 0
+MAP_MODE=1
+rtmp_read_wds_from_file(): WDS Profile
+APWdsInitialize():WdsEntry[0]
+APWdsInitialize():WdsEntry[1]
+APWdsInitialize():WdsEntry[2]
+APWdsInitialize():WdsEntry[3]
+WDS-Enable mode=0
+AndesSendCmdMsg: Could not send in band command due to diablefRTMP_ADAPTER_MCU_SEND_IN_BAND_CMD
+AndesSendCmdMsg: Command type = ed, Extension command type = 48
+HT: WDEV[0] Ext Channel = ABOVE
+ICapMode = 0
+WtcSetMaxStaNum: MaxStaNum:108, BssidNum:4, WdsNum:4, ApcliNum:1, MaxNumChipRept:16, MinMcastWcid:130
+Top Init Done!
+Use dev_alloc_skb
+RX[0] DESC c430e800 size = 2048
+RX[1] DESC c430f000 size = 2048
+cut_through_init(): ct sw token number = 2047
+cut_through_token_list_init(): TokenList inited done!id_head/tail=0/2048
+cut_through_token_list_init(): c69e36c8,c69e36c8
+cut_through_token_list_init(): TokenList inited done!id_head/tail=0/2048
+cut_through_token_list_init(): c69e36d8,c69e36d8
+Hif Init Done!
+ctl->txq = cb384c08
+ctl->rxq = cb384c14
+ctl->ackq = cb384c20
+ctl->kickq = cb384c2c
+ctl->tx_doneq = cb384c38
+ctl->rx_doneq = cb384c44
+mt7663_fw_prepare():using E2 ROM patch
+mt7663_fw_prepare():using E2 firmware
+Parsing patch header
+        Built date: 2009041715da1a1
+
+        Platform: 7663
+        HW/SW version: 0x65322d31
+        Patch version: 0x3830328a
+        Target address: 0xdc000, length: 211488
+patch is not ready && get semaphore success
+Start address = 0xdc000, DL length = 211488, Data mode = 0x80000000
+EventGenericEventHandler: CMD Success
+MtCmdAddressLenReq:(ret = 0)
+MtCmdPatchFinishReq
+EventGenericEventHandler: CMD Success
+release patch semaphore
+WfMcuHwInit: Before NICLoadFirmware, check ICapMode = 0
+Parsing CPU 0 fw tailer
+        Chip ID: 0x08
+        Eco version: 0x01
+        Region number: 0x03
+        Format version: 0x02
+        Format flag: 0x01
+        Ram version: 7663mp1827
+        Built date: 20200904171623
+        Common crc: 0xa3c3110b
+Parsing tailer region 0
+        Decomp crc: 0x0
+        Decomp size: 0x0
+        Decomp block size: 0x0
+        Target address: 0x112c00
+        Download size: 273584
+        Feature set: 0x27
+Parsing tailer region 1
+        Decomp crc: 0x0
+        Decomp size: 0x0
+        Decomp block size: 0x0
+        Target address: 0x2018400
+        Download size: 57616
+        Feature set: 0x07
+Parsing tailer region 2
+        Decomp crc: 0x0
+        Decomp size: 0x0
+        Decomp block size: 0x0
+        Target address: 0x40100000
+        Download size: 14736
+        Feature set: 0x07
+        Release info: header tag = 0, total length = 88
+        tag 1, padding length = 1, tag length = 83
+        payload: t-neptune-main-mt7663e2-1949-MT7663_E2_ASIC_ROM_RAM_Retail_Broadband-20200904171503
+Start address = 0x112c00, DL length = 273584, Data mode = 0x8000000f
+EventGenericEventHandler: CMD Success
+MtCmdAddressLenReq:(ret = 0)
+Start address = 0x2018400, DL length = 57616, Data mode = 0x8000000f
+EventGenericEventHandler: CMD Success
+MtCmdAddressLenReq:(ret = 0)
+Start address = 0x40100000, DL length = 14736, Data mode = 0x8000000f
+EventGenericEventHandler: CMD Success
+MtCmdAddressLenReq:(ret = 0)
+MtCmdFwStartReq: override = 0x1, address = 0x112c00
+EventGenericEventHandler: CMD Success
+MCU Init Done!
+efuse_probe: efuse = 511161
+RtmpChipOpsEepromHook::e2p_type=4, inf_Type=5
+RtmpEepromGetDefault::e2p_dafault=1
+RtmpChipOpsEepromHook: E2P type(4), E2pAccessMode = 4, E2P default = 1
+NVM is BIN mode
+Use the default /wlan/MT7613E_EEPROM.bin bin image!
+rtmp_ee_load_from_bin::bin FileName=/wlan/MT7613E_EEPROM.bin
+Load EEPROM Buffer from /wlan/MT7613E_EEPROM.bin
+Cal Free IC!!
+mt7663_cal_free_data_get
+Country Region from e2p = 1
+mt7663_antenna_default_reset() todo
+RTMPReadTxPwrPerRate(444): Don't Support this now!
+RcRadioInit(): DbdcMode=0, ConcurrentBand=1
+RcRadioInit(): pRadioCtrl=c42c6d3c,Band=0,rfcap=3,channel=1,PhyMode=2 extCha=0xf
+AntCfgInit(3054): Not support for HIF_MT yet!
+EEPROM Init Done!
+mt_mac_init()-->
+mt_mac_pse_init(2995): Don't Support this now!
+mt7663_init_mac_cr()-->
+mt7663_init_mac_cr(): TMAC_TRCR0=0x82783c92
+MtAsicSetMacMaxLen(1075): Not support for HIF_MT yet!
+<--mt_mac_init()
+CmdRxHdrTransBLUpdateRsp::EventExtCmdResult.u4Status = 0x0
+CmdRxHdrTransBLUpdateRsp::EventExtCmdResult.u4Status = 0x0
+CmdRxHdrTransBLUpdateRsp::EventExtCmdResult.u4Status = 0x0
+MAC Init Done!
+MT7663BBPInit():BBP Initialization.....
+        Band 0: valid=1, isDBDC=0, Band=2, CBW=1, CentCh/PrimCh=1/1, prim_ch_idx=0, txStream=2
+        Band 1: valid=0, isDBDC=0, Band=0, CBW=0, CentCh/PrimCh=0/0, prim_ch_idx=0, txStream=0
+MT7663BBPInit() todo
+PHY Init Done!
+E2pAccessMode=4
+SSID[0]=MT7613E, EdcaIdx=0
+SSID[1]=, EdcaIdx=0
+SSID[2]=, EdcaIdx=0
+SSID[3]=, EdcaIdx=0
+cfg_mode=14
+cfg_mode=14
+cfg_mode=14
+wmode_band_equal(): Band Equal!
+auto_ch_select_set_cfg(): BandIdx0, AutoChannelAtBootup=0, AutoChannelAlg = 0
+BssIdx(0) wdev->channel=36
+BssIdx(1) wdev->channel=36
+BssIdx(2) wdev->channel=36
+BssIdx(3) wdev->channel=36
+Index0 Channel=36
+[TxPower] BAND0: 100
+[PERCENTAGEenable] BAND0: 1
+[BFBACKOFFenable] BAND0: 0
+LinkTestSupport = 0
+profile: FragThreshold[0]=2346
+APEdca0
+APEdca1
+APEdca2
+APEdca3
+DfsZeroWait Support=0/0
+DfsZeroWaitCacTime=255/255
+read_itxbf: ITxBfEn = 0
+read_itxbf: BSSID[0]
+read_itxbf: MBSS[0] ITxBfEn = 0
+read_itxbf: More BSSID[1]
+read_itxbf: More MBSS[1] ITxBfEn = 0
+read_itxbf: More BSSID[2]
+read_itxbf: More MBSS[2] ITxBfEn = 0
+read_itxbf: More BSSID[3]
+read_itxbf: More MBSS[3] ITxBfEn = 0
+read_itxbf: Common.ITxBfEn = 0
+read_etxbf: ETxBfEnCond = 0
+read_etxbf: BSSID[0]
+read_etxbf: MBSS[0] ETxBfEnCond = 0
+read_etxbf: More BSSID[1]
+read_etxbf: More MBSS[1] ETxBfEnCond = 0
+read_etxbf: More BSSID[2]
+read_etxbf: More MBSS[2] ETxBfEnCond = 0
+read_etxbf: More BSSID[3]
+read_etxbf: More MBSS[3] ETxBfEnCond = 0
+MAP_MODE=1
+rtmp_read_wds_from_file(): WDS Profile
+APWdsInitialize():WdsEntry[0]
+APWdsInitialize():WdsEntry[1]
+APWdsInitialize():WdsEntry[2]
+APWdsInitialize():WdsEntry[3]
+WDS-Enable mode=0
+HT: WDEV[0] Ext Channel = ABOVE
+ICapMode = 0
+__RtmpOSTaskAttach RtmpMlmeTask_5 end 0
+DiagAddPid, add PID=1020, name=RtmpMlmeTask_5, total_num=5
+tx_pwr_comp_init():NotSupportYet!
+MtCmdSetMacTxRx:(ret = 0)
+MtAsicSetChBusyStat(648): Not support for HIF_MT yet!
+MtAsicSetRalinkBurstMode(2221): Not support for HIF_MT yet!
+ap_ftkd> Initialize FT KDP Module...
+Main bssid = 98:a9:42:dc:d8:20
+MtCmdSetMacTxRx:(ret = 0)
+MtCmdSetMacTxRx:(ret = 0)
+<==== mt_wifi_init, Status=0
+TxBfModuleEnCtrl:It's not DBDC mode
+MtCmdEDCCACtrl: BandIdx: 0, EDCCACtrl: 1
+IdBss1 9a:a9:42:dc:d8:20
+IdBss2 9a:a9:42:ec:d8:20
+IdBss3 9a:a9:42:fc:d8:20
+MSTA_Init (1) ---> ApCli
+Register MSTA IF (apcli1) , pAd->MSTANum = 1
+hc_radio_res_request(): wdev=4, hobj is not ready!
+WDS_Init():
+The new WDS interface MAC = 00:00:00:00:00:00
+  MacTabMatchWCID = 0
+hc_radio_res_request(): wdev=5, hobj is not ready!
+The new WDS interface MAC = 00:00:00:00:00:00
+  MacTabMatchWCID = 0
+hc_radio_res_request(): wdev=6, hobj is not ready!
+The new WDS interface MAC = 00:00:00:00:00:00
+  MacTabMatchWCID = 0
+hc_radio_res_request(): wdev=7, hobj is not ready!
+The new WDS interface MAC = 00:00:00:00:00:00
+  MacTabMatchWCID = 0
+hc_radio_res_request(): wdev=8, hobj is not ready!
+Total allocated 4 WDS interfaces!
+RT28xx_Monitor_Init: 1347 !!!!####!!!!!!
+SnifferModeInit()
+WtcSetMaxStaNum: MaxStaNum:108, BssidNum:4, WdsNum:4, ApcliNum:1, MaxNumChipRept:16, MinMcastWcid:130
+11930:23:33 [OSS_gpon_omci][Error] [oss_comm.c(2541)SocketSynSendMs] SocketSynSendMsg s32ActCount = 0  errno=[0:Success] !!!
+11930:23:33 [OSS_gpon_omci][Error] [oss_comm.c(2544)SocketSynSendMs] APPID[0x84] send EVENT[0x2402] to APPID[0x1] dwUsedTicks[601] timeout !!!
+11930:23:33 [OSS_gpon_omci][Error] [oss_common.c(840)SSEND] [omci][00840101] SSEND Send Message[0X2402] to [00010183] socket failed
+11930:23:33 [omci][Error] [pon_switch_pmap(329)pm_eth_get_port] pm_send_msg_2mm failed!
+(Slot:0, Port:2)Call CmUniGetPortConfig error, iRet = -3
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+RedInit: set Driver/N9 RED Enable to 1.
+RedInit: RED Initiailize Done.
+cp_support_is_enabled: set Driver CP_SUPPORT to Mode 2.
+DiagProcInit diag for diag_band 1 channel:36
+DiagProcDirMk diag_band:1
+DiagProcDirMk, diag_2G=1
+DiagProcDirMk, diag_5G=0
+RTMP_COM_IoctlHandle -> CMD_RTPRIV_IOCTL_VIRTUAL_INF_UP
+wifi_sys_open(), wdev idx = 0
+wdev_attr_update(): wdevId0 = 98:a9:42:dc:d8:20
+[BuildChannelList] BandIdx = 0, PhyMode = 49, ChListNum = 24:
+ [RadarStateCheck] RD_NORMAL_MODE
+AsicSwitchChannel(): 5G Channel:42, then must be Channel_Band:1 !!
+AP inf up for ra_0(func_idx) OmacIdx=0
+AsicRadioOnOffCtrl(): DbdcIdx=0 RadioOn
+ApAutoChannelAtBootUp----------------->
+ApAutoChannelAtBootUp: AutoChannelBootup[0] = 0
+ApAutoChannelAtBootUp<-----------------
+ ap_run_at_boot() : ACS is disable !!
+[PMF]APPMFInit:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+wifi_sys_linkup(), wdev idx = 0
+wtc_acquire_groupkey_wcid: Found a non-occupied wtbl_idx:135 for WDEV_TYPE:1
+ LinkToOmacIdx = 0, LinkToWdevType = 1
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 8192, CmdBssInfoBmcRate.u2McTransmit = 128
+[axi_err]dwIntStatus:0x1e0c
+zx_axi_tdm_reset,TDM reset ok
+UpdateBeaconHandler, BCN_UPDATE_INIT, OmacIdx = 0
+MtCmdTxPowerPercentCtrl: fgTxPowerPercentEn: 1, BandIdx: 0
+MtCmdSetMinPhyRate:(ret = 0)
+apidx 0 for WscUUIDInit
+Generate UUID for apidx(0)
+11930:23:34 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[route_mgr] Event[0x1103] dwUsedTicks[2028]
+11930:23:34 [OSS_gpon_omci][Warn] [oss_comm.c(2351)SynMsgCheck] Ack wEvent = 0x2402 Msg wEvent = 0x2402  wAckLen = 104 wAckBuffLen = 20472 wAckCheck = 1 wSynCheck = 4
+11930:23:34 [OSS_gpon_omci][Warn] [oss_comm.c(2351)SynMsgCheck] Ack wEvent = 0x2402 Msg wEvent = 0x2402  wAckLen = 104 wAckBuffLen = 20472 wAckCheck = 2 wSynCheck = 4
+11930:23:34 [OSS_gpon_omci][Warn] [oss_comm.c(2351)SynMsgCheck] Ack wEvent = 0x2402 Msg wEvent = 0x2402  wAckLen = 104 wAckBuffLen = 20472 wAckCheck = 3 wSynCheck = 4
+Sub_SNOntStaticDB:Don't create meclass:240!
+Sub_SNOntStaticDB:Don't create meclass:242!
+Sub_SNOntStaticDB:Don't create meclass:247!
+Sub_SNOntStaticDB:Don't create meclass:253!
+Sub_SNOntStaticDB:Don't create meclass:251!
+Sub_SNOntStaticDB:Don't create meclass:252!
+Sub_SNOntStaticDB:Don't create meclass:65294!
+Sub_SNOntStaticDB:Don't create meclass:65295!
+Sub_SNOntStaticDB:Don't create meclass:65304!
+Sub_SNOntStaticDB:Don't create meclass:65300!
+Sub_SNOntStaticDB:Don't create meclass:350!
+Sub_SNOntStaticDB:Don't create meclass:65306!
+
+DB INIT not support this MECLASS[355]
+##Exception! Regist me class:355 DB failed! ret:10
+
+DB INIT not support this MECLASS[356]
+##Exception! Regist me class:356 DB failed! ret:10
+
+DB INIT not support this MECLASS[65380]
+##Exception! Regist me class:65380 DB failed! ret:10
+
+DB INIT not support this MECLASS[65381]
+##Exception! Regist me class:65381 DB failed! ret:10
+11930:23:34 [sys][Warn] [pon_upgrade_pma(156)pm_write_privat] WRITE_OTHER_MTDDEV CmWritePrivateProfileInt pKeyName=BootImageNum,value=0x0!
+11930:23:34 [sys][Warn] [mtduserapi.c(708)WritePrivatePro] WRITE_OTHER_MTDDEV start-1 pKeyName=BootImageNum,value=0x0!
+11930:23:34 [sys][Warn] [mtduserapi.c(720)WritePrivatePro] WRITE_OTHER_MTDDEV enter cspLock-2 pKeyName=BootImageNum,value=0x0!
+11930:23:34 [sys][Warn] [mtduserapi.c(725)WritePrivatePro] WRITE_OTHER_MTDDEV leave because of equality!
+11930:23:34 [sys][Warn] [mtduserapi.c(827)WritePrivatePro] WRITE_OTHER_MTDDEV end-4 pKeyName=BootImageNum,value=0x0!
+11930:23:34 [omci][Warn] [mtduserapi.c(471)GetPrivateProfi] start pKeyName=DownloadState, value=ffffff01!
+11930:23:34 [omci][Warn] [mtduserapi.c(585)GetPrivateProfi] end value=3!
+11930:23:34 [omci][Warn] [mtduserapi.c(471)GetPrivateProfi] start pKeyName=LastBooting, value=ffffff01!
+11930:23:34 [omci][Warn] [mtduserapi.c(585)GetPrivateProfi] end value=0!
+11930:23:34 [omci][Warn] [mtduserapi.c(471)GetPrivateProfi] start pKeyName=IsOmciUpgrading, value=ffffff01!
+11930:23:34 [omci][Warn] [mtduserapi.c(585)GetPrivateProfi] end value=ffffff01!
+11930:23:34 [omci][Error] [pon_upgrade_pma(204)pm_get_private_] pm_get_private_profile_int: GetPrivateProfileInt FAILURE!
+Call pm_get_private_profile_int error,iRet=-14,KeyName=IsOmciUpgrading
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:34 [sys][Warn] [pon_upgrade_pma(156)pm_write_privat] WRITE_OTHER_MTDDEV CmWritePrivateProfileInt pKeyName=DownloadState,value=0x3!
+11930:23:34 [sys][Warn] [mtduserapi.c(708)WritePrivatePro] WRITE_OTHER_MTDDEV start-1 pKeyName=DownloadState,value=0x3!
+11930:23:34 [sys][Warn] [mtduserapi.c(720)WritePrivatePro] WRITE_OTHER_MTDDEV enter cspLock-2 pKeyName=DownloadState,value=0x3!
+11930:23:34 [sys][Warn] [mtduserapi.c(725)WritePrivatePro] WRITE_OTHER_MTDDEV leave because of equality!
+11930:23:34 [sys][Warn] [mtduserapi.c(827)WritePrivatePro] WRITE_OTHER_MTDDEV end-4 pKeyName=DownloadState,value=0x3!
+11930:23:34 [sys][Warn] [pon_upgrade_pma(156)pm_write_privat] WRITE_OTHER_MTDDEV CmWritePrivateProfileInt pKeyName=LastBooting,value=0x0!
+[zxic_omci_mng_event_config] Event (0x05010001) no found!
+11930:23:34 [sys][Warn] [mtduserapi.c(708)WritePrivatePro] WRITE_OTHER_MTDDEV start-1 pKeyName=LastBooting,value=0x0!
+11930:23:34 [sys][Warn] [mtduserapi.c(720)WritePrivatePro] WRITE_OTHER_MTDDEV enter cspLock-2 pKeyName=LastBooting,value=0x0!
+11930:23:34 [sys][Warn] [mtduserapi.c(725)WritePrivatePro] WRITE_OTHER_MTDDEV leave because of equality!
+11930:23:34 [sys][Warn] [mtduserapi.c(827)WritePrivatePro] WRITE_OTHER_MTDDEV end-4 pKeyName=LastBooting,value=0x0!
+power status is 0x0!!!
+[zxic_omci_mng_event_config] Event (0x05000004) no found!
+[zxic_omci_mng_event_config] Event (0x05000039) no found!
+[zxic_omci_mng_event_config] Event (0x05000039) no found!
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=2
+[zxic_omci_mng_event_config] Event (0x05000039) no found!
+[zxic_omci_mng_event_config] Event (0x05000039) no found!
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=2
+11930:23:34 [OSS_cspd][Warn] [oss_comm.c(2277)SocketAsynSendM] sender = 0x000101a6 ,reciver = 0x00030201 , Event = 0x2311
+11930:23:34 [OSS_cspd][Warn] [oss_comm.c(2279)SocketAsynSendM] send ilen = -1 Len = 44  errno=[2:No such file or directory]
+[zxic_omci_mng_event_config] Event (0x05000039) no found!
+11930:23:34 [OSS_cspd][Error] [oss_common.c(547)ASEND] [arp_detect_mgr][000101A6] Send task Message[0X2311] to [00030201] in SocketAsynSendMsg()  ERROR !
+[zxic_omci_mng_event_config] Event (0x05000039) no found!
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=2
+11930:23:34 [OSS_cspd][Warn] [oss_comm.c(2277)SocketAsynSendM] sender = 0x000101a6 ,reciver = 0x00020901 , Event = 0x4009
+11930:23:34 [OSS_cspd][Warn] [oss_comm.c(2279)SocketAsynSendM] send ilen = -1 Len = 40  errno=[2:No such file or directory]
+[zxic_omci_mng_event_config] Event (0x05000039) no found!
+11930:23:34 [OSS_cspd][Error] [oss_common.c(547)ASEND] [arp_detect_mgr][000101A6] Send task Message[0X4009] to [00020901] in SocketAsynSendMsg()  ERROR !
+[zxic_omci_mng_event_config] Event (0x05000039) no found!
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=2
+11930:23:34 [arp_detect_mgr][Error] [e8_arp_detect_m(655)si_arp_detect_t] Register IFS/VOIP/TR069 error,re register 30 sec later!
+11930:23:34 [qos_mgr][Warn] [qos_mgr.c(11099)si_dwqb_check_v] si_dwqb_check_view ptDWQBView->tQQPlan = priority
+##Get the handle of ont remote debug DB failed!##
+[LHP]Update loid_authencation state op_result 0 G_ONU_REG_Authenstates 0
+[4149][pm_qa_dbus_add_instances]index = 1
+[4149][pm_qa_dbus_add_instances]index = 2
+====================zxic_omci_init_meclass_db_record WanNum failed====================
+[zxic_omci_mng_event_config] Event (0x0000000a) no found!
+11930:23:35 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[wlan_config] Event[0xa204] dwUsedTicks[1972]
+11930:23:35 [wlan_config][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(348) VN(IGD.GUEST1) Err(-5)
+11930:23:35 [wlan_config][Error] [wlan_config.c(4826)wlan_guest_star] handle_wlan_set_all has no guest
+11930:23:35 [wlan_config][Error] [wlan_config.c(2520)wifi_acl_init] iCardIndex=0
+killall: bndstrg2: no process killed
+The 8-BSSID mode is enabled, the BSSID byte5 MUST be the multiple of 8
+MTPciPollTxRxEmpty
+AsicSetPreTbtt(): bss_idx=0, PreTBTT timeout = 0x0
+RTMPSetPiggyBack(961): Not support for HIF_MT yet!
+ap_ftkd> Release FT KDP Module...
+MeasureReqTabExit pTab->Size:0
+RT28xxPciAsicRadioOff(): Not support for HIF_MT yet!
+RTMPDrvClose call RT28xxPciAsicRadioOff fail !!
+tx_kickout_fail_count = 0
+tx_timeout_fail_count = 0
+tWlanList.dwCourx_receive_fail_count = 0
+nt = 0
+11930:alloc_cmd_msg = 91
+23:35 [bandInfo_free_cmd_msg = 91
+mgr][Warn] [e8_bandInfo_mgr(795)bandinfo_mgr_st] BandInfDiagProcExit pAd:cbb01000 7603
+o_main SET_TIMER
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:35 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+[XCK]pm_wlan_list_config ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=65535
+tWlanList.dwCount = 0
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:35 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+[XCK]pm_wlan_list_config ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=65535
+tWlanList.dwCount = 0
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:35 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+[XCK]pm_wlan_list_config ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=65535
+tWlanList.dwCount = 0
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:35 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+[XCK]pm_wlan_list_config ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=65535
+tWlanList.dwCount = 0
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:35 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+[XCK]pm_wlan_list_config ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=65535
+tWlanList.dwCount = 0
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:35 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+[XCK]pm_wlan_list_config ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=65535
+tWlanList.dwCount = 0
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:35 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+[XCK]pm_wlan_list_config ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=65535
+tWlanList.dwCount = 0
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=1
+11930:23:35 [omci][Error] [wlan_pmapi.c(5866)pm_wlan_list_co] dwCount:8, dwMax:4
+[XCK]pm_wlan_list_config ret = -4
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=65535
+[zxic_omci_mng_event_config] Event (0x03000012) no found!
+[zxic_omci_mng_event_callback]Call pFucMngExec ucRet=2
+[zxic_omci_mng_event_config] Event (0x05010003) no found!
+11930:23:35 [OSS_gpon_omci][Warn] [oss_sche.c(849)RunProcess] RunProcess process[omci] Event[0x3e81] dwUsedTicks[2069]
+7603 DiagProcDirExit, start
+DiagProcDirExit, diag_2G=1
+DiagProcDirExit, diag_5G=1
+[ADAPTER]set gpon up!!!
+[Zx9110GponStart]sn :GZTZ00dcd819, pwd :1234567890
+====EVENT_O7_STATE_SAVE OFF====
+7603 DiagProcInit pAd:cbb01000
+
+[alecal]pon link act7603 DiagProcDirInit, start
+ivate success!
+DiagProcDirInit, DIAG_STATUS_FILE size is 38
+not support alaDiagProcDirInit, diag_2G=0
+rm event 0x1103.DiagProcDirInit, diag_5G=1
+
+Process_Perf'load_dev_l1profile()-->
+s Event(4355) isl1set_profile_path() profile remain /etc/wireless/mt7603e/mt7603e.2.dat
+ not support !! l1set_eeprom_offset() eeprom offset remain 0x0
+
+l1set_eeprom_size() eeprom size remain 0x4000
+l1set_ifname() ifname rename from wlan0 to wlan
+l1set_ifname() ifname remain wlan
+l1set_ifname() ifname remain wlan
+l1set_ifname() ifname remain apcli
+TX_BCN DESC c60c5000 size = 320
+RX[0] DESC c5644000 size = 2048
+RX[1] DESC c627f800 size = 2048
+E2pAccessMode=4
+cfg_mode=9
+cfg_mode=9
+wmode_band_equal(): Band Equal!
+MAP_MODE=1
+Key1Str is Invalid key length(0) or Type(0)
+Key1Str is Invalid key length(0) or Type(0)
+Key1Str is Invalid key length(0) or Type(0)
+Key1Str is Invalid key length(0) or Type(0)
+Key2Str is Invalid key length(0) or Type(0)
+Key2Str is Invalid key length(0) or Type(0)
+Key2Str is Invalid key length(0) or Type(0)
+Key2Str is Invalid key length(0) or Type(0)
+Key3Str is Invalid key length(0) or Type(0)
+Key3Str is Invalid key length(0) or Type(0)
+Key3Str is Invalid key length(0) or Type(0)
+Key3Str is Invalid key length(0) or Type(0)
+Key4Str is Invalid key length(0) or Type(0)
+Key4Str is Invalid key length(0) or Type(0)
+Key4Str is Invalid key length(0) or Type(0)
+Key4Str is Invalid key length(0) or Type(0)
+[PMF]Set_PMFMFPC_Proc:: apidx=0, Desired MFPC=0
+[PMF]Set_PMFMFPR_Proc:: apidx=0, Desired MFPR=0
+[PMF]Set_PMFSHA256_Proc:: apidx=0, Desired PMFSHA256=0
+ed_th_nonCE = 34
+FalseCCATh = 1500
+FW Version:1
+FW Build Date:20161027164355
+AsicDMASchedulerInit(): DMA Scheduler Mode=0(LMAC)
+FwloadFlag=0
+efuse_probe: efuse = 10000002
+RtmpChipOpsEepromHook::e2p_type=4, inf_Type=5
+RtmpEepromGetDefault::e2p_dafault=1
+RtmpChipOpsEepromHook: E2P type(4), E2pAccessMode = 4, E2P default = 1
+NVM is BIN mode
+1. Phy Mode = 14
+Cal Free IC!!
+@@@  NICReadEEPROMParameters : pAd->FWLoad=1
+Country Region from e2p = ffff
+tssi_1_target_pwr_g_band = 38
+2. Phy Mode = 14
+3. Phy Mode = 14
+NICInitPwrPinCfg(14): Not support for HIF_MT yet!
+NICInitializeAsic(588): Not support rtmp_mac_sys_reset () for HIF_MT yet!
+mt_mac_init()-->
+mt7603_init_mac_cr()-->
+AsicSetMacMaxLen(1927): Set the Max RxPktLen=1024!
+<--mt_mac_init()
+        WTBL Segment 1 info:
+                MemBaseAddr/FID:0x28000/0
+                EntrySize/Cnt:32/128
+        WTBL Segment 2 info:
+                MemBaseAddr/FID:0x40000/0
+                EntrySize/Cnt:64/128
+        WTBL Segment 3 info:
+                MemBaseAddr/FID:0x42000/64
+                EntrySize/Cnt:64/128
+        WTBL Segment 4 info:
+                MemBaseAddr/FID:0x44000/128
+                EntrySize/Cnt:32/128
+AntCfgInit(2752): Not support for HIF_MT yet!
+MCS Set = ff ff 00 00 01
+mt7603_switch_channel(): Switch to Ch#4(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#5(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#6(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#7(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#8(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#9(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#10(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#12(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#13(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#14(2T2R), BBP_BW=1
+SYNC - BBP R4 to 20MHz.l
+[PMF]ap_pmf_init:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=1, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=2, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=3, MFPC=0, MFPR=0, SHA256=0
+AsicSetRalinkBurstMode(4343): Not support for HIF_MT yet!
+RTMPSetPiggyBack(961): Not support for HIF_MT yet!
+mt7603_switch_channel(): Switch to Ch#9(2T2R), BBP_BW=1
+AsicSetTxPreamble(4330): Not support for HIF_MT yet!
+The 8-BSSID mode is enabled, the BSSID byte5 MUST be the multiple of 8
+AsicSetPreTbtt(): bss_idx=0, PreTBTT timeout = 0xa0
+ap_ftkd> Initialize FT KDP Module...
+Main bssid = 98:a9:42:dc:d8:1f
+<==== rt28xx_init, Status=0
+@@@ ed_monitor_init : ===>
+@@@ ed_monitor_init : <===
+mt7603_set_ed_cca: NON-CE Region,60200618=d7c8340f,ed_th=34
+mt7603_set_ed_cca: TURN ON EDCCA mac 0x10618 = 0xd7c8340f
+WiFi Startup Cost (wlan0): 3.770s
+11930:23:40 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[loopback_mgr] Event[0x1103] dwUsedTicks[378]
+zte_api_sw_port_set_port_multicastrate port:(0) direct:(0) enable:(1) rate:(100 kpbs) ifgMode:(1)
+sportmulticastrate input: port = 0, direct = 0,enable = 1, rate = 100,mode = 1
+
+zte_api_sw_port_set_port_multicastrate port:(1) direct:(0) enable:(1) rate:(100 kpbs) ifgMode:(1)
+sportmulticastrate input: port = 1, direct = 0,enable = 1, rate = 100,mode = 1
+11930:23:40 [wlan_config][Warn] [pon_wlan_adapte(6174)rlk_wlan_ioctl_] set wlan0 mcs_switch=0
+
+11930:23:40 [wlamt7603_switch_channel(): Switch to Ch#9(2T2R), BBP_BW=1
+n_config][Warn] zte_api_sw_port_set_port_multicastrate port:(2) direct:(0) enable:(1) rate:(100 kpbs) ifgMode:(1)
+[pon_wlan_adaptesportmulticastrate input: port = 2, direct = 0,enable = 1, rate = 100,mode = 1
+
+(6174)rlk_wlan_izte_api_sw_port_set_port_multicastrate port:(3) direct:(0) enable:(1) rate:(100 kpbs) ifgMode:(1)
+octl_] set wlan0sportmulticastrate input: port = 3, direct = 0,enable = 1, rate = 100,mode = 1
+
+ assocctl=0
+ipt[tmtst]tm_protocol_pkt_limit_pps_set input: direct= 0, pps_unit = 6, pps_ena = 0x1, pps_num = 4000
+ables: Bad rule [PMF]ap_pmf_init:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+(does a matching rule exEntryLifeCheck Cnt = 200.
+ist in that chain?).
+1cfg_mode=9
+1930:23:40 [wlanwmode_band_equal(): Band Equal!
+_config][Warn] [pon_wlan_adapte(==>Set_RatePrior_Proc()
+6174)rlk_wlan_ioctl_] set wlan0 NoForwardingMBCast=0
+iptables: Bad rule (does amt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=0
+ matching rule exist in AsicSetPreTbtt(): bss_idx=0, PreTBTT timeout = 0x0
+that chain?).
+RTMPSetPiggyBack(961): Not support for HIF_MT yet!
+ap_ftkd> Release FT KDP Module...
+[PMF]ap_pmf_init:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=1, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=2, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=3, MFPC=0, MFPR=0, SHA256=0
+AsicSetRalinkBurstMode(4343): Not support for HIF_MT yet!
+RTMPSetPiggyBack(961): Not support for HIF_MT yet!
+ip6tables: Bad rule (does a matching rule exist in that chain?).
+mt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=0
+AsicSetTxPreamble(4330): Not support for HIF_MT yet!
+The 8-BSSID mode is enabled, the BSSID byte5 MUST be the multiple of 8
+AsicSetPreTbtt(): bss_idx=0, PreTBTT timeout = 0xa0
+ap_ftkd> Initialize FT KDP Module...
+Main bssid = 98:a9:42:dc:d8:1f
+11930:23:40 [wlan_config][Warn] [pon_wlan_adapte(6174)rlk_wlan_ioctl_] set wlan0mt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=0
+ UseZTERateAlg=1[PMF]ap_pmf_init:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+
+11930:23:40 [wlan_config][Warn] [pon_wlan_adapte(6174)rlk_wlan_ioctl_] set wlan0 WmmTypemt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=0
+=0
+[PMF]ap_pmf_init:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+ip6tables: Bad r[PMF]RTMPMakeRsnIeCap: RSNIE Capability MFPC=0, MFPR=0
+ule (does a matching rule exist AsicAddSharedKeyEntry(2093): Not support for HIF_MT yet!
+in that chain?).
+mt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=0
+[PMF]ap_pmf_init:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+[PMF]RTMPMakeRsnIeCap: RSNIE Capability MFPC=0, MFPR=0
+AsicAddSharedKeyEntry(2093): Not support for HIF_MT yet!
+mt7603_switch_channel(): Switch to Ch#4(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+iptables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+mt7603_switch_channel(): Switch to Ch#5(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+iptables: Bad rule (does a matching rule exist in that chain?).
+ip6tables: Bad rule (does a matching rule exist in that chain?).
+mt7603_switch_channel(): Switch to Ch#6(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#7(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#8(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#9(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#10(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#12(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#13(2T2R), BBP_BW=0
+SYNC - BBP R4 to 20MHz.l
+mt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=0
+AsicSetPreTbtt(): bss_idx=0, PreTBTT timeout = 0x0
+RTMPSetPiggyBack(961): Not support for HIF_MT yet!
+ap_ftkd> Release FT KDP Module...
+[PMF]ap_pmf_init:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+[PMF]RTMPMakeRsnIeCap: RSNIE Capability MFPC=0, MFPR=0
+[PMF]ap_pmf_init:: apidx=1, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=2, MFPC=0, MFPR=0, SHA256=0
+[PMF]ap_pmf_init:: apidx=3, MFPC=0, MFPR=0, SHA256=0
+AsicSetRalinkBurstMode(4343): Not support for HIF_MT yet!
+RTMPSetPiggyBack(961): Not support for HIF_MT yet!
+mt7603_switch_channel(): Switch to Ch#11(2T2R), BBP_BW=0
+AsicSetTxPreamble(4330): Not support for HIF_MT yet!
+AsicAddSharedKeyEntry(2093): Not support for HIF_MT yet!
+The 8-BSSID mode is enabled, the BSSID byte5 MUST be the multiple of 8
+AsicSetPreTbtt(): bss_idx=0, PreTBTT timeout = 0xa0
+ap_ftkd> Initialize FT KDP Module...
+Main bssid = 98:a9:42:dc:d8:1f
+ip6tables: Bad rule (does a matching rule exist in that chain?).
+killall: bndstrg2: no process killed
+ip6tables: Bad rule (does a matching rule exist in that chain?).
+ip6tables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+11930:23:44 [firewall][Warn] [ifs_api.c(2203)plib_ifs_get_br] [IGD.WD1.WCD3.WCPPP1]
+11930:23:4ftp alg change port ok!
+4 [firewall][Errrtsp alg change port ok!
+or] [fwping_mgr.c(578)si_fwpg_ping_re] **************** begin register *********************
+11930:23:44 [firewall][Error] [fwping_mgr.c(578)si_fwpg_ping_re] **************** begin register *********************
+11930:23:44 [firewall][Error] [fwping_mgr.c(578)si_fwpg_ping_re] **************** begin register *********************
+11930:23:44 [firewall][Warn] [ifs_api.c(2203)plib_ifs_get_br] [IGD.WD1.WCD5.WCPPP1]
+iptables: Bad rule (does a matching rule exist in that chain?).
+ip6tables: Bad rule (does a matching rule exist in that chain?).
+iptables: Bad rule (does a matching rule exist in that chain?).
+ip6tables: Bad rule (does a matching rule exist in that chain?).
+11930:23:44 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[wlan_config] Event[0xa205] dwUsedTicks[986]
+insmod: can't insert '/kmodule/mapfilter.ko': File exists
+11930:23:45 [wlan_config][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(348) VN(IGD.GUEST1) Err(-5)
+11930:23:45 [wlan_config][Error] [wlan_config.c(4826)wlan_guest_star] handle_wlan_set_all has no guest
+11930:23:45 [wlan_config][Error] [wlan_config.c(2520)wifi_acl_init] iCardIndex=1
+killall: bndstrg2: no process killed
+killall: bndstrg2: no process killed
+wlan4: ===> main_virtual_if_close
+wifi_sys_linkdown(), wdev idx = 0
+ExtEventBeaconLostHandler::FW LOG, Beacon lost (98:a9:42:dc:d8:20), Reason 0x10
+  Beacon lost - AP disabled!!!
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 0, CmdBssInfoBmcRate.u2McTransmit = 0
+wifi_sys_close(), wdev idx = 0
+CmdExtDevInfoUpdateRsp::BUG::EventExtCmdResult.u4Status = 0xc00000bb
+DiagProcExit pAd:cb001000
+DiagProcDirRm diag_band:1
+APStop(), oper(0) bssid(0)=98:a9:42:dc:d8:20
+wifi_sys_close(), wdev idx = 0
+ap_ftkd> Release FT KDP Module...
+wifi_sys_close(), wdev idx = 1
+wifi_sys_close(), wdev idx = 2
+wifi_sys_close(), wdev idx = 3
+DiagDelPid, delete PID=-1, total_num=4
+CmdReStartDLRsp: WiFI FW Download Success
+DiagDelPid, delete PID=-1, total_num=3
+DiagDelPid, delete PID=-1, total_num=2
+RT28xxPciAsicRadioOff(): Not support for HIF_MT yet!
+RTMPDrvClose call RT28xxPciAsicRadioOff fail !!
+[mtk_netlink_exit_dev] do not delete mtk_nl_sock netlink,just return.
+tx_kickout_fail_count = 0
+tx_timeout_fail_count = 0
+rx_receive_fail_count = 0
+alloc_cmd_msg = 1322
+free_cmd_msg = 1322
+cut_through_token_list_destroy(): c69e36c8,c69e36c8
+cut_through_token_list_destroy(): c69e36d8,c69e36d8
+fw_own(): Write 1 to MT_CONN_HIF_ON_LPCTL bit 0 to set FW own
+RTMP_AllTimerListRelease: Size=53
+fw_own(): Write 1 to MT_CONN_HIF_ON_LPCTL bit 0 to set FW own
+<---HwCtrlThread
+DiagDelPid, delete PID=-1, total_num=1
+DiagDelPid, delete PID=-1, total_num=0
+11930:23:47 [wlan_config][Warn] [pon_wlan_adapte(6101)rlk_set_profile] /etc/Wireless/RT2860AP/RT2860AP_5G.dat
+11930:23:47 [wlan_config][Warn] [pon_wlan_adapte(6101)rlk_set_profile] /etc/Wireless/RT2860AP/RT2860AP_5G.dat
+11930:23:47 [wlan_config][Warn] [pon_wlan_adapte(6101)rlk_set_profile] /etc/Wireless/RT2860AP/RT2860AP_5G.dat
+11930:23:47 [wlan_config][Warn] [pon_wlan_adapte(6101)rlk_set_profile] /etc/Wireless/RT2860AP/RT2860AP_5G.dat
+11930:23:47 [wlan_config][Warn] [pon_wlan_adapte(6101)rlk_set_profile] /etc/Wireless/RT2860AP/RT2860AP_5G.dat
+wlan4: ===> main_virtual_if_open
+load l1profile succeed!
+driver_own()::Try to Clear FW Own...
+driver_own()::Success to clear FW Own
+__RtmpOSTaskAttach RtmpCmdQTask_5 end 0
+DiagAddPid, add PID=1163, name=RtmpCmdQTask_5, total_num=1
+__RtmpOSTaskAttach RtmpWscTask_5 end 0
+DiagAddPid, add PID=1164, name=RtmpWscTask_5, total_num=2
+__RtmpOSTaskAttach HwCtrlTask_5 end 0
+DiagAddPid, add PID=1165, name=HwCtrlTask_5, total_num=3
+__RtmpOSTaskAttach ser_task_5 end 0
+DiagAddPid, add PID=1166, name=ser_task_5, total_num=4
+APWdsInitialize():WdsEntry[0]
+APWdsInitialize():WdsEntry[1]
+APWdsInitialize():WdsEntry[2]
+APWdsInitialize():WdsEntry[3]
+E2pAccessMode=4
+SSID[0]=MT7613E, EdcaIdx=0
+SSID[1]=, EdcaIdx=0
+SSID[2]=, EdcaIdx=0
+SSID[3]=, EdcaIdx=0
+cfg_mode=14
+cfg_mode=14
+cfg_mode=14
+wmode_band_equal(): Band Equal!
+auto_ch_select_set_cfg(): BandIdx0, AutoChannelAtBootup=0, AutoChannelAlg = 0
+BssIdx(0) wdev->channel=36
+BssIdx(1) wdev->channel=36
+BssIdx(2) wdev->channel=36
+BssIdx(3) wdev->channel=36
+Index0 Channel=36
+[TxPower] BAND0: 100
+[PERCENTAGEenable] BAND0: 1
+[BFBACKOFFenable] BAND0: 0
+LinkTestSupport = 0
+profile: FragThreshold[0]=2346
+APEdca0
+APEdca1
+APEdca2
+APEdca3
+DfsZeroWait Support=0/0
+DfsZeroWaitCacTime=255/255
+read_itxbf: ITxBfEn = 0
+read_itxbf: BSSID[0]
+read_itxbf: MBSS[0] ITxBfEn = 0
+read_itxbf: More BSSID[1]
+read_itxbf: More MBSS[1] ITxBfEn = 0
+read_itxbf: More BSSID[2]
+read_itxbf: More MBSS[2] ITxBfEn = 0
+read_itxbf: More BSSID[3]
+read_itxbf: More MBSS[3] ITxBfEn = 0
+read_itxbf: Common.ITxBfEn = 0
+read_etxbf: ETxBfEnCond = 0
+read_etxbf: BSSID[0]
+read_etxbf: MBSS[0] ETxBfEnCond = 0
+read_etxbf: More BSSID[1]
+read_etxbf: More MBSS[1] ETxBfEnCond = 0
+read_etxbf: More BSSID[2]
+read_etxbf: More MBSS[2] ETxBfEnCond = 0
+read_etxbf: More BSSID[3]
+read_etxbf: More MBSS[3] ETxBfEnCond = 0
+MAP_MODE=1
+rtmp_read_wds_from_file(): WDS Profile
+APWdsInitialize():WdsEntry[0]
+APWdsInitialize():WdsEntry[1]
+APWdsInitialize():WdsEntry[2]
+APWdsInitialize():WdsEntry[3]
+WDS-Enable mode=0
+AndesSendCmdMsg: Could not send in band command due to diablefRTMP_ADAPTER_MCU_SEND_IN_BAND_CMD
+AndesSendCmdMsg: Command type = ed, Extension command type = 48
+HT: WDEV[0] Ext Channel = ABOVE
+ICapMode = 0
+WtcSetMaxStaNum: MaxStaNum:108, BssidNum:4, WdsNum:4, ApcliNum:1, MaxNumChipRept:16, MinMcastWcid:130
+Top Init Done!
+Use dev_alloc_skb
+RX[0] DESC c430e800 size = 2048
+RX[1] DESC c430f000 size = 2048
+cut_through_init(): ct sw token number = 2047
+cut_through_token_list_init(): TokenList inited done!id_head/tail=0/2048
+cut_through_token_list_init(): c2cf7c68,c2cf7c68
+cut_through_token_list_init(): TokenList inited done!id_head/tail=0/2048
+cut_through_token_list_init(): c2cf7c78,c2cf7c78
+Hif Init Done!
+ctl->txq = cb384c08
+ctl->rxq = cb384c14
+ctl->ackq = cb384c20
+ctl->kickq = cb384c2c
+ctl->tx_doneq = cb384c38
+ctl->rx_doneq = cb384c44
+mt7663_fw_prepare():using E2 ROM patch
+mt7663_fw_prepare():using E2 firmware
+Parsing patch header
+        Built date: 2009041715da1a1
+
+        Platform: 7663
+        HW/SW version: 0x65322d31
+        Patch version: 0x3830328a
+        Target address: 0xdc000, length: 211488
+patch is ready, continue to ILM/DLM DL
+WfMcuHwInit: Before NICLoadFirmware, check ICapMode = 0
+Parsing CPU 0 fw tailer
+        Chip ID: 0x08
+        Eco version: 0x01
+        Region number: 0x03
+        Format version: 0x02
+        Format flag: 0x01
+        Ram version: 7663mp1827
+        Built date: 20200904171623
+        Common crc: 0xa3c3110b
+Parsing tailer region 0
+        Decomp crc: 0x0
+        Decomp size: 0x0
+        Decomp block size: 0x0
+        Target address: 0x112c00
+        Download size: 273584
+        Feature set: 0x27
+Parsing tailer region 1
+        Decomp crc: 0x0
+        Decomp size: 0x0
+        Decomp block size: 0x0
+        Target address: 0x2018400
+        Download size: 57616
+        Feature set: 0x07
+Parsing tailer region 2
+        Decomp crc: 0x0
+        Decomp size: 0x0
+        Decomp block size: 0x0
+        Target address: 0x40100000
+        Download size: 14736
+        Feature set: 0x07
+        Release info: header tag = 0, total length = 88
+        tag 1, padding length = 1, tag length = 83
+        payload: t-neptune-main-mt7663e2-1949-MT7663_E2_ASIC_ROM_RAM_Retail_Broadband-20200904171503
+Start address = 0x112c00, DL length = 273584, Data mode = 0x8000000f
+EventGenericEventHandler: CMD Success
+MtCmdAddressLenReq:(ret = 0)
+Start address = 0x2018400, DL length = 57616, Data mode = 0x8000000f
+EventGenericEventHandler: CMD Success
+MtCmdAddressLenReq:(ret = 0)
+Start address = 0x40100000, DL length = 14736, Data mode = 0x8000000f
+EventGenericEventHandler: CMD Success
+MtCmdAddressLenReq:(ret = 0)
+MtCmdFwStartReq: override = 0x1, address = 0x112c00
+EventGenericEventHandler: CMD Success
+MCU Init Done!
+efuse_probe: efuse = 511161
+RtmpChipOpsEepromHook::e2p_type=4, inf_Type=5
+RtmpEepromGetDefault::e2p_dafault=1
+RtmpChipOpsEepromHook: E2P type(4), E2pAccessMode = 4, E2P default = 1
+NVM is BIN mode
+Use the default /wlan/MT7613E_EEPROM.bin bin image!
+rtmp_ee_load_from_bin::bin FileName=/wlan/MT7613E_EEPROM.bin
+Load EEPROM Buffer from /wlan/MT7613E_EEPROM.bin
+Cal Free IC!!
+mt7663_cal_free_data_get
+Country Region from e2p = 1
+mt7663_antenna_default_reset() todo
+RTMPReadTxPwrPerRate(444): Don't Support this now!
+RcRadioInit(): DbdcMode=0, ConcurrentBand=1
+RcRadioInit(): pRadioCtrl=c42c6d3c,Band=0,rfcap=3,channel=1,PhyMode=2 extCha=0xf
+AntCfgInit(3054): Not support for HIF_MT yet!
+EEPROM Init Done!
+mt_mac_init()-->
+mt_mac_pse_init(2995): Don't Support this now!
+mt7663_init_mac_cr()-->
+mt7663_init_mac_cr(): TMAC_TRCR0=0x82783c92
+MtAsicSetMacMaxLen(1075): Not support for HIF_MT yet!
+<--mt_mac_init()
+CmdRxHdrTransBLUpdateRsp::EventExtCmdResult.u4Status = 0x0
+CmdRxHdrTransBLUpdateRsp::EventExtCmdResult.u4Status = 0x0
+CmdRxHdrTransBLUpdateRsp::EventExtCmdResult.u4Status = 0x0
+MAC Init Done!
+MT7663BBPInit():BBP Initialization.....
+        Band 0: valid=1, isDBDC=0, Band=2, CBW=1, CentCh/PrimCh=1/1, prim_ch_idx=0, txStream=2
+        Band 1: valid=0, isDBDC=0, Band=0, CBW=0, CentCh/PrimCh=0/0, prim_ch_idx=0, txStream=0
+MT7663BBPInit() todo
+PHY Init Done!
+E2pAccessMode=4
+SSID[0]=MT7613E, EdcaIdx=0
+SSID[1]=, EdcaIdx=0
+SSID[2]=, EdcaIdx=0
+SSID[3]=, EdcaIdx=0
+cfg_mode=14
+cfg_mode=14
+cfg_mode=14
+wmode_band_equal(): Band Equal!
+auto_ch_select_set_cfg(): BandIdx0, AutoChannelAtBootup=0, AutoChannelAlg = 0
+BssIdx(0) wdev->channel=36
+BssIdx(1) wdev->channel=36
+BssIdx(2) wdev->channel=36
+BssIdx(3) wdev->channel=36
+Index0 Channel=36
+[TxPower] BAND0: 100
+[PERCENTAGEenable] BAND0: 1
+[BFBACKOFFenable] BAND0: 0
+LinkTestSupport = 0
+profile: FragThreshold[0]=2346
+APEdca0
+APEdca1
+APEdca2
+APEdca3
+DfsZeroWait Support=0/0
+DfsZeroWaitCacTime=255/255
+read_itxbf: ITxBfEn = 0
+read_itxbf: BSSID[0]
+read_itxbf: MBSS[0] ITxBfEn = 0
+read_itxbf: More BSSID[1]
+read_itxbf: More MBSS[1] ITxBfEn = 0
+read_itxbf: More BSSID[2]
+read_itxbf: More MBSS[2] ITxBfEn = 0
+read_itxbf: More BSSID[3]
+read_itxbf: More MBSS[3] ITxBfEn = 0
+read_itxbf: Common.ITxBfEn = 0
+read_etxbf: ETxBfEnCond = 0
+read_etxbf: BSSID[0]
+read_etxbf: MBSS[0] ETxBfEnCond = 0
+read_etxbf: More BSSID[1]
+read_etxbf: More MBSS[1] ETxBfEnCond = 0
+read_etxbf: More BSSID[2]
+read_etxbf: More MBSS[2] ETxBfEnCond = 0
+read_etxbf: More BSSID[3]
+read_etxbf: More MBSS[3] ETxBfEnCond = 0
+MAP_MODE=1
+rtmp_read_wds_from_file(): WDS Profile
+APWdsInitialize():WdsEntry[0]
+APWdsInitialize():WdsEntry[1]
+APWdsInitialize():WdsEntry[2]
+APWdsInitialize():WdsEntry[3]
+WDS-Enable mode=0
+HT: WDEV[0] Ext Channel = ABOVE
+ICapMode = 0
+__RtmpOSTaskAttach RtmpMlmeTask_5 end 0
+DiagAddPid, add PID=1167, name=RtmpMlmeTask_5, total_num=5
+tx_pwr_comp_init():NotSupportYet!
+MtCmdSetMacTxRx:(ret = 0)
+MtAsicSetRalinkBurstMode(2221): Not support for HIF_MT yet!
+ap_ftkd> Initialize FT KDP Module...
+Main bssid = 98:a9:42:dc:d8:20
+MtCmdSetMacTxRx:(ret = 0)
+MtCmdSetMacTxRx:(ret = 0)
+<==== mt_wifi_init, Status=0
+TxBfModuleEnCtrl:It's not DBDC mode
+MtCmdEDCCACtrl: BandIdx: 0, EDCCACtrl: 1
+RT28xx_Monitor_Init: 1347 !!!!####!!!!!!
+monitor interface already initiated.
+WtcSetMaxStaNum: MaxStaNum:108, BssidNum:4, WdsNum:4, ApcliNum:1, MaxNumChipRept:16, MinMcastWcid:130
+RedInit: set Driver/N9 RED Enable to 1.
+RedInit: RED Initiailize Done.
+cp_support_is_enabled: set Driver CP_SUPPORT to Mode 2.
+DiagProcInit diag for diag_band 1 channel:36
+DiagProcDirMk diag_band:1
+DiagProcDirMk, diag_2G=1
+DiagProcDirMk, diag_5G=0
+RTMP_COM_IoctlHandle -> CMD_RTPRIV_IOCTL_VIRTUAL_INF_UP
+wifi_sys_open(), wdev idx = 0
+wdev_attr_update(): wdevId0 = 98:a9:42:dc:d8:20
+[BuildChannelList] BandIdx = 0, PhyMode = 49, ChListNum = 24:
+ [RadarStateCheck] RD_NORMAL_MODE
+AsicSwitchChannel(): 5G Channel:42, then must be Channel_Band:1 !!
+AP inf up for ra_0(func_idx) OmacIdx=0
+AsicRadioOnOffCtrl(): DbdcIdx=0 RadioOn
+ApAutoChannelAtBootUp----------------->
+ApAutoChannelAtBootUp: AutoChannelBootup[0] = 0
+ApAutoChannelAtBootUp<-----------------
+ ap_run_at_boot() : ACS is disable !!
+[PMF]APPMFInit:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+wifi_sys_linkup(), wdev idx = 0
+wtc_acquire_groupkey_wcid: Found a non-occupied wtbl_idx:135 for WDEV_TYPE:1
+ LinkToOmacIdx = 0, LinkToWdevType = 1
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 8192, CmdBssInfoBmcRate.u2McTransmit = 128
+UpdateBeaconHandler, BCN_UPDATE_INIT, OmacIdx = 0
+MtCmdTxPowerPercentCtrl: fgTxPowerPercentEn: 1, BandIdx: 0
+MtCmdSetMinPhyRate:(ret = 0)
+apidx 0 for WscUUIDInit
+Generate UUID for apidx(0)
+[PMF]APPMFInit:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+wifi_sys_linkdown(), wdev idx = 0
+ExtEventBeaconLostHandler::FW LOG, Beacon lost (98:a9:42:dc:d8:20), Reason 0x10
+  Beacon lost - AP disabled!!!
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 0, CmdBssInfoBmcRate.u2McTransmit = 0
+wifi_sys_close(), wdev idx = 0
+CmdExtDevInfoUpdateRsp::BUG::EventExtCmdResult.u4Status = 0xc00000bb
+wifi_sys_open(), wdev idx = 0
+wdev_attr_update(): wdevId0 = 98:a9:42:dc:d8:20
+wifi_sys_linkup(), wdev idx = 0
+wtc_acquire_groupkey_wcid: Found a non-occupied wtbl_idx:135 for WDEV_TYPE:1
+ LinkToOmacIdx = 0, LinkToWdevType = 1
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 8192, CmdBssInfoBmcRate.u2McTransmit = 128
+UpdateBeaconHandler, BCN_UPDATE_INIT, OmacIdx = 0
+cfg_mode=14
+Set_RTSThreshold_Proc: set wdev0 rts length threshold=2347(0x92b)
+Set_FragThreshold_Proc::set wdev0 FragThreshold=2346)
+[BuildChannelList] BandIdx = 0, PhyMode = 49, ChListNum = 13:
+hc_radio_res_request(): wdev=4, hobj is not ready!
+hc_radio_res_request(): wdev=5, hobj is not ready!
+hc_radio_res_request(): wdev=6, hobj is not ready!
+hc_radio_res_request(): wdev=7, hobj is not ready!
+hc_radio_res_request(): wdev=8, hobj is not ready!
+hc_radio_res_request(): wdev=4, hobj is not ready!
+hc_radio_res_request(): wdev=5, hobj is not ready!
+hc_radio_res_request(): wdev=6, hobj is not ready!
+hc_radio_res_request(): wdev=7, hobj is not ready!
+hc_radio_res_request(): wdev=8, hobj is not ready!
+Set_AutoChannelSelCheckTime_Proc(): ACSCheckTime[0]=0 seconds
+Set_TxPower_Proc: BandIdx = 0
+[PMF]APPMFInit:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+wifi_sys_linkdown(), wdev idx = 0
+ExtEventBeaconLostHandler::FW LOG, Beacon lost (98:a9:42:dc:d8:20), Reason 0x10
+  Beacon lost - AP disabled!!!
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 0, CmdBssInfoBmcRate.u2McTransmit = 0
+wmm_ctrl_release_entry(): Can't find HdevObj or Edca not required
+wifi_sys_close(), wdev idx = 0
+CmdExtDevInfoUpdateRsp::BUG::EventExtCmdResult.u4Status = 0xc00000bb
+wifi_sys_open(), wdev idx = 0
+wdev_attr_update(): wdevId0 = 98:a9:42:dc:d8:20
+ [RadarStateCheck] RD_NORMAL_MODE
+AsicSwitchChannel(): 5G Channel:151, then must be Channel_Band:1 !!
+wifi_sys_linkup(), wdev idx = 0
+wtc_acquire_groupkey_wcid: Found a non-occupied wtbl_idx:135 for WDEV_TYPE:1
+ LinkToOmacIdx = 0, LinkToWdevType = 1
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 8192, CmdBssInfoBmcRate.u2McTransmit = 128
+UpdateBeaconHandler, BCN_UPDATE_INIT, OmacIdx = 0
+[PMF]APPMFInit:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+wifi_sys_linkdown(), wdev idx = 0
+ExtEventBeaconLostHandler::FW LOG, Beacon lost (98:a9:42:dc:d8:20), Reason 0x10
+  Beacon lost - AP disabled!!!
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 0, CmdBssInfoBmcRate.u2McTransmit = 0
+wifi_sys_close(), wdev idx = 0
+CmdExtDevInfoUpdateRsp::BUG::EventExtCmdResult.u4Status = 0xc00000bb
+wifi_sys_open(), wdev idx = 0
+wdev_attr_update(): wdevId0 = 98:a9:42:dc:d8:20
+wifi_sys_linkup(), wdev idx = 0
+wtc_acquire_groupkey_wcid: Found a non-occupied wtbl_idx:135 for WDEV_TYPE:1
+ LinkToOmacIdx = 0, LinkToWdevType = 1
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 8192, CmdBssInfoBmcRate.u2McTransmit = 128
+UpdateBeaconHandler, BCN_UPDATE_INIT, OmacIdx = 0
+[PMF]APPMFInit:: apidx=0, MFPC=0, MFPR=0, SHA256=0
+wifi_sys_linkdown(), wdev idx = 0
+ExtEventBeaconLostHandler::FW LOG, Beacon lost (98:a9:42:dc:d8:20), Reason 0x10
+  Beacon lost - AP disabled!!!
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 0, CmdBssInfoBmcRate.u2McTransmit = 0
+wifi_sys_close(), wdev idx = 0
+CmdExtDevInfoUpdateRsp::BUG::EventExtCmdResult.u4Status = 0xc00000bb
+wifi_sys_open(), wdev idx = 0
+wdev_attr_update(): wdevId0 = 98:a9:42:dc:d8:20
+wifi_sys_linkup(), wdev idx = 0
+wtc_acquire_groupkey_wcid: Found a non-occupied wtbl_idx:135 for WDEV_TYPE:1
+ LinkToOmacIdx = 0, LinkToWdevType = 1
+bssUpdateBmcMngRate (BSS_INFO_BROADCAST_INFO), CmdBssInfoBmcRate.u2BcTransmit= 8192, CmdBssInfoBmcRate.u2McTransmit = 128
+UpdateBeaconHandler, BCN_UPDATE_INIT, OmacIdx = 0
+The Access Control List is empty!
+No need to clear the Access Control List!
+IF(ra0) Set_AccessPolicy_Proc::(AccessPolicy=0)
+11930:23:54 [wlaBndStrg is already Disable
+n_config][Warn] [pon_wlan_adapte(6174)rlk_wlan_ioctl_] set wlan0 BndStrgInit=1
+11930:23:54 [wlan_config][Warn] [pon_wlan_adapte(6174)rlk_wlan_ioctl_] set wlan0 BndStrgLoadingMethod=0
+11930:23:54 [wlan_config][Warn] [pon_wlan_adapte(6174)rlk_wlan_ioctl_] set wlan0 BndStrgLoadingMethod=3
+11930:23:54 [wlan_config][Warn] [pon_wlan_adapte(6174)rlk_wlan_ioctl_] set wlan0 BndStrgCndChk=30
+11930:23:54 [wlan_config][Warn] [pon_wlan_adapte(6174)rlk_wlan_ioctl_] set wlan0 BndStrgClearEntry=1
+11930:23:56 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[firewall] Event[0x1103] dwUsedTicks[1592]
+11930:23:56 [OSS_cspd][Warn] [oss_comm.c(2277)SocketAsynSendM] sender = 0x00010116 ,reciver = 0x00610101 , Event = 0x9ca2
+11930:23:56 [OSS_cspd][Warn] [oss_comm.c(2279)SocketAsynSendM] send ilen = -1 Len = 136  errno=[2:No such file or directory]
+11930:23:56 [OSS_cspd][Error] [oss_common.c(547)ASEND] [dns_mgr][00010116] Send task Message[0X9CA2] to [00610101] in SocketAsynSendMsg()  ERROR !
+11930:23:56 [OSS_cspd][Warn] [oss_comm.c(2277)SocketAsynSendM] sender = 0x00010116 ,reciver = 0x00630101 , Event = 0x9ca2
+11930:23:56 [OSS_cspd][Warn] [oss_comm.c(2279)SocketAsynSendM] send ilen = -1 Len = 136  errno=[2:No such file or directory]
+11930:23:56 [OSS_cspd][Error] [oss_common.c(547)ASEND] [dns_mgr][00010116] Send task Message[0X9CA2] to [00630101] in SocketAsynSendMsg()  ERROR !
+11930:23:56 [OSS_cspd][Warn] [oss_comm.c(2277)SocketAsynSendM] sender = 0x00010116 ,reciver = 0x00610101 , Event = 0x9ca3
+11930:23:56 [OSS_cspd][Warn] [oss_comm.c(2279)SocketAsynSendM] sen
+d ilen = -1 Len vendor name = ZTE_B+_G = 848  errno=[2:
+ optical PN(0x60) =
+No such file or  optical PN(0x28) = GN25L95
+directory]
+11930:23:56 [OSS_cspd][Error] [oss_common.c(547)ASEND] [dns_mgr][00010116] Send task Message[0X9CA3] to [00610101] in SocketAsynSendMsg()  ERROR !
+11930:23:56 [OSS_cspd][Warn] [oss_comm.c(2277)SocketAsynSendM] sender = 0x00010116 ,reciver = 0x00630101 , Event = 0x9ca3
+11930:23:56 [OSS_cspd][Warn] [oss_comm.c(2279)SocketAsynSendM] send ilzte_api_sw_port_set_port_multicastrate port:(3) direct:(0) enable:(0) rate:(1024000 kpbs) ifgMode:(1)
+en = -1 Len = 84[sw_port_set_port_multicastrate] L212 tm sdk failed!
+8  errno=[2:No sswdrv_execute_capsweth Failure ret = -1
+uch file or direzte_api_sw_port_set_port_broadcastrate port:(3) direct:(0) enable:(0) rate:(1024000 kpbs) ifgMode:(1)
+ctory]
+11930[sw_port_set_port_broadcastrate] L277 tm sdk failed!
+:23:56 [OSS_cspdswdrv_execute_capsweth Failure ret = -1
+][Error] [oss_co[old_dev_ioctl]:dev->name = eth0.dev->is_sfu_mode=0.
+mmon.c(547)ASEND] [dns_mgr][0001zte_api_sw_port_set_port_multicastrate port:(2) direct:(0) enable:(0) rate:(1024000 kpbs) ifgMode:(1)
+0116] Send task [sw_port_set_port_multicastrate] L212 tm sdk failed!
+Message[0X9CA3] swdrv_execute_capsweth Failure ret = -1
+to [00630101] inzte_api_sw_port_set_port_broadcastrate port:(2) direct:(0) enable:(0) rate:(1024000 kpbs) ifgMode:(1)
+ SocketAsynSendM[sw_port_set_port_broadcastrate] L277 tm sdk failed!
+sg()  ERROR !
+swdrv_execute_capsweth Failure ret = -1
+11930:23:56 [OSS[old_dev_ioctl]:dev->name = eth1.dev->is_sfu_mode=0.
+_cspd][Warn] [oss_comm.czte_api_sw_port_set_port_multicastrate port:(1) direct:(0) enable:(0) rate:(1024000 kpbs) ifgMode:(1)
+(2277)SocketAsyn[sw_port_set_port_multicastrate] L212 tm sdk failed!
+SendM] sender = swdrv_execute_capsweth Failure ret = -1
+0x00010116 ,recizte_api_sw_port_set_port_broadcastrate port:(1) direct:(0) enable:(0) rate:(1024000 kpbs) ifgMode:(1)
+ver = 0x00620101[sw_port_set_port_broadcastrate] L277 tm sdk failed!
+ , Event = 0x9c2swdrv_execute_capsweth Failure ret = -1
+0
+11930:23:5[old_dev_ioctl]:dev->name = eth2.dev->is_sfu_mode=0.
+6 [OSS_cspd][Warn] [oss_zte_api_sw_port_set_port_multicastrate port:(0) direct:(0) enable:(0) rate:(1024000 kpbs) ifgMode:(1)
+comm.c(2279)Sock[sw_port_set_port_multicastrate] L212 tm sdk failed!
+etAsynSendM] senswdrv_execute_capsweth Failure ret = -1
+d ilen = -1 Len zte_api_sw_port_set_port_broadcastrate port:(0) direct:(0) enable:(0) rate:(1024000 kpbs) ifgMode:(1)
+= 32  errno=[2:N[sw_port_set_port_broadcastrate] L277 tm sdk failed!
+o such file or dswdrv_execute_capsweth Failure ret = -1
+irectory]
+11[old_dev_ioctl]:dev->name = eth3.dev->is_sfu_mode=0.
+930:23:56 [OSS_cspd][Error] [oss_common.c(547)ASEND] [dns_mgr][00010116] Send task Message[0X9C20] to [00620101] in SocketAsynSendMsg()  ERROR !
+11930:23:56 [dns_mgr][Warn] [dns_mgr.c(1676)si_dns_notify_d] Send Notify Message To DHCPServer Failed return error 2147352579
+iptables v1.4.13: option "--to-destination" requires an argument
+Try `iptables -h' or 'iptables --help' for more information.
+11930:23:56 [dns_mgr][Error] [dns_mgr.c(551)si_dns_write_dn] ############test si_dns_write_dns_contrl_frm_db
+11930:23:56 [dns_mgr][Error] [dns_mgr.c(554)si_dns_write_dn] enter si_dns_write_dns_contrl_frm_db!
+11930:23:56 [dns_mgr][Error] [dns_mgr.c(566)si_dns_write_dn] test,domain:NULL
+11930:23:56 [dss_mgr][Warn] [dss_lla.c(946)si_dss_lla_main] The Dss' lpMsg is null.
+11930:23:56 [igmpproxy_mgr][Error] [igmp_proxy_mgr.(744)si_igmp_module_] plib_ifs_get_routeif_info Failed
+11930:23:56 [igmpproxy_mgr][Error] [igmp_proxy_mgr.(744)si_igmp_module_] plib_ifs_get_routeif_info Failed
+
+ [146  main]
+11930:23:56 [switch_mgr][Warn] [dbl_api.c(98)zxicDbAddView] dbAPIAddView VID(415) RVN(IGD) Err(-3)
+11930:23:56 [switch_mgr][Warn] [pon_switch_adap(614)si_switch_wlan_] DBVIEW_WLAN_RATELIMIT_PRODUCT
+db exist.send msg OMCI_DB_ETH_PORTCONF_CONFIG_SUCCESS to OMCI success!
+11930:23:56 [U_dnsmasq][Error] [dnsmasq.c(216)main] bind interface socket failed
+11930:23:56 [switch_mgr][Error] [pon_switch_comm(375)si_eth_set_mult] [si_eth_set_multicast_rate_limit] si_sw_do_ioctl ioctl failed!
+11930:23:56 [switch_mgr][Error] [pon_switch_comm(341)si_eth_set_broa] [si_eth_set_broad_rate_limit] si_sw_do_ioctl ioctl failed!
+11930:23:56 [switch_mgr][Error] [pon_switch_comm(375)si_eth_set_mult] [si_eth_set_multicast_rate_limit] si_sw_do_ioctl ioctl failed!
+11930:23:56 [switch_mgr][Error] [pon_switch_comm(341)si_eth_set_broa] [si_eth_set_broad_rate_limit] si_sw_do_ioctl ioctl failed!
+11930:23:56 [switch_mgr][Error] [pon_switch_comm(375)si_eth_set_mult] [si_eth_set_multicast_rate_limit] si_sw_do_ioctl ioctl failed!
+11930:23:56 [switch_mgr][Error] [pon_switch_comm(341)si_eth_set_broa] [si_eth_set_broad_rate_limit] si_sw_do_ioctl ioctl failed!
+11930:23:56 [switch_mgr][Error] [pon_switch_comm(375)si_eth_set_mult] [si_eth_set_multicast_rate_limit] si_sw_do_ioctl ioctl failed!
+11930:23:56 [switch_mgr][Error] [pon_switch_comm(341)si_eth_set_broa] [si_eth_set_broad_rate_limit] si_sw_do_ioctl ioctl failed!
+11930:23:56 [switch_mgr][Error] [pon_switch_mgr.(91)si_switch_main] Set Timer 35s
+11930:23:56 [cspd_misc][Warn] [product_init.c(137)pdt_proc_init] GZTZ ver Skip ippd start
+11930:23:56 [cspd_misc][Warn] [dhcp4c_inst.c(3614)_dhcp4cRegSendO] Send code[60]fun[0x1d570c] is replaced by fun[0x8e758]
+
+warning! gpio event 0xa40c (keyid=0x10101  keystatus=1) has no data
+
+warning! gpio event 0xa409 (keyid=0x10101  keystatus=5) has no data
+
+warning! gpio event 0xa40f (keyid=0x10101  keystatus=2) has no data
+11930:23:56 [syscmd][Warn] [syscmd_mgr.c(1030)sysCmdMain] syscmd module start!!!
+[si_lan_eth_filter_start 86] start.
+sh: can't create ffe_entry_clear: Read-only file system
+sh: can't create ffe_entry_clear: Read-only file system
+11930:23:56 [ifs_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+
+ [3589  si_rt_if_add]Ipmode = 3 vConnectionID = IGD.LD1 add
+11930:23:56 [route_mgr][Error] [route_mgr.c(2267)si_db_init_defg] si_db_qry_default_rt: no default RT
+11930:23:56 [route_mgr][Warn] [route6_mgr.c(229)si_db_v6_init_d] si_db_qry_default_rt6: no default RT
+11930:23:56 [route_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+11930:23:56 [ifs_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+
+ [3832  si_rt_if_up]Ipmode = 1 vConnectionID = IGD.LD1 up
+RTNETLINK answers: File exists
+11930:23:57 [route_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+11930:23:57 [ifs_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+Cannot get Index:[eth0]
+Create brport: [eth0]--[255]
+wappd relay starthe brport not config index yet
+t 10
+
+device eth0 entered promiscuous mode
+br0: port 1(eth0) entered forwarding state
+br0: port 1(eth0) entered forwarding state
+IPv6: ADDRCONF(NETDEV_CHANGE): br0: link becomes ready
+Cannot get Index:[eth1]
+Create brport: [eth1]--[255]
+the brport not config index yet
+device eth1 entered promiscuous mode
+br0: port 2(eth1) entered forwarding state
+br0: port 2(eth1) entered forwarding state
+Cannot get Index:[eth2]
+Create brport: [eth2]--[255]
+the brport not config index yet
+device eth2 entered promiscuous mode
+br0: port 3(eth2) entered forwarding state
+br0: port 3(eth2) entered forwarding state
+Cannot get Index:[eth3]
+Create brport: [eth3]--[255]
+the brport not config index yet
+device eth3 entered promiscuous mode
+br0: port 4(eth3) entered forwarding state
+br0: port 4(eth3) entered forwarding state
+11930:23:57 [ifs_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(18) VN(IGD.WD1.WCD1.WCPPP1) Err(-5)
+11930:23:57 [tr069][Warn] [pdt_tr069_inter(153)si_tr069_e8_pdt] g_tr069_current_version->iVersionCode=0
+
+ [3589  si_rt_if_add]Ipmode = 3 vConnectionID = IGD.WD1.WCD1.WCPPP1 add
+11930:23:57 [route_mgr][Error] [route_mgr.c(2267)si_db_init_defg] si_db_qry_default_rt: no default RT
+11930:23:57 [route_mgr][Warn] [route6_mgr.c(229)si_db_v6_init_d] si_db_qry_default_rt6: no default RT
+11930:23:57 [tr069][Warn] [rpc_methods.c(248)si_tr069_rpc_in] reboot alarm 104001
+11930:23:57 [tr069][Warn] [rpc_methods.c(250)si_tr069_rpc_in] Reboot Success send EV_TR069_ALARM_EVENT !!!
+11930:23:57 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+
+ [3589  si_rt_if_add]Ipmode = 1 vConnectionID = IGD.WD1.WCD2.WCIP1 add
+11930:23:57 [route_mgr][Error] [route_mgr.c(2267)si_db_init_defg] si_db_qry_default_rt: no default RT
+11930:23:57 [route_mgr][Warn] [route6_mgr.c(229)si_db_v6_init_d] si_db_qry_default_rt6: no default RT
+11930:23:57 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+
+ [3589  si_rt_if_add]Ipmode = 3 vConnectionID = IGD.WD1.WCD4.WCIP1 add
+11930:23:57 [route_mgr][Error] [route_mgr.c(2267)si_db_init_defg] si_db_qry_default_rt: no default RT
+11930:23:57 [route_mgr][Warn] [route6_mgr.c(229)si_db_v6_init_d] si_db_qry_default_rt6: no default RT
+11930:23:57 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:23:57 [optical_mgr][Error] [pon_optical_mgr(272)si_optical_proc]  ASynMsg: msg id = 0xe701
+##O7 STATE 0##!
+11930:23:57 [gpon_mgr][Warn] [pon_upgrade_pma(156)pm_write_privat] WRITE_OTHER_MTDDECannot get Index:[wlan0]
+V CmWritePrivateCreate brport: [wlan0]--[255]
+ProfileInt pKeyNthe brport not config index yet
+ame=O7State,value=0x0!
+11930:23:57 [gpon_mgr][device wlan0 entered promiscuous mode
+Warn] [mtduserapbr0: port 5(wlan0) entered forwarding state
+i.c(708)WritePribr0: port 5(wlan0) entered forwarding state
+vatePro] WRITE_OTHER_MTDDEV start-1 pKeyName=O7State,value=0x0!
+11930:23:57 [gpon_mgr][Warn] [mtduserapi.c(720)WritePrivatePro] WRITE_OTHER_MTDDEV enter cspLock-2 pKeyName=O7State,value=0x0!
+11930:23:57 [gpon_mgr][Warn] [mtduserapi.c(725)WritePrivatePro] WRITE_OTHER_MTDDEV leave because of equality!
+11930:23:57 [gpon_mgr][Warn] [mtduserapi.c(827)WritePrivatePro] WRITE_OTHER_MTDDEV end-4 pKeyName=O7State,value=0x0!
+11930:23:57 [OSS_httpd][Error] [oss_common.c(1093)SendCommonMsg] ptMsg->tReceiver = 0x00030101  invalid msgq !
+11930:23:57 [OSS_httpd][Error] [oss_comm.c(1520)ProcessCommMsg] fd[4] ProcessCommMsg wMsgLen = 33 tReceiver =Cannot get Index:[eth0]
+ 0x00030101 Send<3000000005>11930:23:57 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth0, index = 255, error!
+er = 0x004e0101
+11930:Cannot get Index:[eth1]
+23:57 [OSS_cspd]<3000000005>11930:23:57 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+[Error] [oss_sche.c(792)Cannot get Index:[eth2]
+RunProcess] From<3000000005>11930:23:57 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+ thread[LongLase[axi_err]dwIntStatus:0x1e0c
+r_task] not Findzx_axi_tdm_reset,TDM reset ok
+ Dest PID  Sender: [004E0101], Receiver: [00012004] Event = 0xaab3
+parseMgrMain OSS_INIT_STATE
+11930:23:57 [Cannot get Index:[eth3]
+telnetd][Error] [td.c(76<3000000005>11930:23:57 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+4)StartTdMgr] Telnet start mode is notspCannot get Index:[wlan0]
+r
+call_mgr init<3000000005>11930:23:57 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+ ok
+11930:23:57 [ifs_mgr][Warn] [ifs_notifier.Cannot get Index:[wlan4]
+c(388)si_ifs_reg<3000000005>11930:23:57 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+notif] not found, pid[65810]
+===dbs want reg wport<23> Cannot get Index:[eth0]
+forbide===
+119Cannot get Index:[eth1]
+30:23:57 [ifs_mgr][Warn] [ifs_notifier.c(388)si_ifs_regnCannot get Index:[eth2]
+otif] not found,Cannot get Index:[eth3]
+ pid[65850]
+11930:23:57 [ifs_mgr][Warn] [ifs_notifier.Cannot get Index:[wlan0]
+c(388)si_ifs_regnotif] nCannot get Index:[wlan4]
+ot found, pid[65850]
+CallProtocolGet =3
+iptables: Bad rule (does a matching rule existIFXOS, Version 1.5.19 (c) Copyright 2009, Lantiq Deutschland GmbH
+ in that chain?).
+pm_voip_get_phy_call_timer tDnsRefreshTimer:90
+11930:23:57 [dhcps][Error] [dhcps_mgr.c(159)DhcpsASynMsg]
+ ERROR, PID [dhcps] ,async event [0x9c20] map fun is unknow
+11930:23:57 [dhcps][Error] [dhcps_mgr.c(159)DhcpsASynMsg]
+ ERROR, PID [dhcps] ,async event [0x9c20] map fun is unknow
+11930:23:57 [OSS_call_sip][Error] [oss_common.c(714)SSEND] SSEND  Message[0X2402] to [00011201] failed for ptSelfThreadPCB is NULL!
+11930:23:57 [U_call_sip][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-3
+11930:23:57 [U_call_sip][Error] [wlan_pmapi.c(5872)pm_wlan_list_co]Cannot get Index:[eth0]
+ error:pm_wlan_g<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth0, index = 255, error!
+et_card_max failTAPI, Version 4.14.1.0, (c) 2001-2014 Lantiq Deutschland GmbH
+ed, ret = -3.
+11930:23Cannot get Index:[eth1]
+:57 [U_call_sip]<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+[Warn] [dbl_api.c(397)zxCannot get Index:[eth2]
+icDbGetView] dbA<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+PIGetView VID(17) VN(IGDCannot get Index:[eth3]
+.WD1.WCD2.WCIP1)<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+ Err(-45)
+1193DUSLIC XS device driver, version 1.2.1.0, (c) 2014-2016 Lantiq Beteiligungs-GmbH & Co.KG
+0:23:57 [U_call_sip][ErrCannot get Index:[wlan0]
+or] [CallConfigI<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+f.c(925)VoipWanGstep 1 Register the port:0.
+et] pm_e8_wanc_list_all_wanc_by_wand failed! iRet: -8
+iCannot get Index:[wlan1]
+ptables: Bad rul<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+e (does a matching rule exist in that chain?).
+11930:23:57 [OSS_boa][Warn] [boa.c(752)BoaTaskASynMsg] Send error
+Cannot get Index:[wlan2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+[cr] dev:0 err:0x0000 -  8600E60C 9A762FAC 02000000 56A775DE
+param[nFxsCh=1, nFxoCh=0, nHwRev=c, nFwRev=33554432, nDevID=b, nDrvVers=1020100
+write:1
+,len=2
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+pEdsp->nEdspFlags =0
+OS_MapBuffer kernel_buffer = 0xc2b30000
+pEdspDwld->pPRAMfw = 0xc2b30000
+Cannot get Index:[wlan6]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[eth0]
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+Cannot get Index:[eth0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth0, index = 255, error!
+Cannot get Index:[eth1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+Cannot get Index:[eth2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+Cannot get Index:[eth3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[eth0]
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+Cannot get Index:[eth0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth0, index = 255, error!
+[cr] dev:0 err:0x0000 - Cannot get Index:[eth1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+Cannot get Index:[eth2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+Cannot get Index:[eth3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+brctl: invalid a<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan1]
+rgument 'databin<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+d' to 'brctl'
+Cannot get Index:[wlan2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[eth0]
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+Cannot get Index:[eth0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth0, index = 255, error!
+Cannot get Index:[eth1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+Cannot get Index:[eth2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+Cannot get Index:[eth3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[eth0]
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+Cannot get Index:[eth0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth0, index = 255, error!
+Cannot get Index:[eth1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+Cannot get Index:[eth2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+Cannot get Index:[eth3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+Cannot get Index:[wlan2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[eth0]
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+####Config existed br_port[eth0]'s index[0]
+
+ ####0,ffffffff
+[axi_err]dwIntStatus:0xe00
+zx_axi_tdm_reset,TDM reset ok
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(750)set_trap_unknow] port0 trap_unknow_report_en is 0!
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(777)set_multicast_t] portNum = 0, tagstripe = 0
+Cannot get Index:[eth1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+Cannot get Index:[eth2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+Cannot get Index:[eth3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+Cannot get Index:[eth1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+Cannot get Index:[eth2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+Cannot get Index:[eth3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+Cannot get Index:[wlan2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+Cannot get Index:[eth1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+Cannot get Index:[eth2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+Cannot get Index:[eth3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+Cannot get Index:[eth1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth1, index = 255, error!
+Cannot get Index:[eth2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+Cannot get Index:[eth3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan1]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+Cannot get Index:[wlan2]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:23:58 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[eth1]
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+####Config existed br_port[eth1]'s index[1]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ 8600E60C 9A762FAC 02010100 577BBAA5
+download firmware success
+brctl: invalid argument 'databind' to 'brctl'
+[cr] dev:0 err:0x0000 -  8600E60C 9A762FAC 02010100 577BBAA5
+[cr] dev:0 err:0x0000 -  8600E704 00000041
+dev start success
+chn0 line type setting success
+33333333333333333333333333333333333
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(750)set_trap_unknow] port1 trap_unknow_report_en is 0!
+[cw] dev:0 err:0x0000  06000004 87410000
+dev:0 TAPI_Phone_PCM_IF_Set_Config_Ext success
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(777)set_multicast_t] portNum = 1, tagstripe = 0
+IFX_TAPI_PCM_IF_CFG_SET success
+[cw] dev:0 err:0x0000  01000D04 000186E7
+[cw] dev:0 err:0x0000  01000D04 00211F1E
+[cw] dev:0 err:0x0000  01000D04 004166FE
+[cw] dev:0 err:0x0000  01000D04 00613BBC
+[cw] dev:0 err:0x0000  01000D04 0081E5EA
+[cw] dev:0 err:0x0000  01000D04 00A1BEBC
+[cw] dev:0 err:0x0000  01000D04 00C1E3AB
+[cw] dev:0 err:0x0000  01000D04 00E1246E
+[cw] dev:0 err:0x0000  01000D04 01012FB9
+[cw] dev:0 err:0x0000  01000D04 0121DC1F
+[cw] dev:0 err:0x0000  01000D04 0141A6C4
+[cw] dev:0 err:0x0000  01000D04 0161FFFF
+[cw] dev:0 err:0x0000  01000D04 0181F17E
+[cw] dev:0 err:0x0000  01000D04 01A1FFF2
+[cw] dev:0 err:0x0000  01000D04 01C19F00
+[cw] dev:0 err:0x0000  01000D04 01E1004C
+[cw] dev:0 err:0x0000  01000D04 02010000
+Cannot get Index:[eth2]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+[cw] dev:0 err:0x0000  01000D04 02217FFF
+[cw] dev:0 err:0x0000  01000D04 0241EEE6
+[cw] dev:0 err:0x0000  01000D04 0261042E
+[cw] dev:0 err:0x0000  01000D04 0281FE45
+Cannot get Index:[eth3]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 02A1009E
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan0]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+01000D04 02C1FF35
+[cw] dev:0 err:0x0000  01000D04 02E10031
+[cw] dev:0 err:0x0000  01000D04 0301006C
+[cw] dev:0 err:0x0000  01000D04 0321FF6B
+Cannot get Index:[wlan4]
+
+[cw] dev:0 err:0x0000  01000D04 03410077
+[cw] dev:0 err:0x0000  01000D04
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+0361FFC7
+[cw] dev:0 err:0x0000  01000D04 03813C00
+[cw] dev:0 err:0x0000  01000D04 03A10001
+[cw] dev:0 err:0x0000  01000D04 03C16130
+[cw] dev:0 err:0x0000  01000D04 03E10001
+[cw] dev:0 err:0x0000  01000D04 04017FFF
+[cw] dev:0 err:0x0000  01000D04 04214000
+[cw] dev:0 err:0x0000  01000D04
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+04418000
+[cw] dev:0 err:0x0000  01000D04 04610000
+[cw] dev:0 err:0x0000  01000D04 04810E00
+[cw] dev:0 err:0x0000  01000D04 04A1007F
+[cw] dev:0 err:0x0000  01000D04 04C1BB00
+[cw] dev:0 err:0x0000  01000D04 04E1FF80
+[cw] dev:0 err:0x0000  01000D04 0501FF00
+[cw] dev:0 err:0x0000  01000D04 0521007F
+[cw] dev:0 err:0x0000  01000D04 05414200
+[cw] dev:0 err:0x0000  01000D04 0561006E
+[cw] dev:0 err:0x0000  01000D04 0581D800
+[cw] dev:0 err:0x0000  01000D04 05A1FF8D
+[cw] dev:0 err:0x0000  01000D04 05C1E900
+[cw] dev:0 err:0x0000  01000D04 05E1007E
+[cw] dev:0 err:0x0000  01000D04 0601F400
+[cw] dev:0 err:0x0000  01000D04 0621007F
+[cw] dev:0 err:0x0000  01000D04 06411200
+[cw] dev:0 err:0x0000  01000D04 06610022
+[cw] dev:0 err:0x0000  01000D04 06814100
+[cw] dev:0 err:0x0000
+Cannot get Index:[eth2]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+01000D04 06A1FFE8
+[cw] dev:0 err:0x0000  01000D04 06C1D700
+[cw] dev:0 err:0x0000  01000D04 06E10033
+[cw] dev:0 err:0x0000  01000D04 07013000
+Cannot get Index:[eth3]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 0721FFC5
+[cw] dev:0 err:0x0000  01000D04 0741FF00
+[cw] dev:0 err:0x0000  01000D04 07610020
+[cw] dev:0 err:0x0000  01000D04 0781A700
+Cannot get Index:[wlan0]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 07A1FF99
+[cw] dev:0 err:0x0000  01000D04
+Cannot get Index:[wlan1]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+07C19800
+[cw] dev:0 err:0x0000  01000D04 07E10016
+[cw] dev:0 err:0x0000  01000D04 08017000
+[cw] dev:0 err:0x0000  01000D04 0821003B
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan2]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+01000D04 08418400
+[cw] dev:0 err:0x0000  01000D04 0861FFD0
+[cw] dev:0 err:0x0000  01000D04 0881D100
+[cw] dev:0 err:0x0000  01000D04 08A10046
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan3]
+<3000000005>11930:23:59 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+01000D04 08C10C00
+[cw] dev:0 err:0x0000  01000D04 08E1FFAC
+Cannot get Index:[wlan4]
+
+[cw] dev:0 err:0x0000  01000D04 09014E00
+[cw] dev:0 err:0x0000  01000D04
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+09210024
+[cw] dev:0 err:0x0000  01000D04 0941A300
+[cw] dev:0 err:0x0000  01000D04 0961FF8D
+Cannot get Index:[wlan5]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 0981D500
+[cw] dev:0 err:0x0000  01000D04 09A10014
+[cw] dev:0 err:0x0000  01000D04 09C12200
+[cw] dev:0 err:0x0000  01000D04 09E1005E
+Cannot get Index:[wlan6]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+[cw] dev:0 err:0x0000  01000D04 0A01C400
+[cw] dev:0 err:0x0000  01000D04 0A21FFB3
+[cw] dev:0 err:0x0000  01000D04 0A412000
+[cw] dev:0 err:0x0000  01000D04 0A610073
+Cannot get Index:[wlan7]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+[cw] dev:0 err:0x0000  01000D04 0A816900
+[cw] dev:0 err:0x0000  01000D04 0AA1FFA2
+[cw] dev:0 err:0x0000  01000D04 0AC18400
+[cw] dev:0 err:0x0000  01000D04 0AE10065
+[cw] dev:0 err:0x0000  01000D04 0B015400
+[cw] dev:0 err:0x0000  01000D04 0B21FF8C
+[cw] dev:0 err:0x0000
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+01000D04 0B416700
+[cw] dev:0 err:0x0000  01000D04 0B61005C
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+01000D04 0B817FFF
+[cw] dev:0 err:0x0000  01000D04 0BA1FADC
+[cw] dev:0 err:0x0000  01000D04
+Cannot get Index:[wlan6]
+0BC1FE87
+[cw] dev:0 err:0x0000  01000D04 0BE1015C
+[cw] dev:0 err:0x0000  01000D04
+Cannot get Index:[wlan7]
+0C01FDC7
+[cw] dev:0 err:0x0000  01000D04 0C2100D1
+[cw] dev:0 err:0x0000  01000D04 0C41FF37
+[cw] dev:0 err:0x0000  01000D04 0C6100FA
+[cw] dev:0 err:0x0000  01000D04 0C81FF23
+[cw] dev:0 err:0x0000  01000D04 0CA10093
+[cw] dev:0 err:0x0000  01000D04 0CC1FFBF
+[cw] dev:0 err:0x0000  01000D04 0CE17800
+[cw] dev:0 err:0x0000  01000D04 0D014AFB
+[cw] dev:0 err:0x0000  01000D04 0D217FFF
+[cw] dev:0 err:0x0000  01000D04 0D419E00
+[cw] dev:0 err:0x0000  01000D04 0D61007F
+[cw] dev:0 err:0x0000  01000D04 0D817500
+[cw] dev:0 err:0x0000  01000D04 0DA1007B
+[cw] dev:0 err:0x0000  01000D04 0DC1F100
+[cw] dev:0 err:0x0000  01000D04 0DE10024
+[cw] dev:0 err:0x0000  01000D04 0E019D00
+[cw] dev:0 err:0x0000  01000D04 0E21FFE8
+[cw] dev:0 err:0x0000  01000D04 0E417C00
+[cw] dev:0 err:0x0000  01000D04 0E610037
+[cw] dev:0 err:0x0000  01000D04 0E815200
+Cannot get Index:[eth2]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 0EA1FFC8
+[cw] dev:0 err:0x0000  01000D04 0EC1C400
+[cw] dev:0 err:0x0000  01000D04 0EE10021
+[cw] dev:0 err:0x0000
+Cannot get Index:[eth3]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+01000D04 0F01FA00
+[cw] dev:0 err:0x0000  01000D04 0F21FF9B
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan0]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+01000D04 0F41F200
+[cw] dev:0 err:0x0000  01000D04 0F610014
+[cw] dev:0 err:0x0000  01000D04 0F817000
+[cw] dev:0 err:0x0000  01000D04 0FA1003B
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan4]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+01000D04 0FC18400
+[cw] dev:0 err:0x0000  01000D04 0FE1FFD0
+[cw] dev:0 err:0x0000  01000D04 1001D100
+[cw] dev:0 err:0x0000  01000D04 10210046
+[cw] dev:0 err:0x0000  01000D04 10410C00
+[cw] dev:0 err:0x0000  01000D04 1061FFAC
+[cw] dev:0 err:0x0000
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+01000D04 10814E00
+[cw] dev:0 err:0x0000  01000D04 10A10024
+[cw] dev:0 err:0x0000  01000D04 10C1A300
+[cw] dev:0 err:0x0000  01000D04 10E1FF8D
+[cw] dev:0 err:0x0000  01000D04 1101D500
+[cw] dev:0 err:0x0000  01000D04 11210014
+[cw] dev:0 err:0x0000  01000D04 11419600
+[cw] dev:0 err:0x0000  01000D04 1161005D
+[cw] dev:0 err:0x0000  01000D04 1181FD00
+[cw] dev:0 err:0x0000  01000D04 11A1FFB3
+[cw] dev:0 err:0x0000  01000D04 11C1C600
+[cw] dev:0 err:0x0000  01000D04 11E10072
+[cw] dev:0 err:0x0000  01000D04 1201D600
+[cw] dev:0 err:0x0000  01000D04 1221FFA1
+[cw] dev:0 err:0x0000  01000D04 12414200
+[cw] dev:0 err:0x0000  01000D04 12610065
+[cw] dev:0 err:0x0000  01000D04 1281E500
+[cw] dev:0 err:0x0000  01000D04 12A1FF8B
+[cw] dev:0 err:0x0000  01000D04 12C17A00
+[cw] dev:0 err:0x0000  01000D04 12E1005C
+[cw] dev:0 err:0x0000  01000D04 1301CF00
+[cw] dev:0 err:0x0000
+Cannot get Index:[eth2]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth2, index = 255, error!
+01000D04 1321007F
+[cw] dev:0 err:0x0000  01000D04 13410000
+[cw] dev:0 err:0x0000  01000D04 13610020
+[cw] dev:0 err:0x0000  01000D04 1381FFA1
+[cw] dev:0 err:0x0000
+Cannot get Index:[eth3]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+01000D04 13A13073
+[cw] dev:0 err:0x0000  01000D04 13C1154F
+Cannot get Index:[wlan0]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 13E1F3FE
+[cw] dev:0 err:0x0000  01000D04 14010742
+[cw] dev:0 err:0x0000  01000D04 1421FAAB
+[cw] dev:0 err:0x0000  01000D04 1441038E
+Cannot get Index:[wlan1]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 1461FD2A
+[cw] dev:0 err:0x0000  01000D04 148101F0
+[cw] dev:0 err:0x0000  01000D04 14A1FE34
+[cw] dev:0 err:0x0000  01000D04
+Cannot get Index:[wlan2]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+14C10148
+[cw] dev:0 err:0x0000  01000D04 14E10010
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan3]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+01000D04 150100C9
+[cw] dev:0 err:0x0000  01000D04 1521000C
+[cw] dev:0 err:0x0000  01000D04 15414B7D
+[cw] dev:0 err:0x0000  01000D04 15610036
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan4]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+01000D04 1581019A
+[cw] dev:0 err:0x0000  01000D04 15A104CD
+[cw] dev:0 err:0x0000  01000D04 15C10360
+[cw] dev:0 err:0x0000  01000D04 15E17FE7
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan5]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+01000D04 16010360
+[cw] dev:0 err:0x0000  01000D04 16217F1D
+Cannot get Index:[wlan6]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 16410000
+[cw] dev:0 err:0x0000  01000D04 16610000
+[cw] dev:0 err:0x0000  01000D04 16810000
+[cw] dev:0 err:0x0000  01000D04 16A10000
+Cannot get Index:[wlan7]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+
+[cw] dev:0 err:0x0000  01000D04 16C10000
+[cw] dev:0 err:0x0000  01000D04 16E10000
+[cw] dev:0 err:0x0000  01000D04 80013078
+[cw] dev:0 err:0x0000  01000D04 80217CF4
+[cw] dev:0 err:0x0000  01000D04 8041C491
+[cw] dev:0 err:0x0000  01000514 04000333 38CD0666 0AAB48B4 2EE038CD 00004A3D
+Cannot get Index:[eth2]
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+[cr] dev:0 err:0x0000 -  81000414 0CC0C900 F7000000 40000A3D 0CCC0000 238E1999
+[cw] dev:0 err:0x0000
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+01000414 0990B800 F70000C8 40000A3D 0CCD0000 238E199A
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+[cr] dev:0 err:0x0000 -  81000C08 C7000AA3 CCCD28FF
+[cw] dev:0 err:0x0000  01000C08 C60402A9
+Cannot get Index:[wlan7]
+A5CD32FF
+[cw] dev:0 err:0x0000  01000704 00060000
+####Config existed br_port[eth2]'s index[2]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+brctl: invalid argument 'databind' to 'brctl'
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(750)set_trap_unknow] port2 trap_unknow_report_en is 0!
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(777)set_multicast_t] portNum = 2, tagstripe = 0
+Cannot get Index:[eth3]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+Cannot get Index:[eth3]
+<3000000005>11930:24:00 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan1]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+[cr] dev:0 err:0x0000 -  81000308 00337106 019A0000
+chn[0] download BBD success
+Cannot get Index:[wlan2]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+brctl: invalid aCannot get Index:[wlan7]
+rgument 'databin<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+d' to 'brctl'
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+Cannot get Index:[eth3]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+Cannot get Index:[eth3]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = eth3, index = 255, error!
+Cannot get Index:[wlan0]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan1]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+Cannot get Index:[wlan2]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[eth3]
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+####Config existed br_port[eth3]'s index[3]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(750)set_trap_unknow] port3 trap_unknow_report_en is 0!
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(777)set_multicast_t] portNum = 3, tagstripe = 0
+Cannot get Index:[wlan0]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan0]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan1]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+Cannot get Index:[wlan2]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+Cannot get Index:[wlan0]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan0]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan0, index = 255, error!
+Cannot get Index:[wlan1]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+Cannot get Index:[wlan2]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[wlan0]
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+####Config existed br_port[wlan0]'s index[4]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+
+ ####4,ffffffff
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan1]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan1, index = 255, error!
+Cannot get Index:[wlan2]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[wlan1]
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+
+ ####4,ffffffff
+
+ ####5,ffffffff
+chn:0 IFX_TAPI_PCM_CFG_SET success
+[cw] dev:0 err:0x0000  06000104 A0001F00
+ IFX_TAPI_Event_SetMask_Ext success
+ IFX_TAPI_EVENT_ENABLE [536870916] success
+ IFX_TAPI_Event_SetMask_Ext success
+ IFX_TAPI_EVENT_ENABLE [536870917] success
+[cw] dev:0 err:0x0000  01000704 00030000
+chn:0 line_feeding_set success
+step 2 Register the port:0.
+open DSP_dev driver!
+UDP MOD START
+cspLock timeout!!VTerminal init succeed
+Cannot get Index:[wlan4]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan4]
+The SIP stack was constructed successfully.
+11930:24:01 [OSS_call_sip][Error] [oss_common.c(714)SSEND] SSEND  Message[0X2402] to [00011201] failed for ptSelfThreadPCB is NULL!
+11930:24:01 [U_call_sip][Error] [wlan_pmapi.c(15545)pm_wlan_get_car] pm_send_msg_2mm(LINE(15545)) fail=-3
+11930:24:01 [U_call_sip][Error] [wlan_pmapi.c(5872)pm_wlan_list_co] error:pm_wlan_get_card_max failed, ret = -3.
+Fail to open file /opt/voice/ivr_ext_conf.xml.
+vsSipIvrSharedMngInitByFile() fail to set xml.
+After all ua manager init.
+Cannot get Index:[wlan2]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan2, index = 255, error!
+Cannot get Index:[wlan3]
+<3000000005>11930:24:01 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[wlan2]
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+
+ ####4,ffffffff
+
+ ####5,ffffffff
+
+ ####6,ffffffff
+Cannot get Index:[wlan4]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan3]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan3, index = 255, error!
+Cannot get Index:[wlan4]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan5]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[wlan3]
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+
+ ####4,ffffffff
+
+ ####5,ffffffff
+
+ ####6,ffffffff
+
+ ####7,ffffffff
+Cannot get Index:[wlan4]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+Cannot get Index:[wlan4]
+11930:24:02 [tr069][Warn] [tr069_main.c(1966)si_tr069_recv_t] TIMER7 Success send EV_TR069_ALARM_EVENT !!!
+11930:24:02 [OSS_httpd][Error] [oss_timer.c(677)DeleteRelTimer] DeleteRelTimer ptmcb->pno = 0x00000000  CurPID = 0x00030201
+11930:24:02 [OSS_httpd][Error] [ossCannot get Index:[wlan4]
+_timer.c(1240)EX<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan4, index = 255, error!
+TRA_KILL_TIME] [Cannot get Index:[wlan5]
+tr069] call EXTR<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+A_KILL_TIMER() dCannot get Index:[wlan6]
+elete timer erro<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+r
+11930:24:02 Cannot get Index:[wlan7]
+[tr069][Warn] [e<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+8_pdt_tr069_in(754)E8ComRecvTr069A] Receive EV_TR069_ALARM_EVENT:alarmno=104001,status= 1.
+11930:24:02 [tr069][Warn] [e8_pdt_tr069_in(2500)si_tr069_unconf] UnconfigAlarmEable turn off.
+Cannot get Index:[wlan4]
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+
+ ####4,ffffffff
+
+ ####5,ffffffff
+
+ ####6,ffffffff
+
+ ####7,ffffffff
+
+ ####8,ffffffff
+Cannot get Index:[wlan5]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan5, index = 255, error!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:24:02 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[wlan5]
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+
+ ####4,ffffffff
+
+ ####5,ffffffff
+
+ ####6,ffffffff
+
+ ####7,ffffffff
+
+ ####8,ffffffff
+
+ ####9,ffffffff
+11930:24:03 [telnetd][Warn] [td.c(832)tdIgdServerInit] added one igd telnet account instance success(1)!
+11930:24:03 [telnetd][Warn] [td.c(832)tdIgdServerInit] added one igd telnet account instance success(2)!
+Cannot get Index:[wlan6]
+<3000000005>11930:24:03 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan6, index = 255, error!
+Cannot get Index:[wlan7]
+<3000000005>11930:24:03 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[wlan6]
+Cannot get Index:[wlan7]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+
+ ####4,ffffffff
+
+ ####5,ffffffff
+
+ ####6,ffffffff
+
+ ####7,ffffffff
+
+ ####8,ffffffff
+
+ ####9,ffffffff
+
+ ####10,ffffffff
+Cannot get Index:[wlan7]
+<3000000005>11930:24:03 [KIGMPSNP][Error] [br_multicast_se(4426)br_config_mc_pa] portname = wlan7, index = 255, error!
+Cannot get Index:[wlan7]
+
+ ####0,ffffffff
+
+ ####1,ffffffff
+
+ ####2,ffffffff
+
+ ####3,ffffffff
+
+ ####4,ffffffff
+
+ ####5,ffffffff
+
+ ####6,ffffffff
+
+ ####7,ffffffff
+
+ ####8,ffffffff
+
+ ####9,ffffffff
+
+ ####10,ffffffff
+
+ ####11,ffffffff
+11930:24:03 [route_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+11930:24:03 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:03 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:03 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:03 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:03 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:03 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:03 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:04 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:04 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:04 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:04 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+================plib_DoWanDHCPS_Forbid  type:1==================
+======================LANC_ID is IGD.LD1.ETH1==========
+======================WANC_ID is IGD.WD1.WCD1.WCPPP1==========
+ZXIC : is not E_IF_APP_BRPORT
+======================LANC_ID is IGD.LD1.ETH1==========
+======================WANC_ID is IGD.WD1.WCD5.WCPPP1==========
+================plib_DoWanDHCPS_Forbid  type:0==================
+================plib_DoWanDHCPS_Forbid  type:1==================
+======================LANC_ID is IGD.LD1.ETH2==========
+======================WANC_ID is IGD.WD1.WCD1.WCPPP1==========
+ZXIC : is not E_IF_APP_BRPORT
+======================LANC_ID is IGD.LD1.ETH2==========
+======================WANC_ID is IGD.WD1.WCD5.WCPPP1==========
+================plib_DoWanDHCPS_Forbid  type:0==================
+================plib_DoWanDHCPS_Forbid  typ<3000000005>11930:24:04 [KIGMPSNP][Error] [br_multicast_se(750)set_trap_unknow] port4 trap_unknow_report_en is 0!
+e:1=============<3000000005>11930:24:04 [KIGMPSNP][Error] [br_multicast_se(777)set_multicast_t] portNum = 4, tagstripe = 0
+=====
+======================LANC_ID is IGD.LD1.ETH3==========
+======================WANC_ID is IGD.WD1.WCD1.WCPPP1==========
+ZXIC : is not E_IF_APP_BRPORT
+======================LANC_ID is IGD.LD1.ETH3==========
+======================WANC_ID is IGD.WD1.WCD5.WCPPP1==========
+================plib_DoWanDHCPS_Forbid  type:0==================
+================plib_DoWanDHCPS_Forbid  type:1==================
+======================LANC_ID is IGD.LD1.ETH4==========
+======================WANC_ID is IGD.WD1.WCD1.WCPPP1==========
+ZXIC : is not E_IF_APP_BRPORT
+======================LANC_ID is IGD.LD1.ETH4==========
+======================WANC_ID is IGD.WD1.WCD5.WCPPP1=======[pon_driver_adapter_schedue_mode_set] the qos mode is not changed
+===
+===========zte_api_sw_port_set_port_ratelimit:Invalid Switch Port 8
+=====plib_DoWanD[sw_qos_set_overall_bandwidth] the error code is -1l
+HCPS_Forbid  type:0=====swdrv_execute_capsweth Failure ret = -1
+=============
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH1) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH1) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH2) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH2) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH3) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH3) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH4) Err(-5)
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH4) Err(-5)
+11930:24:04 [bandwidth_mgr][Warn] [e8_bandwidth_mg(1879)si_bw_async_if_]  Receive Event[EV_INTERFACE_UP] ptIFNotifier->IF_ID = IGD.LD1.ETH1
+11930:24:04 [bandwidth_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH1) Err(-5)
+11930:24:04 [bandwidth_mgr][Error] [e8_bandwidth_mg(1885)si_bw_async_if_] zxicDbGetView FAIL -5.
+11930:24:04 [bandwidth_mgr][Warn] [e8_bandwidth_mg(1879)si_bw_async_if_]  Receive Event[EV_INTERFACE_UP] ptIFNotifier->IF_ID = IGD.LD1.ETH2
+11930:24:04 [bandwidth_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH2) Err(-5)
+11930:24:04 [bandwidth_mgr][Error] [e8_bandwidth_mg(1885)si_bw_async_if_] zxicDbGetView FAIL -5.
+11930:24:04 [bandwidth_mgr][Warn] [e8_bandwidth_mg(1879)si_bw_async_if_]  Receive Event[EV_INTERFACE_UP] ptIFNotifier->IF_ID = IGD.LD1.ETH3
+11930:24:04 [bandwidth_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH3) Err(-5)
+11930:24:04 [bandwidth_mgr][Error] [e8_bandwidth_mg(1885)si_bw_async_if_] zxicDbGetView FAIL -5.
+11930:24:04 [bandwidth_mgr][Warn] [e8_bandwidth_mg(1879)si_bw_async_if_]  Receive Event[EV_INTERFACE_UP] ptIFNotifier->IF_ID = IGD.LD1.ETH4
+11930:24:04 [bandwidth_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.ETH4) Err(-5)
+11930:24:04 [bandwidth_mgr][Error] [e8_bandwidth_mg(1885)si_bw_async_if_] zxicDbGetView FAIL -5.
+brctl: invalid argument 'databind' to 'brctl'
+================plib_DoWanDHCPS_Forbid  type:1==================
+======================LANC_ID is IGD.LD1.WLAN1==========
+======================WANC_ID is IGD.WD1.WCD1.WCPPP1==========
+ZXIC : is not E_IF_APP_BRPORT
+======================LANC_ID is IGD.LD1.WLAN1==========
+======================WANC_ID is IGD.WD1.WCD5.WCPPP1==========
+================plib_DoWanDHCPS_Forbid  type:0==================
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.WLAN1) Err(-5)
+11930:24:04 [qos_mgr][Error] [pon_switch_zx27(2058)si_switch_set_q] si_switch_set_qp_overall ioctl failed!
+11930:24:04 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.WLAN1) Err(-5)
+11930:24:04 [bandwidth_mgr][Warn] [e8_bandwidth_mg(1879)si_bw_async_if_]  Receive Event[EV_INTERFACE_UP] ptIFNotifier->IF_ID = IGD.LD1.WLAN1
+11[0]-[0]-[0]-[1]
+930:24:04 [bandwbr_filter_conf:[1]-[10]
+idth_mgr][Warn] ####Config existed br_port[eth0]
+[dbl_api.c(397)zxicDbGet[1]-[10]-[1]-[1]
+View] dbAPIGetVi####Config existed br_port[eth0]
+ew VID(17) VN(IGD.LD1.WL[0]-[0]-[0]-[1]
+AN1) Err(-5)
+1br_filter_conf:[1]-[10]
+1930:24:04 [band####Config existed br_port[eth1]
+width_mgr][Error] [e8_ba[1]-[10]-[1]-[1]
+ndwidth_mg(1885)####Config existed br_port[eth1]
+si_bw_async_if_] zxicDbG[0]-[0]-[0]-[1]
+br_filter_conf:[1]-[10]
+
+RTNETLINK answe####Config existed br_port[eth2]
+rs: Cannot assign reques[1]-[10]-[1]-[1]
+ted address
+####Config existed br_port[eth2]
+[0]-[0]-[0]-[1]
+br_filter_conf:[1]-[10]
+####Config existed br_port[eth3]
+[1]-[10]-[1]-[1]
+####Config existed br_port[eth3]
+[0]-[0]-[0]-[1]
+br_filter_conf:[1]-[10]
+####Config existed br_port[wlan0]
+[1]-[10]-[1]-[1]
+####Config existed br_port[wlan0]
+11930:24:04 [OSS_call_sip][Error] [oss_common.c(1093)SendCommonMsg] ptMsg->tReceiver = 0x00020901  invalid msgq !
+11930:24:04 [OSS_call_sip][Error] [oss_comm.c(1520)ProcessCommMsg] fd[4] ProcessCommMsg wMsgLen = 8 tReceiver = 0x00020901 Sender = 0x000101a6
+
+ [146  main]
+11930:24:05 [U_dnsmasq][Error] [dnsmasq.c(216)main] bind interface socket failed
+11930:24:06 [dss_mgr][Warn] [dss_main.c(949)si_dss_main_dea] plib_ifs_get_routeif_info[IGD.LD1]
+11930:24:06 [ifs_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+11930:24:06 [route_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+11930:24:06 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:06 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:06 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:06 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:06 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:06 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:06 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:06 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:06 [route_mgr][Warn] [route_mgr.c(6356)si_refresh_lan_] si_do_get_map_info_by_conn_id,IGD.WD1.WCD5.WCPPP1
+11930:24:07 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:07 [route_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:07 [raserver][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(22) VN() Err(-5)
+
+===727==plib_default_route_wancip_get==zxicDbGetView fail !!!=====iRet=-5=
+11930:24:07 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+11930:24:07 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1) Err(-5)
+1g_radvd_process_id = [1363]
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1364]
+[Jan 01 08:01:14] radvd (1364): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:14] radvd (1364): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:14] radvd (1364): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:14] radvd (1364): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:14] radvd (1364): br0 is up
+[Jan 01 08:01:14] radvd (1364): br0 is running
+[Jan 01 08:01:14] radvd (1364): br0 supports multicast
+[process_options]Default interface: wlan0
+[IAPP_PID_Kill]iapp> Found PID=1380
+sh: can't kill pid 1380: No such process
+[main]Map cfg file: /wlan/mapd_cfg Map user cfg: /wlan/mapd_user.cfg
+[main]WAPP version: v2.0.2
+wapp cmm type version: v2.0.2
+[main]Initialize socket
+[main]Initialize IAPP
+wapp_iface_open_sock
+[driver_wext_init]Initialize ralink wext interface
+=====
+WAPP DAEMON VER:v2.0.2
+=====
+[driver_wext_get_oid]driver_wext_get_oid: oid=0x921 len (16) failed
+[driver_wext_wapp_support_version]driver only support old WAPP (ver < v2.0.0)
+=====
+WAPP DAEMON VER:v2.0.2
+=====
+[driver_wext_wapp_support_version]
+driver_support_wapp_ver=[v2.0.0]
+[driver_wext_wapp_support_version]driver support WAPP ver (v2.0.0) < cur WAPP ver (v2.0.2)
+=====
+WAPP DAEMON VER:v2.0.2
+=====
+[driver_wext_get_oid]driver_wext_get_oid: Enable GAS service for MBSSID[0]
+oid=0x921 len (1Unknown Parameter:8
+6) failed
+[driver_wext_wapp_support_verUnknown Parameter:0
+sion]drivUnknown Parameter:1
+er only support Unknown Parameter:2
+old WAPP (ver < Unknown Parameter:3
+v2.0.0)
+====Enable GAS service for MBSSID[0]
+=
+WAPP DAEMON VER:v2.0.2
+=====_Set_AP_VENDOR_SPECIFIC_IE: Unknown OUIType = 16
+
+[driver_we_Set_AP_VENDOR_SPECIFIC_IE: Unknown OUIType = 9
+xt_wapp_support_set_wapp_cmm_ie: Unknown IE(EID = 111)
+set_wapp_cmm_ie: Unknown IE(EID = 110)
+
+driver_support_wapp_ver=[v2.0.0]
+[driver_wext_wapp_support_version]driver support WAPP ver (v2.0.0) < cur WAPP ver (v2.0.2)
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:16] radvd (1365): Exiting, privsep_read_loop had readn[Set_Fh_Bss_Proc]: wlan0 DevOwnRole 0x0
+ return 0 bytes
+[Jan 01 08:01:16] radvd (1365): Exiting, privsep_read_loop is complete.
+1g_radvd_process_id = [Set_Fh_Bss_Proc]: wlan0 DevOwnRole 0x20
+[1379]
+[Jan 01 08:01:16] radvd (1379): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:16] radvd (1379): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:16] radvd (1379): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:16] radvd (1379): ioctl(SIOCGIFFLSet_Fh_Bss_Proc wlan4 wdev->MAPCfg.DevOwnRole 0x0
+AGS) succeeded on br0
+[Jan 01 08:01:16] radvd (1379): br0 is up
+[Jan 01 08:01:16] radvd (1379): br0 is running
+[Jan 0Set_Fh_Bss_Proc wlan4 wdev->MAPCfg.DevOwnRole 0x20
+1 08:01:16] radvd (1379): br0 supports multicast
+[driver_wext_get_oid]driver_wext_get_oid: oid=0x941 len (6) failed
+[hotspot_get_bssid]hessid_len is not six
+[wapp_set_interworking_enable]wapp_set_interworking_enable
+[wapp_set_interworking_enable]wapp_set_interworking_enable
+[mt_iapp_get_wifi_iface_mac]iapp> mt_iapp_get_wifi_iface_mac - IfName[0]: wlan0
+MAC: 0xbea91508, len = 6
+0x0000 : 98 a9 42 dc d8 1f
+[mt_iapp_get_wifi_iface_mac]iapp> mt_iapp_get_wifi_iface_mac - IfName[1]: wlan4
+MAC: 0xbea9150e, len = 6
+0x0000 : 98 a9 42 dc d8 20
+[driver_wext_get_oid]driver_wext_get_oid: oid=0x93e len (8) failed
+[hotspot_onoff]Disable hotspot2.0 feature(wlan0)
+[driver_wext_set_oid]driver_wext_set_oid: oid=0x925 len (8) failed
+wdev_query_rsp_handle: dev_type = 1, mac = 98:a9:42:dc:d8:1f, ifname = wlan0
+(3417313280) aquired a new card id 1
+[wapp_reset_backhaul_config]wapp_reset_backhaul_config
+misc_cap (17):
+         max_num_of_cli = 64
+         max_num_of_bss = 16
+         num_of_bss     = 4
+         max_num_of_block_cli = 16
+ht_cap (17):
+         tx_stream = 2, rx_stream = 2, sgi_20 = 1, sgi_40 = 1, ht_40 = 0
+[driver_wext_get_oid]driver_wext_get_oid: oid=0x997 len (12) failed
+vht_cap (17):
+         sup_tx_mcs[]= 00 00 sup_rx_mcs[] = 0 0
+         tx_stream = 0, rx_stream = 0
+         sgi_80 = 0, sgi_160 = 0
+         vht160 = 0, vht8080 = 0
+         su_bf = 0, mu_bf = 0
+[driver_wext_get_oid]driver_wext_get_oid: oid=0x99d len (24) failed
+he_cap (17):
+         tx_stream = 0, rx_stream = 0, he_160 = 0, he_8080 = 0, he_mcs_len = 0
+chn_list: (17)
+         op_class = 81
+         op_ch = 11
+         band = 14
+         ch_list_num = 13
+         non_op_chn_num = 0
+         dl_mcs = 15
+[driver_wext_get_oid]driver_wext_get_oid: oid=0x99c len (60) failed
+op_class: (17)
+         num_of_op_class = 3
+         opClass = 81, chn_num = 13
+         opClass = 83, chn_num = 9
+         opClass = 84, chn_num = 9
+bss_info: (17)
+         table idx = 0
+         ssid = Utin_2.4_Coverage_CD819
+         SsidLen = 23
+         map role = 32
+         Bssid = 98:a9:42:dc:d8:1f
+         Identifier = 98:a9:42:dc:d8:1f
+[driver_wext_get_oid]driver_wext_get_oid: oid=0x68a len (4) failed
+[driver_wext_get_oid]driver_wext_get_oid: oid=0x68c len (2) failed
+[Jan 01 08:01:16] radvd (1383): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:16] radvd (1383): Exiting, privsep_read_loop is complete.
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1389]
+[driver_wnm_btm_onoff]driver_wnm_btm_onoff
+[driver_wnm_btm_onoff]driver_wnm_btm_onoff: cmd->command_body[0] = 1
+[driver_rrm_onoff]driver_rrm_onoff
+wdev_query_rsp_handle: dev_type = 1, mac = 98:a9:42:dc:d8:20, ifname = wlan4
+(3405778944) aquired a new card id 2
+[wapp_reset_backhaul_config]wapp_reset_backhaul_config
+[Jan 01 08:01:16] radvd (1389): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:16] radvd (1389): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:16] radvd (1389): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:16] radvd (1389): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:16] radvd (1389): br0 is up
+[Jan 01 08:01:16] radvd (1389): br0 is running
+[Jan 01 08:01:16] radvd (1389): br0 supports multicast
+
+ [146  main]
+misc_cap (22):
+         max_num_of_cli = 64
+         max_num_of_bss = 32
+         num_of_bss     = 4
+         max_num_of_block_cli = 128
+ht_cap (22):
+         tx_stream = 2, rx_stream = 2, sgi_20 = 1, sgi_40 = 1, ht_40 = 1
+vht_cap (22):
+         sup_tx_mcs[]= fa ff sup_rx_mcs[] = 250 255
+         tx_stream = 2, rx_stream = 2
+         sgi_80 = 1, sgi_160 = 1
+         vht160 = 0, vht8080 = 0
+         su_bf = 0, mu_bf = 0
+he_cap (22):
+         tx_stream = 0, rx_stream = 0, he_160 = 0, he_8080 = 0, he_mcs_len = 0
+chn_list: (22)
+         op_class = 126
+         op_ch = 149
+         band = 49
+         ch_list_num = 13
+         non_op_chn_num = 0
+         dl_mcs = 9
+op_class: (22)
+         num_of_op_class = 9
+         opClass = 115, chn_num = 4
+         opClass = 118, chn_num = 4
+         opClass = 125, chn_num = 5
+         opClass = 116, chn_num = 2
+         opClass = 119, chn_num = 2
+         opClass = 126, chn_num = 2
+         opClass = 128, chn_num = 3
+         opClass = 129, chn_num = 1
+         opClass = 130, chn_num = 3
+bss_info: (22)
+         table idx = 1
+         ssid = GFiber_5_Speed_CD819
+         SsidLen = 20
+         map role = 32
+         Bssid = 98:a9:42:dc:d8:20
+         Identifier = 98:a9:42:dc:d8:20
+[driver_wnm_btm_onoff]driver_wnm_btm_onoff
+[driver_wnm_btm_onoff]driver_wnm_btm_onoff: cmd->command_body[0] = 1
+[driver_rrm_onoff]driver_rrm_onoff
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:17] radvd (1391): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:17] radvd (1391): Exiting, privsep_read_loop is complete.
+1g_radvd_process_id = [1394]
+[Jan 01 08:01:17] radvd (1394): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:17] radvd (1394): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:17] radvd (1394): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:17] radvd (1394): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:17] radvd (1394): br0 is up
+[Jan 01 08:01:17] radvd (1394): br0 is running
+[Jan 01 08:01:17] radvd (1394): br0 supports multicast
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:18] radvd (1395): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:18] radvd (1395): Exiting, privsep_read_loop is complete.
+1g_radvd_process_id = [1396]
+[Jan 01 08:01:18] radvd (1396): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:18] radvd (1396): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:18] radvd (1396): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:18] radvd (1396): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:18] radvd (1396): br0 is up
+[Jan 01 08:01:18] radvd (1396): br0 is running
+[Jan 01 08:01:18] radvd (1396): br0 supports multicast
+11930:24:12 [qos_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:19] radvd (1397): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:19] radvd (1397): Exiting, privsep_read_loop is complete.
+1g_radvd_process_id = [1399]
+[Jan 01 08:01:19] radvd (1399): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:19] radvd (1399): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:19] radvd (1399): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:19] radvd (1399): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:19] radvd (1399): br0 is up
+[Jan 01 08:01:19] radvd (1399): br0 is running
+[Jan 01 08:01:19] radvd (1399): br0 supports multicast
+chmod: /tmp/mapd_ctrl: No such file or directory
+[mapd][main][166]mapd main Running
+[mapd][mapd_init][1474]Man Daemon XX version: v2.0.2
+daemon bs20 attached \x00/tmp/wapp_ctrl
+[mapd][mapd_init][1496]Succesfully connected to WAPPD
+[mapd][mapd_init][1505]Succesfully connected to 1905
+[WAPP]map_send_wirelss_inf_info
+send info wlan0, role: wiap, dev type = 1
+MAC Address = 98:a9:42:dc:d8:1f
+send info wlan4, role: wiap, dev type = 1
+MAC Address = 98:a9:42:dc:d8:20
+[mapd][mapd_init][1512]Wapp wireless interface init success
+[mapd][create_1905_device][3614]one 1905 device created
+[mapd][topo_srv_init_own_1905_info][3582]topo_srv_init_own_1905_info, is_1905_exist:0
+
+[WAPP]map_send_wirelss_inf_info
+send info wlan0, role: wiap, dev type = 1
+MAC Address = 98:a9:42:dc:d8:1f
+send handle_map_command Dynamic Load Balance(0)
+info wlan4, rolemapfilter: Stop drop the specific ip packets now !!
+ : wiap, dev type = 1
+MAC Address = 98:a
+9:42:dc:d8:20
+[mapfilter: Stop drop the specific ip packets now !!
+ 0] ifname:wlan0 mac 98:a9:42:dc:d8:1ftype=00, band=1
+[1] ifname:wlan4 mac 98:a9:42:dc:d8:20type=00, band=4
+[mapd][topo_srv_init_own_info][3878]radio (00:00:00:00:02:00) orignal_bw(1) opclass(126) ch(149)
+[mapd][topo_srv_init_own_info][3878]radio (00:00:00:00:01:00) orignal_bw(0) opclass(81) ch(11)
+count =5 1=mapd_cli 2=/tmp/mapd_ctrl
+Succesfully opened connection to mapd
+[map_build_chn_pref]map_build_chn_pref
+[mapd][topo_srv_update_channel_preference][6288]radio mac 00:00:00:00:02:00
+[map_send_ch_list_dfs_info]map_send_ch_list_dfs_info
+map_build_ap_he_cap: - Unknow HE Tx Spatial Stream!!
+map_build_ap_he_cap: - Unknow HE Rx Spatial Stream!!
+[map_build_chn_pref]map_build_chn_pref
+[mapd][topo_srv_update_channel_preference][6288]radio mac 00:00:00:00:02:00
+[map_send_ch_list_dfs_info]map_send_ch_list_dfs_info
+map_build_ap_he_cap: - Unknow HE Tx Spatial Stream!!
+map_build_ap_he_cap: - Unknow HE Rx Spatial Stream!!
+map_build_ap_vht_cap: - Unknow VHT Tx Spatial Stream!!
+map_build_ap_vht_cap: - Unknow VHT Rx Spatial Stream!!
+[map_build_chn_pref]map_build_chn_pref
+[mapd][topo_srv_update_channel_preference][6288]radio mac 00:00:00:00:01:00
+[map_send_ch_list_dfs_info]map_send_ch_list_dfs_info
+map_build_ap_he_cap: - Unknow HE Tx Spatial Stream!!
+map_build_ap_he_cap: - Unknow HE Rx Spatial Stream!!
+map_build_ap_vht_cap: - Unknow VHT Tx Spatial Stream!!
+map_build_ap_vht_cap: - Unknow VHT Rx Spatial Stream!!
+[map_build_chn_pref]map_build_chn_pref
+[mapd][topo_srv_update_channel_preference][6288]radio mac 00:00:00:00:01:00
+[map_send_ch_list_dfs_info]map_send_ch_list_dfs_info
+map_build_ap_he_cap: - Unknow HE Tx Spatial Stream!!
+map_build_ap_he_cap: - Unknow HE Rx Spatial Stream!!
+[mapd][mapd_read_config_file][5687]lan interface is eth0
+
+[mapd][mapd_read_config_file][5693]wan interface is pon0
+
+[mapd][mapd_read_config_file][5698]device role is 1
+
+[mapd][ch_planning_set_user_preff_ch][2355] channel 0
+[mapd][ch_planning_set_user_preff_ch][2355] channel 0
+[mapd][ch_planning_set_user_preff_ch][2355] channel 0
+ChPlanningInitTimeout=120
+NtwrkOptConnectWaitTime=45
+NtwrkOptDisconnectWaitTime=45
+[mapd][mapd_read_config_file][5966]BandSwitchTime = 120
+
+2G ScanThreshold=-75
+5G ScanThreshold=-75
+[mapd][mapd_read_config_file][5710]Channel Planning Enabled =1
+
+NetworkOptimizationEnabled=1
+[mapd][mapd_read_config_file][5945]AutoBHSwitching = 0
+
+DhcpCtl=0
+
+[mapd][mapd_read_config_file][5864]disable
+[mapd][mapd_read_config_file][5868] dhcp_ctl in config file is : disable !
+
+[mapd][mapd_read_config_file][5972]ThirdPartyConnection = 0
+
+[mapd][mapd_read_config_file][6029]Default max_allowed_scan = 5
+[mapd][mapd_read_config_file][6037]bh_steer_timeout = 120
+[mapd][mapd_read_config_file][6117]Network Optimization Enable 1
+[mapd][mapd_read_config_file][6119]conn 45 dis 45
+[mapd][mapd_read_config_file][6122]Init 79
+[mapd][mapfilter_init][1373]ETH ifname:eth0 mac 98:a9:42:dc:d8:19type=02, band=0
+
+[mapd][mapfilter_init][1391] Name=wlan0 MAC 98:a9:42:dc:d8:1f
+[mapd][mapfilter_init][1391] Name=wlan4 MAC 98:a9:42:dc:d8:20
+[mapd][mapd_init][1546]role(1), cancel drop flag to mapfilter
+[mapd][network_opt_init][556]conn 45 dis 45
+I got a commapd SET disable_pre_assoc_strng 0
+
+I got a commapd SET disable_pre_assoc_strng 0
+OK
+count =4 1=mapd_cli 2=/tmp/mapd_ctrl
+Succesfully opened connection to mapd
+I got a commapd STEER_EN_DIS 0
+
+I got a commapd STEER_EN_DIS 0
+Set Steering g_SetSteer 0
+
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:20] radvd (1400): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:20] radvd (1400): Exiting, privsep_read_loop is complete.
+1g_radvd_process_id = [1407]
+[Jan 01 08:01:20] radvd (1407): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:20] radvd (1407): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:20] radvd (1407): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:20] radvd (1407): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:20] radvd (1407): br0 is up
+[Jan 01 08:01:20] radvd (1407): br0 is running
+[Jan 01 08:01:20] radvd (1407): br0 supports multicast
+Create brport: [wlan4]--[8]
+device wlan4 entered promiscuous mode
+br0: port 6(wlan4) entered forwarding state
+br0: port 6(wlan4) entered forwarding state
+brctl: invalid argument 'databind' to 'brctl'
+<3000000005>11930:24:13 [KIGMPSNP][Error] [br_multicast_se(750)set_trap_unknow] port8 trap_unknow_report_en is 0!
+<3000000005>11930:24:13 [KIGMPSNP][Error] [br_multicast_se(777)set_multicast_t] portNum = 8, tagstripe = 0
+================plib_DoWanDHCPS_Forbid  type:1==================
+======================LANC_ID is IGD.LD1.WLAN5==========
+======================WANC_ID is IGD.WD1.WCD1.WCPPP1==========
+ZXIC : is not E_IF_APP_BRPORT
+======================LANC_ID is IGD.LD1.WLAN5==========
+======================WANC_ID is IGD.WD1.WCD5.WCPPP1==========
+================plib_DoWanDHCPS_Forbid  type:0==================
+11930:24:13 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.WLAN5) Err(-5)
+11930:24:13 [qos_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.WLAN5) Err(-5)
+11930:24:13 [bandwidth_mgr][Warn] [e8_bandwidth_mg(1879)si_bw_async_if_]  Receive Event[EV_INTERFACE_UP] ptIFNotifier->IF_ID = IGD.LD1.WLAN5
+11930:24:13 [bandwidth_mgr][Warn] [dbl_api.c(397)zxicDbGetView] dbAPIGetView VID(17) VN(IGD.LD1.WLAN5) Err(-5)
+11930:24:13 [bandwidth_mgr][Error] [e8_bandwidth_mg(1885)si_bw_async_if_] zxicDbGetView FAIL -5.
+[0]-[0]-[0]-[1]
+br_filter_conf:[1]-[10]
+####Config existed br_port[wlan4]
+[1]-[10]-[1]-[1]
+####Config existed br_port[wlan4]
+[Jan 01 08:01:21] radvd (1408): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:21] radvd (1408): Exiting, privsep_read_loop is complete.
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1428]
+[Jan 01 08:01:21] radvd (1428): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:21] radvd (1428): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:21] radvd (1428): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:21] radvd (1428): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:21] radvd (1428): br0 is up
+[Jan 01 08:01:21] radvd (1428): br0 is running
+[Jan 01 08:01:21] radvd (1428): br0 supports multicast
+count =5 1=mapd_cli 2=/tmp/mapd_ctrl
+Succesfully opened connection to mapd
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x001d) fail
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x00a0) fail
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x001b) fail
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x001d) fail
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x00a0) fail
+'SET disable_pre_assoc_strng 0' commapd timed out.
+command FAIL!!!
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:31] radvd (1429): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:31] radvd (1429): Exiting, privsep_read_loop is complete.
+11930:24:24 [qos_mgr][Error] [fw_api.c(497)plib_fw_ffe_cle] echo 0 > /proc/ffe/ffe_entry_remove
+11930:24:24 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[qos_mgr] Event[0x1150] dwUsedTicks[535]
+count =4 1=mapd_cli 2=/tmp/mapd_ctrl
+Succesfully opened connection to mapd
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x001b) fail
+I got a commapd SET disable_pre_assoc_strng 0
+
+I got a commapd SET disable_pre_assoc_strng 0
+[mapd][mapd_global_ctrl_iface_receive][221]ctrl_iface sendto failed: No such file or directory
+I got a commapd STEER_EN_DIS 0
+
+I got a commapd STEER_EN_DIS 0
+Set Steering g_SetSteer 0
+
+11930:24:25 [OSS_cspd][Warn] [oss_sche.c(849)RunProcess] RunProcess process[wlan_config] Event[0xa205] dwUsedTicks[3981]
+1g_radvd_process_id = [1435]
+11930:24:25 [OSS_raserver][Warn] [oss_sche.c(849)RunProcess] RunProcess process[raserver] Event[0x9ca3] dwUsedTicks[1071]
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1436]
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1437]
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1438]
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1439]
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1440]
+[Jan 01 08:01:32] radvd (1440): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:32] radvd (1440): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:32] radvd (1440): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:32] radvd (1440): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:32] radvd (1440): br0 is up
+[Jan 01 08:01:32] radvd (1440): br0 is running
+[Jan 01 08:01:32] radvd (1440): br0 supports multicast
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:33] radvd (1441): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:33] radvd (1441): Exiting, privsep_read_loop is complete.
+1g_radvd_process_id = [1442]
+[Jan 01 08:01:33] radvd (1442): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:33] radvd (1442): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:33] radvd (1442): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:33] radvd (1442): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:33] radvd (1442): br0 is up
+[Jan 01 08:01:33] radvd (1442): br0 is running
+[Jan 01 08:01:33] radvd (1442): br0 supports multicast
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:34] radvd (1443): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:34] radvd (1443): Exiting, privsep_read_loop is complete.
+1g_radvd_process_id = [1444]
+[Jan 01 08:01:34] radvd (1444): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:34] radvd (1444): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:34] radvd (1444): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:34] radvd (1444): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:34] radvd (1444): br0 is up
+[Jan 01 08:01:34] radvd (1444): br0 is running
+[Jan 01 08:01:34] radvd (1444): br0 supports multicast
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+1g_radvd_process_id = [1447]
+[Jan 01 08:01:35] radvd (1445): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:35] radvd (1445): Exiting, privsep_read_loop is complete.
+[Jan 01 08:01:35] radvd (1447): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:35] radvd (1447): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:35] radvd (1447): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:35] radvd (1447): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:35] radvd (1447): br0 is up
+[Jan 01 08:01:35] radvd (1447): br0 is running
+[Jan 01 08:01:35] radvd (1447): br0 supports multicast
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x001d) fail
+radvd starting szCmd = radvd -C /var/radvd.conf -n -d 5
+[Jan 01 08:01:36] radvd (1448): Exiting, privsep_read_loop had readn return 0 bytes
+[Jan 01 08:01:36] radvd (1448): Exiting, privsep_read_loop is complete.
+1g_radvd_process_id = [1449]
+[Jan 01 08:01:36] radvd (1449): Insecure file permissions, but continuing anyway
+[Jan 01 08:01:36] radvd (1449): warning: AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:36] radvd (1449): warning: (/var/radvd.conf:16) AdvRDNSSLifetime <= 2*MaxRtrAdvInterval would allow stale DNS servers to be deleted faster
+[Jan 01 08:01:36] radvd (1449): ioctl(SIOCGIFFLAGS) succeeded on br0
+[Jan 01 08:01:36] radvd (1449): br0 is up
+[Jan 01 08:01:36] radvd (1449): br0 is running
+[Jan 01 08:01:36] radvd (1449): br0 supports multicast
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x00a0) fail
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x001b) fail
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x001d) fail
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x00a0) fail
+[mapd][wlanif_issue_wapp_command][2380]receive waitmsgtype(0x001b) fail
