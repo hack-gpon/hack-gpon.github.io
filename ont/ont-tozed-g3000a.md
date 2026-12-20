@@ -32,7 +32,7 @@ The Tozed Kangwei G3000A is a dual-band AX3000 Wi-Fi 6 xPON Optical Network Term
 | Serial encoding | 8-N-1                                                                                          |
 | Form Factor     | ONT(Can be change to EPON)                                                                     |
 
-::: details PGN6401V boot dump
+::: details G3000A boot dump
 <<< ./serial_dump/g3000a.txt
 :::
 

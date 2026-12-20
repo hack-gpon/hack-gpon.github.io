@@ -32,7 +32,7 @@ The Tozed Kangwei ZLT G202 is a dual-band Wi-Fi 5 (AC1200) GPON Optical Network 
 | Serial encoding | 8-N-1                                                                                          |
 | Form Factor     | ONT(Can be change to EPON)                                                                     |
 
-::: details PGN6401V boot dump
+::: details G202 boot dump
 <<< ./serial_dump/g202.txt
 :::
 
