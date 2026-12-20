@@ -6,27 +6,27 @@ parent: Nokia
 
 # Hardware Specifications
 
-|                  |                                          |
-| ---------------- | ---------------------------------------- |
-| Vendor/Brand     | Nokia                                    |
-| Model            | G-010S-A                                 |
-| ODM              | ✅[^oem]                                 |
-| Chipset          | [Lantiq FALC ON-S PEB 38035 ET (PEB98035)](/chipset-lantiq-falc-on) |
-| Flash            | 16 MB                                    |
-| RAM              | 64 MB                                    |
-| CPU              | MIPS 34Kc interAptiv                     |
-| CPU Clock        | 400MHz                                   |
-| System           | OpenWRT                                  |
-| SFP interfaces   | HSGMII                                   |
-| Optics           | SC/UPC                                   |
-| IP address       | 192.168.1.10                             |
-| Web Gui          | ✅ user `adminadmin`, password `ALC#FGU` |
-| SSH              | ✅ user `ONTUSER`, password `SUGAR2A041` |
-| Telnet           |                                          |
-| Serial           | ✅ on SFP                                |
-| Serial baud      | 115200                                   |
-| Serial encoding  | 8-N-1                                    |
-| Form Factor      | miniONT SFP                              |
+|                 |                                                                     |
+| --------------- | ------------------------------------------------------------------- |
+| Vendor/Brand    | Nokia                                                               |
+| Model           | G-010S-A                                                            |
+| ODM             | ✅[^oem]                                                            |
+| Chipset         | [Lantiq FALC ON-S PEB 38035 ET (PEB98035)](/chipset-lantiq-falc-on) |
+| Flash           | 16 MB                                                               |
+| RAM             | 64 MB                                                               |
+| CPU             | MIPS 34Kc interAptiv                                                |
+| CPU Clock       | 400MHz                                                              |
+| System          | OpenWRT                                                             |
+| SFP interfaces  | HSGMII                                                              |
+| Optics          | SC/APC                                                              |
+| IP address      | 192.168.1.10                                                        |
+| Web Gui         | ✅ user `adminadmin`, password `ALC#FGU`                            |
+| SSH             | ✅ user `ONTUSER`, password `SUGAR2A041`                            |
+| Telnet          |                                                                     |
+| Serial          | ✅ on SFP                                                           |
+| Serial baud     | 115200                                                              |
+| Serial encoding | 8-N-1                                                               |
+| Form Factor     | miniONT SFP                                                         |
 
 <ImageFigure file="g-010s-a.png" alt="G-010S-A" caption="G-010S-A" />
 <ImageFigure file="g-010s-a-teardown.jpg" alt="G-010S-A Teardown" caption="G-010S-A Teardown" />
@@ -158,6 +158,7 @@ omci_pipe.sh meg 131 0
 ```sh
 omci_pipe.sh meg MIB_IDX ME_IN
 ```
+
 Where `MIB_IDX` is the MIB ID and `ME_IN` is the ME instance number
 
 ## Getting/Setting Speed LAN Mode
@@ -174,6 +175,7 @@ fw_setenv sgmii_mode 5
 ```
 
 To revert the change back to default:
+
 ```sh
 fw_setenv sgmii_mode
 ```
@@ -183,23 +185,29 @@ To get the (H)SGMII Mode:
 ```sh
 onu lanpsg 0
 ```
+
 The `link_status` variable tells the current speed
 
 # GPON/OMCI settings
 
 ## Enabling parameter modification
+
 This setting must be set in order to perform other parameter modifications
+
 ```sh
 ritool set OperatorID 0000
 ```
 
 ## Getting/Setting ONU GPON Serial Number
+
 To check the current serial number:
+
 ```sh
 onu gtcsng
 ```
 
 To set the current serial number:
+
 ```sh
 ritool set MfrID ABCD
 ritool set G984Serial 012345678
@@ -207,7 +215,9 @@ ritool set YPSerialNum 012345678
 ```
 
 ## Getting/Setting ONU GPON PLOAM password
+
 To check the current password (the password field contains decimal values of ASCII characters):
+
 ```sh
 onu gtccg
 ```
@@ -217,6 +227,7 @@ This value can be changed using the web interface.
 ## Getting/Setting OMCI software version (ME 7)
 
 The software version must be changed by directly modifying firmware by using the patches found in the wiki's page about the [Nokia G-010-A](https://github.com/hwti/G-010S-A) ONT and then adding a folder `0001_swversion` that contins a file `patch.sh` with the following content:
+
 ```
 #!/bin/sh
 
@@ -227,6 +238,7 @@ ROOTFS=$1
 echo "Changing to software version desidered"
 sed -i s/3FE46398BGCB22/3FE45655BOCK99/g "$ROOTFS/usr/etc/buildinfo"
 ```
+
 Where `3FE46398BGCB22` is the current software version and `3FE45655BOCK99` the desired software version
 
 ## Getting/Setting OMCI hardware version (ME 256)
@@ -244,6 +256,7 @@ This ONT is designed to save Nokia's equipment ID, specifically to set the equip
 ritool set CleiCode __________
 ritool set Mnemonic G-010G-Q__
 ```
+
 Where `CleiCode` is the prefix and `Mnemonic` the postfix.
 
 # Advanced settings
@@ -261,11 +274,15 @@ If you use a modern OpenSSH version (e.g. >= 8.8) you will have to use the legac
 ## Backup of all partition
 
 Make a backup of all partitions, an easy way is to run these commands:
+
 - On the stick run:
+
 ```sh
 cat /proc/mtd
 ```
+
 - For each mtdX run this command in the lantiq shell:
+
 ```sh
 cp /dev/mtdX /tmp
 ```
@@ -275,6 +292,7 @@ If you use a modern OpenSSH version (e.g. >= 8.8) you will have to use the legac
 :::
 
 And in the computer shell:
+
 ```sh
 scp ONTUSER@192.168.1.10:/tmp/mtdX ./
 ```
@@ -308,18 +326,21 @@ It is recommended to enable serial access via TTL
 :::
 
 The following commands are used to flash a new rootfs to image1 and then boot to it:
+
 ```sh
 mtd write /tmp/rootfs.bin image1
 update_env_flag 1
 reboot
 ```
 
-##  Disabling Dying Gasp
+## Disabling Dying Gasp
+
 ```sh
 uci set gpon.gtc.nDyingGaspEnable='0'; uci commit gpon
 ```
 
 ## Rebooting the ONU
+
 ```sh
 reboot
 ```
@@ -344,6 +365,5 @@ omciMgr
 <hr>
 
 [^oem]: The last model letter in a Nokia/Alcatel ONT indicates the variant: A-M ALu ONT Manufacturer, P-Z external Manufacturer https://hack-gpon.org/assets/img/ont-nokia-naming.jpg
-
 
 [^ponwiki-sps]: Chipset information sourced from [pon.wiki](https://pon.wiki/), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
