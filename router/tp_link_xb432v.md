@@ -20,7 +20,7 @@ parent: TP-Link
 | Bootloader      |                                                          |
 | Kernel          | Linux 5.4                                                |
 | Ethernet        | 2 1GbE LAN, 1 2.5GbE LAN, 1 2.5GbE WAN                |
-| WiFi            | Wi-Fi 7 (802.11be) Dual-Band (MediaTek MT7916, NPU offload) |
+| WiFi            | Wi-Fi 7 (802.11be) Dual-Band (MediaTek MT7916)              |
 | USB             | 1 USB 3.0                                                |
 | Optics          | SC/APC                                                   |
 | IP address      | 192.168.1.1                                              |
