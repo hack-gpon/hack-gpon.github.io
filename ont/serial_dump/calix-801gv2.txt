@@ -1,0 +1,41 @@
+Calix 801Gv2 boot excerpt, captured on 20 December 2026 with fibre disconnected.
+Only hardware, software version, memory and flash layout lines are included.
+Capture timestamps and the kernel build user/host have been omitted.
+Bracketed omission markers are editorial and are not device output.
+
+[... omitted ...]
+PRELOADER.3.3.0.REL_R3109.w11
+[... omitted ...]
+II: NOR SPI-F... EF4019/MMIO16-1 done
+[... omitted ...]
+U-Boot 2011.12.NA (Jun 12 2017 - 16:10:42)
+
+Board: 5VT2511B CPU:400MHz LX:200MHz DDR2:325MHz...
+SPI-F: EF4019/MMIO16-1 1x32 MB (plr_flash_info @ 81c2363c)
+[... omitted ...]
+Linux version 2.6.30.9-5VT [build user/host omitted] (gcc version 4.4.6 (5VT RSDK-1.5.6p2)) #1 PREEMPT Thu Apr 30 15:46:16 CST 2020 [luna SDK V1.8.0]
+CPU revision is: 0000dc02
+Determined physical RAM map:
+ memory: 02000000 @ 00000000 (usable)
+User-defined physical RAM map:
+ memory: 03f00000 @ 00000000 (usable)
+[... omitted ...]
+Memory: 49496k/64512k available (3872k kernel code, 14948k reserved, 998k data, 128k init, 0k highmem)
+[... omitted ...]
+luna SPI NOR FLASH G3 driver-WINBOND/EF4019/MMIO32-4 <5>master->name 5VT2511b_mapped_flash
+[... omitted ...]
+Creating 13 MTD partitions on "5VT2511b_mapped_flash":
+0x000000000000-0x000000040000 : "Uimage"
+0x000000040000-0x000000042000 : "Uenv1"
+0x000000042000-0x000000044000 : "Uenv2"
+0x000000044000-0x0000001c4000 : "Kimage"
+0x0000001c4000-0x000000784000 : "Rimage"
+0x000000784000-0x000000804000 : "Cimage"
+0x000000804000-0x000000822000 : "NVRAM"
+0x000000822000-0x0000009a2000 : "Kimage1"
+0x0000009a2000-0x000000f62000 : "Rimage1"
+0x000000f62000-0x000000fe2000 : "Cimage1"
+0x000000fe2000-0x000001000000 : "NVRAM1"
+0x000001000000-0x000002000000 : "Storage"
+0x000000000000-0x000002000000 : "Whole"
+[... omitted ...]
