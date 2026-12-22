@@ -11,9 +11,9 @@ parent: TP-Link
 | Vendor/Brand    | TP-Link                                                  |
 | Model           | XB432V                                                   |
 | ODM             |                                                          |
-| CPU             | Airoha AN7566 (Cortex-A53, ARMv8 64-bit)                |
+| CPU             | [Airoha AN7566](/chipset/chipset-econet) (Cortex-A53, ARMv8 64-bit) |
 | CPU Clock       |                                                          |
-| Chipset         | Airoha AN7566                                            |
+| Chipset         | [Airoha AN7566](/chipset/chipset-econet)                 |
 | Flash           | NAND                                                     |
 | RAM             |                                                          |
 | System          | OpenWrt 21.02.1 (Airoha SDK)                            |
