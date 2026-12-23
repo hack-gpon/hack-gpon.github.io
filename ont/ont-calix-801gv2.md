@@ -10,60 +10,42 @@ parent: Calix
 | --------------- | -------------------------------- |
 | Vendor/Brand    | Calix                            |
 | Model           | GigaPoint 801Gv2                 |
-| Chipset         | Realtek (U-Boot board ID `5VT2511B`) |
+| Chipset         | `5VT2511B` (U3414) |
 | CPU             | MIPS, 400 MHz                    |
 | Flash           | 32 MiB SPI NOR, Winbond JEDEC ID `EF4019` |
-| RAM             | DDR2 at 325 MHz; Linux configured for 63 MiB, physical capacity unconfirmed |
+| RAM             | DDR2, 325 MHz (`mem=63M`, fitted capacity unconfirmed) |
 | System          | OpenWrt-derived vendor firmware, Linux `2.6.30.9-5VT`, Luna SDK V1.8.0 |
 | Bootloader      | U-Boot `2011.12.NA` (2017-06-12)  |
 | Ethernet        | 1 × RJ45, 10/100/1000BASE-T      |
 | 2.5GBaseT       | No                               |
 | Optics          | SC/APC, single-mode fibre        |
 | IP address      | `192.168.100.100/24` on the tested unit |
-| Web Gui         | ✅ HTTP, authenticated Smart Activate interface |
+| Web GUI         | ✅ HTTP, authenticated Smart Activate interface |
 | SSH             | Dropbear installed, disabled by default |
 | Telnet          | ✅ Authenticated shell on the tested unit |
-| Serial          | Available on CON3407 (see PCB photo below) |
+| Serial          | Available on CON3407 (see top view below) |
 | Serial baud     | 115200                           |
 | Serial encoding | 8-N-1                            |
+| Power           | 12 V DC nominal                 |
 | Form Factor     | Indoor ONT                       |
 
-::: info Scope of the observations
-The boot, firmware and management details below were recorded from one 801Gv2 with fibre disconnected on 20 December 2026. The authenticated web interface identifies it as `801Gv2`; the firmware's shared target profile is `Calix_800GPv2`. Management access and firmware can differ between operators and hardware revisions. These observations do not establish behaviour on an active PON.
+::: info Tested configuration
+One 801Gv2 running `1.0.5.3.100` with fibre disconnected (O1). Both saved boot environments had `massproduct=1` (manufacturing mode). [Local access can differ in O5](#management-in-o5).
 :::
 
-## Power, dimensions and optics
+## PCB layout
 
-The following ratings are from the [Calix 801Gv2 datasheet, 250-00368 Rev.10](https://tele-a.ru/wp-content/uploads/2016/05/801Gv2_GP.pdf), rather than bench measurements.
+U3414 carries the same `5VT2511B` marking that U-Boot reports as the board ID. The Ethernet driver reports `RTL-8686` and the Realtek SDK contains `rtl9601b_*` symbols. The equivalent RTL part number remains unconfirmed.
 
-| Parameter | Specification |
-| --------- | ------------- |
-| Supply | 12 V DC nominal; 10–15 V DC input range |
-| Consumption | 5 W typical, 7 W peak |
-| Dimensions (W × H × D) | 76 × 102 × 32 mm |
-| Weight | Approximately 100 g |
-| Operating temperature | 0–40 °C |
-| Relative humidity | 10–95%, non-condensing |
-| Optical receive wavelength | 1490 ± 10 nm |
-| Optical receive range | −27 to −8 dBm |
-| Optical transmit wavelength | 1310 ± 20 nm |
-| Optical transmit power | +0.5 to +5 dBm |
-| ODN budget | Class B+, 28 dB |
-| Maximum listed split | 1:64 |
+Select a drawing to enlarge it. Traces are illustrative. The drawings omit obscured markings and the unit-specific barcode value.
 
-The Ethernet port negotiates 10, 100 or 1000 Mbps. The datasheet's 2.5 Gbps GPON description does not indicate a 2.5GbE LAN port. Listed features include VLANs, Q-in-Q, traffic prioritisation, rate limiting, IGMPv2/v3 snooping and dying-gasp reporting. The enclosure supports desktop and wall mounting.
+<ImageFigure file="calix-801gv2/pcb-top.svg" alt="801Gv2 top view with Ethernet at upper left, fibre at upper right and four CON3407 serial pads at lower right" caption="Top · 801G/803G REV:1.00D. The square pad at the bottom of CON3407 is pin 1." />
 
-## Hardware details
-
-The bootloader reports `Board: 5VT2511B CPU:400MHz LX:200MHz DDR2:325MHz`. The Ethernet driver reports `RTL-8686`, and both `diag` and `librtk.so` contain `rtl9601b_*` symbols. The exact SoC marking remains unconfirmed. Userspace executables are 32-bit big-endian MIPS.
-
-The kernel initially prints a 32 MiB detected memory map, followed by a user-defined 63 MiB map supplied through `mem=63M`. Neither value independently confirms the fitted RAM capacity.
-
-<ImageFigure file="calix-801gv2/pcb.jpg" alt="Calix 801Gv2 PCB showing the shield, Ethernet and optical connectors, and CON3407 serial pads" caption="801Gv2 PCB. CON3407 is the four-pad footprint near the board edge; pin 1 has a square pad." />
+<ImageFigure file="calix-801gv2/pcb-bottom.svg" alt="801Gv2 underside with the four serial pads at lower left and test points TP1 and TP2 on opposite sides" caption="Bottom · The board is flipped left to right. CON3407 is now at the lower left." />
 
 ## Serial
 
-CON3407 is on the component side of the PCB. With the Ethernet and fibre connectors facing up and the LEDs facing down, it is near the right edge. Pins below are listed from top to bottom in that orientation; signal directions are relative to the ONT.
+CON3407 is on the right edge in the top view. Pins run from top to bottom, with directions relative to the ONT.
 
 | Pin | Signal | Observation |
 | --- | ------ | ----------- |
@@ -73,40 +55,29 @@ CON3407 is on the component side of the PCB. With the Ethernet and fibre connect
 | 1 (square pad) | Unknown | Left disconnected |
 
 ::: warning UART voltage and input
-The logic voltage has not been measured. Do not connect the adapter's power pin. Boot output was captured on pin 2 with pin 4 as ground. U-Boot accepted commands in one session, but later attempts to interrupt boot failed.
+The logic voltage is unknown. Leave the adapter's power lead disconnected. U-Boot accepted commands in one session, but later attempts to interrupt boot failed.
 :::
 
 ::: details Boot log excerpts
-This extract retains hardware identification, memory and partition information. Omitted sections are marked; it is not a complete boot log.
+The kernel initially reports 32 MiB of RAM. The boot arguments override the memory map with `mem=63M`.
 
 <<< ./serial_dump/calix-801gv2.txt
 :::
 
-## LEDs
+# Firmware
 
-[Andrews & Arnold's CityFibre guide](https://support.aa.net.uk/CityFibre_ONT#LEDs) describes the following indications for its Calix 801G GigaPoint v2 installations. These states were not all exercised on the disconnected bench unit.
-
-| LED | Indication |
-| --- | ---------- |
-| Power | Green: boot completed; amber: upgrade in progress; red: boot failure |
-| Broadband | Solid green: optical connection established; off: no optical connection detected |
-| Service | Solid green: service established |
-| Ethernet | Green: Ethernet device connected; off: no Ethernet device detected |
-
-## List of software versions
+## Software versions
 
 | Version | Image build date |
 | ------- | ---------------- |
 | `1.0.5.3.100` | 2020-04-30 |
 | `1.0.1.660` | 2018-02-27 |
 
-Both images use target profile `Calix_800GPv2` and model string `800GPv2`. The `1.0.5.3.100` banner identifies OpenWrt Attitude Adjustment. This is a vendor firmware with platform-specific drivers, not evidence of compatibility with current upstream OpenWrt images.
+Both images identify the target as `Calix_800GPv2` and the model as `800GPv2`. Smart Activate reports the specific model, `801Gv2`.
 
-Both kernels are LZMA-compressed MIPS uImages. Both root filesystems are SquashFS 4 with LZMA compression; their little-endian filesystem metadata is independent of the big-endian MIPS executables. Userspace includes BusyBox and uClibc `0.9.30.3`.
+## Partition table
 
-## List of partitions
-
-The boot log supplies the offsets, and the running kernel's `/proc/mtd` confirms the names and sizes. End offsets below are exclusive. Every entry reports a 4 KiB erase size.
+Offsets come from the boot log. End addresses are exclusive. `/proc/mtd` reports a 4 KiB erase size throughout.
 
 | MTD | Name | Start | End | Size (KiB) |
 | --- | ---- | ----- | --- | ---------: |
@@ -124,51 +95,94 @@ The boot log supplies the offsets, and the running kernel's `/proc/mtd` confirms
 | mtd11 | Storage | `0x01000000` | `0x02000000` | 16384 |
 | mtd12 | Whole | `0x00000000` | `0x02000000` | 32768 |
 
-`mtd0` through `mtd11` cover the 32 MiB chip without gaps. `Whole` is an overlapping view of the same flash, not additional capacity.
+`Whole` spans the same 32 MiB as `mtd0`–`mtd11` combined.
 
-In the captured boot, `Rimage` provides the root filesystem (`root=31:4`). `Cimage` is mounted as JFFS2 at `/overlay`, with `mini_fo` providing writes over the read-only root. `NVRAM`, `NVRAM1` and `Storage` are also mounted as JFFS2. The paired kernel, root, configuration and NVRAM partitions describe two firmware slots; the presence of the second slot does not establish a working recovery procedure.
+## Firmware architecture
 
-# Management and diagnostics
+Each firmware slot contains an LZMA-compressed MIPS uImage, a SquashFS 4 root filesystem with LZMA compression, a configuration partition and NVRAM. The captured boot mounted `Rimage` read-only and used `mini_fo` with `Cimage` at `/overlay` for writes. The overlay, both NVRAM partitions and `Storage` use JFFS2.
 
-## Local management
+The `1.0.5.3.100` banner identifies OpenWrt Attitude Adjustment. Userspace is 32-bit big-endian MIPS with BusyBox and uClibc `0.9.30.3`. GPON depends on vendor components including `ifomci.ko` and `librtk.so`.
 
-The disconnected bench unit was reachable over a direct Ethernet connection at `192.168.100.100/24`, with the computer using `192.168.100.10/24`. HTTP and an authenticated Telnet shell were available. This address is an observed configuration, not a confirmed default for every deployment.
+# Management
 
-The authenticated Smart Activate page displayed the model, firmware version and GPON state. It also offered activation, firmware upgrade and factory reset actions; those actions were not tested. Other captured read-only pages exposed status and advanced information.
+## Local access
 
-Both saved boot environments on the bench unit had `massproduct=1` (manufacturing mode). In an offline replay with production settings, both firmware versions requested a firewall rule to drop IPv4 traffic from the LAN to the ONT itself on entering O5 (operational state).
+With a computer at `192.168.100.10/24` connected directly by Ethernet, the ONT served Smart Activate at `http://192.168.100.100/` and an authenticated BusyBox shell over Telnet. Operator settings may differ.
 
-## Optical readings and GPON state
+## Web interface
 
-From an already authenticated shell, the following read-only commands worked on firmware `1.0.5.3.100`:
+The two SquashFS images contain identical web defaults in `/etc/wwwctrl/userpwd.cfg`. Both accounts opened Smart Activate on `1.0.5.3.100`. The older image was checked offline only.
+
+| Username | Default password |
+| -------- | ---------------- |
+| `admin` | `fiber1ttx` |
+| `support` | `support` |
+
+Smart Activate shows the model, firmware, FSAN serial and GPON state. Its JavaScript disables the registration ID field and **Apply** in O5.
+
+After login, the following pages returned data on the bench unit. None of the captured pages displayed optical power.
+
+| Path | Information |
+| ---- | ----------- |
+| `/cgi-bin/wwwctrl.cgi?action=sysinfo` | Uptime, CPU load, memory usage and network settings |
+| `/cgi-bin/wwwctrl.cgi?action=main_status` | **Status → Connection → IF-MIB Stats** shows Ethernet link state and speed. RX/TX rate and packet count fields lacked values. |
+| `/cgi-bin/wwwctrl.cgi?action=main_advanced_log` | System log settings |
+
+::: details Other page names in the same interface
+The remaining captured actions were `home` (same template as `main_status`), `stun_status`, `main_advanced`, `main_advanced_ping`, `main_advanced_upgrade`, `main_advanced_bonding`, `main_quick`, `main_quick_8021x`, `main_advanced_8021x`, `main_advanced_8021d`, `main_advanced_cfm_mepmip`, `main_advanced_cfm_lbmltm` and `main_advanced_cfm_ccm`. Some templates cover other models. Only page retrieval was tested.
+:::
+
+## Management in O5
+
+In an offline replay of both firmware versions with production settings, the board script requested an IPv4 firewall rule on entering O5 (operational state). The rule drops LAN traffic addressed to the ONT itself, including HTTP, Telnet and ping. The script requested removal on leaving O5.
+
+The replay simulated GPON states and recorded firewall commands. Actual packet filtering on a registered ONT and the effect on bridged traffic were outside the test.
+
+# Useful files and binaries
+
+| Path | Purpose |
+| ---- | ------- |
+| `/root/version` | Firmware version, target profile and build date |
+| `/etc/wwwctrl/pagectrl.cfg` | Maps web actions to HTML templates and controller scripts |
+| `/etc/init.d/gpio.sh.801Gv2` | GPON state checks, local access policy and optical monitoring |
+| `/usr/bin/diag` | Realtek diagnostics, including ONU state |
+| `/usr/bin/omcicli` | OMCI queries, including optical readings |
+| `/usr/sbin/gn25L98_5vt` | GN25L98 optical sensor utility |
+| `/opt/wwwctrl/status_pon_link.sh` | Combines OMCI optical power with temperature, voltage and bias from `/etc/init.d/bosa.sh report` |
+
+# GPON ONU status
+
+## Operational state
+
+The following read-only shell commands were tested on `1.0.5.3.100`. With fibre disconnected, the first reported O1 (Initial State).
 
 ```sh
-omcicli -c 'misc anig'
 diag gpon get onu-state
 ```
 
-`misc anig` reports temperature, supply voltage, laser bias and optical receive/transmit power. With fibre disconnected, one sample reported 42.972 °C, 3.234 V, 0.000 mA bias and 0 µW RX/TX (`-inf dBm`). The GPON state was Initial State (O1). A later sample reported 0.003 µW RX (−55.229 dBm), illustrating that near-zero readings can fluctuate below the specified receive range; these are not measurements of a connected optical link.
+## Optical diagnostics
 
-The web status page gets optical power from `omcicli` and temperature, voltage and bias from `/etc/init.d/bosa.sh report`. The latter also reported a negative TX value in µW with fibre disconnected. Treat that value as invalid. Active-link optical accuracy and readings in O5 have not been verified on this unit.
+```sh
+omcicli -c 'misc anig'
+```
 
-# Miscellaneous
+| Measurement | Example with fibre disconnected |
+| ----------- | ------------------------------- |
+| Temperature | 42.972 °C |
+| Supply voltage | 3.234 V |
+| Laser bias | 0.000 mA |
+| RX and TX power | 0 µW (`-inf dBm`) |
 
-## Regional part numbers and lifecycle
+A later RX sample read 0.003 µW (−55.229 dBm), well below the specified −27 to −8 dBm receive range. Neither sample indicates a usable optical signal.
 
-[Calix bulletin CAB-21-052](https://www.calix.com/content/dam/calix/mycalix-misc/archive/prem/bulletins/cabs/cab-21-052/CAB-21-052_End-of-Sale_800G-GPv2_GHv2.pdf), dated 16 August 2021, lists these 801Gv2 packages:
+## Interpreting readings
 
-| Part number | Included regional adapter |
-| ----------- | ------------------------- |
-| `100-04796` | Americas, Type A |
-| `100-04919` | Europe, Type C |
-| `100-04923` | UK, Type G |
-| `100-04925` | Australia/New Zealand, Type I |
-
-The bulletin gives 16 August 2021 as end of sale, 30 December 2022 as end of software development and 30 December 2024 as end of support. It lists 803G packages as replacements; this does not establish firmware or hardware interchangeability.
+- **TX power.** The BOSA report returned negative µW on the disconnected unit. Treat this as invalid. With simulated sensor inputs, the GN25L98 utility produced −21.323 µW at zero raw TX count, which OMCI reported as 0 µW (`-inf dBm`).
+- **Polling.** In offline tests, both OMCI daemons reused readings within the same clock second. Space samples more than a second apart to avoid this cache. Physical sensor refresh timing and O5 accuracy remain unverified.
 
 # Miscellaneous Links
 
 - [Calix GigaPoint ONTs](https://www.calix.com/products/platform/unlimited-subscriber/gigapoint-ont-onu.html)
 - [Calix 801Gv2 datasheet, 250-00368 Rev.10 (third-party mirror)](https://tele-a.ru/wp-content/uploads/2016/05/801Gv2_GP.pdf)
-- [Calix CAB-21-052: 800G, GPv2 and GHv2 end-of-sale bulletin](https://www.calix.com/content/dam/calix/mycalix-misc/archive/prem/bulletins/cabs/cab-21-052/CAB-21-052_End-of-Sale_800G-GPv2_GHv2.pdf)
+- [Calix CAB-21-052](https://www.calix.com/content/dam/calix/mycalix-misc/archive/prem/bulletins/cabs/cab-21-052/CAB-21-052_End-of-Sale_800G-GPv2_GHv2.pdf) lists 30 December 2024 as the end of support for the 801Gv2.
 - [Andrews & Arnold: CityFibre ONT and LED guide](https://support.aa.net.uk/CityFibre_ONT)
