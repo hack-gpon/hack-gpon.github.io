@@ -147,7 +147,7 @@ function chipText(d: SystemDevice) {
       <div class="card">
         <span class="value">{{ summary.other }}</span>
         <span class="label">without Linux</span>
-        <span class="detail">eCos or bare metal</span>
+        <span class="detail">eCos, RTEMS or bare metal</span>
       </div>
       <div class="card">
         <span class="value">{{ summary.unknown }}</span>
