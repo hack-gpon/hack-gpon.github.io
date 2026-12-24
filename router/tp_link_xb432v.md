@@ -11,16 +11,16 @@ parent: TP-Link
 | Vendor/Brand    | TP-Link                                                  |
 | Model           | XB432V                                                   |
 | ODM             |                                                          |
-| CPU             | [Airoha AN7566](/chipset/chipset-econet) (Cortex-A53, ARMv8 64-bit) |
+| CPU             | [Airoha AN7566](/chipset-econet) (Cortex-A53, ARMv8 64-bit) |
 | CPU Clock       |                                                          |
-| Chipset         | [Airoha AN7566](/chipset/chipset-econet)                 |
+| Chipset         | [Airoha AN7566](/chipset-econet)                 |
 | Flash           | NAND                                                     |
 | RAM             |                                                          |
 | System          | OpenWrt 21.02.1 (Airoha SDK)                            |
 | Bootloader      |                                                          |
 | Kernel          | Linux 5.4                                                |
 | Ethernet        | 2 1GbE LAN, 1 2.5GbE LAN, 1 2.5GbE WAN                |
-| WiFi            | Wi-Fi 7 (802.11be) Dual-Band (MediaTek MT7916)              |
+| WiFi            | Wi-Fi 7 (802.11be) Dual-Band                             |
 | USB             | 1 USB 3.0                                                |
 | Optics          | SC/APC                                                   |
 | IP address      | 192.168.1.1                                              |
@@ -39,7 +39,7 @@ The source reveals the following software stack:
 - **Target**: `airoha/an7566` (OpenWrt target platform)
 - **Architecture**: `aarch64_cortex-a53`
 - **Kernel**: Linux 5.4 with SquashFS root filesystem on NAND (UBIFS)
-- **WiFi**: `airoha_wifi` package with NPU WiFi offload, `CONFIG_DEFAULT_WIFI="MT7916"` (MediaTek MT7916, Wi-Fi 7 802.11be dual-band), build also supports MT7992/MT7996
+- **WiFi**: `airoha_wifi` package with NPU WiFi offload. The build supports the MediaTek MT7916 (Wi-Fi 6), MT7992 and MT7996 (Wi-Fi 7); the default is `CONFIG_DEFAULT_WIFI="MT7916"`, which does not match a Wi-Fi 7 router, so the radio actually fitted is still to be confirmed
 - **USB**: USB 3.0 host support
 - **Build configs**: `config_7566` (AN7566), `config_7581_2305` (AN7581)
 

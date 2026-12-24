@@ -2,6 +2,7 @@
 title: Zyxel PM5100-T1 
 has_children: false
 parent: Zyxel
+kernel: 4.4.115
 ---
 
 # Hardware Specifications
@@ -10,7 +11,7 @@ parent: Zyxel
 | --------------- | ----------------------------------------------------- |
 | Vendor/Brand    | Zyxel                                                 |
 | Model           | PM5100-T1                                             |
-| Chipset         | [MediaTek/EcoNet EN7523](/chipset/chipset-econet)      |
+| Chipset         | [MediaTek/EcoNet EN7523DT](/chipset-econet)     |
 | Flash           | 128 MiB SPI NAND (Winbond W25N01G)                   |
 | RAM             | 256 MiB DDR3-1866                                     |
 | System          | EcoNet SDK (Buildroot 2015.08.1)                      |
@@ -75,14 +76,3 @@ country_code=E1 onu_type=11 qdma_init=33 root=/dev/mtdblock3 ro
 console=ttyS0,115200n8 earlycon bootflag=0 serdes_sel=4
 board_args=ffffffff:0a000000 fw_port=2
 ```
-
-## PON Initialization Sequence
-
-1. **xPON PHY init**: SoC-level PHY configuration, NCPO recovery settings
-2. **EN7571 detection**: EN7571 GPON PHY found and initialized
-3. **Optical calibration**: FLASH matrix, PWRADC, BG voltage (1.76V), RSSI reference, eFuse offsets
-4. **Tx calibration**: CDR enable, T0/T1 delay, APD init, initial current/PWR/ER loaded
-5. **DDMI**: Internal DDMI and KT (Kill Temperature) enabled
-6. **xPON driver**: Data structures allocated, XPON Mapping Module loaded
-7. **PON VLAN**: `pon_vlan_init`, IGMP module initialized
-8. **Connection**: `ponTime:ONU Ready` → `ponTime:Connection Start`

@@ -11,9 +11,9 @@ parent: TP-Link
 | Vendor/Brand    | TP-Link                                                  |
 | Model           | XX800V                                                   |
 | ODM             |                                                          |
-| CPU             | [Broadcom BCM6856](/chipset/chipset-broadcom) (Cortex-A53 quad-core, ARMv8 64-bit) |
+| CPU             | [Broadcom BCM6856](/chipset-broadcom) (Cortex-A53 quad-core, ARMv8 64-bit) |
 | CPU Clock       |                                                          |
-| Chipset         | [Broadcom BCM6856](/chipset/chipset-broadcom)            |
+| Chipset         | [Broadcom BCM6856](/chipset-broadcom)            |
 | Flash           | NAND (256KB block) + eMMC                                |
 | RAM             |                                                          |
 | System          | Broadcom SDK 5.04L                                      |
@@ -25,14 +25,14 @@ parent: TP-Link
 | Optics          | SC/APC                                                   |
 | IP address      | 192.168.1.1                                              |
 | Web Gui         | ✅                                                       |
-| SSH             | ✅                                                       |
-| Telnet          | ✅                                                       |
-| Serial          | console=ttyS0,115200                                     |
+| SSH             |                                                          |
+| Telnet          |                                                          |
+| Serial          | Only RX                                                  |
 | Serial baud     | 115200                                                   |
 | Serial encoding | 8-N-1                                                    |
 | Form Factor     | CPE with ONT                                             |
 
-The XX800V is a GPON router provided by WINDTRE (Italian ISP). It is based on the Broadcom BCM6856 PON SoC with quad-core Cortex-A53 processor. The device supports both GPON and EPON modes (with 10G EPON support) and includes VoIP functionality.
+The XX800V is a GPON router provided by WINDTRE (Italian ISP). It is based on the Broadcom BCM6856 PON SoC with quad-core Cortex-A53 processor. The SDK configuration also enables EPON (with 10G support) and VoIP.
 
 # GPL Source Code
 
@@ -51,7 +51,7 @@ The source reveals the following software stack:
 - **WiFi**: Broadcom DHD (dongle host driver) via PCIe, hostapd, WPS, WBD (Wi-Fi Blanket)
 - **VoIP**: EPTAPP voice application with multi-country locale support
 - **Datapath**: Broadcom Runner Data Path API (RDPA) with flow acceleration (16384 unicast flows)
-- **Management**: TR-069 (with SSL), HTTP, Telnet, SSH, UPnP, DLNA
+- **Management**: TR-069 (with SSL), HTTP, Telnet, SSH, UPnP, DLNA (enabled in the build configuration: Telnet and SSH access on the retail firmware is not confirmed)
 - **Network**: IPv6, PPP, VLAN, GRE tunnel, multicast proxy, ebtables, iptables
 
 ## Key kernel command line
