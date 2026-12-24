@@ -382,7 +382,7 @@ export const chipsets: Chipset[] = chipsetPages
  *
  *   kernel: 3.10.12, 3.10.49    # Linux versions found in the firmware, numbers only
  *   sdk: Lantiq FALC ON SDK     # one of the SDK names in `.vitepress/theme/lib/kernel.js`
- *   os: ecos                    # only for devices that do not run Linux: ecos, bare-metal
+ *   os: ecos                    # only for devices that do not run Linux: ecos, rtems, bare-metal
  *
  * The statistics page shows them with the `<SystemStats />` component. When a page has an `sdk`
  * but no `kernel`, the kernel branch of the SDK (if the registry knows it) is used and marked as

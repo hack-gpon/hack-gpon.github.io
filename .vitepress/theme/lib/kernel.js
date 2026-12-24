@@ -54,7 +54,7 @@ export const sdks = {
 }
 
 /** Values of the `os` key: devices that do not run Linux. */
-export const operatingSystems = ['linux', 'ecos', 'bare-metal']
+export const operatingSystems = ['linux', 'ecos', 'rtems', 'bare-metal']
 
 const versionPattern = /^\d+\.\d+(\.\d+){0,2}$/
 

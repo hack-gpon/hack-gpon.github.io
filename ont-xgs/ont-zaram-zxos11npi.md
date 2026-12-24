@@ -3,6 +3,7 @@ title: Zaram ZXOS11NPI
 has_children: false
 alias: Nokia XS-010S-Z
 parent: Zaram
+os: rtems
 ---
 
 # Hardware Specifications

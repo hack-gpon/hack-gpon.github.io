@@ -2,6 +2,7 @@
 title: Calix GigaPoint 801Gv2
 has_children: false
 parent: Calix
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications

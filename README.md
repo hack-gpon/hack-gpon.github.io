@@ -83,7 +83,7 @@ kernel: 3.10.12, 3.10.49     # optional, the Linux versions found in the firmwar
   add a new one there. If every device of an SDK with a documented kernel runs the same branch, set its `kernel`
   there too: the statistics then use it, marked as inferred, for the devices of that SDK that do not document
   their kernel.
-- `os`: only for a device that does not run Linux (`ecos`, `bare-metal`), or `linux` when the version is unknown
+- `os`: only for a device that does not run Linux (`ecos`, `rtems`, `bare-metal`), or `linux` when the version is unknown
   and there is no SDK to name.
 
 The build stops with an error on a malformed version, on a kernel branch that is not in `kernelBranches` (add it

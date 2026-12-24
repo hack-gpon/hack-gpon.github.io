@@ -100,7 +100,7 @@ const sdkRows = computed(() => {
   return [...rows.values()].sort((a, b) => b.devices - a.devices || a.name.localeCompare(b.name))
 })
 
-const osLabel: Record<string, string> = { ecos: 'eCos', 'bare-metal': 'Bare metal (no OS)', linux: 'Linux' }
+const osLabel: Record<string, string> = { ecos: 'eCos', rtems: 'RTEMS', 'bare-metal': 'Bare metal (no OS)', linux: 'Linux' }
 
 function kernelText(d: SystemDevice) {
   if (d.kernels.length) return d.kernels.join(', ')
