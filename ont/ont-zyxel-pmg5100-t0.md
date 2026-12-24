@@ -6,22 +6,25 @@ parent: Zyxel
 
 # Hardware Specifications
 
-|              |                            |
-| ------------ | -------------------------- |
-| Vendor/Brand | Zyxel                      |
-| Model        | PM5100-T0                  |
-| Chipset      | [MediaTek/EcoNet EN7523OT](/chipset-econet) |
-| Flash        | 128 MB (Macronix W25N01G)  |
-| RAM          | 256 MB (Winbond W623GU6MB) |
-| System       |                            |
-| 2.5GBaseT    | Yes                        |
-| Optics       | SC/APC                     |
-| IP address   | 192.168.0.1/24             |
-| Web Gui      | ✅                         |
-| SSH          | ✅                         |
-| Telnet       | ✅                         |
-| Serial       | ✅                         |
-| Form Factor  | ONT                        |
+|                 |                                                       |
+| --------------- | ----------------------------------------------------- |
+| Vendor/Brand    | Zyxel                                                 |
+| Model           | PM5100-T0                                             |
+| Chipset         | [MediaTek/EcoNet EN7523OT](/chipset/chipset-econet)   |
+| Flash           | 128 MiB SPI NAND (Winbond W25N01G)                   |
+| RAM             | 256 MiB DDR3-1866 (Winbond W623GU6MB)                |
+| System          | EcoNet SDK (Buildroot 2015.08.1)                      |
+| Bootloader      | U-Boot 2014.04-rc1 + Zyxel zloader v2.8.6            |
+| Kernel          | Linux 4.4.115                                         |
+| 2.5GBaseT       | Yes (Airoha EN8811H)                                  |
+| Optics          | SC/APC                                                |
+| PON PHY         | EN7571 GPON                                           |
+| IP address      | 192.168.0.1/24                                        |
+| Web Gui         | ✅                                                    |
+| SSH             | ✅                                                    |
+| Telnet          | ✅                                                    |
+| Serial          | ✅ (ttyS0, 115200 8-N-1)                             |
+| Form Factor     | ONT                                                   |
 
 
 <ImageFigure file="zyxel-pmg5100/front.jpg" alt="PM5100-T0" caption="PM5100-T0" />

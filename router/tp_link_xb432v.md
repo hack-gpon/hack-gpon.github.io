@@ -6,26 +6,42 @@ parent: TP-Link
 
 # Hardware Specifications
 
-|              |                               |
-| ------------ | ----------------------------- |
-| Vendor/Brand | TP-Link                       |
-| Model        | XB432V                        |
-| ODM          |                               |
-| CPU          |                               |
-| CPU Clock    |                               |
-| Chipset      |                               |
-| Flash        |                               |
-| RAM          |                               |
-| System       |                               |
-| Ethernet     | 2 1GbE LAN, 1 2.5GbE LAN, 1 2.5GbE WAN  |
-| Optics       | SC/APC                        |
-| IP address   | 192.168.1.1                   |
-| Web Gui      | ✅                            |
-| SSH          |                               |
-| Telnet       |                               |
-| Serial       | Only RX                       |
-| Form Factor  | CPE with ONT                  |
+|                 |                                                          |
+| --------------- | -------------------------------------------------------- |
+| Vendor/Brand    | TP-Link                                                  |
+| Model           | XB432V                                                   |
+| ODM             |                                                          |
+| CPU             | [Airoha AN7566](/chipset/chipset-econet) (Cortex-A53, ARMv8 64-bit) |
+| CPU Clock       |                                                          |
+| Chipset         | [Airoha AN7566](/chipset/chipset-econet)                 |
+| Flash           | NAND                                                     |
+| RAM             |                                                          |
+| System          | OpenWrt 21.02.1 (Airoha SDK)                            |
+| Bootloader      |                                                          |
+| Kernel          | Linux 5.4                                                |
+| Ethernet        | 2 1GbE LAN, 1 2.5GbE LAN, 1 2.5GbE WAN                |
+| WiFi            | Wi-Fi 7 (802.11be) Dual-Band (MediaTek MT7916)              |
+| USB             | 1 USB 3.0                                                |
+| Optics          | SC/APC                                                   |
+| IP address      | 192.168.1.1                                              |
+| Web Gui         | ✅                                                       |
+| SSH             |                                                          |
+| Telnet          |                                                          |
+| Serial          | Only RX                                                  |
+| Serial baud     | 115200                                                   |
+| Form Factor     | CPE with ONT                                             |
 
+# GPL Source Code
+
+The GPL source code is available at [TP-Link GPL Code Center](https://www.tp-link.com/it/support/download/xb432v/#GPL-Code).
+
+The source reveals the following software stack:
+- **Target**: `airoha/an7566` (OpenWrt target platform)
+- **Architecture**: `aarch64_cortex-a53`
+- **Kernel**: Linux 5.4 with SquashFS root filesystem on NAND (UBIFS)
+- **WiFi**: `airoha_wifi` package with NPU WiFi offload, `CONFIG_DEFAULT_WIFI="MT7916"` (MediaTek MT7916, Wi-Fi 7 802.11be dual-band), build also supports MT7992/MT7996
+- **USB**: USB 3.0 host support
+- **Build configs**: `config_7566` (AN7566), `config_7581_2305` (AN7581)
 
 # GPON/OMCI settings
 
@@ -43,3 +59,6 @@ This can be easily done via the Web UI from the same "Rete -> Impostazioni GPON"
 # Miscellaneous Links
 
 - [User manual](https://www.windtre.it/Document/manuali/modem/Manuale_XB432v-ITWIND3-1-0_UG_IT.pdf.docview.pdf)
+- [TP-Link XB432V GPL Source Code](https://static.tp-link.com/upload/gpl-code/2026/202606/20260602/XB432v_GPL.tar.gz)
+- [TP-Link XB432V Firmware](https://static.tp-link.com/upload/firmware/2026/202604/20260408/XB432v_1.0_WI_20250919.zip)
+- [TP-Link Web Emulator](https://emulator.tp-link.com/XB432v(ITWIND3)1.0/index.htm)
