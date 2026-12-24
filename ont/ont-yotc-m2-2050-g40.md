@@ -2,6 +2,8 @@
 title: YOTC M2-2050-G40
 has_children: false
 parent: YOTC
+sdk: Realtek MSDK 4.8
+kernel: 4.4.140
 ---
 
 # Hardware Specifications

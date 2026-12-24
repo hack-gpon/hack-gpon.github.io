@@ -2,6 +2,8 @@
 title: BT-PON BT-G711AX
 has_children: false
 parent: BT-PON
+sdk: Realtek MSDK 4.8
+kernel: 4.4.140
 ---
 
 # Hardware Specifications

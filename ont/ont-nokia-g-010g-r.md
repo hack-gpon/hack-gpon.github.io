@@ -2,6 +2,8 @@
 title: Nokia G-010G-R
 has_children: false
 parent: Nokia
+sdk: Realtek Luna SDK 1.9
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications

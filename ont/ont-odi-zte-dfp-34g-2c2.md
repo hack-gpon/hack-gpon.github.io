@@ -4,6 +4,7 @@ description: Old model 2020 - v04
 has_children: false
 parent: HSGQ (formerly ODI)
 alias: Usourcetech UGP-N1S
+kernel: 2.6.32
 ---
 
 # Hardware Specifications

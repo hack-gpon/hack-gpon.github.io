@@ -62,6 +62,34 @@ Only one `key: value` per line is read for the navigation: YAML lists and multi-
 
 Links to a redirect page are replaced at build time by links to its destination.
 
+### System of the devices
+
+The device pages (the ones with a "Hardware Specifications" table) can document their software in the front
+matter. The [Statistics](https://hack-gpon.org/statistics/) page is built from these keys and from the `Chipset` row of the table:
+
+```yaml
+---
+title: Zyxel PMG3000-D20B
+parent: Zyxel
+sdk: Lantiq FALC ON SDK      # optional, one of the SDK names of .vitepress/theme/lib/kernel.js
+kernel: 3.10.12, 3.10.49     # optional, the Linux versions found in the firmware, comma separated
+---
+```
+
+- `kernel`: the versions printed by the kernel itself (boot log, `uname -r`, `Linux version` string of the image),
+  numbers only: `4.14.275`, not `4.14.275.saturn2-sfu-r2.2`. Use `2.6` alone only when the exact 2.6 version is
+  not known. Do not copy the version of a data sheet.
+- `sdk`: the SDK the firmware is built on. The names are listed in `sdks` in `.vitepress/theme/lib/kernel.js`:
+  add a new one there. If every device of an SDK with a documented kernel runs the same branch, set its `kernel`
+  there too: the statistics then use it, marked as inferred, for the devices of that SDK that do not document
+  their kernel.
+- `os`: only for a device that does not run Linux (`ecos`, `bare-metal`), or `linux` when the version is unknown
+  and there is no SDK to name.
+
+The build stops with an error on a malformed version, on a kernel branch that is not in `kernelBranches` (add it
+with its release and end-of-life dates from https://cdn.kernel.org/pub/linux/kernel/) or on an unknown SDK. Keep
+the `System` row of the table as well: it is the human-readable version of the same information.
+
 ## Syntax
 
 Alerts:

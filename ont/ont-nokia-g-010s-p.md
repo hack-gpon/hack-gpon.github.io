@@ -2,6 +2,8 @@
 title: Nokia / Alcatel-Lucent G-010S-P
 has_children: false
 parent: Nokia
+sdk: Lantiq FALC ON SDK
+kernel: 3.10.12
 ---
 
 # Hardware Specifications

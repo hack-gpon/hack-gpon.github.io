@@ -2,6 +2,8 @@
 title: HiSense LTF7263-BH+
 has_children: true
 parent: HiSense
+sdk: Cortina Saturn SDK
+kernel: 4.4
 ---
 
 # Hardware Specifications

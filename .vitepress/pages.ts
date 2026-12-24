@@ -8,6 +8,16 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import type { DefaultTheme } from 'vitepress'
+import {
+  checkKernel,
+  compareVersions,
+  kernelBranch,
+  kernelSeries,
+  operatingSystems,
+  parseKernels,
+  sdks,
+  seriesInfo
+} from './theme/lib/kernel.js'
 
 export const root = path.resolve(__dirname, '..')
 
@@ -41,6 +51,9 @@ export interface Page {
  * Minimal parser for the flat `key: value` front matter used by the pages (it is enough for the
  * navigation keys). Lists and multi-line values are not supported and are reported.
  */
+/** Keys always read as text: a version such as `3.10` must not become the number 3.1. */
+const textKeys = new Set(['kernel', 'sdk', 'os'])
+
 function parseFrontmatter(src: string, file: string): Record<string, any> {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(src)
   const data: Record<string, any> = {}
@@ -56,6 +69,7 @@ function parseFrontmatter(src: string, file: string): Record<string, any> {
     // trailing comment of an unquoted value
     if (!/^["']/.test(value)) value = value.replace(/\s+#.*$/, '')
     if (/^(["']).*\1$/.test(value)) value = value.slice(1, -1)
+    else if (textKeys.has(kv[1])) value = String(value)
     else if (value === 'true' || value === 'false') value = value === 'true'
     else if (/^-?\d+(\.\d+)?$/.test(value)) value = Number(value)
     data[kv[1]] = value
@@ -315,6 +329,8 @@ function specRows(src: string): Map<string, string[]> {
 
 const chipsetPages = pages.filter((p) => p.collection === 'chipset' && !p.frontmatter.redirect_to)
 const chipsetDevices = new Map<string, ChipsetDevice[]>(chipsetPages.map((p) => [p.url, []]))
+/** Chips of every device page, by page URL, for the system statistics. */
+const deviceChips = new Map<string, DeviceChip[]>()
 
 for (const page of pages) {
   const type = page.collection && deviceCollections[page.collection]
@@ -322,13 +338,21 @@ for (const page of pages) {
   const rows = specRows(fs.readFileSync(path.join(root, page.file), 'utf8'))
   const chipset = rows.get('Chipset') ?? []
   const system = rows.get('System') ?? []
+  const chips: DeviceChip[] = []
+  // only the device pages, the ones with a "Hardware Specifications" table
+  if (rows.size) deviceChips.set(page.url, chips)
   chipset.forEach((cell, i) => {
+    if (![...cell.matchAll(/\(\/chipset-/g)].length) {
+      const text = cellText(cell)
+      if (text && text !== '-' && !/^unknown$/i.test(text)) chips.push({ model: text })
+    }
     for (const [, label, target] of cell.matchAll(/\[([^\]]+)\]\((\/chipset-[^)#]*)\)/g)) {
       const url = resolvePageUrl(target)
       const devices = url && chipsetDevices.get(url)
       if (!devices) throw new Error(`[chipset] ${page.file}: the chipset page ${target} does not exist`)
       // tables with more columns (hardware revisions): the System cell of the same column
       const sys = cellText(system[i] ?? system[0] ?? '')
+      chips.push({ model: cellText(label), family: url })
       devices.push({
         url: page.url,
         title: String(page.frontmatter.title).trim(),
@@ -352,3 +376,99 @@ export const chipsets: Chipset[] = chipsetPages
       .sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type) || a.title.localeCompare(b.title))
   }))
   .sort((a, b) => a.title.localeCompare(b.title))
+
+/**
+ * Software of the devices, from the front matter of the device pages:
+ *
+ *   kernel: 3.10.12, 3.10.49    # Linux versions found in the firmware, numbers only
+ *   sdk: Lantiq FALC ON SDK     # one of the SDK names in `.vitepress/theme/lib/kernel.js`
+ *   os: ecos                    # only for devices that do not run Linux: ecos, bare-metal
+ *
+ * The statistics page shows them with the `<SystemStats />` component. When a page has an `sdk`
+ * but no `kernel`, the kernel branch of the SDK (if the registry knows it) is used and marked as
+ * inferred.
+ */
+
+export interface DeviceChip {
+  model: string
+  /** URL of the chipset family page, if the `Chipset` row links it */
+  family?: string
+}
+
+export interface SystemDevice {
+  url: string
+  title: string
+  type: string
+  chips: DeviceChip[]
+  os?: string
+  sdk?: string
+  /** versions documented in the `kernel` key */
+  kernels: string[]
+  /** branches of the documented versions, or the branch inferred from the SDK */
+  branches: string[]
+  kernelSource?: 'documented' | 'sdk'
+}
+
+export interface KernelSeriesInfo {
+  series: string
+  released?: string
+  eol: string | null
+  maintained: boolean
+}
+
+export interface SystemStats {
+  /** build date, YYYY-MM-DD: the end-of-life statuses refer to it */
+  date: string
+  devices: SystemDevice[]
+  series: KernelSeriesInfo[]
+  chipsetFamilies: { url: string; title: string }[]
+}
+
+function readSystem(page: Page, type: string): SystemDevice {
+  const fm = page.frontmatter
+  const fail = (msg: string) => {
+    throw new Error(`[system] ${page.file}: ${msg}`)
+  }
+  const kernels = parseKernels(fm.kernel)
+  for (const k of kernels) {
+    const error = checkKernel(k)
+    if (error) fail(error)
+  }
+  if (fm.os !== undefined && !operatingSystems.includes(fm.os)) fail(`"os" must be one of ${operatingSystems.join(', ')}`)
+  if (fm.os && fm.os !== 'linux' && (kernels.length || fm.sdk)) fail(`a device with "os: ${fm.os}" cannot have "kernel" or "sdk"`)
+  if (fm.sdk !== undefined && !(fm.sdk in sdks)) fail(`unknown "sdk" "${fm.sdk}", it must be one of: ${Object.keys(sdks).join(', ')}`)
+  let branches = [...new Set(kernels.map((k) => kernelBranch(k)!))]
+  let kernelSource: SystemDevice['kernelSource'] = branches.length ? 'documented' : undefined
+  const inferred = fm.sdk && (sdks as Record<string, { kernel?: string }>)[fm.sdk].kernel
+  if (!branches.length && inferred) {
+    branches = [inferred]
+    kernelSource = 'sdk'
+  }
+  return {
+    url: page.url,
+    title: String(fm.title).trim(),
+    type,
+    chips: deviceChips.get(page.url) ?? [],
+    os: fm.os ?? (kernels.length || fm.sdk ? 'linux' : undefined),
+    sdk: fm.sdk || undefined,
+    kernels,
+    branches,
+    kernelSource
+  }
+}
+
+const systemDevices = pages
+  .filter((p) => p.collection && deviceCollections[p.collection] && !p.frontmatter.redirect_to && deviceChips.has(p.url))
+  .map((p) => readSystem(p, deviceCollections[p.collection!]))
+  .sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type) || a.title.localeCompare(b.title))
+
+const buildDate = new Date().toISOString().slice(0, 10)
+
+export const systemStats: SystemStats = {
+  date: buildDate,
+  devices: systemDevices,
+  series: [...new Set(systemDevices.flatMap((d) => d.branches.map(kernelSeries)))]
+    .sort(compareVersions)
+    .map((series) => ({ series, ...seriesInfo(series, buildDate) })),
+  chipsetFamilies: chipsets.map((c) => ({ url: c.url, title: c.title }))
+}

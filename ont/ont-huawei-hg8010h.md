@@ -2,6 +2,7 @@
 title: Huawei HG8010H 
 has_children: false
 parent: Huawei
+sdk: Huawei Dopra Linux
 ---
 
 # Hardware Specifications

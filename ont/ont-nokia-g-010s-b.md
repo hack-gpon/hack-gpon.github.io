@@ -2,6 +2,7 @@
 title: Nokia G-010S-B
 has_children: false
 parent: Nokia
+sdk: Lantiq FALC ON SDK
 ---
 
 # Hardware Specifications

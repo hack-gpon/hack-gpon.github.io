@@ -2,6 +2,7 @@
 title: CarlitoxxPro CPGOS03-0490 v2
 has_children: false
 parent: CarlitoxxPro
+sdk: Realtek Luna SDK
 ---
 
 # Hardware Specifications

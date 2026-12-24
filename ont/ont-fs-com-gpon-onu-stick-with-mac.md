@@ -3,6 +3,8 @@ title: FS.com GPON ONU Stick with MAC (GPON-ONU-34-20BI)
 has_children: true
 alias: FS.com GPON-SFP-ONT-MAC-I (SKU 133619), SourcePhotonics SPS-34-24T-HP-TDFO
 parent: FS.com
+sdk: Lantiq FALC ON SDK
+kernel: 3.10.49
 ---
 
 # Hardware Specifications

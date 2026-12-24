@@ -2,6 +2,7 @@
 title: CIG G-97CP
 has_children: false
 parent: CIG
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications

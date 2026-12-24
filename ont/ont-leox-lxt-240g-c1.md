@@ -2,6 +2,8 @@
 title: LEOX LXT-240G-C1
 has_children: false
 parent: LEOX
+sdk: Realtek MSDK 4.8
+kernel: 4.4.140
 ---
 
 # Hardware Specifications
