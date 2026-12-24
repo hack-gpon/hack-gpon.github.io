@@ -229,41 +229,251 @@ Do not try to install packages directly from the internet with opkg update/insta
 - [Firmware Version V5.70(ACDZ.0)C0_no-brand_pa_0.1](https://mega.nz/file/OJxBCKqR#z31OiJwY6_iaDtj_yrOTrx1oKnFEdnm4Rh0pi3wRtoE)
 
 ## OpenWrt firmware
-This router has native OpenWrt support starting from the following [git commit](https://github.com/openwrt/openwrt/pull/12580/commits/1c05388ab04c934ec240e8362321908f91381a90)
 
-You are free to clone the git code and build your own OpenWrt firmware or use the OpenWrt firmware builder.
+The router has been supported by upstream OpenWrt since [this commit](https://github.com/openwrt/openwrt/commit/1c05388ab04c934ec240e8362321908f91381a90). The same images also work on the **EX5601-T1** and the **T-56**, which OpenWrt lists as alternative names of the EX5601-T0.
+
+Official images, from the OpenWrt firmware selector:
+- [EX5601-T0 (stock layout)](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=zyxel_ex5601-t0-stock)
+- [EX5601-T0 (OpenWrt U-Boot layout)](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=zyxel_ex5601-t0-ubootmod)
+
+The links open the SNAPSHOT builds; choose a stable release in the selector if you prefer one.
+
+### Stock layout and OpenWrt U-Boot layout (ubootmod)
+
+OpenWrt builds two variants for this router. They use different partition layouts and are not interchangeable.
+
+|                                   | Stock layout (`zyxel_ex5601-t0-stock`)                                      | OpenWrt U-Boot layout (`zyxel_ex5601-t0-ubootmod`)                    |
+| --------------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Bootloader                        | Zyxel BL2, U-Boot and zloader, untouched                                    | OpenWrt BL2 and U-Boot (the `bl2` and `fip` partitions are rewritten) |
+| Flash for OpenWrt                 | `ubi` partition only: 64 MiB                                                 | about 474 MiB of UBI                                                  |
+| Zyxel firmware                    | stays in `ubi2`, dual boot with zloader                                      | removed                                                               |
+| Going back to the Zyxel firmware  | swap the boot partition from ZHAL, then flash Zyxel from its web interface  | needs the original bootloader and partitions back (backup or converter) |
+| Recovery                          | Zyxel bootloader (serial, TFTP); the Zyxel firmware in `ubi2`               | OpenWrt recovery image in a UBI volume; U-Boot with TFTP and USB boot |
+| Installation risk                 | no bootloader write                                                          | the bootloader is rewritten: an interrupted write needs external tools to recover |
+| Firmware check by zloader         | yes: the image needs a valid `zyfwinfo` file                                | no                                                                    |
 
 ::: danger Warning
-Carefully read the installation instructions from the git commit link above!
+Always upgrade with an image of the **same layout** that is already installed. Flashing a stock-layout image on a ubootmod router, or the opposite, will most likely brick it and you will need the serial console to recover.
 :::
 
-The OpenWrt firmware has the following working features out of the box:
-- 3 Gbit LAN ports
-- Wi-Fi AX6000: 5Ghz 4x4 ax + 2.4GHz 4x4 ax
-- Zyxel partitioning for coexistance with Zloader and dual boot
-- Leds
-- Reset button
-- Serial interface
-- USB port
-- LAN RJ45 2.5 Gbit port
-- WAN RJ45 2.5 Gbit port
-- WAN SFP port only works after exporting pins 57 and 10 (`gpiobase411`). There must also be a cable with a link active on the WAN 2.5 Gbe port to make the SFP work. This is due to missing support into the phy-link code of the Mediatek ethernet SoC.
+### Image files
 
-To workaround the missing phy-link support, some modifications to the DTS are needed. Setting the `gmac1` node to fixed link 2500Base-X gives the possibility to hot-swap the SFP/RJ45 port.
+**Stock layout**
 
-The following repo contains a proper example: [EX5601-T0 fixed SFP link git repo](https://github.com/pameruoso/openwrt-ex5601t0-porting/tree/ex5601-t0-fixedlink) you can apply the [patch](https://github.com/openwrt/openwrt/compare/main...pameruoso:openwrt-ex5601t0-porting:ex5601-t0-fixedlink.patch) to the official OpenWrt repo.
+| File | Use |
+| ---- | --- |
+| `openwrt-mediatek-filogic-zyxel_ex5601-t0-stock-squashfs-sysupgrade.bin` | Upgrade from OpenWrt already on stock layout. Also the file for the Zyxel web interface, after adding `zyfwinfo` (see below). |
+| `...-stock-squashfs-factory.bin` | Complete UBI image, for writing the `ubi` partition from the bootloader or from a RAM-booted OpenWrt. |
+| `...-stock-initramfs-kernel.bin` | Boots in RAM (TFTP from the Zyxel U-Boot), for recovery or tests. |
+
+**OpenWrt U-Boot layout**
+
+| File | Use |
+| ---- | --- |
+| `...-ubootmod-squashfs-sysupgrade.itb` | Firmware: first installation and normal upgrades. |
+| `...-ubootmod-initramfs-recovery.itb` | Recovery image: boots in RAM, and goes in the `recovery` UBI volume. |
+| `...-ubootmod-preloader.bin` | BL2, written to the `bl2` partition. |
+| `...-ubootmod-bl31-uboot.fip` | OpenWrt U-Boot, written to the `fip` partition. |
+| `...-ubootmod-initramfs-factory.ubi` | UBI image with the recovery, an alternative for the installation (when present). |
+
+### Installation methods
+
+What you can do depends mostly on the Zyxel firmware installed on the router:
+
+| Situation | Possible methods |
+| --------- | ---------------- |
+| Root shell on the Zyxel firmware (old firmware where `EngDebugFlag` still works, or the [no-brand firmware](#firmware-version-v5-70-acdz-0-c0-no-brand) above) | [Zyxel web interface](#installing-from-the-zyxel-web-interface-stock-layout), [UART-free installer](#uart-free-installer-layout-converter-and-oem-restore), [serial console](#installing-via-serial-console-ubootmod) |
+| Firmware 34.0 or newer, or no root shell | [Root with zyeng or ZySH](#getting-root-on-newer-firmware), then one of the methods above |
+| Unlocked BootROM (the boot log shows `BP: 2400 0041`) | [mtk_uartboot via serial](#installing-via-serial-console-ubootmod), whatever the Zyxel firmware |
+| Locked BootROM (the boot log shows `BP: 2400 0209`) | mtk_uartboot does not work: zyeng and the ZHAL/U-Boot route |
+
+| Method | Pros | Cons |
+| ------ | ---- | ---- |
+| Zyxel web interface | No serial, no tools on the PC; the Zyxel firmware stays in `ubi2` | Stock layout only; needs root or admin access, `zyfwinfo` in the image and the router running from `ubi2` |
+| UART-free installer | No serial; stock or ubootmod; it can also convert layouts and restore the Zyxel firmware | Needs root ssh; third-party scripts; some users needed several attempts or a serial recovery |
+| Serial console | Works without root on the Zyxel firmware (with mtk_uartboot); full control and a way to recover | The case must be opened; needs a USB-TTL adapter and a TFTP server |
+
+### Installing from the Zyxel web interface (stock layout)
+
+This is the procedure from the original OpenWrt commit. It keeps the Zyxel firmware in `ubi2`.
+
+::: danger Warning
+Before flashing, make sure the router is **running from `ubi2`** (`cat /proc/cmdline` shows `rootubi=ubi2`). The Zyxel web interface writes the new firmware to the inactive partition, and OpenWrt must end up in `ubi`. If you flash while running from `ubi`, OpenWrt is written to `ubi2`, it will not boot, and you will need the serial console. Use [Manually swapping the boot partition](#manually-swapping-the-boot-partition) to move to `ubi2` first.
+:::
+
+1. Check that the router is running from `ubi2`, as above.
+2. Log in via ssh or telnet with the admin user and disable the checks (do not reboot afterwards):
+```sh
+zycli fwidcheck off
+zycli modelcheck off
+```
+3. Get a stock-layout sysupgrade image **that contains a `zyfwinfo` file**:
+   - the official `zyxel_ex5601-t0-stock-squashfs-sysupgrade.bin` does **not** contain it. You have to add it to the sysupgrade tar yourself, for example with [gen_zyfwinfo.sh](https://raw.githubusercontent.com/pameruoso/OpenWRT-Zyxel-EX5601-T0/main/gen_zyfwinfo.sh) (zloader only checks the `EXYZ` magic and the CRC of the 256-byte file);
+   - or flash the [EX5601-T0_Openwrt-v23.05.0-stable_fixedlink](#openwrt-23-05-fixed-link-image) image below, which already contains it, and then upgrade from OpenWrt to a recent stock-layout image.
+4. In the web interface, go to the firmware upgrade page, select "Restore Default Settings After Firmware Upgrade", choose the file and upload it.
+5. The router reboots into OpenWrt from `ubi`, at 192.168.1.1.
 
 ::: info Info
-It is highly recommended to use the OpenWrt official builds instead of this fork because the latter is not updated that often, still if you want to use the SFP you can insert it into a media converter and use the 2.5Gbe RJ45 port with the official build.
+If the Zyxel web interface refuses the official OpenWrt image even after `zycli fwidcheck off` and `zycli modelcheck off`, the image is missing `zyfwinfo`. Use one of the two options in step 3.
 :::
 
-Here is a flashable bin file based on OpenWrt v23.05.0 Stable with the mod to swap SFP/RJ45. This `sysupgrade.bin` already contains the zyfwinfo file for flashing with zloader.
+To go back to the Zyxel firmware, swap the boot partition to `ubi2` from ZHAL (`atbt 1`, `atsw`, `atsr`), then flash a Zyxel firmware from its web interface to overwrite OpenWrt in `ubi`.
+
+### UART-free installer, layout converter and OEM restore
+
+A set of scripts by majad00 (presented on the OpenWrt forum by krys1, see [this thread](https://forum.openwrt.org/t/zyxel-ex5601-t0-openwrt-uart-free-installer-layout-converter-and-oem-restore/250338)) installs OpenWrt from a root ssh shell on the Zyxel firmware, without a serial adapter:
+
+| Tool | What it does |
+| ---- | ------------ |
+| [ex5601_openwrt_loader](https://github.com/majad00/ex5601_openwrt_loader) | Zyxel firmware → OpenWrt, stock or ubootmod layout. Also restores the Zyxel firmware (OEM bundle) |
+| [openwrt-stock-layout-to-ubootmod-ex5601-t0](https://github.com/majad00/openwrt-stock-layout-to-ubootmod-ex5601-t0) | OpenWrt stock layout → ubootmod |
+| [ex5601-openwrt-ubootmod-to-stock-layout](https://github.com/majad00/ex5601-openwrt-ubootmod-to-stock-layout) | OpenWrt ubootmod → stock layout or Zyxel firmware |
+| [zyxel-ex5601-openwrt-to-OEM-converter](https://github.com/majad00/zyxel-ex5601-openwrt-to-OEM-converter) | OpenWrt ubootmod → Zyxel firmware |
+| [EX5601-De-Bricker](https://github.com/majad00/EX5601-De-Bricker) | Recovery via serial (BootROM download mode) |
+
+The author reports support for all the generic ACDZ firmware versions and most ISP firmwares (ACEA, ACQQ, ACEN, ACID). On the forum it was used, among others, on Elisa (ACDZ.2), Odido T-56 (ACEA) and WindTre (ACEN) units.
+
+1. Get a root ssh shell on the Zyxel firmware (see [Getting root on newer firmware](#getting-root-on-newer-firmware)).
+2. Copy `loader.sh` and `openwrt_chroot_rootfs.tar.gz` to `/tmp` (not to a USB stick) and run the loader:
+```sh
+scp -O openwrt_chroot_rootfs.tar.gz loader.sh root@192.168.1.1:/tmp/
+ssh root@192.168.1.1
+cd /tmp
+chmod +x loader.sh
+./loader.sh
+```
+3. A temporary OpenWrt (LuCI, user `root` without password) starts on port 8080: `http://192.168.1.1:8080/cgi-bin/luci/admin/system/matrix`. From there you can back up the partitions (System, Backup / Flash Firmware) and choose the layout to install.
+
+How the two installations work, according to the author:
+- **stock**: OpenWrt is written to the inactive Zyxel partition and the boot flag (`zyfwinfo`) is switched. On firmwares that check RSA signatures, zloader and FIP are patched.
+- **ubootmod**: the dual bank is removed, the NAND is repartitioned and the bootloader (BL2 and FIP) is replaced. The script boots the recovery and completes the installation by itself; it takes more than a minute.
+
+Notes from the forum thread:
+- Logs are in `/tmp` on the Zyxel firmware: on failure, save them before rebooting.
+- Before converting to ubootmod, the author suggests a reset to defaults; a failed conversion should not be repeated blindly.
+- The author prefers converting from the Zyxel firmware rather than from OpenWrt stock layout, because the stock → ubootmod converter depends on the kernel modules of the installed OpenWrt.
+- To restore partition backups: use `nandwrite` (not `mtd write`), never restore `mtd0` (`spi0.1`, the whole flash), restore `Factory` only from the same router, and work from a RAM-booted OpenWrt.
+- On some units (for example a UK ACDZ.5.1) the de-bricker could not reach the BootROM download mode.
+
+### Getting root on newer firmware
+
+Starting from firmware 34.0 the `fw_setenv EngDebugFlag 0x1` trick no longer works, and the JavaScript tricks to get root from the web interface do not work on all versions.
+
+**From ZySH (admin ssh)**: enable ssh in the web interface (Maintenance, Remote Management), log in with `admin` and the password on the label, then:
+```
+sys atsh              # note the "First MAC Address"
+sys atwz <MAC> 0 1
+sys atck              # prints the supervisor password, also valid for root over ssh
+```
+On some firmwares the commands need the `z` prefix (`z sys atsh`), and on an Elisa ACDZ.2 unit the working form was `z sys atwz <MAC> 10 1`.
+
+**With zyeng**: [zyeng](https://github.com/bmork/zyxel-hacks) sets `EngDebugFlag` over the zloader *multiboot* protocol from a PC connected by Ethernet, without any password. The procedure is described in [this guide](https://github.com/ndandanov/zyxel-ex5601-t0-openwrt/blob/main/guide/guide.md):
+```sh
+gcc -Wall -o zyeng zyeng.c
+sudo ip route add 225.0.0.0/32 dev lo
+# power off the router, start zyeng on the interface connected to the router, then power the router on
+sudo ./zyeng enp0s25
+```
+`Network is unreachable` messages can be ignored; run it again. Then use the ZySH commands above from the serial console.
+
+### Installing via serial console (ubootmod)
+
+With a USB-TTL adapter (3.3 V, 115200 baud) you can boot an OpenWrt initramfs in RAM and install the ubootmod layout. There are two ways to reach the initramfs:
+
+- **mtk_uartboot**: if the BootROM is not locked (`BP: 2400 0041` in the boot log), [mtk_uartboot](https://github.com/981213/mtk_uartboot) loads BL2 and U-Boot through the serial port, whatever the Zyxel firmware. Then you boot the OpenWrt initramfs from RAM.
+- **ZHAL / Zyxel U-Boot**: after unlocking zloader (`EngDebugFlag`, see above or zyeng), type `atgu` in ZHAL until you get the `MT7986>` prompt, then load the initramfs via TFTP:
+```
+setenv serverip 192.168.1.2
+tftpboot openwrt-mediatek-filogic-zyxel_ex5601-t0-ubootmod-initramfs-recovery.itb
+bootm 0x46000000
+```
+
+::: info Info
+Use the `.itb` initramfs-recovery image, not the `-initramfs-kernel.bin`: with the `.bin`, writing the mtd partitions fails with "Could not open mtd device".
+:::
+
+From the running initramfs, **make a backup of all the mtd partitions first**, especially `Factory` (MAC addresses and Wi-Fi calibration), with LuCI (System, Backup / Flash Firmware, "Save mtdblock contents") or `nanddump`. The UBI cannot be reformatted while OpenWrt runs from it, which is why this is done from the RAM-booted image. Then install the OpenWrt U-Boot (from the [OpenWrt commit](https://github.com/openwrt/openwrt/commit/b5df398a36) that added the ubootmod layout):
+
+```sh
+insmod /lib/modules/$(uname -r)/mtd-rw.ko i_want_a_brick=1
+ubidetach -p /dev/mtd5; ubiformat /dev/mtd5 -y; ubiattach -p /dev/mtd5
+ubimkvol /dev/ubi0 -n 0 -N ubootenv -s 128KiB
+ubimkvol /dev/ubi0 -n 1 -N ubootenv2 -s 128KiB
+ubimkvol /dev/ubi0 -n 2 -N recovery -s 12MiB
+ubiupdatevol /dev/ubi0_2 /tmp/openwrt-mediatek-filogic-zyxel_ex5601-t0-ubootmod-initramfs-recovery.itb
+mtd write /tmp/openwrt-mediatek-filogic-zyxel_ex5601-t0-ubootmod-preloader.bin bl2
+mtd write /tmp/openwrt-mediatek-filogic-zyxel_ex5601-t0-ubootmod-bl31-uboot.fip fip
+sysupgrade -n /tmp/openwrt-mediatek-filogic-zyxel_ex5601-t0-ubootmod-squashfs-sysupgrade.itb
+```
+
+- The `recovery` volume must be larger than the recovery image. The original commit uses 10 MiB, but recent recovery images are close to that size: check the file size and make the volume bigger if needed (12 MiB above).
+- The `mtd write` of `bl2` and `fip` is the critical step: if it is interrupted, the router can only be recovered with external tools.
+- After this, always upgrade with **OpenWrt U-Boot layout** images (`zyxel_ex5601-t0-ubootmod-squashfs-sysupgrade.itb`).
+
+### What changed in recent OpenWrt releases
+
+::: warning Warning
+**The WAN interface was renamed from `eth1` to `wan`** in OpenWrt 25.12 ([commit](https://github.com/openwrt/openwrt/commit/f26260c7e751)). OpenWrt 24.10 and older still use `eth1`. If you upgrade from 24.10 or older and keep the settings, check `/etc/config/network`: any reference to `eth1` (for example `option device 'eth1'` or a VLAN such as `eth1.835`) must become `wan` (`wan.835`). Otherwise the WAN interface does not come up. A fresh configuration (`firstboot`, or "keep settings" unchecked) avoids the problem.
+:::
+
+Other changes:
+- The same images are now listed as **EX5601-T0, EX5601-T1 and T-56**.
+- Upgrading in place on the stock layout no longer shows the red "image not compatible" warning ([commit](https://github.com/openwrt/openwrt/commit/74f0c95154)).
+- The OpenWrt U-Boot of the ubootmod layout has a boot menu entry to boot from USB, and its SPI flash access was fixed to use quad mode.
+
+#### Upgrading from the first OpenWrt snapshots (2023)
+
+The first builds (2023, before the stock/ubootmod split) used the board name `zyxel,ex5601-t0`, and called the 2.5 Gbit LAN port `lan4` and the WAN `eth1`. Current stock-layout images use `zyxel,ex5601-t0-stock`, `lan1` and `wan`. The partitions are the same, so you can upgrade with:
+
+```sh
+sysupgrade -F -n /tmp/openwrt-mediatek-filogic-zyxel_ex5601-t0-stock-squashfs-sysupgrade.bin
+```
+
+- `-F` is needed because the board name changed.
+- `-n` discards the old configuration. If you keep it, you have to fix the port names by hand (`eth1` → `wan`, `lan4` → `lan1`).
+
+The following upgrades are normal sysupgrades, without `-F`.
+
+### Working features
+
+- 3 Gbit LAN ports
+- Wi-Fi AX6000: 5 GHz 4x4 ax + 2.4 GHz 4x4 ax
+- Zyxel partitioning, for coexistence with zloader and dual boot (stock layout)
+- LEDs, reset button, serial console, USB 3 port
+- 2.5 Gbit LAN RJ45 port
+- 2.5 Gbit WAN RJ45 port
+- VoIP (FXS ports) does not work: there are no drivers.
+
+### WAN SFP port
+
+The RJ45 WAN port (phy6) and the SFP cage share the same SoC interface (`gmac1`), and GPIO 10 drives the mux that selects one or the other[^xor]. **Upstream OpenWrt has no driver for this mux**: on the official images the SFP only works after setting the GPIOs by hand (GPIO 57 reads 0 when a module is in the cage, GPIO 10 must then be set to 0), and nothing switches between SFP and RJ45 automatically.
+
+A generic *controlled MII mux* driver, which selects the SFP when a module is inserted and returns to RJ45 when it is removed, is in development by [hitech95](https://github.com/hitech95/openwrt/tree/tplink-vx830v-mii-mux) (written for the TP-Link VX830v). It is not upstream yet.
+
+The SoC interface supports 2500base-X, but many GPON sticks advertise only 1 Gbit in their EEPROM, so Linux brings the link up at 1000base-X. Reaching 2.5 Gbit also depends on the stick:
+- [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2): `LAN_SDS_MODE` set to 6. The [ZTE versions](/ont-odi-zte-dfp-34x-2c2) only support 1 Gbit and cannot be told apart from the EEPROM: on those, force 1 Gbit with `ethtool -s wan speed 1000 autoneg off` (`eth1` on 24.10 and older).
+- [Huawei MA5671A](/ont-huawei-ma5671a) with peter-pon: "Link speed to the router" set to Automatic or 2.5.
+- [Technicolor AFM0003](/ont-technicolor-afm0003): needs a modified firmware on the stick. [AFM0002](/ont-technicolor-afm0002) is not stable at 2.5 Gbit.
+
+### OpenWrt 23.05 fixed-link image
+
+Before the mux driver, the SFP was used by forcing `gmac1` to a 2500base-X fixed link, which allows hot-swapping SFP and RJ45: see the [EX5601-T0 fixed SFP link repo](https://github.com/pameruoso/openwrt-ex5601t0-porting/tree/ex5601-t0-fixedlink) and its [patch](https://github.com/openwrt/openwrt/compare/main...pameruoso:openwrt-ex5601t0-porting:ex5601-t0-fixedlink.patch). This fork is no longer updated.
+
+Here is a flashable stock-layout image based on OpenWrt v23.05.0 with that mod. This `sysupgrade.bin` already contains the `zyfwinfo` file, so it can also be used as the first step to install OpenWrt from the Zyxel web interface, followed by an upgrade from OpenWrt to a recent stock-layout image.
 
 [EX5601-T0_Openwrt-v23.05.0-stable_fixedlink](https://mega.nz/file/acgy1I7b#oZ4twW1lN7ujGh0lp4bk68I8zczCscJq0vSSVcv5cXQ)
+
+::: danger Warning
+This image is stock layout: after it, use only stock-layout images (`zyxel_ex5601-t0-stock`), not the U-Boot layout ones.
+:::
 
 # Miscellaneous Links
 
 - [Zyxel EX5601-T0 source GPL package V5.70(ACDZ.0)C0](https://github.com/ErnyTech/zyxel-ex5601t0)
+
+- [OpenWrt forum: Adding OpenWrt support for Zyxel EX5601-T0](https://forum.openwrt.org/t/adding-openwrt-support-for-zyxel-ex5601-t0/155914)
+
+- [Guide: ubootmod on an EX5601-T0 with locked U-Boot](https://github.com/ndandanov/zyxel-ex5601-t0-openwrt/blob/main/guide/guide.md)
 
 - [Rollback SFP Zyxel con il W3 HUB per risolvere il problema dell'upload cappato](https://forum.fibra.click/d/36541-rollback-sfp-zyxel-con-il-w3-hub-per-risolvere-il-problema-dellupload-cappato)
 
