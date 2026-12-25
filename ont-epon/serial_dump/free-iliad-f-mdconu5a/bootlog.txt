@@ -1,0 +1,725 @@
+NOTICE:  BL1: GLOBAL_STRAP 0x8888
+NOTICE:  BL1: Fabric Clock Speed 250 MHz
+NOTICE:  BL1: OTP Clock Speed 62 MHz
+NOTICE:  BL1: CPU Clock Speed 666 MHz
+NOTICE:  BL1: I/O Clock 100 MHz
+NOTICE:  BL1: PER Clock 125 MHz
+NOTICE:  Secure Boot Firmware - Cortina Access Inc.
+NOTICE:  BL1: v1.3(release):957a6b2
+NOTICE:  BL1: Built : 16:43:43, Apr 17 2018
+NOTICE:  boot from serial NAND flash
+NOTICE:  SERIAL_NAND: ID: 0xaaef00
+NOTICE:  SERIAL_NAND: chip_id Unknown (use 2Gb)
+NOTICE:  SERIAL_NAND: Sizes - oob 0x40, page 0x800, block 0x20000
+ERROR:   SERIAL_NAND: flash_get_nand_block_info(848): OTP Status :0x18 != 0x10 ?
+NOTICE:  Platform initialized
+NOTICE:  BL1: Booting BL2
+NOTICE:  Reduce Power for SFU
+NOTICE:  boot from serial NAND flash
+NOTICE:  SERIAL_NAND: ID: 0xaaef00
+NOTICE:  SERIAL_NAND: chip_id Unknown (use 2Gb)
+NOTICE:  SERIAL_NAND: Sizes - oob 0x40, page 0x800, block 0x20000
+ERROR:   SERIAL_NAND: flash_get_nand_block_info(848): OTP Status :0x18 != 0x10 ?
+NOTICE:  Chip Sub-Revision D
+NOTICE:  Saturn SFU
+NOTICE:  Change IO clock
+NOTICE:  DIAGNOSTIC_TASK ON
+NOTICE:  DDR3 800MHz
+NOTICE:  PAD_BUS_0=0x5dd80000
+NOTICE:  PAD_CTRL_PROG=0xc000000
+NOTICE:  rzq_480code:0x11
+NOTICE:  # PAD_ZCTRL_STATUS: 0x800396da  ==> NOTICE:  TTCN[TTFN]=0x6[0x1]; [CPMSB,TTCP][TTFP]=0x0,0x7[0x0]
+NOTICE:  # PAD_ZCTRL_STATUS: 0x80039697  ==> NOTICE:  TTCN[TTFN]=0x6[0x1]; [CPMSB,TTCP][TTFP]=0x0,0x7[0x0]
+NOTICE:  # PAD_ZCTRL_STATUS: 0x800983da  ==> NOTICE:  TTCN[TTFN]=0x3[0x0]; [CPMSB,TTCP][TTFP]=0x0,0x3[0x1]
+NOTICE:  # PAD_ZCTRL_STATUS: 0x80098397  ==> NOTICE:  TTCN[TTFN]=0x3[0x0]; [CPMSB,TTCP][TTFP]=0x0,0x3[0x1]
+NOTICE:  WriteLeveling PI of DRAM_CK moved 0 tick
+NOTICE:  ddr_write_leveling: ff00
+NOTICE:  ddr_write_leveling: ffff
+NOTICE:  Initial dqs_in_dly_start_value is 15[3~27]
+NOTICE:  ddr_ck_training:DIAG_ID=2: PLL_PI0 starting value 0x1010c00
+NOTICE:  ddr_ck_training:DIAG_ID=2: PLL_PI1 starting value 0x40808
+NOTICE:  ddr_ck_training:FREQ=800; DIAG_ID=2: going left 16 ticks; going right 14 ticks
+NOTICE:  ddr_wr_data_training: min_reg_pi_dq[0]: 4; max_reg_pi_dq[0]: 16
+NOTICE:  ddr_ck_training:DIAG_ID=3: PLL_PI0 starting value 0x1010c00
+NOTICE:  ddr_ck_training:DIAG_ID=3: PLL_PI1 starting value 0x40909
+NOTICE:  ddr_ck_training:FREQ=800; DIAG_ID=3: going left 16 ticks; going right 14 ticks
+NOTICE:  ddr_dqs_gating: dqs_en gating trained as: 2
+NOTICE:  ddr_dqs_gating: dqs_en gating trained as: 2
+NOTICE:  ddr_ck_training:DIAG_ID=4: PLL_PI0 starting value 0x1010c00
+NOTICE:  ddr_ck_training:DIAG_ID=4: PLL_PI1 starting value 0x40909
+NOTICE:  ddr_ck_training:FREQ=800; DIAG_ID=4: going left 16 ticks; going right 14 ticks
+NOTICE:  rising_dqs_in_dly[0]: 2~31=16
+NOTICE:  rising_dqs_in_dly[1]: 0~31=15
+NOTICE:  rising_dqs_in_dly[2]: 1~31=16
+NOTICE:  rising_dqs_in_dly[3]: 0~31=15
+NOTICE:  falling_dqs_in_dly[0]:0~31=15
+NOTICE:  falling_dqs_in_dly[1]:0~31=15
+NOTICE:  falling_dqs_in_dly[2]:0~31=15
+NOTICE:  falling_dqs_in_dly[3]:0~31=15
+NOTICE:  rising_dqs_in_dly[4]: 0~31=15
+NOTICE:  rising_dqs_in_dly[5]: 1~31=16
+NOTICE:  rising_dqs_in_dly[6]: 2~31=16
+NOTICE:  rising_dqs_in_dly[7]: 2~31=16
+NOTICE:  falling_dqs_in_dly[4]:0~31=15
+NOTICE:  falling_dqs_in_dly[5]:0~31=15
+NOTICE:  falling_dqs_in_dly[6]:0~31=15
+NOTICE:  falling_dqs_in_dly[7]:0~31=15
+NOTICE:  rising_dqs_in_dly[8]: 1~31=16
+NOTICE:  rising_dqs_in_dly[9]: 1~31=16
+NOTICE:  rising_dqs_in_dly[10]: 2~31=16
+NOTICE:  rising_dqs_in_dly[11]: 1~31=16
+NOTICE:  falling_dqs_in_dly[8]:0~31=15
+NOTICE:  falling_dqs_in_dly[9]:0~31=15
+NOTICE:  falling_dqs_in_dly[10]:0~31=15
+NOTICE:  falling_dqs_in_dly[11]:0~31=15
+NOTICE:  rising_dqs_in_dly[12]: 1~31=16
+NOTICE:  rising_dqs_in_dly[13]: 2~31=16
+NOTICE:  rising_dqs_in_dly[14]: 1~31=16
+NOTICE:  rising_dqs_in_dly[15]: 2~31=16
+NOTICE:  falling_dqs_in_dly[12]:0~31=15
+NOTICE:  falling_dqs_in_dly[13]:0~31=15
+NOTICE:  falling_dqs_in_dly[14]:0~31=15
+NOTICE:  falling_dqs_in_dly[15]:0~31=15
+NOTICE:  ddr_ck_training:DIAG_ID=5: PLL_PI0 starting value 0x1010c00
+NOTICE:  ddr_ck_training:DIAG_ID=5: PLL_PI1 starting value 0x40909
+NOTICE:  ddr_ck_training:FREQ=800; DIAG_ID=5: going left 16 ticks; going right 14 ticks
+NOTICE:  DDR Size: 256MB
+NOTICE:  Start DDR scan ...
+NOTICE:  DDR scan done
+NOTICE:  DDR Init done...
+NOTICE:  Recover io_clk...
+NOTICE:  BL2: v1.3(release):1230a14
+NOTICE:  BL2: Built : 10:00:06, Oct 13 2020
+
+
+U-Boot 2015.04 (Oct 15 2020 - 13:47:21) Saturn-ASIC
+
+DRAM:  256 MiB
+Using default environment
+
+Serial: <serial>
+Bundle: <bundle>
+
+In:    serial
+Out:   serial
+Err:   serial
+Net:   ca77xx_eth_initialize: auto_scan_active_port=0
+ca77xx_eth_initialize: active_port=3
+ca77xx_eth_initialize: active_port=3, ge_port_phy_addr=1
+ca77xx_eth_initialize: vendor_id=0x1c
+ca77xx_eth_initialize: chip_id=0xc900
+ca77xx_eth_initialize: phy_id=0x1cc900
+ca77xx_eth_initialize: phy_id & PHY_ID_MASK=0x1cc900
+ca77xx_eth_initialize: PHY_ID_RTL8214=0x1cc940
+Saturn-ASIC
+## Trying bank1 boot...
+bank1: invalid imagetagrsa magic: ffffffff
+## Trying bank0 boot...
+bank0: Found valid tag: oscar-bank0-2020111801 / 18/11/2020 14:44 / <build user>
+## Booting kernel from Legacy Image at 85004000 ...
+   Image Name:   Linux-4.4.198.saturn-sfu-r1.0.2.
+   Created:      2020-11-18  13:43:56 UTC
+   Image Type:   MIPS Linux Kernel Image (uncompressed)
+   Data Size:    23754284 Bytes = 22.7 MiB
+   Load Address: 80010000
+   Entry Point:  802a2050
+   Verifying Checksum ... OK
+## Flattened Device Tree blob at 85001000
+   Booting using the fdt blob at 0x85001000
+   Loading Kernel Image ... OK
+[    0.000000] Linux version 4.4.198.saturn-sfu-r1.0.2.9 (<user>@ca-onu) (gcc version 5.3.0 (GCC) ) #102 Wed Nov 18 14:43:44 CET 2020
+[    0.000000] MIPS: machine is Sheipa Platform
+[    0.000000] bootconsole [early0] enabled
+[    0.000000] CPU0 revision is: 0000dc02 (Taroko)
+[    0.000000] MIPS: machine is Cortina Access Saturn SFU
+[    0.000000] Determined physical RAM map:
+[    0.000000]  memory: 10000000 @ 00000000 (usable)
+[    0.000000] Initrd not found or empty - disabling initrd
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000] icache: 64kB/32B, dcache: 32kB/32B, scache: 0kB/0B
+[    0.000000] Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 65024
+[    0.000000] Kernel command line: console=ttyS0,115200 mtdparts=ca_spinand_flash:4M@0x0(ssb)ro,1M(uboot-env)ro,47M(image0)ro,47M(image1),20M(userdata),1M(fbxserial)ro freebox.bank=bank0 freebox.image_name=oscar-bank0-2020111801
+[    0.000000] PID hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.000000] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes)
+[    0.000000] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes)
+[    0.000000] Memory: 195124K/262144K available (2651K kernel code, 130K rwdata, 640K rodata, 19804K init, 76K bss, 67020K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] NR_IRQS:128
+[    0.000000] /wol_ictl@bc1000e0: unable to request mem region
+[    0.000000] /ethernet@0xd0000000/ni_hv_ictl@0xd000435c: unable to get resource
+[    0.000000] /ethernet@0xd0000000/ni_ptp_ictl@0xd000433c: unable to get resource
+[    0.000000] /ethernet@0xd0000000/ptp_stat_ictl@0xd000433c: unable to get resource
+[    0.000000] /ethernet@0xd0000000/macsec_de_ictl@0xd0004700: unable to get resource
+[    0.000000] /ethernet@0xd0000000/macsec_en_ictl@0xd0004840: unable to get resource
+[    0.000000] /ethernet@0xd0000000/ni_psds_prbs@b403a220: unable to get resource
+[    0.000000] of_irq_init: children remain, but no parents
+[    0.000000] clocksource: MIPS: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 2866890672 ns
+[    0.000009] sched_clock: 32 bits at 666MHz, resolution 1ns, wraps every 3221225471ns
+[    0.007778] Calibrating delay loop... 666.41 BogoMIPS (lpj=3332096)
+[    0.070311] pid_max: default: 32768 minimum: 301
+[    0.075017] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.081538] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+[    0.090673] devtmpfs: initialized
+[    0.096955] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+[    0.106691] futex hash table entries: 256 (order: -1, 3072 bytes)
+[    0.112869] pinctrl core: initialized pinctrl subsystem
+[    0.118637] NET: Registered protocol family 16
+[    0.135686] pps_core: LinuxPPS API ver. 1 registered
+[    0.140547] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.149649] PTP clock support registered
+[    0.154365] clocksource: Switched to clocksource MIPS
+[    0.160982] NET: Registered protocol family 2
+[    0.165926] TCP established hash table entries: 2048 (order: 1, 8192 bytes)
+[    0.172759] TCP bind hash table entries: 2048 (order: 1, 8192 bytes)
+[    0.179149] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.185571] UDP hash table entries: 256 (order: 0, 4096 bytes)
+[    0.191260] UDP-Lite hash table entries: 256 (order: 0, 4096 bytes)
+[    0.197767] NET: Registered protocol family 1
+[    3.253039] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    3.260363] io scheduler noop registered
+[    3.264196] io scheduler deadline registered
+[    3.268700] io scheduler cfq registered (default)
+[    3.273928] ca77xx-gpio b2224280.gpio-controller: resource - [mem 0xb2224280-0xb222430f flags 0x200] mapped at 0xb2224280
+[    3.284790] ca77xx-gpio b2224280.gpio-controller: id 0
+[    3.290030] ca77xx-gpio b2224280.gpio-controller: Setting up IRQs for GPIO bank 0
+[    3.297543] ca77xx-gpio b2224280.gpio-controller: Setting up IRQs for GPIO bank 1
+[    3.305054] ca77xx-gpio b2224280.gpio-controller: Setting up IRQs for GPIO bank 2
+[    3.312486] ca77xx-gpio b2224280.gpio-controller: Setting up IRQs for GPIO bank 3
+[    3.320176] ca_soc bc100000.soc: Vendor ID: 0x8f3
+[    3.324763] ca_soc bc100000.soc: Chip ID: 0xa17c
+[    3.329327] ca_soc bc100000.soc: Chip Rev: 68
+[    3.333670] ca_soc bc100000.soc: PON Rev: D
+[    3.337852] ca_soc bc100000.soc: CPLL: 2000.00 MHZ
+[    3.342621] ca_soc bc100000.soc: CPU Clock: 666.66 MHZ
+[    3.347764] ca_soc bc100000.soc: Core Clock: 333.33 MHZ
+[    3.352959] ca_soc bc100000.soc: EAXI Clock: 200.00 MHZ
+[    3.358181] ca_soc bc100000.soc: I/O Clock: 100.00 MHZ
+[    3.363297] ca_soc bc100000.soc: Eth Ref 2 Clock: 250.00 MHZ
+[    3.369389] ca77xx-reset bc100028.reset-controller: resource - [mem 0xbc100028-0xbc10002b flags 0x200] mapped at 0xbc100028
+[    3.380467] ca77xx-reset bc100048.reset-controller: resource - [mem 0xbc100048-0xbc10004b flags 0x200] mapped at 0xbc100048
+[    3.442361] b2224148.uart: ttyS0 at I/O 0x0 (irq = 24, base_baud = 7812500) is a Cortina UART0
+[    3.450904] console [ttyS0] enabled
+[    3.450904] console [ttyS0] enabled
+[    3.457785] bootconsole [early0] disabled
+[    3.457785] bootconsole [early0] disabled
+[    3.466169] b2224178.uart: ttyS1 at I/O 0x0 (irq = 25, base_baud = 7812500) is a Cortina UART1
+[    3.475268] IPC: host cpu is PE0 , thisCPU=0x1
+[    3.479688] IPC: list physical start from: 0x2810000
+[    3.484637] IPC: list virtual start from: 0xa2810000
+[    3.489544] IPC: list size: 0x4800
+[    3.493030] IPC: Debug:...Clearing memory.... from 0xa2811800
+[    3.498708] IPC: version is 100
+[    3.501815] IPC: irq = 29
+[    3.504452] CA_IPC:register succesfull:session_id[8] session 8dc6c2c0 msg_count 3
+[    3.504452]
+[    3.513721] ca_pelog_probe
+[    3.516336] pelog0: shm physical address : 0x2800000
+[    3.521216] pelog0: shm virtual address : 0xa2800000
+[    3.526177] pelog0: shm size: 0x1000
+[    3.529739] pelog1: shm physical address : 0x2801000
+[    3.534690] pelog1: shm virtual address : 0xa2801000
+[    3.539633] pelog1: shm size: 0x1000
+[    3.543862] ca_set_mux: group:98 reg_off:0 bit_off:18
+[    3.548842] ca_spi_nand b2223000.spi-nand: Cortina-Access SPI-NAND Flash driver
+[    3.556100] SPI-NAND io-mode:a00
+[    3.560276] SPI-NAND flash mfr-name: Winbond, mdr_id: 0xef, dev_id: 0xaa
+[    3.569831] spi_nand_base: SPI-NAND: W25N01GV is found.
+[    3.575409] Bad block table found at page 65472, version 0x01
+[    3.581420] Bad block table found at page 65408, version 0x01
+[    3.587518] 6 cmdlinepart partitions found on MTD device ca_spinand_flash
+[    3.594144] Creating 6 MTD partitions on "ca_spinand_flash":
+[    3.599814] 0x000000000000-0x000000400000 : "ssb"
+[    3.605664] 0x000000400000-0x000000500000 : "uboot-env"
+[    3.611841] 0x000000500000-0x000003400000 : "image0"
+[    3.617857] 0x000003400000-0x000006300000 : "image1"
+[    3.623788] 0x000006300000-0x000007700000 : "userdata"
+[    3.629990] 0x000007700000-0x000007800000 : "fbxserial"
+[    3.636470] spi-ca77xx b2224098.spi: resource - [mem 0xb2224098-0xb22240d7 flags 0x200] mapped at 0xb2224098
+[    3.646272] spi-ca77xx b2224098.spi: irq 28
+[    3.651065] i2c /dev entries driver
+[    3.654676] ca77xx-i2c b2224120.i2c: resource - [mem 0xb2224120-0xb2224147 flags 0x200] mapped at 0xb2224120
+[    3.664410] ca77xx-i2c b2224120.i2c: invalid timeout on /i2c@b2224120
+[    3.670779] ca77xx-i2c b2224120.i2c: invalid retries on /i2c@b2224120
+[    3.677253] ca77xx-i2c b2224120.i2c: irq 41
+[    4.032129] cortina_thermal bc10017c.thermal: SoC Temperature= 43
+[    4.038369] Synopsys Designware Multimedia Card Interface Driver
+[    4.045372] NET: Registered protocol family 17
+[    4.049689] 8021q: 802.1Q VLAN Support v1.8
+[    4.055169] ca_pmx_request_gpio: offset:3 reg_off:8 bit_off:3
+[    4.061934] Warning: unable to open an initial console.
+[    4.130386] Freeing unused kernel memory: 19804K
+init started: BusyBox v1.24.1 (2020-07-31 16:00:22 CEST)
+[    4.197976] devpts: called with bogus options
+[    4.301025] i2c i2c-1: Added multiplexed i2c bus 0
+[    4.305942] i2c i2c-1: Added multiplexed i2c bus 2
+[    4.310805] i2c i2c-1: Added multiplexed i2c bus 3
+[    4.315704] i2c i2c-1: Added multiplexed i2c bus 4
+[    4.320343] pca954x 1-0070: registered 4 multiplexed busses for I2C mux pca9544
+[    4.327701] i2c i2c-1: new_device: Instantiated device pca9544 at 0x70
+[    4.352096] ca_pmx_request_gpio: offset:7 reg_off:8 bit_off:7
+[    4.359547] ca_pmx_request_gpio: offset:6 reg_off:8 bit_off:6
+[    4.374797] ca_pmx_request_gpio: offset:c reg_off:8 bit_off:c
+[    4.382060] ca_pmx_request_gpio: offset:9 reg_off:8 bit_off:9
+[    4.389432] ca_pmx_request_gpio: offset:a reg_off:8 bit_off:a
+[    4.396755] ca_pmx_request_gpio: offset:4 reg_off:8 bit_off:4
+[    4.419771] ca_pmx_request_gpio: offset:2 reg_off:8 bit_off:2
+[    4.443107] at24 0-0050: 256 byte 24c02 EEPROM, writable, 1 bytes/write
+[    4.449674] i2c i2c-0: new_device: Instantiated device 24c02 at 0x50
+[    4.463452] at24 0-0051: 256 byte 24c02 EEPROM, writable, 1 bytes/write
+[    4.470021] i2c i2c-0: new_device: Instantiated device 24c02 at 0x51
+
+Freebox Oscar
+oscar login: [    5.381791] random: sshd: uninitialized urandom read (32 bytes read, 8 bits of entropy available)
+[    5.390696] ca_plat_kernel: loading out-of-tree module taints kernel.
+[    5.414840] ca-log: init calog-ioctl-dev OK (max_level 9, default_level 4)
+[    5.421746] ca-pal: init ca_pal_ioctl OK
+[    5.438345] NET: Registered protocol family 10
+[    5.443463] ca-peri:hw_timer irq 26 install
+[    5.449534] libscfg: module license 'Proprietary' taints kernel.
+[    5.455452] Disabling lock debugging due to kernel taint
+[    5.462047] SCFG initialize start.
+[    5.474875] SCFG initialize done.
+[    5.734993] ca_ne:ca_ni_init_module_probe:2844: Cortina Network Interface Driver 0.0.1
+[    5.742767] Enter <ca77xx_pon_probe, 982>
+[    5.746902] ca-pon: proc files init OK.
+[    5.750674] ca-pon: load PON_MAC_MODE: EPON-D10G
+[    5.755286] ca-pon: load PON_VOQ_MODE: 2
+[    5.759184] ca-pon: Device Tree load start
+[    5.763310] ca_pmx_request_gpio: offset:1 reg_off:8 bit_off:1
+[    5.769086] ca-pon: found 1 interrupts in Device Tree
+[    5.774056] ca-pon: interrupt 0 index is 10
+[    5.778313] ca-pon: Device Tree load OK
+[    5.782115] End <ca77xx_pon_probe, 1005>
+[    5.786145] ca_ne_reg_init: mem_resource for NI registers=[mem 0xd0000000-0xd0009fff]
+[    5.793931] ca_ne_reg_init: ca_ne_reg_base=0xd0000000
+[    5.798994] ca_ne_reg_init: mem_resource for GLOBAL NETWORK ENGINE INTRRUPT registers=[mem 0x4410009c-0x441000ab]
+[    5.809234] ca_ne_reg_init: ca_ne_glb_ne_intr_reg_base=0x4410009c
+[    5.815322] ca_ne_reg_init: mem_resource for MDIO registers=[mem 0x522240d8-0x5222411f]
+[    5.823295] ca_ne_reg_init: ca_per_mdio_reg_base=0x522240d8
+[    5.828876] ca_ne_reg_init: resource for XRAM=[mem 0xf4500000-0xf4501fff]
+[    5.835671] ca_ne_reg_init: ca_xram_reg_base=0xc08e8000
+[    5.840854] ca_ne_reg_init: mem_resource for DMA LSO registers=[mem 0xd000a000-0xd000a8ff]
+[    5.849114] ca_ne_reg_init: ca_dma_lso_reg_base=0xd000a000
+[    5.854590] ca_ne_reg_init: resource for SRAM=[mem 0x40000000-0x4003ffff]
+[    5.861354] ca_ne_reg_init: ca_ne_sram_phy_base=0x40000000 end 0x4003ffff size 0x00040000
+[    5.869529] ca_ne_reg_init: ca_ne_sram_base=0xb8000000
+[    5.874659] ca_ne_reg_init: resource for DDR=[mem 0x03c48000-0x05c47fff]
+[    5.881332] ca_ne_reg_init: ca_ne_ddr_coherent_reserved_size=0x2000000
+[    5.887861] ca_ne_reg_init: ca_ne_ddr_coherent_base=0x03c48000, ca_ne_ddr_coherent_phy_base=0x3c48000
+[    5.897075] ca_ne_reg_init: mem_resource for ASIC GPHY registers=[mem 0xd000b000-0xd000bfff]
+[    5.905496] ca_ne_reg_init: ca_ne_phy_reg_base=0xd000b000
+[    5.910878] ca_ne_reg_init: mem_resource for XFI registers=[mem 0xd000c000-0xd000e123]
+[    5.918788] ca_ne_reg_init: ca_ne_xfi_reg_base=0xd000c000
+[    5.924170] ca_ne_reg_init: mem_resource for PTP registers=[mem 0xd000e000-0xd000e03f]
+[    5.932080] ca_ne_reg_init: ca_ne_ptp_reg_base=0xd000e000
+[    5.942517] ca_ni_global_reset: dma_reset is deasserted!!!
+[    5.948863] ca_ni_global_reset: Do external RESET for RTL8367SB HSGMII mode....
+[    6.256690] =================ca_ni_init_config================
+[    6.262367] ca_load_init: ca_ne_sram_base=b8000000, ca_ne_ddr_noncache_base=  (null)
+[    6.270133] ca_load_init: ca_ne_sram_phy_base=0x40000000, ca_ne_ddr_noncache_phy_base=0x0, ca_ne_ddr_coherent_phy_base=0x3c48000
+[    6.281668] ca_load_init: ca_ne_mac_addr0=XX:XX:XX:XX:XX:XX, ca_ne_mac_addr1=XX:XX:XX:XX:XX:XX
+[    6.290259] ==================================================
+[    6.296082] ca_load_init: ca_ni_use_build_skb=1
+[    6.300590] ca_load_init: ca_ni_napi_budget=16
+[    6.305031] ca_load_init: ca_ni_tx_timer_enable=0
+[    6.309713] ca_load_init: ca_ni_use_qm_eq_refill_int=0
+[    6.314855] ca_load_init: ca_ni_cpu64_pool0_eq_id=0
+[    6.319704] ca_load_init: ca_ni_cpu64_pool1_eq_id=1
+[    6.324579] ca_load_init: ca_ni_cpu64_use_fbm=0
+[    6.329087] ca_load_init: ca_ni_cpu64_pool0_fbm_pool_id=6
+[    6.334484] ca_load_init: ca_ni_cpu64_pool1_fbm_pool_id=7
+[    6.339861] ca_load_init: ca_ni_cpu64_pool0_buf_count=768
+[    6.345269] ca_load_init: ca_ni_cpu64_pool1_buf_count=768
+[    6.350632] ca_load_init: ca_ni_use_qm_eq_refill_tasklet=0
+[    6.356118] ca_load_init: ca_ni_oam_mode=1
+[    6.360191] ca_ni_read_drv_config: index=0
+[    6.364272] ca_ni_read_drv_config: my_mac_index = 0
+[    6.369147] ca_ni_read_drv_config: cpu_port_id = 0
+[    6.373917] ca_ni_read_drv_config: egress_cpu_port_id = 0
+[    6.379314] ca_ni_read_drv_config: i=0, num_cpu_port=1, dev_name=eth0
+[    6.385742] ca_ni_load_driver_init: i=0
+[    6.389557] ca_ni_read_drv_config: index=1
+[    6.393637] ca_ni_read_drv_config: my_mac_index = 1
+[    6.398512] ca_ni_read_drv_config: cpu_port_id = 1
+[    6.403282] ca_ni_read_drv_config: egress_cpu_port_id = 0
+[    6.408681] ca_ni_read_drv_config: i=1, num_cpu_port=1, dev_name=eth1
+[    6.415106] ca_ni_load_driver_init: i=1
+[    6.418921] ca_ni_read_drv_config: index=2
+[    6.423002] ca_ni_read_drv_config: my_mac_index = -1
+[    6.427964] ca_ni_read_drv_config: cpu_port_id = 2
+[    6.432733] ca_ni_read_drv_config: egress_cpu_port_id = 0
+[    6.438128] ca_ni_load_driver_init: i=2
+[    6.441945] ca_ni_read_drv_config: index=3
+[    6.446034] ca_ni_read_drv_config: my_mac_index = -1
+[    6.450979] ca_ni_read_drv_config: cpu_port_id = 3
+[    6.455765] ca_ni_read_drv_config: egress_cpu_port_id = 0
+[    6.461143] ca_ni_load_driver_init: i=3
+[    6.464982] ca_ni_read_drv_config: index=4
+[    6.469050] ca_ni_read_drv_config: my_mac_index = -1
+[    6.474001] ca_ni_read_drv_config: cpu_port_id = 4
+[    6.478789] ca_ni_read_drv_config: egress_cpu_port_id = 0
+[    6.484166] ca_ni_load_driver_init: i=4
+[    6.487999] ca_ni_read_drv_config: index=5
+[    6.492072] ca_ni_read_drv_config: my_mac_index = -1
+[    6.497034] ca_ni_read_drv_config: cpu_port_id = 5
+[    6.501803] ca_ni_read_drv_config: egress_cpu_port_id = 0
+[    6.507197] ca_ni_load_driver_init: i=5
+[    6.511014] ca_ni_read_drv_config: index=6
+[    6.515104] ca_ni_read_drv_config: my_mac_index = -1
+[    6.520048] ca_ni_read_drv_config: cpu_port_id = 6
+[    6.524834] ca_ni_read_drv_config: egress_cpu_port_id = 0
+[    6.530213] ca_ni_load_driver_init: i=6
+[    6.534036] ca_ni_read_drv_config: index=7
+[    6.538128] ca_ni_read_drv_config: my_mac_index = -1
+[    6.543071] ca_ni_read_drv_config: cpu_port_id = 7
+[    6.547858] ca_ni_read_drv_config: egress_cpu_port_id = 1
+[    6.553235] ca_ni_load_driver_init: i=7
+[    6.557067] ca_ni_load_driver_init: ca_ni_num_intf=2
+[    6.562011] ca_ni_load_driver_init: index=0
+[    6.566190] ca_ni_load_driver_init: driver_startup_config.enable = 1
+[    6.572524] ca_ni_load_driver_init: driver_startup_config.my_mac_index = 0
+[    6.579396] ca_ni_load_driver_init: driver_startup_config.egress_cpu_port_id = 0
+[    6.586781] ca_ni_load_driver_init: driver_startup_config.cpu_port_id[0] = 0
+[    6.593808] ca_ni_load_driver_init: index=1
+[    6.597987] ca_ni_load_driver_init: driver_startup_config.enable = 1
+[    6.604321] ca_ni_load_driver_init: driver_startup_config.my_mac_index = 1
+[    6.611194] ca_ni_load_driver_init: driver_startup_config.egress_cpu_port_id = 0
+[    6.618578] ca_ni_load_driver_init: driver_startup_config.cpu_port_id[0] = 1
+[    6.625654] aal_l3qm_create_sram_map: total required SRAM size 0x0
+[    6.631776] aal_l3qm_dump_sram_map: Dump SRAM map...
+[    6.636744] aal_l3qm_create_ddr_map: next_buff_start_addr=0x0, l3qm_eq_profile_cpu_pool0_start_addr=0x83c48000
+[    6.646728] aal_l3qm_create_ddr_map: ca_ne_ddr_coherent_reserved_size=33554432
+[    6.653931] aal_l3qm_create_ddr_map: total size of DDR coherent consumed=0x1b06100
+[    6.661497] aal_l3qm_dump_ddr_map: Dump DDR map...
+[    6.666273] [ DDR coherent ]
+[    6.669134] CPU pool0 buffer start addr = 0x83c48000
+[    6.674086] CPU pool0 buffer physical addr = 0x3c48000
+[    6.679220] CPU pool0 buffer count = 768
+[    6.683121] CPU pool0 buffer size = 2048
+[    6.687039] CPU pool0 consumed size = 1572992
+[    6.691375] CPU pool1 buffer start addr = 0x83dc8080
+[    6.696335] CPU pool1 buffer physical addr = 0x3dc8080
+[    6.701453] CPU pool1 buffer count = 768
+[    6.705371] CPU pool1 buffer size = 2048
+[    6.709273] CPU pool1 consumed size = 1572992
+[    6.713617] CPU RX FIFO buffer start addr = 0x83f48100
+[    6.718751] CPU RX FIFO buffer physical addr = 0x3f48100
+[    6.724042] CPU RX FIFO count = 6144
+[    6.727611] CPU RX FIFO size = 4
+[    6.730818] CPU RX FIFO consumed size = 24576
+[    6.735170] DEEPQ pool0 buffer start addr = 0x83f4e100
+[    6.740289] DEEPQ pool0 buffer physical addr = 0x3f4e100
+[    6.745597] DEEPQ pool0 buffer count = 6144
+[    6.749759] DEEPQ pool0 buffer size = 2048
+[    6.753841] DEEPQ pool0 consumed size = 12582912
+[    6.758456] DEEPQ pool1 buffer start addr = 0x84b4e100
+[    6.763573] DEEPQ pool1 buffer physical addr = 0x4b4e100
+[    6.768881] DEEPQ pool1 buffer count = 6144
+[    6.773042] DEEPQ pool1 buffer size = 2048
+[    6.777135] DEEPQ pool1 consumed size = 12582912
+[    6.781732] ca_ni_alloc_cpu_rx_fifo: aal_l3qm_get_cpu_rx_fifo_size()=24576
+[    6.788706] ca_ni_alloc_cpu_rx_fifo: cpu_rx_fifo_virt_addr=ade08000, cpu_rx_fifo_phy_addr=0de08000
+[    6.799925] L2_QM : EQ-0(0), EQ-1(4K) - system uses 4K * 64bytes buffer configuration.
+[    6.807703] L2_QM : port private buffer number is 29
+[    6.812661] L2_TM : enable ES for port 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 15
+[    6.821554] L2_TE : initialize WRED profile & selection table ... done.
+[    6.828151] L3_TE : initialize WRED profile & selection table ... done.
+[    6.834825] ca-l2tm-cb: initialize VoQ based buffer profile & selection table ...
+[    6.842209] ca-l2tm-cb: initialization was done.
+[    6.847119] Init L3 LPB IDX table OK
+[    6.850540] === device_id 0 ===
+[    6.853666] === L3FE_STG0_CTRL : 0x000c787d ===
+[    6.858214] lpb_idx_mode=1
+[    6.860876] mac_fltr_fail_pkt_mru_chk_en=0
+[    6.864968] mru_chk_fail_pkt_l2_lkup_dis=1
+[    6.869042] other_mac_pkt_keep_lspid_en=1
+[    6.873040] wan_lspid=0x07
+[    6.875741] use_lspid_ovwr_o_lspid=0
+[    6.879295] spcl_pkt_keep_old=1
+[    6.882423] wan_lspid_1=0x07
+[    6.885297] msk_my_mac_match_en_for_lspid_upd=1
+[    6.889807] keep_lspid_unchange=1
+[    6.893109] === L3FE_STG0_LDPID_MAP : 0x03985907 ===
+[    6.898069] rule_0=0x07, lpb_idx_0=0
+[    6.901623] rule_1=0x19, lpb_idx_1=1
+[    6.905193] rule_2=0x18, lpb_idx_2=2
+[    6.908747] default, lpb_idx_3=3
+[    6.911962] === L3FE_STG0_LPB_TBL_0 : 0x18100190 ===
+[    6.916927] lspid=0x18, default_ldpid=0x19
+[    6.920998] special_en=1, special_sel=0
+[    6.924829] mac_da_match_en=0, mac_da_match_mask=0, t1_ctrl=0, t5_ctrl=15
+[    6.931597] === L3FE_STG0_LPB_TBL_1 : 0x19180180 ===
+[    6.936557] lspid=0x19, default_ldpid=0x18
+[    6.940632] special_en=1, special_sel=1
+[    6.944464] mac_da_match_en=0, mac_da_match_mask=0, t1_ctrl=1, t5_ctrl=15
+[    6.951232] === L3FE_STG0_LPB_TBL_2 : 0x18100190 ===
+[    6.956191] lspid=0x18, default_ldpid=0x19
+[    6.960267] special_en=1, special_sel=0
+[    6.964091] mac_da_match_en=0, mac_da_match_mask=0, t1_ctrl=0, t5_ctrl=15
+[    6.970875] === L3FE_STG0_LPB_TBL_3 : 0x1a180190 ===
+[    6.975827] stg0_lpb_tbl_hi.wrd=0x1a180190
+[    6.979901] lspid=0x1a, default_ldpid=0x19
+[    6.983985] special_en=1, special_sel=1
+[    6.987818] mac_da_match_en=0, mac_da_match_mask=0, t1_ctrl=0, t5_ctrl=15
+[    6.994591] === L3FE_STG0_LPB_IDX_TBL ===
+[    6.998584] lspid=0, lpb_profile=1; lspid=1, lpb_profile=1
+[    7.004055] lspid=2, lpb_profile=1; lspid=3, lpb_profile=1
+[    7.009528] lspid=4, lpb_profile=1; lspid=5, lpb_profile=1
+[    7.015012] lspid=6, lpb_profile=1; lspid=7, lpb_profile=0
+[    7.020475] lspid=8, lpb_profile=1; lspid=9, lpb_profile=1
+[    7.025955] lspid=10, lpb_profile=1; lspid=11, lpb_profile=1
+[    7.031595] lspid=12, lpb_profile=1; lspid=13, lpb_profile=1
+[    7.037242] lspid=14, lpb_profile=1; lspid=15, lpb_profile=1
+[    7.042890] lspid=16, lpb_profile=1; lspid=17, lpb_profile=1
+[    7.048537] lspid=18, lpb_profile=1; lspid=19, lpb_profile=1
+[    7.054184] lspid=20, lpb_profile=1; lspid=21, lpb_profile=1
+[    7.059832] lspid=22, lpb_profile=1; lspid=23, lpb_profile=1
+[    7.065486] lspid=24, lpb_profile=1; lspid=25, lpb_profile=1
+[    7.071126] lspid=26, lpb_profile=1; lspid=27, lpb_profile=1
+[    7.076772] lspid=28, lpb_profile=1; lspid=29, lpb_profile=1
+[    7.082420] lspid=30, lpb_profile=1; lspid=31, lpb_profile=1
+[    7.088068] lspid=32, lpb_profile=0; lspid=33, lpb_profile=0
+[    7.093714] lspid=34, lpb_profile=0; lspid=35, lpb_profile=0
+[    7.099361] lspid=36, lpb_profile=0; lspid=37, lpb_profile=0
+[    7.105016] lspid=38, lpb_profile=0; lspid=39, lpb_profile=0
+[    7.110656] lspid=40, lpb_profile=0; lspid=41, lpb_profile=0
+[    7.116310] lspid=42, lpb_profile=0; lspid=43, lpb_profile=0
+[    7.121951] lspid=44, lpb_profile=0; lspid=45, lpb_profile=0
+[    7.127598] lspid=46, lpb_profile=0; lspid=47, lpb_profile=0
+[    7.133245] lspid=48, lpb_profile=0; lspid=49, lpb_profile=0
+[    7.138892] lspid=50, lpb_profile=0; lspid=51, lpb_profile=0
+[    7.144547] lspid=52, lpb_profile=0; lspid=53, lpb_profile=0
+[    7.150186] lspid=54, lpb_profile=0; lspid=55, lpb_profile=0
+[    7.155840] lspid=56, lpb_profile=0; lspid=57, lpb_profile=0
+[    7.161481] lspid=58, lpb_profile=0; lspid=59, lpb_profile=0
+[    7.167128] lspid=60, lpb_profile=0; lspid=61, lpb_profile=0
+[    7.172775] lspid=62, lpb_profile=0; lspid=63, lpb_profile=0
+[    7.178819] aal_l3_cls_tbl_init: L3 CLS WAN DEF FIB initialization success
+[    7.185583] aal_l3_cls_tbl_init: L3 CLS LAN DEF FIB initialization success
+[    7.192645] aal_ni_reset: reset NI done!
+[    7.196433] aal_ni_init_tx_dma_lso: i = 0, vp_control.wrd=0xff
+[    7.202228] aal_ni_init_tx_dma_lso: i = 1, vp_control.wrd=0xff
+[    7.208073] aal_ni_init_ni: ======= NI_HV_GLB_INTERNAL_PORT_ID_CFG=0xef ==============
+[    7.215989] port 5 PHY addr 0 connect to XG-PHY.
+[    7.220646] port 6 PHY addr 0 connect to XG-PHY.
+[    7.225347] ca-ne: init MDIO OK.
+[    7.228644] ca-ne: load CA_CFG_ID_GE_PORT_BIT_MAP: 0x0
+[    7.233766] ca-ne: load CA_CFG_ID_XGE_PORT_BIT_MAP: 0x0.
+[    7.239076] ca-ne: !!!critical error: No Ethernet port exist, please check your scfg.txt!ca-ne: disalbe all ethernet ports OK
+[    7.250368] ca-ne: init intergrated PHY start
+[    7.254815] ca-ne: intergrated phy 1 reg 31 = 0xbc6
+[    7.260756] ca-ne: intergrated phy 1 reg 16 = 0x0
+[    7.266401] ca-ne: intergrated phy 1 reg 18 = 0x0
+[    7.272038] ca-ne: intergrated phy 1 reg 22 = 0x0
+[    7.277683] ca-ne: intergrated phy 1 reg 31 = 0xa42
+[    7.283494] ca-ne: intergrated org phy 24(0xa43) reg 24 = 0x2198
+[    7.289442] ca-ne: intergrated phy 24(0xa43) reg 24 = 0x2198
+[    7.296175] ca-ne: intergrated phy 1 reg 0 = 0x1140
+[    7.402002] ca-ne: init intergrated PHY OK
+[    7.406036] ca-ne: load XFI ports scfg on chip (verndor-id: 0x8f3, version : 0x44 (D)...
+[    7.414104] ca-ne: load scfg 571 OK, bitmap=0x0
+[    7.484754] ca-ne: init XFI 0 OK, speed 3
+[    7.554626] ca-ne: init XFI 1 OK, speed 3
+[    7.558490] aal_ni_eth_port_config_set: port_id=4, phy_intfs[port_id]=2, speed=2, port_static_cfg.wrd=0x202
+[    7.570230] ca-ne: aal_ni_reset_intf init ...  OK NI_HV_GLB_INTF_RST_CONFIG = 0x0
+[    7.578660] <__aal_fdb_sw_lrn_mode_get, 1740>using_sw_lrn:0
+[    7.584166] CA_IPC:register succesfull:session_id[7] session 8e063940 msg_count 2
+[    7.584166]
+[    7.593218] aal_fdb_ipc_init: ca-ipc_msg_handle_register() Success!!!!!!
+[    7.599998] FDB init OK
+[    7.605352] ca-ne: init QoS OK
+[    7.608814] init SFU SATURN L2FE,L3FE done.
+[    7.612892] ca-ne: init special packet OK
+[    7.616880] ca_mirror_init mirror_vlan:2018
+[    7.621089] ca_ni_init_l3qm: =====================call aal_l3qm_check_init_done()================
+[    7.629962] aal_l3qm_check_init_done: ===========================Enter========================
+[    7.638568] aal_l3qm_init_empty_buffer_CPU: l3qm_eq_profile_cpu_use_fbm=0, l3qm_eq_profile_cpu_pool0_fbm_pool_id=6, l3qm_eq_profile_cpu_pool1_fbm_pool_id=7
+[    7.652464] aal_l3qm_init_empty_buffer_CPU: i=0, reg_off=0xd00071ac, cfg2_eq.wrd=0x5e0d
+[    7.660455] aal_l3qm_init_empty_buffer_CPU: l3qm_eq_profile_cpu_use_fbm=0, l3qm_eq_profile_cpu_pool0_fbm_pool_id=6, l3qm_eq_profile_cpu_pool1_fbm_pool_id=7
+[    7.674371] aal_l3qm_init_empty_buffer_CPU: i=1, reg_off=0xd00071c0, cfg2_eq.wrd=0x5e0d
+[    7.682339] aal_l3qm_init_empty_buffer_CPU: l3qm_eq_profile_cpu_pool0_eq_id=0, cfg4_eq.bf.axi_top_bit=0
+[    7.691753] aal_l3qm_check_bid_start: aal_l3qm_bid_entry_count=4
+[    7.697727] [0]: eqid=0 bid_start=256 bid_count=768
+[    7.702580] next_bid_start=0
+[    7.705458] [1]: eqid=1 bid_start=1024 bid_count=768
+[    7.710399] next_bid_start=1024
+[    7.713527] total_bid_count=1536
+[    7.716752] [2]: eqid=4 bid_start=2000 bid_count=6144
+[    7.721780] next_bid_start=1792
+[    7.724916] total_bid_count=7680
+[    7.728125] [3]: eqid=5 bid_start=8144 bid_count=6144
+[    7.733161] next_bid_start=8144
+[    7.736297] total_bid_count=13824
+[    7.739675] CA_IPC:register succesfull:session_id[1] session 8e063980 msg_count 1
+[    7.739675]
+[    7.748648] ca_tunnel_ipc_init: Register IPC for PE.
+[    7.753590] srv6_tunnel_init: aal_entry_get MASK_IDX = 7
+[    7.758889] ca_tunnel_init: Tunnel API is initialized.
+[    7.764030] ca-pon: init PON_RX_LOS_POLARITY_INVERT as 0.
+[    7.769493] ca-pon: init PON Tx laser polarity as 1
+[    7.774347] ca-pon: init PON SerDes (mode: XGEPON_ASYM, reversion D)
+[    8.639663] ca-pon: load PON SerDes configuration from SerDes file successfully
+[    9.748253] INFO: PON SERDES Rx clock status = 0x5c01.
+[    9.753229] aal_psds_out_of_reset: Failed to do psds_sync
+[    9.893654] __psds_gbox_init  rx_bit_order 1, tx_bit_order 0
+[    9.900243] ca-pon: init PON SerDes OK
+[   10.240029] EPON-MAC: being initialized ... done.
+[   10.245132] ca-puc: configure VoQ mapping table - llid_num_per_chip(16), queue_num_per_llid(8)
+[   10.253588] ca-puc: mpcp report mode(0) - 2QS8P
+[   10.258157] puc_voq_map_mode = 2, upstream_use_dq = 0,report_mode = 0
+[   10.264617] ca-puc: initialization was done.
+[   10.268927] ca-pon: init PDC OK
+[   10.271919] ca-mpcp: being initialized ...
+[   10.276122] ca-mpcp: mapping bc-llid(0xffff/0xfffe/0x7fff/0x7ffe) to internal llid index(31).
+[   10.284617] ca-mpcp: llid mode - S-LLID
+[   10.288462] ca-mpcp: ONU-MAC(XX:XX:XX:XX:XX:XX)
+[   10.292957] ca-mpcp: initialization was done.
+[   10.297301] CFG_ID_EPON_ENCRYPTION_MODE 1, PON_MODE 1
+[   10.302427] ca-epon: interrup is being initialized ... done.
+[   10.309684] ca-pon: IRQ 10 setup successfully.
+[   10.314063] ca-pon: init OK.
+[   10.317020] ca-ne: start restore Ethernet ports configuration from SCFG
+[   10.324099] ca_ni_init_module_probe: ca_init() is done successfully!
+[   10.330365] ca_ni_init_module_probe: call phy_cal_load()......
+[   10.336177] phy_cal_load: param dev=8fc73110 cell=8ac761e0
+[   10.354397] phy_cal_load: buf=8ac76580, len=4, sizeof(phy_k_data)=32
+[   10.360603] phy_cal_load: read phy_param buf=8ac76580 len=4
+[   10.366207] phy_cal_load: calibration dev=8fc73110 cell=8ac76580
+[   10.524382] phy_cal_load: read phy_k_data buf=8ac761e0 len=32
+[   10.529977] rc_cal_len(0): 0xcccc
+[   10.533274] amp_cal(0):    0x999b
+[   10.536600] adc0_cal(0):   0x8889
+[   10.539876] r_cal(0):      0x000a
+[   10.543178] reserved(0):   0x0000
+[   10.546490] rc_cal_len(1): 0x0000
+[   10.549780] amp_cal(1):    0x0000
+[   10.553082] adc0_cal(1):   0x0000
+[   10.556392] r_cal(1):      0x0000
+[   10.559685] reserved(1):   0x0000
+[   10.562986] rc_cal_len(2): 0x0000
+[   10.566297] amp_cal(2):    0x0000
+[   10.569589] adc0_cal(2):   0x0000
+[   10.572890] r_cal(2):      0x0000
+[   10.576200] reserved(2):   0x0000
+[   10.579494] rc_cal_len(3): 0x0000
+[   10.582794] amp_cal(3):    0x0000
+[   10.586104] adc0_cal(3):   0x0000
+[   10.589398] r_cal(3):      0x0000
+[   10.592699] reserved(3):   0x0000
+[   10.596010] start to write eFuse data to port 0 phy_addr 1
+[   10.618607] start to write eFuse data to port 1 phy_addr 2
+[   10.718538] start to write eFuse data to port 2 phy_addr 3
+[   10.818488] start to write eFuse data to port 3 phy_addr 4
+[   10.918439] ca-ne: phy_cal_load return 0
+[   10.922249] ca_ni_init_port_configs: port_cfg_infos[0].irq[0]=31
+[   10.928225] ca_ni_init_port_configs: port_cfg_infos[1].irq[0]=32
+[   10.934193] ca_ni_init_port_configs: port_cfg_infos[2].irq[0]=33
+[   10.940210] ca_ni_init_port_configs: port_cfg_infos[3].irq[0]=34
+[   10.946201] ca_ni_init_port_configs: port_cfg_infos[4].irq[0]=35
+[   10.952176] ca_ni_init_port_configs: port_cfg_infos[5].irq[0]=36
+[   10.958190] ca_ni_init_port_configs: port_cfg_infos[6].irq[0]=37
+[   10.964165] ca_ni_init_port_configs: port_cfg_infos[7].irq[0]=38
+[   10.970167] ca_ni_init_cpu_ports: ca_ni_num_intf=2
+[   10.974999] ca_ni_set_flow_control: ca_eth_port_pause_set(port_id=0x10007, pause_rx=1, pause_tx=0), ret=2
+[   10.984510] ca_ni_init_cpu_ports: port_cfg_infos[0].irq[0]=31
+[   10.990240] ca_ni_init_cpu_ports: port_cfg_infos[1].irq[0]=32
+[   10.995971] ca_ni_dump_intfs: ===================== interface 0 ===================
+[   11.003603] ni_info_data.dev[i]=0x8e010000, cep=0x8e0103e0
+[   11.009086] cpu_port[0]=0, port_cfg_infos[0].irq[0]=31
+[   11.014200] port_id[0]=3
+[   11.016731] port_id[1]=4
+[   11.019239] port_id[2]=7
+[   11.021762] MAC ADDR=XX:XX:XX:XX:XX:XX
+[   11.025505] duplex=0x1, flowctrl=0x2, tx_ldpid=255
+[   11.030274] ca_ni_dump_intfs: ===================== interface 1 ===================
+[   11.037928] ni_info_data.dev[i]=0x8e011000, cep=0x8e0113e0
+[   11.043393] cpu_port[0]=1, port_cfg_infos[1].irq[0]=32
+[   11.048529] MAC ADDR=XX:XX:XX:XX:XX:XX
+[   11.052255] duplex=0x1, flowctrl=0x2, tx_ldpid=255
+[   11.059647] ca_ni_init_module_probe: ======= after CPU pool bid count=768 =======
+[   11.067037] ca_ni_init_module_probe: ni_info_data.refill_req_8=39, ni_info_data.refill_req_9=40
+[   11.075673] ca_ni_get_chip_revision: data.chip_revision=68
+[   11.081130] ca_ni_dma_lso_init_startup_config: ca_ni_chip_revision=68
+[   11.087573] ca_ni_dma_lso_init_startup_config: aal_scfg_read(CFG_ID_DMA_LSO_ACE_TEST), dma_lso_ace_test=0
+[   11.097127] ca_ni_dma_lso_init_startup_config: aal_scfg_read(CFG_ID_NE_CA_TX_BY_START_XMIT), ca_tx_by_start_xmit=1
+[   11.107466] ca_ni_dma_lso_init_startup_config: aal_scfg_read(CFG_ID_PON_VOQ_MODE), puc_voq_mode=2
+[   11.157610] ca_ni_ptp_init: Cortina PTP driver is ready.
+[   11.162880] ca_ni_netlink_rx_init: read from starup config, netlink_rx_ack=0
+[   11.171320] ca-pon: Enable NI_HV_MACSEC NANDI_RX interrupt : 0x000000ff
+[   11.177848] ca-pon: Enable NI_HV_MACSEC NANDI_TX interrupt : 0x000000ff
+[   11.184510] ca_ni_macsec_init: Cortina NI MACSEC driver is ready.
+[   11.190590] ca_ni_init_module: platform_driver_register() return ret=0
+[   11.279592] sdk ioctl init success
+[   11.551474] kioctl init success
+[   12.167975] udevd[149]: starting version 3.1.5
+[   12.173769] random: udevd: uninitialized urandom read (16 bytes read, 18 bits of entropy available)
+[   12.199669] ca_ni_set_flow_control: ca_eth_port_pause_set(port_id=0x10007, pause_rx=1, pause_tx=0), ret=2
+[   12.225009] random: udevd: uninitialized urandom read (16 bytes read, 18 bits of entropy available)
+[   12.234105] random: udevd: uninitialized urandom read (16 bytes read, 18 bits of entropy available)
+[   12.938124] ca_pmx_request_gpio: offset:d reg_off:8 bit_off:d
+[   12.950070] ca_pmx_request_gpio: offset:b reg_off:8 bit_off:b
+[   12.968678] ca_l2_vlan_port_control_set:704 mc_fib_id = 0,g_vlan_mcgid_0 = 1 after aal_l2_unknown_vlan_mc_fib_add()
+[   13.037478] logic_port_id = 0x20
+[   13.040558] mask(0x20000000)
+[   13.043419] hw_key_mask(0x20000000)
+[   13.046893] hw_key_type =  0
+[   13.049855] temp_sw_index =  0x80
+[   13.053237] hw_entry =  64  sub_entry = 0
+[   13.057295] l2_classifier_rule_add 6620 l2_cls_rule = 0x811f1840
+[   13.066536] logic_port_id = 0x21
+[   13.069615] mask(0x20000000)
+[   13.072476] hw_key_mask(0x20000000)
+[   13.075951] hw_key_type =  0
+[   13.078912] temp_sw_index =  0x84
+[   13.082293] hw_entry =  66  sub_entry = 0
+[   13.086354] l2_classifier_rule_add 6620 l2_cls_rule = 0x811f18c0
+[   13.093330] logic_port_id = 0x22
+[   13.096408] mask(0x20000000)
+[   13.099270] hw_key_mask(0x20000000)
+[   13.102745] hw_key_type =  0
+[   13.105707] temp_sw_index =  0x88
+[   13.109087] hw_entry =  68  sub_entry = 0
+[   13.113147] l2_classifier_rule_add 6620 l2_cls_rule = 0x811f1900
+[   13.120158] logic_port_id = 0x23
+[   13.123237] mask(0x20000000)
+[   13.126098] hw_key_mask(0x20000000)
+[   13.129573] hw_key_type =  0
+[   13.132533] temp_sw_index =  0x8c
+[   13.135915] hw_entry =  70  sub_entry = 0
+[   13.139976] l2_classifier_rule_add 6620 l2_cls_rule = 0x811f1980
+[   13.147195] logic_port_id = 0x24
+[   13.150274] mask(0x20000000)
+[   13.153134] hw_key_mask(0x20000000)
+[   13.156610] hw_key_type =  0
+[   13.159572] temp_sw_index =  0x90
+[   13.162953] hw_entry =  72  sub_entry = 0
+[   13.167014] l2_classifier_rule_add 6620 l2_cls_rule = 0x811f19c0
+[   13.173848] logic_port_id = 0x25
+[   13.176926] mask(0x20000000)
+[   13.179786] hw_key_mask(0x20000000)
+[   13.183262] hw_key_type =  0
+[   13.186223] temp_sw_index =  0x94
+[   13.189603] hw_entry =  74  sub_entry = 0
+[   13.193665] l2_classifier_rule_add 6620 l2_cls_rule = 0x811f1a00
+[   13.200493] logic_port_id = 0x26
+[   13.203571] mask(0x20000000)
+[   13.206432] hw_key_mask(0x20000000)
+[   13.209907] hw_key_type =  0
+[   13.212869] temp_sw_index =  0x98
+[   13.216250] hw_entry =  76  sub_entry = 0
+[   13.220311] l2_classifier_rule_add 6620 l2_cls_rule = 0x811f1a40
+[   13.227174] logic_port_id = 0x27
+[   13.230252] mask(0x20000000)
+[   13.233113] hw_key_mask(0x20000000)
+[   13.236588] hw_key_type =  0
+[   13.239550] temp_sw_index =  0x9c
+[   13.242931] hw_entry =  78  sub_entry = 0
+[   13.246991] l2_classifier_rule_add 6620 l2_cls_rule = 0x811f1ac0
+[   13.254053] for PON port, key_mask.key_handle must be 1
+[   13.259138] l2_classifier_rule_add 6177
+[   13.263042] l2_classifier_rule_add 6620 l2_cls_rule = 0x  (null)
