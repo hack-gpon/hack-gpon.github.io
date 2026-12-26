@@ -6,10 +6,10 @@ parent: Peter-Pon
 
 The [Zyxel PMG3000-D20B](/ont-zyxel-pmg3000-d20b) (T&W board, 8 MiB of flash) is supported by [Peter-Pon](/firmware-peter-pon) since `r696`: the release includes a converter, `pmg3000.sh`, with its PC side `pmg3000_pc.sh` and the instructions in `PMG3000.txt`. It writes the same image as every other stick over the two firmware slots and the `Config` partition, as a single slot, and it can undo everything from a backup kept on the PC.
 
-::: danger Experimental
-The converter was built from the flash dumps of three modules and from the disassembled boot loader, and tested on a simulated module; one tester's module runs Peter-Pon, installed by hand with `r684` (see [the first installation by hand](#the-first-installation-by-hand-r684)). Have a 3.3 V USB-TTL adapter (115200 8N1) on the UART pins and a terminal program that can send a file with YMODEM for the first conversions.
-
+::: warning
 The flash has no room for both firmwares at once: for about one minute, while the last part is written, there is no firmware the boot loader can start. If the power fails in that minute, the stick stops at the U-Boot prompt and only the serial console brings it back ([if it stops at the boot loader](#if-it-stops-at-the-boot-loader)). The same holds for one minute of the way back. Use a stable power source and do not touch the stick while it works by itself.
+
+Have a 3.3 V USB-TTL adapter (115200 8N1) on the UART pins and a terminal program that can send a file with YMODEM in case of recovery.
 :::
 
 The converter checks the boot loader against the two builds it knows (`U-Boot 2011.12-lantiq-gpon-1.2.16`, releases `svn24575` and `gDCC7715`) and refuses anything but 64 MiB of RAM: the other T&W sticks (HALNy, Zisa, D-LINK) are not supported by it.
@@ -95,11 +95,11 @@ ram_addr=80F00000
 machtype=SFP
 flashargs=setenv bootargs rootfstype=squashfs,jffs2
 addmtdparts0=setenv mtdparts mtdparts=sflash:384k(uboot)ro,64k(uboot_env),7680k(linux),64k(SECTION_EGIS)ro
-addmisc=setenv bootargs ${bootargs} ethaddr=${ethaddr} machtype=${machtype} ignore_loglevel vpe1_load_addr=0x83f00000 vpe1_mem=1M mem=63M ${mtdparts}
+addmisc=setenv bootargs ${bootargs} ethaddr=${ethaddr} machtype=${machtype} ip=${ipaddr}:::::eth0:off ignore_loglevel vpe1_load_addr=0x83f00000 vpe1_mem=1M mem=63M ${mtdparts}
 ethaddr=<the MAC address in SECTION_EGIS>
 ```
 
-There is no `console=` and no `ip=`, like with `tw_boot`: the serial console stays as the stick had it, and Peter-Pon answers on `192.168.1.1`.
+There is no `console=`, like with `tw_boot`: the serial console stays as the stick had it. `ip=${ipaddr}` makes Peter-Pon answer on the vendor's IP address (`10.10.1.1` on the Zyxel): the boot loader reads `ipaddr` from its own environment at every start. If `ipaddr` is not set Peter-Pon falls back to `192.168.1.1`.
 
 ::: warning The environment has one copy
 If the power fails while the environment is being written (by the converter, an upgrade or a setting), the boot loader loses it and saves its built-in settings, which start with `tw_boot` and find no image they can start: the stick stops at the U-Boot prompt. `sh /tmp/pmg3000.sh recovery` prints the lines that start Peter-Pon again from there, with the MAC address and kernel size of the stick: keep a copy after each upgrade.
@@ -126,7 +126,7 @@ On the Zyxel the laser calibration is not in the `goi_config` U-Boot variable li
 | `goi_table_rssi1490_corr.csv` | received power calibration |
 | `rssi_parameter` | RSSI parameters |
 
-Since `r696` Peter-Pon reads the calibration from `SECTION_EGIS` by itself at every start, with the APD supply calibration and the TX fault pin of this board: the calibration is not converted and does not need to be exported. The boot loader reads `SECTION_EGIS` at every start and rewrites it with built-in defaults when its CRC is wrong, so it must never be written, on any firmware.
+Since `r696` Peter-Pon reads the calibration from `SECTION_EGIS` by itself at every start, with the APD supply calibration and the TX fault pin of this board. The converter also packs the calibration from `SECTION_EGIS` into the `goi_config` U-Boot variable during W3, so the first boot has it available even before the firmware reads the partition. The boot loader reads `SECTION_EGIS` at every start and rewrites it with built-in defaults when its CRC is wrong, so it must never be written, on any firmware.
 
 ::: danger
 Every stick must use its own calibration: never copy the calibration or the `SECTION_EGIS` of another stick.
@@ -134,81 +134,84 @@ Every stick must use its own calibration: never copy the calibration or the `SEC
 
 # Procedure
 
-::: danger Use the converter of r704 or later
-The `pmg3000.sh` of `r696` to `r703` never finished the conversion, and the U-Boot lines it printed could leave the stick unbootable: use only the `pmg3000.sh`, `pmg3000_pc.sh` and `PMG3000.txt` of `r704` or a later release. A converted stick is upgraded with `sysupgrade /tmp/<the .bin file>` (or `install.sh`), which keeps the settings.
+::: danger Use the converter of r708 or later
+The `pmg3000.sh` of `r696` to `r703` never finished the conversion; `r704` to `r707` used a staged approach (stop processes, work from RAM) that the T&W watchdog kernel module (`watchDog.ko`) blocked: the module rebooted mid-write because `watchDog.ko` cannot be unloaded and kills the stick when any process it monitors stops. Since `r708`, `pmg3000.sh --direct` writes the flash directly while the vendor firmware runs: the watchdog stays happy and the conversion completes. Use only the `pmg3000.sh`, `pmg3000_pc.sh` and `*sysupgrade.bin` of `r708` or a later release. A converted stick is upgraded with `sysupgrade /tmp/<the .bin file>` (or `install.sh`), which keeps the settings.
 :::
 
-You need a PC on the network of the stick, the files `pmg3000.sh`, `pmg3000_pc.sh` and `*sysupgrade.bin` of the release, and 30 minutes. `<user>` is the login on the stick, which must be `root`. Before starting, write down the GPON serial number and the PLOAM password used on your line (the original web UI shows them): Peter-Pon asks for them.
+You need a PC on the network of the stick (`10.10.1.2` by default), the files `pmg3000.sh`, `pmg3000_pc.sh` and `*sysupgrade.bin` of the release, Python 3 on the PC, and 30 minutes. Before starting, write down the GPON serial number and the PLOAM password used on your line (the original web UI shows them): Peter-Pon asks for them.
 
-::: warning Legacy SSH algorithms
-The SSH server (Dropbear) of the original firmware may offer only legacy algorithms, which the recent OpenSSH clients disable: `ssh` and `scp` then fail with `no matching host key type` or `no matching key exchange method`. Add the options named by the message:
+::: warning Legacy SSH algorithms and interactive login
+The SSH server (Dropbear) of the original firmware may offer only legacy algorithms and requires an interactive login (no piped commands, no `scp`). Connect with:
 
 ```sh
-SSH_OPTS='-o HostKeyAlgorithms=+ssh-rsa -o KexAlgorithms=+diffie-hellman-group1-sha1' sh pmg3000_pc.sh backup <user>@<module> pmg3000_backup
+ssh -o HostKeyAlgorithms=+ssh-rsa -o KexAlgorithms=+diffie-hellman-group1-sha1 admin@10.10.1.1
 ```
 
-`scp -O` uses the legacy SCP protocol, because the stick has no SFTP server.
+Then enter the second-tier credentials (`twmanu` / `twmanu`) and type `linuxshell` to reach the shell. `pmg3000_pc.sh` uses `wget` (PC→module) and `nc` (module→PC) instead of `scp`, so it works with this interactive SSH.
 :::
 
 ```mermaid
 flowchart TD
-  A["1. backup: pmg3000_pc.sh copies the six partitions<br/>to the PC, each copy verified on the stick"] --> B["2. convert --dry-run: every check and write,<br/>the lines for the U-Boot prompt"]
-  B --> C["convert M: MD5 of the backup into the env"]
-  C --> D["W1: Peter-Pon into the slot not running<br/>(power cut: the original firmware starts)"]
-  D --> E["W2, from RAM: the rest over the running slot,<br/>whole image read back"]
-  E --> F["W3, from RAM: the boot chain into the env"]
-  F --> G["restart: Peter-Pon, 192.168.1.1"]
+  A["1. backup: pmg3000_pc.sh copies the six partitions<br/>to the PC, each copy verified on the stick"] --> B["2. convert --direct --dry-run: every check,<br/>the lines for the U-Boot prompt"]
+  B --> C["convert --direct: writes flash while<br/>the vendor firmware keeps running"]
+  C --> D["W1: Peter-Pon into ImageB<br/>(power cut: the original firmware starts)"]
+  D --> E["W2: Peter-Pon over ImageA,<br/>whole image read back and verified"]
+  E --> F["W3: the boot chain into the env<br/>(calibration from SECTION_EGIS included)"]
+  F --> G["sync && reboot -f: Peter-Pon,<br/>same IP as before (10.10.1.1)"]
   E -. "power cut in W2-W3 (about a minute)" .-> H["U-Boot prompt: serial recovery"]
 ```
 
-Every step stops with a plain message when something is not as expected, and nothing is written before all its checks have passed. A power cut before "the module works by itself": start the stick again and run the same command again. `sh /tmp/pmg3000.sh status` says where the stick is and what comes next.
+The `--direct` flag writes the flash while the vendor firmware and its watchdog stay running: the T&W watchdog kernel module (`watchDog.ko`) cannot be unloaded and reboots the stick when any process it monitors stops, so the earlier staged approach (stop processes, work from RAM) cannot complete. With `--direct`, `fw_setenv` and `mtd write` do the work while everything else keeps going.
 
-## 1. Backup (Linux / macOS, original firmware with SSH)
+Every step stops with a plain message when something is not as expected, and nothing is written before all its checks have passed. A power cut before W2: start the stick again and run the same command again. `sh /tmp/pmg3000.sh status` says where the stick is and what comes next.
+
+## 1. Backup
+
+On the PC (`pmg3000_pc.sh` needs Python 3; on Windows, run from Git Bash, not PowerShell, cmd or WSL):
 
 ```sh
-sh pmg3000_pc.sh backup <user>@<module> pmg3000_backup
+sh pmg3000_pc.sh backup 10.10.1.1 pmg3000_backup
 ```
 
-It copies the six partitions (`boot env imagea imageb config egis`, 8 MiB) to the folder `pmg3000_backup`, with `MD5SUMS`, `SHA256SUMS` and a manifest, and checks every copy on the stick. `Config`, which the original firmware writes while it runs, is saved as it was when read. The manifest also has the CRC32 of `imageb.bin`, needed by the [serial recovery](#if-it-stops-at-the-boot-loader).
+On the stick (SSH into `admin@10.10.1.1`, then `twmanu` / `twmanu`, then `linuxshell`):
+
+```sh
+wget -O /tmp/pmg3000.sh http://10.10.1.2:8880/pmg3000.sh
+sh /tmp/pmg3000.sh __pc_backup http://10.10.1.2:8880
+```
+
+`pmg3000_pc.sh` starts an HTTP server and TCP listeners; the stick sends each partition with `nc`. When the stick says `all 6 partitions sent`, the PC verifies the checksums, writes `MD5SUMS`, `SHA256SUMS` and a manifest. The manifest also has the CRC32 of `imageb.bin`, needed by the [serial recovery](#if-it-stops-at-the-boot-loader).
 
 Keep the folder twice (e.g. on a second disk): it is the only way back and the only other copy of the laser calibration and of the identity of the stick, so never send it to anyone. Do not restart the stick between this step and the next one.
 
 ## 2. Convert
 
-```sh
-scp -O <the .bin file> <user>@<module>:/tmp/
-ssh <user>@<module> 'sh /tmp/pmg3000.sh convert --dry-run /tmp/<the .bin file>' > pmg3000_backup/convert_plan.txt
-ssh <user>@<module> 'sh /tmp/pmg3000.sh convert /tmp/<the .bin file>'
-```
-
-`convert_plan.txt` names every write and holds the lines to type at the U-Boot prompt for this stick: keep it with the backup (it contains the MAC address, mask it if you send it). When the last command says that the module works by itself, the SSH session stops answering and the serial console shows the progress; after about three minutes the stick restarts into Peter-Pon (the first start takes about two minutes) and answers on `192.168.1.1`. Do not power it off before that.
-
-## Telnet only or Windows
-
-The same steps by hand, with the files sent through `busybox nc` (`<pc>` is the address of the PC, which needs `ncat`):
+On the PC:
 
 ```sh
-# copy the tool
-PC:     ncat -l 9000 --send-only < pmg3000.sh
-stick:  nc <pc> 9000 > /tmp/pmg3000.sh
-stick:  sh /tmp/pmg3000.sh backup ; mkdir -p /tmp/pmg3000
+sh pmg3000_pc.sh convert 10.10.1.1 pmg3000_backup <the .bin file>
 ```
 
-Then for each `NAME` in `boot env imagea imageb config egis`:
+On the stick:
 
 ```sh
-PC:     ncat -l 9000 > NAME.bin
-stick:  sh /tmp/pmg3000.sh read NAME | nc <pc> 9000
-PC:     ncat -l 9000 --send-only < NAME.bin
-stick:  nc <pc> 9000 > /tmp/pmg3000/NAME.bin
-stick:  sh /tmp/pmg3000.sh verify-backup NAME
+wget -O /tmp/pmg3000.sh http://10.10.1.2:8880/pmg3000.sh
+wget -O /tmp/firmware.bin http://10.10.1.2:8880/firmware.bin
+sh /tmp/pmg3000.sh convert --direct --dry-run /tmp/firmware.bin
+sh /tmp/pmg3000.sh convert --direct /tmp/firmware.bin
 ```
 
-If a check fails, read that partition again and repeat the other lines. Then send the image to `/tmp` the same way and run the two `convert` lines of step 2 on the stick, keeping what the dry run prints.
+The dry run names every write and holds the lines to type at the U-Boot prompt for this stick: keep it with the backup (it contains the MAC address, mask it if you send it). The convert writes the flash while the vendor firmware keeps running (W1: ImageB, W2: ImageA, W3: boot chain with calibration). When it finishes:
+
+```sh
+sync && reboot -f
+```
+
+Peter-Pon starts (the first start takes about two minutes) and answers on the same IP as before (`10.10.1.1`). Do not power it off before that. `reboot` alone may not restart the stick: use `reboot -f`.
 
 # Going back to the original firmware
 
-From Peter-Pon (user `root`), with the backup folder:
+From Peter-Pon (user `root`, SSH works normally), with the backup folder:
 
 ```sh
 sh pmg3000_pc.sh restore root@<module> pmg3000_backup
@@ -238,6 +241,17 @@ Only `WRITTEN` means that the flash was written; after `FILE-BAD` send the file 
 ::: danger
 Type nothing else at that prompt, and no other `sf erase`: `0x000000`–`0x070000` is the boot loader and its environment, `0x7F0000` is the factory record of the stick.
 :::
+
+# Release history (PMG3000-D20B)
+
+| Release | PMG3000-relevant changes |
+| --- | --- |
+| `r696` | First release with PMG3000-D20B support. The converter `pmg3000.sh` and the partition layout are introduced, but `pmg3000.sh` never finishes the conversion. |
+| `r704` | The converter is rewritten: it completes on a simulated module (staged approach: stop processes, write from RAM). The earlier `pmg3000.sh` and its U-Boot lines could leave the module unbootable: use only r704 or later. GPON pages open much faster. |
+| `r705` | `install.sh`: boot settings are written in a safer order (a power cut between two writes no longer leaves some modules unable to start). `ponfigurator` is introduced for Linux, Windows and macOS (not yet tested on a real PMG3000). Flash page: the flash size shown was always 16 MB, now read from the chip. Security fix: a web login that may only read could get the AI agent's login (write access). |
+| `r706` | Security: critical web server vulnerability fixed (OpenWrt advisory GHSA-788h-w5m4-j5xv, r703 and earlier: anyone who can open the web page can take the module over without a password). On modules with one copy of the boot settings (PMG3000-D20B), a failed flash step no longer loses them: the write is tried again. The module's saved copy of its laser calibration is no longer overwritten when the original is lost. |
+| `r707` | r702 to r706 can wear out a weak flash block: on a PMG3000-D20B this can cost the settings themselves (see README.txt). Failed write of boot settings no longer repeated without end (at most three tries). The module starts 1–3 seconds sooner. |
+| `r708` | On the PMG3000-D20B, restarting or upgrading at the moment a setting was being saved could leave the module unable to start: it now finishes the save first. The converter gains `--direct` (write flash while the vendor firmware runs): the T&W watchdog no longer blocks the conversion. HTTPS web pages. Faster start: PON line in 11 s, network in 14 s, web pages in 15 s. `ip=${ipaddr}` in the boot chain preserves the vendor's IP address. Calibration from `SECTION_EGIS` packed into the `goi_config` U-Boot variable during W3. `pmg3000_pc.sh` rewritten to use `wget` and `nc` (no `scp` needed). |
 
 # The first installation by hand (r684)
 
