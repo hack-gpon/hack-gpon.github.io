@@ -2,7 +2,7 @@
 title: V-SOL V2802Q
 has_children: false
 parent: V-SOL
-sdk: Realtek Luna SDK
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -14,7 +14,7 @@ sdk: Realtek Luna SDK
 | Chipset      | [Realtek RTL9601D](/chipset-realtek-rtl960x)                          |
 | Flash        | GIGADEVICE 25VQ32BS1G                        |
 | RAM          |                                                                  |
-| System       | Linux (Luna SDK)                                                      |
+| System       | Linux (Luna SDK 1.9)                                                   |
 | HSGMII       | Yes, RTL8221B                                                         |
 | Optics       | SC/UPC                                                                |
 | IP address   |                                                                       |

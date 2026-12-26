@@ -2,7 +2,7 @@
 title: T&W TWC GPON657
 has_children: false
 parent: T&W
-sdk: Realtek Luna SDK
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -15,7 +15,7 @@ sdk: Realtek Luna SDK
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x) |
 | Flash            | 16 MB                              |
 | RAM              | 64 MB                              |
-| System           | Linux (Luna SDK)                   |
+| System           | Linux (Luna SDK 1.9)                |
 | SFP interfaces   | HSGMII                             |
 | Optics           | SC/APC                             |
 | IP address       |                                    |

@@ -41,7 +41,6 @@ export const kernel26 = { released: '2003-12-18' }
 export const sdks = {
   'Realtek Luna SDK 1.9': { vendor: 'Realtek', kernel: '2.6.30' },
   'Realtek Luna SDK 3.3': { vendor: 'Realtek', kernel: '3.18' },
-  'Realtek Luna SDK': { vendor: 'Realtek', note: 'version not documented' },
   'Realtek MSDK 4.8': { vendor: 'Realtek' },
   'Realtek Unified SDK 2.2': { vendor: 'Realtek' },
   'Realtek ASDK64 10.2': { vendor: 'Realtek' },
