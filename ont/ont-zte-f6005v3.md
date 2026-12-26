@@ -2,6 +2,7 @@
 title: ZTE F6005v3 
 has_children: false
 parent: ZTE
+os: linux
 ---
 
 # Hardware Specifications

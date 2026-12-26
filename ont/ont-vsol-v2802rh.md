@@ -3,6 +3,7 @@ title: V-SOL V2802RH
 has_children: false
 alias: Uplink GP502R
 parent: V-SOL
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -14,7 +15,7 @@ parent: V-SOL
 | Chipset      | [Realtek RTL9601D](/chipset-realtek-rtl960x)                          |
 | Flash        | ZB25VQ32BSIG - Zbit Semi 32 Mbit SPI NOR Flash                        |
 | RAM          | 64 MB                                                                 |
-| System       | Linux (Luna SDK)                                                      |
+| System       | Linux (Luna SDK 1.9)                                                   |
 | HSGMII       | Yes                                                                   |
 | Optics       | SC/UPC                                                                |
 | IP address   |                                                                       |

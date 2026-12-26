@@ -2,6 +2,8 @@
 title: FS.com ONU1710-1G
 has_children: false
 parent: FS.com
+sdk: Realtek Luna SDK 1.9
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -18,7 +20,7 @@ parent: FS.com
 | RAM          | 32 MB (DDR2, 325 MHz)                        |
 | Flash        | 4 MB (SPI NOR, ZBIT JEDEC 5E4016)            |
 | Bootloader   | U-Boot 2011.12.NA (Realtek-modified)         |
-| System       | Linux 2.6.30.9 (Luna SDK / RSDK-1.5.6p2)     |
+| System       | Linux 2.6.30.9 (Luna SDK 1.9 / RSDK-1.5.6p2)  |
 | XPON Mode    | GPON + EPON dual-mode adaptive               |
 | Optics       | 1x PON (SC/UPC)                              |
 | Power        | 12V DC, 5.5mm barrel jack (center positive)  |

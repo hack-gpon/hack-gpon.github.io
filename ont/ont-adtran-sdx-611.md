@@ -2,6 +2,8 @@
 title: Adtran SDX 611
 has_children: false
 parent: Adtran
+sdk: Realtek Luna SDK 3.3
+kernel: 3.18.24
 ---
 
 # Hardware Specifications
@@ -13,7 +15,7 @@ parent: Adtran
 | Chipset         | [Realtek RTL9601D](/chipset-realtek-rtl960x) |
 | Flash           | 16 MB (Winbond W25Q128JVSQ)                                   |
 | RAM             |                                                               |
-| System          | Linux (Luna SDK)                                              |
+| System          | Linux (Luna SDK 3.3)                                           |
 | Firmware        | `GRO100_ADTRAN611V2` V2.2.9.11 (built 2022-11-12)             |
 | Bootloader      | U-Boot 2011.12.NA-g61AC973                                    |
 | Kernel          | 3.18.24 (uImage, LZMA, load address `0x80000000`)             |

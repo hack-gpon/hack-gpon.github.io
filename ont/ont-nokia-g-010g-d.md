@@ -2,6 +2,7 @@
 title: Nokia G-010G-D
 has_children: false
 parent: Nokia
+sdk: Realtek Unified SDK 2.2
 ---
 
 # Hardware Specifications

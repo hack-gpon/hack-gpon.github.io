@@ -2,6 +2,8 @@
 title: HiSense LTF7267-BHA+
 has_children: false
 parent: HiSense
+sdk: Cortina Saturn SDK
+kernel: 4.4
 ---
 
 # Hardware Specifications

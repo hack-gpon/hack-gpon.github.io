@@ -2,6 +2,7 @@
 title: ZLT G202
 has_children: false
 parent: Tozed
+kernel: 4.1.25
 ---
 
 The Tozed Kangwei ZLT G202 is a dual-band Wi-Fi 5 (AC1200) GPON Optical Network Terminal (ONT) / Home Gateway Unit (HGU) commonly issued for entry-level residential fiber plans in the Philippines (such as Globe GFiber Prepaid and GOMO Fiber). Designed as a cost-effective subscriber gateway, it combines a single-fiber SC/APC GPON optical transceiver with concurrent 2.4 GHz (802.11b/g/n) and 5 GHz (802.11ac) wireless radios. For wired and voice connectivity, the unit provides four Gigabit Ethernet LAN ports alongside an RJ11 FXS port for VoIP service, managed through standard OMCI and TR-069 protocols.

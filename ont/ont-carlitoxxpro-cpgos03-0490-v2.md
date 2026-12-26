@@ -2,6 +2,7 @@
 title: CarlitoxxPro CPGOS03-0490 v2
 has_children: false
 parent: CarlitoxxPro
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -13,7 +14,7 @@ parent: CarlitoxxPro
 | Chipset      | [Realtek RTL9601CI](/chipset-realtek-rtl960x) |
 | Flash        | 8 MB                                  |
 | RAM          | 64 MB                                 |
-| System       | Linux (Luna SDK)                      |
+| System       | Linux (Luna SDK 1.9)                   |
 | SFP interfaces | 1 Gbps only, no HSGMII                |
 | Optics       | SC/APC                                |
 | IP address   |                                       |

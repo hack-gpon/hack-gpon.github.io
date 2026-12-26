@@ -2,6 +2,8 @@
 title: Prolink PGN6401V
 has_children: false
 parent: Prolink
+sdk: Realtek MSDK 4.8
+kernel: 4.4.140
 ---
 
 # Hardware Specifications

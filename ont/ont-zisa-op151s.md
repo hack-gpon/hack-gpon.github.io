@@ -3,6 +3,7 @@ title: Zisa OP151S
 has_children: false
 alias: T&W TW2362H-CDEL
 parent: Zisa
+os: ecos
 ---
 
 # Hardware Specifications

@@ -2,6 +2,7 @@
 title: HALNy HL-GSFP
 has_children: false
 parent: HALNy
+sdk: Lantiq FALC ON SDK
 ---
 
 # Hardware Specifications

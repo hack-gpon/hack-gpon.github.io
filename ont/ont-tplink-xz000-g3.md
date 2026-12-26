@@ -2,6 +2,8 @@
 title: TP-Link XZ000-G3
 has_children: false
 parent: TP-Link
+sdk: EcoNet TCLinux
+kernel: 2.6.36
 ---
 
 # Hardware Specifications

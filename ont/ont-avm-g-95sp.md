@@ -2,6 +2,8 @@
 title: AVM GmbH (G-95SP)
 has_children: false
 parent: AVM
+sdk: Lantiq FALC ON SDK
+kernel: 3.10.4
 ---
 
 # Hardware Specifications

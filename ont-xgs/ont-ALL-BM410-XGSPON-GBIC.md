@@ -2,6 +2,8 @@
 title: ALLNET ALL-BM410-XGSPON-GBIC
 has_children: false
 parent: ALLNET
+sdk: Cortina Saturn SDK
+kernel: 4.4
 ---
 
 # Hardware Specifications

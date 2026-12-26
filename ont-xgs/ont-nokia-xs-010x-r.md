@@ -2,6 +2,8 @@
 title: Nokia XS-010X-R
 has_children: false
 parent: Nokia
+sdk: Cortina Saturn SDK
+kernel: 4.14.172
 ---
 
 # Hardware Specifications

@@ -3,6 +3,7 @@ title: Nokia G-010G-T
 has_children: false
 parent: Nokia
 alias: CIG G-97CP/G-97CU
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications

@@ -2,6 +2,7 @@
 title: ZTE F6005 
 has_children: false
 parent: ZTE
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications

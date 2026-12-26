@@ -2,6 +2,8 @@
 title: Comtrend GRG-4362
 has_children: true
 parent: Comtrend
+sdk: Realtek ASDK64 10.2
+kernel: 5.10.70
 ---
 
 # Hardware Specifications

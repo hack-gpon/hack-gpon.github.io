@@ -2,6 +2,7 @@
 title: Huawei MA5671A
 has_children: true
 parent: Huawei
+sdk: Lantiq FALC ON SDK
 ---
 
 # Hardware Specifications

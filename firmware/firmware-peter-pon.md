@@ -167,6 +167,14 @@ On the Nokia G-010S-A the way back is made by `g010sa_pc.sh restore`, see [Peter
 
 Problems are reported from *GPON › PON Logger*: *Download* saves the report, *Report to the project* opens an issue on GitHub.
 
+# Forks
+
+These forks are not part of Peter-Pon and are not supported by the project: report their problems to their own authors.
+
+| Fork | Adds | Page |
+| --- | --- | --- |
+| [OpenWrt-Ponstick](https://github.com/wackejohn/OpenWrt-Ponstick) | Port to the MaxLinear PRX126 XGS-PON sticks, TR-069, VoIP, IPTV relay, Simplified Chinese | [OpenWrt-Ponstick](/firmware-openwrt-ponstick) |
+
 # List of software versions
 
 | Version | Notes |

@@ -2,6 +2,7 @@
 title: CIG G-97CM
 has_children: false
 parent: CIG
+os: linux
 ---
 
 # Hardware Specifications

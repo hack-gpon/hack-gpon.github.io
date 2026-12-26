@@ -2,6 +2,7 @@
 title: Sercomm FGS202
 has_children: false
 parent: Sercomm
+os: ecos
 ---
 
 # Hardware Specifications

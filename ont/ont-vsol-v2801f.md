@@ -2,6 +2,7 @@
 title: V-SOL V2801F
 has_children: false
 parent: V-SOL
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -13,7 +14,7 @@ parent: V-SOL
 | Chipset      | [Realtek RTL9601CI](/chipset-realtek-rtl960x) |
 | Flash        | 8 MB                                  |
 | RAM          | 64 MB                                 |
-| System       | Linux (Luna SDK)                      |
+| System       | Linux (Luna SDK 1.9)                   |
 | SFP interfaces | 1 Gbps only, no HSGMII                |
 | Optics       | SC/APC                                |
 | IP address   |                                       |
