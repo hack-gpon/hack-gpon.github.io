@@ -21,8 +21,8 @@ parent: Nokia
 | Optics          | SC/APC                                                              |
 | IP address      | 192.168.1.10                                                        |
 | Web Gui         | ✅ user `adminadmin`, password `ALC#FGU`                            |
-| SSH             | ✅ user `ONTUSER`, password `SUGAR2A041`                            |
-| Telnet          |                                                                     |
+| SSH             | ✅ user `ONTUSER`, password `SUGAR2A041`[^telus]                    |
+| Telnet          | ✅ only after `ritool set OperatorID 0000`, no login                |
 | Serial          | ✅ on SFP                                                           |
 | Serial baud     | 115200                                                              |
 | Serial encoding | 8-N-1                                                               |
@@ -98,10 +98,56 @@ Some USB TTL adapters label TX and RX pins the other way around: try to swap the
 - 3FE46398BGCB22
 - 3FE47111AFGB89
 - 3FE47111BFHB32
+- 3FE46398HJJI05 (HJJ.I05p01, TELUS Canada, generated SSH password, see [Telus firmware](#telus-firmware-generated-ssh-password))
 
 See more info on: [Firmwares G-010S-A](https://github.com/hwti/G-010S-A#firmwares)
 
 # Usage
+
+## Telus firmware: generated SSH password
+
+On the firmware TELUS (Canada) ships, `SUGAR2A041` does not work. At every boot `/sbin/lcfgmgr` reads the RI `OperatorID`:
+
+- `0000` or `9999`: `ONTUSER` gets `SUGAR2A041`, and telnet starts without a login (`telnetd -l /bin/ash`).
+- Anything else (TELUS sticks ship with `XXXX`): `ONTUSER` gets a password derived from the firmware version.
+
+The password is the first 12 characters of:
+
+```
+base64( sha256( 39 10 75 | V | "mp" | KEY ) )
+```
+
+- `V` is the 3 characters at offset 9-11 of `IMAGEVERSION` in `/usr/etc/buildinfo`, e.g. `JJI` for `3FE46398HJJI05`.
+- `KEY` is a static 32-byte key from `libsec_engine.so`: `10f5a403164a84491616c08511cb05ea2c492c162956c9973c4b3fbdba7c3281`
+
+| `IMAGEVERSION`   | Software version | `ONTUSER` password | Notes                                  |
+| ---------------- | ---------------- | ------------------ | -------------------------------------- |
+| `3FE46398HJJI05` | HJJ.I05p01       | `s954VSGvss+B`     | TELUS, 2022. Tested on a real stick    |
+| (any)            |                  | `SUGAR2A041`       | When `OperatorID` is `0000` or `9999`  |
+
+```py
+#!/usr/bin/env python3
+# usage: g010sa_password.py 3FE46398HJJI05   (or just the 3 characters: JJI)
+import base64, hashlib, sys
+KEY = bytes.fromhex("10f5a403164a84491616c08511cb05ea2c492c162956c9973c4b3fbdba7c3281")
+v = sys.argv[1].upper()
+code = v[9:12] if len(v) > 3 else v
+digest = hashlib.sha256(bytes.fromhex("391075") + code.encode() + b"mp" + KEY).digest()
+print(base64.b64encode(digest).decode()[:12])
+```
+
+Once logged in, unlock the stick so the password stays `SUGAR2A041` and the other `ritool` fields can be changed (see [Enabling parameter modification](#enabling-parameter-modification)), then reboot:
+
+```sh
+ritool set OperatorID 0000
+reboot
+```
+
+The version is not shown by the web UI or the SFP EEPROM. If yours is not in the table, the 3 characters have to be guessed: dropbear allows 10 tries per connection and showed no lockout on HJJ.I05p01. Known codes so far: `FGA`, `FGB`, `FHB`, `FIB`, `GCB` (stock Nokia, no generated password) and `JJI` (TELUS). Please add new TELUS versions to the table.
+
+::: info Info
+This firmware creates new SSH host keys at every boot, so expect `REMOTE HOST IDENTIFICATION HAS CHANGED` after each reboot. Remove the old key with `ssh-keygen -R 192.168.1.10`.
+:::
 
 ## Enabling serial
 
@@ -206,6 +252,8 @@ To check the current serial number:
 onu gtcsng
 ```
 
+The serial is printed as 8 decimal bytes: the first 4 are the vendor letters, the last 4 the hex part. For example `ALCL1A2B3C4D` shows as `65 76 67 76 26 43 60 77`. In the telnet shell `onu` may not be on the `PATH`: use `/opt/lantiq/bin/onu`.
+
 To set the current serial number:
 
 ```sh
@@ -297,6 +345,17 @@ And in the computer shell:
 scp ONTUSER@192.168.1.10:/tmp/mtdX ./
 ```
 
+Alternatively, read the whole 16 MB flash in one go from the computer (no space needed on the stick). On the G-010S-A, `mtd0`-`mtd3` and `mtd6`-`mtd10` are contiguous and cover the whole chip (`mtd4`/`mtd5` are inside `mtd3`):
+
+```sh
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa ONTUSER@192.168.1.10 \
+  "cat /dev/mtd0 /dev/mtd1 /dev/mtd2 /dev/mtd3 /dev/mtd6 /dev/mtd7 /dev/mtd8 /dev/mtd9 /dev/mtd10" > full-flash.bin
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-rsa ONTUSER@192.168.1.10 \
+  "md5sum /dev/mtd0 /dev/mtd1 /dev/mtd2 /dev/mtd3 /dev/mtd6 /dev/mtd7 /dev/mtd8 /dev/mtd9 /dev/mtd10"
+```
+
+`full-flash.bin` should be exactly 16777216 bytes. Compare each partition's MD5 with the second command: only `logfs` (`mtd7`) may differ, because the stick writes logs while you read. On Windows, run this from PowerShell 7.4 or later (older versions corrupt binary output when redirecting).
+
 ## Checking the currently active image
 
 ```sh
@@ -365,5 +424,7 @@ omciMgr
 <hr>
 
 [^oem]: The last model letter in a Nokia/Alcatel ONT indicates the variant: A-M ALu ONT Manufacturer, P-Z external Manufacturer https://hack-gpon.org/assets/img/ont-nokia-naming.jpg
+
+[^telus]: Not on TELUS firmware (HJJ.I05p01), which generates the password at boot. See [Telus firmware](#telus-firmware-generated-ssh-password).
 
 [^ponwiki-sps]: Chipset information sourced from [pon.wiki](https://pon.wiki/), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
