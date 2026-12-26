@@ -10,6 +10,7 @@ The ZTE SoCs of the ZTE ONTs, running a ZTE Linux:
 - ZX279125
 - ZX279127S
 - ZX279133 (HSGMII)
+- ZX279127EVB
 
 # Devices
 
