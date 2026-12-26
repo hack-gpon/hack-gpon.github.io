@@ -1,0 +1,1005 @@
+
+EN7523DRAMC V0.2
+dram_type = 5, speed = 1866
+Final Impdance Cal Result: OCDP:0x17, OCDN:0x17, ODTP:0xa, ODTN:0xa
+DDR1866 PLL setting init
+[Dramc] PCDDR3 AC Timing update
+Fire MRW command...
+ModeReg.2, value.0x20 done
+Fire MRW command...
+ModeReg.3, value.0x0 done
+Fire MRW command...
+ModeReg.1, value.0x6 done
+Fire MRW command...
+ModeReg.0, value.0x1114 done
+Fire MRW command...
+ModeReg.1, value.0x86 done
+Fire MRW command...
+ModeReg.1, value.0x6 done
+Calculate size.
+DRAM size=256MB
+
+
+U-Boot 2014.04-rc1 (Nov 14 2024 - 11:41:46)
+
+DRAM:  240 MiB
+GET_PACKAGE_ID=16
+EN7523DT
+Now running in RAM - U-Boot at: 8edd8000
+spi_nand_probe: mfr_id=0xef, dev_id=0xaa
+Using Flash ECC.
+Detected SPI NAND Flash :  _SPI_NAND_DEVICE_ID_W25N01G, Flash Size=0x8000000
+bmt pool size: 81
+BMT & BBT Init Success
+In:    serial
+Out:   serial
+Err:   serial
+CPU0: found redistributor 0 region 0:8ee3d7e8
+Net:   ecnt_eth
+Uip activated
+Not found TC Phy
+EN8811H PHY ready!
+EN8811H Mode 1 !
+Tx, Rx Polarity(0xca0f8): 01a01501
+MD32 FW Version(0x3b3c) : 23112102
+LED initialize OK !
+EN8811H initialize OK ! (v1.0.3)
+
+get_tclinux_img_version, read trx magic(0x32524448) error.
+ecnt_set_kernel_rootfs_part,486,second image TRX header get fail
+FDT_MAGIC or IH_MAGIC check fail.
+Parse second image fail.
+read: src=0x50000, len=0x20000, dst=0x81800000
+bootm flag=0, states=70f
+## Booting kernel from Legacy Image at 81800000 ...
+   Image Name:	 zld-2.8 11/14/2024 11:42:58
+   Image Type:	 ARM U-Boot Standalone Program (lzma compressed)
+   Data Size:	 16376 Bytes = 16 KiB
+   Load Address: 81700000
+   Entry Point:	 81700204
+   Verifying Checksum ... OK
+   Uncompressing Standalone Program ... OK
+
+
+ZYXEL zloader v2.8.6 (11/14/2024 - 11:42:58)
+!!! Initialize nand !!!
+(flag != 0 && flag != 1) --> boot from Master
+Multiboot clinent version: 2.8
+
+Hit any key to stop autoboot:  0
+TRX 1 : 0x174
+get_tclinux_img_version, read trx magic(0x32524448) error.
+flash_command,110,second image TRX header get fail
+(flag != 0 && flag != 1) --> boot from Master
+
+bootflag==0 --> booting from Main Image
+FDT_MAGIC or IH_MAGIC check fail.
+Parse second image fail.
+Reading kernel...
+bootm flag=0, states=70f
+## Loading kernel from FIT Image at 81800000 ...
+   Using 'conf@1' configuration
+   Trying 'kernel@1' kernel subimage
+     Description:  ECONET Linux kernel
+     Type:	   Kernel Image
+     Compression:  lzma compressed
+     Data Start:   0x818021b4
+     Data Size:	   2638013 Bytes = 2.5 MiB
+     Architecture: ARM
+     OS:	   Linux
+     Load Address: 0x80088000
+     Entry Point:  0x80088000
+     Hash algo:	   sha1
+     Hash value:   a31b0fe6cad081a7d08416cb14320d5aed68dbe3
+   Verifying Hash Integrity ... sha1+ OK
+## Loading fdt from FIT Image at 81800000 ...
+   Using 'conf@1' configuration
+   Trying 'fdt@1' fdt subimage
+     Description:  ECONET Flattened Device Tree blob
+     Type:	   Flat Device Tree
+     Compression:  uncompressed
+     Data Start:   0x818000fc
+     Data Size:	   8253 Bytes = 8.1 KiB
+     Architecture: ARM
+   Verifying Hash Integrity ... OK
+   Booting using the fdt blob at 0x818000fc
+   Uncompressing Kernel Image ... OK
+   Loading Device Tree to 8cdcb000, end 8cdd003c ... OK
+
+Starting kernel ...
+
+Booting Linux on physical CPU 0x0
+Initializing cgroup subsys cpuset
+Initializing cgroup subsys cpu
+Initializing cgroup subsys cpuacct
+Linux version 4.4.115 (justin@C8N250Z-PC122) (gcc version 4.9.3 (Buildroot 2015.08.1-gd814875) ) #1 SMP Wed Apr 2 15:22:30 CST 2025
+CPU: ARMv7 Processor [410fd034] revision 4 (ARMv7), cr=10c5383d
+CPU: PIPT / VIPT nonaliasing data cache, VIPT aliasing instruction cache
+Machine model: econet,en7523
+bootconsole [uart0] enabled
+Memory policy: Data cache writealloc
+psci: probing for conduit method from DT.
+psci: PSCIv1.1 detected in firmware.
+psci: Using standard PSCI v0.2 function IDs
+psci: MIGRATE_INFO_TYPE not supported.
+PERCPU: Embedded 11 pages/cpu @cf55a000 s13952 r8192 d22912 u45056
+Built 1 zonelists in Zone order, mobility grouping on.	Total pages: 64576
+Kernel command line: sdram_conf=0x00108893 ethaddr=XX:XX:XX:XX:XX:XX snmp_sysobjid=1.2.3.4.5 country_code=E1 ether_gpio=0c power_gpio=1515 username=telecomadmin password=XXXXXXXX dsl_gpio=0b internet_gpio=02 multi_upgrade_gpio=0b020400000000000000000000000000 onu_type=11 qdma_init=33 root=/dev/mtdblock3 ro console=ttyS0,115200n8 earlycon bootflag=0 serdes_sel=4 board_args=ffffffff:0a000000 fw_port=2 tclinux_info=0x12c66ab,0x21b4,0x2840bd,0x28636c,0x1040004,0x0,0x0,0x0,0x0,0x0
+PID hash table entries: 1024 (order: 0, 4096 bytes)
+Dentry cache hash table entries: 32768 (order: 5, 131072 bytes)
+Inode-cache hash table entries: 16384 (order: 4, 65536 bytes)
+Memory: 242120K/260864K available (5130K kernel code, 184K rwdata, 1440K rodata, 244K init, 607K bss, 18744K reserved, 0K cma-reserved, 0K highmem)
+Virtual kernel memory layout:
+    vector  : 0xffff0000 - 0xffff1000	(   4 kB)
+    fixmap  : 0xffc00000 - 0xfff00000	(3072 kB)
+    vmalloc : 0xd0800000 - 0xff800000	( 752 MB)
+    lowmem  : 0xc0000000 - 0xd0000000	( 256 MB)
+    pkmap   : 0xbfe00000 - 0xc0000000	(   2 MB)
+    modules : 0xbf000000 - 0xbfe00000	(  14 MB)
+      .text : 0xc0088000 - 0xc06f2c70	(6572 kB)
+      .init : 0xc06f3000 - 0xc0730000	( 244 kB)
+      .data : 0xc0730000 - 0xc075e3c0	( 185 kB)
+       .bss : 0xc0761000 - 0xc07f8ffc	( 608 kB)
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+Hierarchical RCU implementation.
+	Build-time adjustment of leaf fanout to 32.
+NR_IRQS:64 nr_irqs:64 64
+CPU0: found redistributor 0 region 0:0x09080000
+Architected cp15 timer(s) running at 25.00MHz (virt).
+clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5c40939b5, max_idle_ns: 440795202646 ns
+sched_clock: 56 bits at 25MHz, resolution 40ns, wraps every 4398046511100ns
+Switching to timer-based delay loop, resolution 40ns
+console [ttyS0] enabled
+console [ttyS0] enabled
+bootconsole [uart0] disabled
+bootconsole [uart0] disabled
+Calibrating delay loop (skipped), value calculated using timer frequency.. 50.00 BogoMIPS (lpj=250000)
+pid_max: default: 32768 minimum: 301
+Security Framework initialized
+Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Initializing cgroup subsys io
+Initializing cgroup subsys memory
+Initializing cgroup subsys devices
+Initializing cgroup subsys freezer
+Initializing cgroup subsys debug
+CPU: Testing write buffer coherency: ok
+CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+Setting up static identity map for 0x80088280 - 0x800882d8
+CPU1: found redistributor 1 region 0:0x090a0000
+CPU1: thread -1, cpu 1, socket 0, mpidr 80000001
+Brought up 2 CPUs
+SMP: Total of 2 processors activated (100.00 BogoMIPS).
+CPU: All CPU(s) started in SVC mode.
+devtmpfs: initialized
+clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604462750000 ns
+futex hash table entries: 512 (order: 3, 32768 bytes)
+NET: Registered protocol family 16
+DMA: preallocated 256 KiB pool for atomic coherent allocations
+hw-breakpoint: found 5 (+1 reserved) breakpoint and 4 watchpoint registers.
+hw-breakpoint: maximum watchpoint size is 8 bytes.
+
+l2c_sram_size:0x0
+Initializing Ecnt Event Netlink Socket
+Initializing Econet Event Netlink Socket nl_sk = cecbb800
+ecnt-hsdma 1fa01800.dma-controller: Econet HSDMA driver registered
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+NET: Registered protocol family 8
+NET: Registered protocol family 20
+clocksource: Switched to clocksource arch_sys_counter
+NET: Registered protocol family 2
+TCP established hash table entries: 2048 (order: 1, 8192 bytes)
+TCP bind hash table entries: 2048 (order: 2, 16384 bytes)
+TCP: Hash tables configured (established 2048 bind 2048)
+UDP hash table entries: 256 (order: 1, 8192 bytes)
+UDP-Lite hash table entries: 256 (order: 1, 8192 bytes)
+NET: Registered protocol family 1
+hw perfevents: enabled with armv7_cortex_a15 PMU driver, 7 counters available
+sgmii probe init start
+sgmii:int_name: sgmii_pcie0
+sgmii:int_id: 0
+sgmii:int_register: inin!
+sgmii:sgmii->pcs1_base= d087c100
+sgmii:sgmii->pcs2_base= d087ea00
+sgmii:sgmii->an_base=	d0944000
+sgmii:sgmii->ra_base=	d0946600
+sgmii:sgmii->phya_base=	  d0948c00
+sgmii:int_register: exit!
+sgmii: int_init called
+sgmii:cmd_wo:reg_t=d087ea20, val=0
+sgmii: sync_int exit
+sgmii probe init exit
+sgmii probe init start
+sgmii:int_name: sgmii_pcie1
+sgmii:int_id: 1
+sgmii:int_register: inin!
+sgmii:sgmii->pcs1_base= d094a100
+sgmii:sgmii->pcs2_base= d094ca00
+sgmii:sgmii->an_base=	d094e000
+sgmii:sgmii->ra_base=	d0950600
+sgmii:sgmii->phya_base=	  d0952c00
+sgmii:int_register: exit!
+sgmii: int_init called
+sgmii:cmd_wo:reg_t=d094ca20, val=0
+sgmii: sync_int exit
+sgmii probe init exit
+sgmii probe init start
+sgmii:int_name: sgmii_usb0
+sgmii:int_id: 2
+sgmii:int_register: inin!
+sgmii:sgmii->pcs1_base= d0954100
+sgmii:sgmii->pcs2_base= d0956a00
+sgmii:sgmii->an_base=	d0958000
+sgmii:sgmii->ra_base=	d095a600
+sgmii:sgmii->phya_base=	  d095cc00
+sgmii:int_register: exit!
+sgmii: int_init called
+sgmii:cmd_wo:reg_t=d0956a20, val=0
+sgmii: sync_int exit
+sgmii probe init exit
+TC3162 hardware watchdog module loaded.
+irq-0: 109 irq-1: 110 [i2c] ecnt_i2c_drv_probe
+[crypto_k] res->name:/crypto_k@1fb70000
+[crypto_k] res->start:0x1fb70000 ===
+[crypto_k] res->end:0x1fb70803 ===
+[crypto_k] ecnt_crypto_k->base:0xd09dc000
+[trng] ecnt_trng_drv_probe
+test_uc:d0826000 test_c:cecc0000 cpu_top->base:d09e6800
+[apb_timer] ecnt_timer_drv_probe
+[timer] ecnt_timer->irq: 80
+[timer] res->name:/apb_timer1@1fbf0100
+
+i2c_slave init(ecnt_i2c_slave_drv_probe) done
+[i2s] ecnt_i2s_drv_probe
+7523 Thermal Sensor address probe done
+squashfs: version 4.0 (2009/01/31) Phillip Lougher
+ntfs: driver 2.1.32 [Flags: R/W DEBUG].
+jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+io scheduler noop registered (default)
+PCIe driver version: 7523.0.20210201
+PCIe ref clk init.
+===EN7523 PCIe init
+mtk-pcie 1fa91000.pcie: Port0 link down
+mtk-pcie 1fa91000.pcie: Port1 link down
+
+===============PCIe check===tmp_reg=========81014c3===========
+mtk-pcie 1fa91000.pcie: PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [??? 0x00000000 flags 0x0]
+pci_bus 0000:00: root bus resource [mem 0x20000000-0x2fffffff]
+pci_bus 0000:00: root bus resource [bus 00-ff]
+PCI: bus0: Fast back to back transfers disabled
+pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+pci 0000:00:01.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+PCI: bus1: Fast back to back transfers enabled
+PCI: bus2: Fast back to back transfers enabled
+pci 0000:00:00.0: PCI bridge to [bus 01]
+pci 0000:00:01.0: PCI bridge to [bus 02]
+ttyS0 at I/O 0xbfbf0000 (irq = 95, base_baud = 7200) is a TC3162
+ECNT ring buffer init success
+brd: module loaded
+
+SPI Flash Init Start
+Found no SPI flash device
+IS_SPIFLASH=0x0, IS_NANDFLASH=0x1, (0xBFA10114)=0x6)
+Set SPI Clock to 50 Mhz
+spi_nand_probe: mfr_id=0xef, dev_id=0xaa
+Using Flash ECC.
+Detected SPI NAND Flash :  _SPI_NAND_DEVICE_ID_W25N01G, Flash Size=0x8000000
+spi nand flash
+tc3162: flash device 0x02000000 at 0x00000000
+EN7512 mtd init: spi nand probe enter
+[spi_nand_setup] : Enter
+nand: device found, Manufacturer ID: 0xef, Chip ID: 0xaa
+nand: Unknown  _SPI_NAND_DEVICE_ID_W25N01G
+nand: 128 MiB, SLC, erase size: 128 KiB, page size: 2048, OOB size: 64
+nand_scan_ident ok
+[spi_nand_setup]: chip size =  0x8000000, erase_shift=0x11
+bmt pool size: 81
+BMT & BBT Init Success
+
+parsing <0[bootloader],0[romfile],32m[tclinux],-[tclinux_slave],1m[wwan],8m[data],1m[rom-d],35m[misc]>
+partition 11: name <misc>, offset ffffffff, size 2300000, mask flags 0
+partition 10: name <rom-d>, offset ffffffff, size 100000, mask flags 0
+partition 9: name <data>, offset ffffffff, size 800000, mask flags 0
+partition 8: name <wwan>, offset ffffffff, size 100000, mask flags 0
+partition 7: name <tclinux_slave>, offset ffffffff, size ffffffff, mask flags 0
+partition 4: name <tclinux>, offset ffffffff, size 2000000, mask flags 0
+partition 1: name <romfile>, offset ffffffff, size fffffffe, mask flags 0
+partition 0: name <bootloader>, offset ffffffff, size fffffffe, mask flags 0
+Creating 13 MTD partitions on "EN7512-SPI_NAND":
+0x000000000000-0x000000080000 : "bootloader"
+0x000000080000-0x0000000c0000 : "romfile"
+0x0000000c0000-0x0000003463e5 : "kernel"
+mtd: partition "kernel" doesn't end on an erase block -- force read-only
+0x0000003464e0-0x0000013864e4 : "rootfs"
+mtd: partition "rootfs" doesn't start on an erase block boundary -- force read-only
+0x0000000c0000-0x0000020c0000 : "tclinux"
+0x0000020c0000-0x0000020c0174 : "kernel_slave"
+mtd: partition "kernel_slave" doesn't end on an erase block -- force read-only
+0x0000020c0174-0x000007000000 : "rootfs_slave"
+mtd: partition "rootfs_slave" doesn't start on an erase block boundary -- force read-only
+0x0000020c0000-0x0000040c0000 : "tclinux_slave"
+0x0000040c0000-0x0000041c0000 : "wwan"
+0x0000041c0000-0x0000049c0000 : "data"
+0x0000049c0000-0x000004ac0000 : "rom-d"
+0x000004ac0000-0x000006dc0000 : "misc"
+0x000006dc0000-0x000007000000 : "reservearea"
+
+rootfs
+libphy: Fixed MDIO Bus: probed
+PPP generic driver version 2.4.2
+PPP BSD Compression module registered
+PPP Deflate Compression module registered
+NET: Registered protocol family 24
+USB driver version: 7523.3.20210202
+port 0 u2_slew_rate_cal_7523
+FM_OUT value = 101(0x00000065)
+SR calibration value = 6
+port 1 u2_slew_rate_cal_7523
+FM_OUT value = 101(0x00000065)
+SR calibration value = 6
+xhci-hcd 1fab0000.xhci: xHCI Host Controller
+xhci-hcd 1fab0000.xhci: new USB bus registered, assigned bus number 1
+xhci-hcd 1fab0000.xhci: irq 111, io mem 0x1fab0000
+hub 1-0:1.0: USB hub found
+hub 1-0:1.0: 2 ports detected
+xhci-hcd 1fab0000.xhci: xHCI Host Controller
+xhci-hcd 1fab0000.xhci: new USB bus registered, assigned bus number 2
+usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+hub 2-0:1.0: USB hub found
+hub 2-0:1.0: 1 port detected
+usbcore: registered new interface driver cdc_acm
+cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+usbcore: registered new interface driver usbserial
+usbcore: registered new interface driver usbserial_generic
+usbserial: USB Serial support registered for generic
+usbcore: registered new interface driver cypress_m8
+usbserial: USB Serial support registered for DeLorme Earthmate USB
+usbserial: USB Serial support registered for HID->COM RS232 Adapter
+usbserial: USB Serial support registered for Nokia CA-42 V2 Adapter
+usbcore: registered new interface driver ftdi_sio
+usbserial: USB Serial support registered for FTDI USB Serial Device
+hidraw: raw HID events driver (C) Jiri Kosina
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
+Netfilter messages via NETLINK v0.30.
+nf_conntrack version 0.5.0 (3783 buckets, 15132 max)
+ctnetlink v0.93: registering with nfnetlink.
+nf_conntrack_rtsp v0.7 loading
+nf_conntrack_rtcp v0.7 loading
+port #0: 8027
+nf_nat_rtsp v0.7 loading
+nf_tables: (c) 2007-2009 Patrick McHardy <kaber@trash.net>
+nf_tables_compat: (c) 2012 Pablo Neira Ayuso <pablo@netfilter.org>
+IPv4 over IPsec tunneling driver
+ip_tables: (C) 2000-2006 Netfilter Core Team
+ipt_CLUSTERIP: ClusterIP Version 0.8 loaded successfully
+Initializing XFRM netlink socket
+NET: Registered protocol family 10
+ip6_tables: (C) 2000-2006 Netfilter Core Team
+sit: IPv6 over IPv4 tunneling driver
+NET: Registered protocol family 17
+NET: Registered protocol family 15
+bridge: automatic filtering via arp/ip/ip6tables has been deprecated. Update your scripts to load br_netfilter if you need this.
+8021q: 802.1Q VLAN Support v1.8
+lib80211: common routines for IEEE802.11 drivers
+Registering SWP/SWPB emulation handler
+tc3162ser_startup
+VFS: Mounted root (squashfs filesystem) readonly on device 31:3.
+Freeing unused kernel memory: 244K
+mknod: /dev/ppp: File exists
+mknod: /dev/ptmx: File exists
+mknod: /dev/ptyp0: File exists
+mknod: /dev/ptyp1: File exists
+mknod: /dev/ptyp2: File exists
+mknod: /dev/ttyp0: File exists
+mknod: /dev/ttyp1: File exists
+mknod: /dev/ttyp2: File exists
+mknod: /dev/urandom: File exists
+mknod: /dev/watchdog: File exists
+mknod: /dev/wdog0: File exists
+mknod: /dev/wdog1: File exists
+mknod: /dev/wdog2: File exists
+mknod: /dev/wdog3: File exists
+**************prepare var*****************
+busybox init and set aff
+init started: BusyBox v1.20.1 (2025-04-02 15:13:52 CST)
+chmod: /userfs/profile.cfg: Read-only file system
+/lib/modules/4.4.115
+chmod: /userfs/profile.cfg: Read-only file system
+chmod: /userfs/profile.cfg: Read-only file system
+chmod: /userfs/profile.cfg: Read-only file system
+jffs2: Empty flash at 0x00152880 ends at 0x00153000
+jffs2: Empty flash at 0x0040c040 ends at 0x0040c800
+mount: mounting debugfs on /sys/kernel/debug failed: No such file or directory
+Loading bob table
+attackprotector: loading out-of-tree module taints kernel.
+attackprotector: module license 'Proprietary' taints kernel.
+Disabling lock debugging due to kernel taint
+chmod: /userfs/profile.cfg: Read-only file system
+Ebtables v2.0 registered
+insmod: can't insert '/lib/modules/4.4.115/ipt_REDIRECT.ko': No such file or directory
+shm_pool_init: base[20000000]  size[00200000]]
+shm_pool_init: Init Done!
+mtd[readflash]:device=reservearea tclen=262144 tcoffset=1310720
+Unlocking reservearea ...
+Reading from reservearea to /tmp/prolinecwmppararead ...
+
+00000000h: 3D 04 F8 03 F8 00 C3 04 FF FF FF FF AA 00 4D 4A
+00000010h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000020h: 15 00 24 00 0B 00 00 00 FF FF FF FF FF FF FF FF
+00000030h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000040h: 2B 4C A6 00 FF FF FF FF FF FF FF FF FF FF FF FF
+00000050h: 40 13 10 27 CC 01 E8 03 2C 00 64 00 FF FF FF FF
+00000060h: FF FF FF FF 28 00 20 00 FF FF FF FF FF FF FF FF
+00000070h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000080h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000090h: FF FF FF FF 01 07 05 07 FF FF FF FF FF FF FF FF
+000000a0h: FF FF ecnt_register_cpu_interruptsFF FF FF FF FF FF FF FF FF FF FF FF FF FF
+000000b0h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+000000c0h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+000000d0h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+000000e0h: 00insmod: can't insert '/lib/modules/4.4.115/tcfullcone.ko': No such file or directory
+TCSUPPORT_IPV6
+
+TC3162 LED Manager 0.1 init
+
+tcledctrl version: tcledctrl V1.1.0.0 (Apr  2 2025-15:16:45).
+find led.conf error
+led path:/userfs/led.conf
+
+tcaccesslimit version: accesslimit V1.2.0.0 (Jun 29 2021-20:01:44).
+tccicmd V1.1.0.0 (Apr  2 2025-15:16:49)
+
+SIFMaster 0.1 init
+===== Interface 0 is ON =====
+
+Register sifm cmd
+insmod ETH_LAN driver
+Adapter_Interrupts_Init: Successfully hooked IRQ 92
+
+Adapter_Interrupts_Init: call back registeredAdapter_EIP93_Init: CmdRing_Handle=ce998ffc
+Adapter_EIP93_Init: ResRing_Handle=ce998ff8
+Adapter: Successfully initialized EIP93v2 in ARM mode
+PEC_Init: PRNG is initialized
+(gdump_mode_sel): GDUMP sel has switch to 3
+ECNT_HOOK_ERROR occur. ECNT_API_XPON_MODE_GET:215
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:2
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:2
+ifc_set_action: cpu:1, nbq:2
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:3
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:1
+ifc_set_action: cpu:1, nbq:7
+ifc_set_action: cpu:1, nbq:8
+macType = 0
+flashQdmaInit = 0x33
+netif_napi_add() called with weight 256 on device lan_int2_if
+ether.c:v1.00-NAPI 29.Mar.2015
+eth0: FE MAC Ethernet address: XX:XX:XX:XX:XX:XX
+Use Internal switch ,type 10
+enable sgmii MDIO mode
+Write Clause45 register, phy_addr: 0000, dev_addr: 0001, mmd_reg_addr: 0000, value: 2858
+
+<Address>	<Value>
+0x1fbf0204	0x1fd3f6d3
+tcPhyVerLookUp 2500 0
+tcPhyVerLookUp 2500 0
+tcPhyVerLookUp 2500 0
+tcPhyVerLookUp 2500 0
+BOARD_ID_VALUE = 1
+an8811 start
+7523 reset 8811
+enable hsgmii mdio mode
+ZYCLI: get loin user fail
+check if dts of mdio-bus exist
+(1) insmod mdio_arht.ko
+libphy: ARHT MDIO bus: probed
+(2) insmod air_en8811h.ko
+Airoha EN8811H mdio-bus--1:0f: PHY = 3a2 - a411
+Airoha EN8811H mdio-bus--1:0f: EthMD32.dm.bin: crc32=0x60b3614c
+Airoha EN8811H mdio-bus--1:0f: EthMD32.DSP.bin: crc32=0x85547f77
+Airoha EN8811H mdio-bus--1:0f: EN8811H PHY ready!
+Airoha EN8811H mdio-bus--1:0f: en8811h_of_init: start
+Airoha EN8811H mdio-bus--1:0f: Tx, Rx Polarity(0xca0f8): 01a01501
+Airoha EN8811H mdio-bus--1:0f: MD32 FW Version(0x3b3c) : 25022708
+Airoha EN8811H mdio-bus--1:0f: Surge Protection mode - 0R
+Airoha EN8811H mdio-bus--1:0f: LED initialize OK !
+Airoha EN8811H mdio-bus--1:0f: EN8811H initialize OK! (v1.2.4)
+(3) set polarity of an8811 when chip belong to EN7523
+* Phyaddr=15 RegAddr=31 value=0004
+* Phyaddr=15 RegAddr=16 value=0000
+* Phyaddr=15 RegAddr=17 value=000C
+* Phyaddr=15 RegAddr=18 value=A0F8
+* Phyaddr=15 RegAddr=19 value=01A0
+* Phyaddr=15 RegAddr=20 value=1501
+(4) insmod 8811_bbu_api.ko
+EN8811@ en8811_bbu_api module init ok!
+an8811 end
+message received before monitor task is initialized kerSysSendtoMonitorTask
+xsi mac driver init
+xsi mac driver init OK
+zyloopguard: Unknown symbol setPhyPower (err 0)
+insmod: can't insert '/lib/modules/4.4.115/zyloopguard.ko': unknown symbol in module, or unknown parameter
+eth0: starting interface.
+netif_start_queue
+ifconfig: SIOCGIFFLAGS: No such device
+ifconfig: SIOCSIFMTU: No such device
+macType = 0
+flashQdmaInit = 0x33
+fe resource init start
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+16 acnt1 id has been used, there is no left
+Ralink HW NAT Module Enabled
+you need to modify struct FoeEntryExtKernel in ecnt_forward_left_to_right.h			when you modifyied struct FoeEntryExt!SRAM_FOE_NUM=7, means PPE_FOE_NUM=512
+HWNAT Module enabled with Type:L2B/IPv4/IPv6/DS-LITE/6RD, foeSize:64B, sram_foeNum:512, dram_foeNum:16384
+IP check use Black List
+EN7523 PPE SRAM HW default setting is 512 at 64byte, no need to set by sw
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+TCSUPPORT_NPU is disabled.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+tso_lan: tso_v2.c [201]: dscpDmaAddr =8a780000
+tso_lan: tso_v2.c [263]: diPtr->dscpIdx = 0
+tso_lan: tso_v2.c [263]: diPtr->dscpIdx = 0
+tso_proc_init.
+val_string:add v4 - 445 - -
+
+dport:0, sport:445, daddr:0, saddr:0
+
+
+______ XPON_PHY init ______
+little endian
+NCPO_RECOVER 0, PHY_TX_TDC_HOLD_EN 0, NCPO_RECOVER_DBG_MSG 0
+EN7523_HW_NCPO_HOLD_EN 0
+xPON PHY initialization done
+E3 patched
+EN7571 found!
+FLASH matrix got
+PWRADC offset = 0x3690
+PWRADC ready
+BG 1.76V = 0x289
+BG 0.875V = 0x141
+RSSI_Vref = 0x213
+RSSI_V = 0x290
+eFuse value = 0xf2
+eFuse offset = -4.2'C
+Start GPON Tx Calibration
+CDR disabled
+RGS_T0C = 0x4d
+RGS_T1C = 0x4a
+Get fixed T0T1dealy 0xaa
+CDR enabled
+APD initialization done
+en7571_reg_init
+Initial current loaded
+PWR/ER loaded
+TIASD = 0x2c
+Rx LOS is set
+Internal DDMI Enabled
+KT Enabled
+EN7571 Initialization Done!
+PON PHY driver version is 230602.118.17
+xPON driver initialization
+Alloc data struct memory successful, 36508
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+the channel id_is must between 0 and 15
+XPON Mapping Module init OK!
+ifconfig: SIOCSIFMTU: Invalid argument
+vtag_drv_init
+interface eth1 does not exist!
+
+tc_multiwan version: tcsmux V1.1.0.0 (Jun 29 2021-20:01:51).
+/etc/init.d/rcS: line 284: modules_add_br_eth2: not found
+pon_vlan_init
+
+Multi Lan port
+
+ initilize xpon igmp module....done!
+insmod: can't insert '/lib/modules/4.4.115/brg_shortcut.ko': No such file or directory
+ponTime:ONU Ready
+pon_mac_filter_init
+
+Multi Lan port**************lan port init*****************
+device eth0.1 is not a slave of br0
+device eth0.2 is not a slave of br0
+device eth0.3 is not a slave of br0
+device eth0.4 is not a slave of br0
+
+device eth0 entered promiscuous mode
+br0: port 1(eth0) entered forwarding state
+br0: port 1(eth0) entered forwarding state
+device eth0 left promiscuous mode
+br0: port 1(eth0) entered disabled state
+device eth0.1 entered promiscuous mode
+br0: port 1(eth0.1) entered forwarding state
+br0: port 1(eth0.1) entered forwarding state
+device eth0.2 entered promiscuous mode
+br0: port 2(eth0.2) entered forwarding state
+br0: port 2(eth0.2) entered forwarding state
+device eth0.3 entered promiscuous mode
+br0: port 3(eth0.3) entered forwarding state
+br0: port 3(eth0.3) entered forwarding state
+device eth0.4 entered promiscuous mode
+br0: port 4(eth0.4) entered forwarding state
+br0: port 4(eth0.4) entered forwarding state
+ifconfig: SIOCGIFFLAGS: No such device
+interface eth0.5 does not exist!
+four ports
+insmod: can't insert '/lib/modules/4.4.115/act_mirred.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/cls_fw.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/sch_htb.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/sch_prio.ko': No such file or directory
+ifconfig: SIOCGIFFLAGS: No such device
+insmod: can't insert '/lib/modules/4.4.115/igmpsnoop.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/mldsnooping.ko': No such file or directory
+*reg=0000200c value:00000010
+*reg=0000210c value:00000010
+*reg=0000220c value:00000010
+*reg=0000230c value:00000010
+*reg=0000240c value:00000010
+*reg=0000260c value:00000010
+lro_module_init
+lro_module_init
+
+url_filter_init
+TC3162 hardware watchdog initialized
+cpu 0
+cpu 1
+ifconfig: SIOCSIFMTU: No such device
+vlan tag restore switch : enable
+/etc/init.d/rcS: line 577: can't create /proc/irq/22/smp_affinity: nonexistent directory
+Bind CryptoEngine to CPU 1 success!
+Bind qdma_wan_int1 to CPU 1 success!
+offset of skb->data:1E4 skb->mark:84 skb->dev:14 skb->ppe_magic:10a skb->users:1ec
+size of skb struct 1F0
+offset of net_device->flags:138
+size of net_device struct 500
+START disable Lan and Wan...
+crond[503]: crond: crond (busybox 1.20.1) started, log level 8
+/etc
+Power Down
+power off successly!
+/rc3.d/S46disable_lan: line 53: can't create /proc/rtl_mac/debug: nonexistent directory
+ln: /dev/log: File exists
+random: dnsmasq: uninitialized urandom read (128 bytes read, 73 bits of entropy available)
+random: dnsmasq: uninitialized urandom read (48 bytes read, 73 bits of entropy available)
+
+dnsmasq: unknown user or group: nobody
+unknown user or group: nobodyFAILED to start upsh: _TARGET_UBI_VOLUME_: bad number
+>>>>> mtd misc was mounted! <<<<<
+Wed Apr	 2 15:22:30 UTC 2025
+01:00:00
+00:00:00
+BootUp:	 29.489 Start ZCMD
+zcfg_schema.bin
+[ZCMD]zcmdDataModelrandom: zcmd: uninitialized urandom read (4 bytes read, 78 bits of entropy available)
+Init:6709 : use config
+MAX Number of Interface Stack is 254
+zcmdTr98MapAttrListInit: load zcmdTr98MapAttrList!
+Enter zcmdTr98MapTableInit
+zcmdTr98ParmAttrNodeBuild:
+zcmdTr98ParmAttrNodeBuild: obj 15864 3,1,0,0,0,0  nSetParmAttr 1
+setParmAttrNodeLst Add, n=1
+zcmdTr98ParmAttrNodeBuild: obj 63072 0,0,0,0,0,0  nSetParmAttr 3
+setParmAttrNodeLst Add, n=2
+zcmdTr98ParmAttrNodeBuild: obj 296 0,0,0,0,0,0	nSetParmAttr 1
+setParmAttrNodeLst Add, n=3
+mainDhcpPoolInfo[0]= 1 [1 0]
+mainDhcpPoolInfo[1]= 0 [0 0]
+mainDhcpPoolInfo[2]= 0 [0 0]
+mainDhcpPoolInfo[3]= 0 [0 0]
+mainDhcpPoolInfo[4]= 0 [0 0]
+mainDhcpPoolInfo[5]= 0 [0 0]
+mainDhcpPoolInfo[6]= 0 [0 0]
+mainDhcpPoolInfo[7]= 0 [0 0]
+mainDhcpPoolInfo[8]= 0 [0 0]
+mainDhcpPoolInfo[9]= 0 [0 0]
+mainDhcpPoolInfo[10]= 0 [0 0]
+mainDhcpPoolInfo[11]= 0 [0 0]
+mainDhcpPoolInfo[12]= 0 [0 0]
+mainDhcpPoolInfo[13]= 0 [0 0]
+mainDhcpPoolInfo[14]= 0 [0 0]
+mainDhcpPoolInfo[15]= 0 [0 0]
+zcmdTr98MapTableInit End
+zcmdReleaseTr98ObjParamMapping: no this object mapping
+zcmdReleaseTr98ObjParamMapping: no this object mapping
+ESMD msg sset user_pid flag to 608
+erver init...
+[ESMD] Initial kernel monitor ...
+kernelFd=3
+zyUtilTcpSvrInit
+1;34mFW_WATCHER Start0m
+zcmdBeInit(): DL opening...
+Initial 1: begui_customization....
+Initial 2: bedevice....
+insmod: can't insert '/lib/modules/4.4.115/ip6_tables.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/nf_defrag_ipv6.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/nf_conntrack_ipv6.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/ip6table_mangle.ko': File exists
+insmod: can't insert '/lib/modules/4.4.115/ip6t_eui64.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/ip6t_mh.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/ip6t_frag.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/ip6t_rt.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/ip6t_hbh.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/ip6t_ah.ko': No such file or directory
+insmod: can't insert '/lib/modules/4.4.115/ip6t_ipv6header.ko': No such file or directory
+Chain MACFILTER already exists.
+devObj->DeviceSummary = InternetGatewayDevice:1.4[](Baseline:1,EthernetLAN:2,WiFiLAN:1,EthernetWAN:1,QoS:1,Time:1,IPPing:1)
+Initial 3: besysinfo....
+Initial 4: beaccount....
+zyGetAccountUidInfoFromFile: cannot find uid 'x:0:0' in '/etc/passwd'!file size of source = 182
+Initial 5: belog....
+CDBG:App[mosapp] is not exist!!
+CDBG:App[mosapp] is not exist!!
+file size of source = 61
+file size of source = 428
+file size of source = 61
+killall: tty_log_echo: no process killed
+killall: mailsend: no process killed
+killall: syslog-ng: no process killed
+random: tty_log_echo: uninitialized urandom read (4 bytes read, 124 bits of entropy available)
+Set interval time = 60 second
+Initial 6: bedevinfo....
+File '/data/gpon_pwd' does not exist.
+Initial 7: beethlink....
+Initial 8: beethintf....
+* Phyaddr=11 RegAddr=04 value=0DE1
+* Phyaddr=11 RegAddr=09 value=1600
+* Phyaddr=11 RegAddr=00 value=1000
+  No MII transceiver present!.
+Initial 9: beoptintf....
+Initial 10: beXpon....
+Initial 11: beGpon....
+File '/data/gpon_pwd' drandom: nonblocking pool is initialized
+oes not exist.
+Initial 12: bePmmgr....
+Initial 13: beOmci....
+Initial 14: beomciVlanInfo....
+Initial 15: bebridging....
+Initial 16: bebridgingbr....
+Initial 17: bebridgePort....
+device eth2 is not a slave of br0
+br0: port 4(eth0.4) entered disabled state
+br0: port 3(eth0.3) entered disabled state
+br0: port 2(eth0.2) entered disabled state
+br0: port 1(eth0.1) entered disabled state
+device eth0.4 left promiscuous mode
+br0: port 4(eth0.4) entered disabled state
+device eth0.3 left promiscuous mode
+br0: port 3(eth0.3) entered disabled state
+device eth0.2 left promiscuous mode
+br0: port 2(eth0.2) entered disabled state
+device eth0.1 left promiscuous mode
+br0: port 1(eth0.1) entered disabled state
+device eth2 entered promiscuous mode
+Initial 18: bebridgeFilter....
+Initial 19: bevlanTerm....
+Initial 20: beip....
+Initial 21: beipiface....
+br0: port 1(eth2) entered forwarding state
+br0: port 1(eth2) entered forwarding state
+zcmdTr98SyncTr98WANConnectNum: obj 14144 seqnum 168
+zcfgBeWanInitIntfMark : Enter
+zcfgBeWanInitIntfMark: Init IfMark Done !!
+Initial 22: benatIntf....
+modprobe: module nf_nat_ftp not found in modules.dep
+modprobe: module nf_conntrack_ftp not found in modules.dep
+modprobe: module nf_nat_ftp not found in modules.dep
+ftp switch turn on
+sip switch turn on
+rtsp switch turn off
+pptp switch turn off
+iptables: Bad rule (does a matching rule exist in that chain?).
+ipsec switch turn off,sw_state=
+iptables: Bad rule (does a matching rule exist in that chain?).
+Initial 23: bev4addr....
+Initial 24: bev6addr....
+Initial 25: bev6prefix....
+Initial 26: beloopguard....
+Initial 27: berouter....
+Initial 28: berainfo....
+Initial 29: bedhcp4_server....
+Initial 30: bedhcp4_serverpool....
+Initial 31: bedhcp4_serverpool_staticaddr....
+Initial 32: bedhcp4_serverpool_option....
+Initial 33: bedhcp4_serversubnet....
+zcfgBeLanRunDhcp4SubnetServer: restart DNSMASQ...
+killall: dnsmasq: no process killed
+Initial 34: bedhcp4_relay....
+Initial 35: bedhcp6_server....
+Initial 36: bedhcp6_serverpool....
+killall: dhcp6s: no process killed
+restart dhcp6s...
+Initial 37: bepppiface....
+[pppIfaceObj->Username=] beConfigBoot 141
+zcmdTr98SyncTr98WANConnectNum: obj 11896 seqnum 0
+Initial 38: bepppifaceipcp....
+Initial 39: bedhcp4_client....
+dhcp4ClientOption60Init: output value:
+dhcp4ClientOption60Init: output value:
+dhcp4ClientOption60Init: output value:
+dhcp4ClientOption60Init: output value:
+dhcp4ClientOption60Init: output value:
+dhcp4ClientOption60Init: output value:
+dhcp4ClientOption60Init: output value:
+Initial 40: bedhcp6_client....
+Initial 41: beradvd....
+Initial 42: bedns....
+Initial 43: bedns_route....
+Initial 44: bedns_server....
+Initial 45: betime....
+valid Domain
+valid Domain
+valid Domain
+killall: ntpclient: no process killed
+file size of source = 176
+Initial 46: benat_port_map....
+Initial 47: benat_port_trigger....
+Initial 48: benat_addr_mapping....
+Initial 49: besessCtl....
+Initial 50: befirewall....
+iptables-restore: line 71 failed
+ip6tables-restore v1.4.10: unknown option `--icmpv6-type'
+Error occurred at line: 20
+Try `ip6tables-restore -h' or 'ip6tables-restore --help' for more information.
+Initial 51: betr69....
+Initial 52: bediagnostic....
+Initial 53: beschedule....
+Initial 54: beparenCtl....
+Initial 55: beqos....
+Initial 56: beqosQueue....
+Initial 57: beqosClass....
+Initial 58: beqosShaper....
+Initial 59: beqosPolicer....
+Initial 60: be6rd....
+Initial 61: beigmp....
+beigmp!
+[beIgmpCreateCfg](259) Failed.
+**** IGMP: Interface br0 Snooping Disable!!
+[beIgmpCreateCfg](259) Failed.
+Initial 62: bemld....
+cat: can't open '/var/run/ecmh.pid': No such file or directory
+sh: you need to specify whom to kill
+Initial 63: bevlanAutoHunt....
+Initial 64: bemacfilter....
+Initial 65: bemacfilter_whitelist....
+Initial 66: beuserinterface....
+Initial 67: beremoMgmt....
+mount: mounting devpts on /dev/pts failed: Device or resource busy
+Initial 68: bechangehosticon....
+Initial 69: behosts....
+Initial 70: behostshost....
+Initial 71: becert....
+Initial 72: beportmirror....
+Initial 73: bedslite....
+Initial 74: bemap....
+Initial 75: beSTBVendorID....
+Initial 76: berip....
+killall: ripd: no process killed
+Initial 77: betr64....
+Initial 78: bednsentry....
+beDnsEntryObjSet: reload DNSMASQ...
+Initial 79: bezx....
+Initial 80: bedlna....
+Initial 81: bevlangroup....
+Initial 82: beTFTPServerName....
+Initial 83: bezlog....
+beZconsoleLogConfigInit : Enter
+beZconsoleLogConfigInit : zConsoleLogObj->Enable 0
+beZconsoleLogConfigInit : zConsoleLogObj->LogServerIP 0.0.0.0
+Initial 84: bemosUserConfig....
+Starting
+Output Type[0]:debug
+info:Value = 0x00	warn:Value = 0x00	err:Value = 0x00
+
+Output Type[0]:log
+info:Value = 0x01	warn:Value = 0x00	err:Value = 0x00
+
+Output Type[0]:debug
+info:Value = 0x00	warn:Value = 0x00	err:Value = 0x00
+
+Output Type[0]:log
+info:Value = 0x05	warn:Value = 0x00	err:Value = 0x00
+
+Initial 85: beduStateChangeComplPol....
+Initial 86: beddns....
+Initial 87: befeatureFlag....
+ifc_set_action: cpu:0, nbq:0
+BootUp:	 36.549 BE Stage 1 finished
+1;34mBack-end module init finished0m
+zcfgBeLanReRunDhcp4Server: restart DNSMASQ...
+sh: 192.192.192.4: unknown operand
+sh: /etc/init.d/mcpd.sh: not found
+userConfigSet: 755, assign ethSDKPhyPort value successfully, index = 1
+START enable Lan and Wan...
+1;31mNumber of port does not equal, mos:0, hwProfile:40m
+/etc/
+Power Up
+power on successly!
+init.d/disable_lan.sh: line 53: can't create /proc/rtl_mac/debug: nonexistent directory
+/etc/init.d/disable_lan.sh: line 53: can't create /proc/aqr_phy/debug: nonexistent directory
+processRequest 2848: Run updateWanLinkStatus(NULL, true)
+BootUp:	 37.677 BE Stage 2 finished
+zcmd.c line 7386, zcmdEnableConfigSave() : enable tr98mapTableSaveFlag and configSaveFlag
+IO_IOSponTime:Connection Start
+working_mode: 1
+[42949410730ms][phy_init.c:1696] __2__PON_SET_PHY_START__1st__ [1]is_config_mode=0 [2]phy_start irq=0
+[42949410740ms][phy.c:1045] __1__phy_mode_config__1st__ [1]is_config_mode=1 [2]phy_start irq=2 mode: 1
+[42949410750ms][phy_init.c:2298] PON PHY scu_reset_init mode=1
+_WAN_LINK_START:905 wrapperSystemInit
+[42949410760ms][phy_init.c:1894] __1__phy_mode_config__req_isr__ [1]is_config_mode=1 [2]phy_start irq 2 ==> 1
+updateLinkStatus 878: receiving Kernel event !!
+start service: /etc/init.d/dnsmasq.sh 1 ...
+meDefaultKeyChallengeCreate Success.
+turn on ztr69
+zcfgObjectPathListToStruct: clear objectPathList
+zcfgObjectPathListToStruct: clear objectPathList
+zcfgFeTr98QueryHandleRoutInit
+zcfgFeTr181SpvHandleRoutInit
+zcfgFeTr181QueryHandleRoutInit
+cat: can't open '/proc/nvram/wl_nand_manufacturer': No such file or directory
+
+<Address>	<Value>
+0x1fa201e4	0xffffffff
+
+<Address>	<Value>
+0x1fa201e8	0xf7fffff5
+PM5100-T1
+* doPhyMMDWrite => phyaddr=9, dev_addr=30, data_addr=0x003E , value=0x0000
+* doPhyMMDWrite => phyaddr=10, dev_addr=30, data_addr=0x003E , value=0x0000
+* doPhyMMDWrite => phyaddr=11, dev_addr=30, data_addr=0x003E , value=0x0000
+* doPhyMMDWrite => phyaddr=12, dev_addr=30, data_addr=0x003E , value=0x0000
+* Phyaddr=9 RegAddr=00 value=0800
+* Phyaddr=10 RegAddr=00 value=0800
+* Phyaddr=11 RegAddr=00 value=0800
+* Phyaddr=12 RegAddr=00 value=0800
+*reg=0000001c vifc_set_action: cpu:0, nbq:0
+alue:68106810
+Not build NComm TMS.
+Support HW NAT Jumbo Frame 2048B
+
+Please press Enter to activate this console.

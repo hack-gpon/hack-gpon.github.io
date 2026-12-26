@@ -33,9 +33,13 @@ kernel: 4.4.115
 <ImageFigure file="zyxel-pmg5100t1/back-board.jpg" alt="PM5100-T1 Teardown" caption="PM5100-T1 Teardown" />
 <ImageFigure file="zyxel-pmg5100t1/front-board.jpg" alt="PM5100-T1 Teardown" caption="PM5100-T1 Teardown" />
 
-# Boot Log Analysis
+# Boot Log
 
-The boot log reveals the following hardware and software details:
+::: details PM5100-T1 boot log (MAC address and password removed)
+<<< ./serial_dump/pm5100-t1.txt
+:::
+
+The boot log shows the following hardware and software:
 
 - **SoC**: EcoNet EN7523 (`Machine model: econet,en7523`, `GET_PACKAGE_ID=16`, `EN7523DT`)
 - **DRAM**: 256 MiB DDR3-1866 (PCDDR3 AC Timing, 240 MiB usable by U-Boot)
@@ -46,10 +50,10 @@ The boot log reveals the following hardware and software details:
 - **FIT Image**: `ECONET Linux kernel` (LZMA compressed, SHA1 verified)
 - **PON PHY**: EN7571 GPON PHY (`EN7571 found!`, `PON PHY driver version is 230602.118.17`)
 - **PON Mode**: GPON (`working_mode: 1`)
-- **WAN PHY**: Airoha EN8811H 2.5G Ethernet PHY (v1.2.4), HSGMII mode, surge protection 0R
-- **LAN**: 4-port internal switch (eth0.1-eth0.4), Type 10
+- **2.5G LAN PHY**: Airoha EN8811H (driver v1.2.4), HSGMII mode; the port is `eth2`, bridged in `br0`
+- **Internal switch**: `eth0.1`-`eth0.4`, created by the driver and then removed from the bridge: the ONT has only the 2.5G port
 - **PCIe**: 2 ports (both link down in this log)
-- **USB**: xHCI controller with 2 USB 2.0 ports + 1 USB 3.0 port
+- **USB**: xHCI controller of the SoC, with no USB connector on the board
 - **HW NAT**: Ralink HW NAT Module (512 SRAM FOE entries, 16384 DRAM FOE entries, 64B entry size)
 - **Firmware**: Zyxel ZLD-2.8 based, BusyBox v1.20.1, ZCMD management framework
 - **Management**: TR-069 (cwmp), OMCI, web GUI, LED control
@@ -66,7 +70,7 @@ The boot log reveals the following hardware and software details:
 | data           | 0x0000041c0000      | 8 MiB   |
 | rom-d          | 0x0000049c0000      | 1 MiB   |
 | misc           | 0x000004ac0000      | 35 MiB  |
-| reservearea    | 0x000006dc0000      | ~3 MiB  |
+| reservearea    | 0x000006dc0000      | 2.25 MiB |
 
 ## Kernel Command Line
 
