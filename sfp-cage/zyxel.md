@@ -230,13 +230,13 @@ Do not try to install packages directly from the internet with opkg update/insta
 
 ## OpenWrt firmware
 
-The router has been supported by upstream OpenWrt since [this commit](https://github.com/openwrt/openwrt/commit/1c05388ab04c934ec240e8362321908f91381a90). The same images also work on the **EX5601-T1** and the **T-56**, which OpenWrt lists as alternative names of the EX5601-T0.
+The router has been supported by upstream OpenWrt since [this commit](https://github.com/openwrt/openwrt/commit/1c05388ab04c934ec240e8362321908f91381a90) ([pull request #12580](https://github.com/openwrt/openwrt/pull/12580/commits/1c05388ab04c934ec240e8362321908f91381a90)), which also contains the original installation instructions. The same images also work on the **EX5601-T1** and the **T-56**, which OpenWrt lists as alternative names of the EX5601-T0.
 
 Official images, from the OpenWrt firmware selector:
 - [EX5601-T0 (stock layout)](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=zyxel_ex5601-t0-stock)
 - [EX5601-T0 (OpenWrt U-Boot layout)](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=zyxel_ex5601-t0-ubootmod)
 
-The links open the SNAPSHOT builds; choose a stable release in the selector if you prefer one.
+The links open the SNAPSHOT builds; choose a stable release in the selector if you prefer one. You can also build your own firmware from the OpenWrt sources.
 
 ### Stock layout and OpenWrt U-Boot layout (ubootmod)
 
@@ -321,7 +321,9 @@ Other tools by the same author:
 
 ### WAN SFP port
 
-The RJ45 WAN port (phy6) and the SFP cage share the same SoC interface (`gmac1`), and GPIO 10 drives the mux that selects one or the other[^xor]. **Upstream OpenWrt has no driver for this mux**: on the official images the SFP only works after setting the GPIOs by hand (GPIO 57 reads 0 when a module is in the cage, GPIO 10 must then be set to 0), and nothing switches between SFP and RJ45 automatically.
+The RJ45 WAN port (phy6) and the SFP cage share the same SoC interface (`gmac1`), and GPIO 10 drives the mux that selects one or the other[^xor]. **Upstream OpenWrt has no driver for this mux**: on the official images the SFP only works after setting the GPIOs by hand (GPIO 57 reads 0 when a module is in the cage, GPIO 10 must then be set to 0), and nothing switches between SFP and RJ45 automatically. The two pins have to be exported first: on the first OpenWrt builds they belonged to `gpiobase411`.
+
+On the first builds the SFP also needed a cable with an active link on the 2.5 Gbit WAN RJ45 port, because the phy-link code of the MediaTek Ethernet SoC did not support this setup. The alternatives are the [fixed-link image](#openwrt-23-05-fixed-link-image) below, or an official build with the SFP in a media converter connected to the 2.5 Gbit RJ45 port.
 
 A generic *controlled MII mux* driver, which selects the SFP when a module is inserted and returns to RJ45 when it is removed, is in development by [hitech95](https://github.com/hitech95/openwrt/tree/tplink-vx830v-mii-mux) (written for the TP-Link VX830v). It is not upstream yet.
 
@@ -332,7 +334,7 @@ The SoC interface supports 2500base-X, but many GPON sticks advertise only 1 Gbi
 
 ### OpenWrt 23.05 fixed-link image
 
-Before the mux driver, the SFP was used by forcing `gmac1` to a 2500base-X fixed link, which allows hot-swapping SFP and RJ45: see the [EX5601-T0 fixed SFP link repo](https://github.com/pameruoso/openwrt-ex5601t0-porting/tree/ex5601-t0-fixedlink) and its [patch](https://github.com/openwrt/openwrt/compare/main...pameruoso:openwrt-ex5601t0-porting:ex5601-t0-fixedlink.patch). This fork is no longer updated.
+Before the mux driver, the SFP was used by forcing `gmac1` to a 2500base-X fixed link, which allows hot-swapping SFP and RJ45: see the [EX5601-T0 fixed SFP link repo](https://github.com/pameruoso/openwrt-ex5601t0-porting/tree/ex5601-t0-fixedlink) and its [patch](https://github.com/openwrt/openwrt/compare/main...pameruoso:openwrt-ex5601t0-porting:ex5601-t0-fixedlink.patch). This fork is no longer updated: the official builds are recommended.
 
 Here is a flashable stock-layout image based on OpenWrt v23.05.0 with that mod. This `sysupgrade.bin` already contains the `zyfwinfo` file, so it can also be used as the first step to install OpenWrt from the Zyxel web interface, followed by an upgrade from OpenWrt to a recent stock-layout image.
 
