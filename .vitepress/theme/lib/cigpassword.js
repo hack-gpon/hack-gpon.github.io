@@ -46,3 +46,27 @@ export function cigpassword_gpon(ont_serial, ont_user, length = 0, xgspon = fals
         return output.join('');
     }
 }
+
+/**
+ * HMAC-SHA256 algorithm of Nokia XS-010X-Q firmware 3FE49337BOCK28: same
+ * message as cigpassword_gpon, with a 32-byte key and a different alphabet.
+ * The first 16 bytes of the digest give the 16 characters.
+ */
+export function cigpassword_gpon_sha256(ont_serial, ont_user) {
+    const hardcoded_key = '02c80b18178007551b3b294f20bdbc06034f751d13421c77dd1352bf404d192e';
+    const hardcoded_seed = 'ACDEFGHJKLMNPQRSTUVWXYZ2345679abcdefghijkmnpqrstuvwxyz';
+
+    let formatted_serial_user = ont_serial.substring(0, 4).toUpperCase() + ont_serial.substring(4).toLowerCase();
+    if (ont_user) {
+        formatted_serial_user += `-${ont_user}`;
+    }
+
+    let hmac = CryptoJS.HmacSHA256(formatted_serial_user, CryptoJS.lib.WordArray.create(hexToBytes(hardcoded_key)));
+    let digest = hexToBytes(hmac.toString(CryptoJS.enc.Hex));
+
+    let output = Array(16);
+    for (let i = 0; i < 16; i++) {
+        output[i] = hardcoded_seed[digest[i] % hardcoded_seed.length];
+    }
+    return output.join('');
+}

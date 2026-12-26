@@ -13,7 +13,11 @@ Password: ****
 
 The enable password can be generated using the following form:
 
-<CigPassword username="ONTUSER" />
+{% if include.sha256 -%}
+Pick the algorithm that matches the active firmware (see [ONTUSER password](#ontuser-password)).
+
+{% endif -%}
+<CigPassword username="ONTUSER"{% if include.sha256 %} sha256{% endif %} />
 
 # Access Full Shell
 
