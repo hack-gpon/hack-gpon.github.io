@@ -88,7 +88,7 @@ Some USB TTL adapters label TX and RX pins the other way around: try to swap the
 :::
 
 ::: warning Firmware 3FE49337BOCK28
-Newer firmware versions (starting from 3FE49337BOCK28) disable the serial console after the boot process completes. The boot log is still visible via UART, but no interactive shell or prompt is available. Interrupting the boot into U-Boot via Ctrl+C does not appear to work on this firmware.
+Newer firmware versions (starting from 3FE49337BOCK28) disable the serial console after the boot process completes. The boot log is still visible via UART, but no interactive shell or prompt is available.
 :::
 
 ## List of software versions
@@ -101,7 +101,7 @@ Newer firmware versions (starting from 3FE49337BOCK28) disable the serial consol
 
 | dev   | size     | erasesize | name            |
 | ----- | -------- | --------- | --------------- |
-| mtd0  | 00040000 | 00020000  | "ssb"           |
+| mtd0  | 00400000 | 00020000  | "ssb"           |
 | mtd1  | 00100000 | 00020000  | "uboot-env"     |
 | mtd2  | 00100000 | 00020000  | "dtb0"          |
 | mtd3  | 00600000 | 00020000  | "kernel0"       |
@@ -112,18 +112,47 @@ Newer firmware versions (starting from 3FE49337BOCK28) disable the serial consol
 | mtd8  | 01400000 | 00020000  | "userdata"      |
 | mtd9  | 00100000 | 00020000  | "mfginfo1"      |
 | mtd10 | 00100000 | 00020000  | "mfginfo2"      |
-| mtd11 | 00001000 | 00001000  | "uboot-env2"    |
-| mtd12 | 00b09000 | 0001f000  | "squashfs_ubi"  |
+| mtd11 | 00100000 | 00020000  | "uboot-env2"    |
+| mtd12 | 00be1000 | 0001f000  | "squashfs_ubi"  |
 | mtd13 | 01078000 | 0001f000  | "userdata"      |
 | mtd14 | 00b09000 | 0001f000  | "squashfs_ubi"  |
 
-::: info Info
-The `/proc/mtd` captured by pon.wiki on another unit shows slightly different sizes for `ssb` (`00400000`), `uboot-env2` (`00100000`) and the first `squashfs_ubi` (`00be1000`): the UBI volumes depend on the installed firmware. See the dump below[^ponwiki-xs010xq].
-:::
+`mtd12` and `mtd14` are the UBI volumes holding the root filesystem of the running and of the standby image; their size depends on the installed firmware. `mtd13` is the UBI volume inside `userdata`.
 
-This ONT supports dual boot. 
+## Dual boot
 
-`kernel0` and `rootfs0` respectively contain the kernel and firmware of the first image, `kernel1` and `rootfs1` the kernel and firmware of the second one.
+The flash holds two firmware images:
+
+|             | Image A | Image B |
+| ----------- | ------- | ------- |
+| Device tree | `mtd2`  | `mtd5`  |
+| Kernel      | `mtd3`  | `mtd6`  |
+| Rootfs      | `mtd4`  | `mtd7`  |
+
+The partition names follow the running image: `dtb0`, `kernel0` and `rootfs0` are always the image that booted, `dtb1`, `kernel1` and `rootfs1` the other one. On a unit running image B, `mtd2`-`mtd4` are named `dtb1`, `kernel1` and `rootfs1`.
+
+The active and the committed image can be read and changed in `system/misc` (`0` is image A, `1` is image B):
+```sh
+#ONT>system
+#ONT/system>misc
+#ONT/system/misc>act_img get
+act_img: 00
+---ATECMDRESULT--- OK
+#ONT/system/misc>commit_img get
+commit_img: 00
+---ATECMDRESULT--- OK
+#ONT/system/misc>act_img set 1
+```
+
+After `act_img set`, the next boot starts the other image once, as a trial. If it comes up, the firmware commits it by itself; if it doesn't, the following boot goes back to the committed image. `commit_img set` commits an image by hand.
+
+`image_copy a b` (or `image_copy b a`) copies one image over the other. The copy runs at the next boot, takes about half a minute and prints nothing: don't power off the ONT during that boot.
+
+## Boot loader
+
+U-Boot is signed, and the earlier boot stages check it against a key fused into the SoC, so a modified U-Boot doesn't boot. It can't be interrupted either: it ignores the serial input before the boot menu, so Ctrl+C or any other key does nothing. Firmware 3FE49337BOCK10, BOCK17 and BOCK28 ship the same boot loader. If an image doesn't boot, the only way back is the other image.
+
+Before booting, U-Boot checks that the kernel and the root filesystem of the active image are intact (CRC and UBI headers), but it doesn't check signatures. If the check fails, it boots the other image.
 
 ## Boot log and system information
 
