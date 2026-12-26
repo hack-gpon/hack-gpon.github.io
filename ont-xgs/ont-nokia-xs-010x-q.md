@@ -191,6 +191,32 @@ normal load eep datat
 
 Now reboot the ONT and you can access telnet with `ONTUSER` and full power :)
 
+## Fix upload speed
+
+Switching the upstream buffer from the default dynamic size to a fixed size fixes slow upload. The ONT keeps the setting across reboots.
+
+Log in as `ONTUSER` (UART or telnet), then:
+```sh
+#ONT>traffic
+#ONT/traffic>omci
+#ONT/traffic/omci>debug
+#ONT/traffic/omci/debug>switch static 0x7800
+```
+
+The size can be anything from `0xe00` to `0x7800`.
+
+To go back to the default dynamic buffer, delete the saved setting and reboot:
+```sh
+#ONT>system
+#ONT/system>shell
+#ONT/system/shell>rm /userdata/nbi
+#ONT/system/shell>reboot
+```
+
+::: warning
+Don't run `switch normal` or `switch` without arguments: both crash the CLI, which closes the telnet session and stops the serial console until the next reboot.
+:::
+
 # Miscellaneous Links
 
 - [pon.wiki: Nokia XS-010X-Q](https://pon.wiki/xgs-pon/ont/nokia/xs-010x-q/)
