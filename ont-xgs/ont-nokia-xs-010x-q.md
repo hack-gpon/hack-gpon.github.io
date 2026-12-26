@@ -45,6 +45,17 @@ kernel: 4.4
 
 The telnet and web credentials are also confirmed by [pon.wiki](https://pon.wiki/xgs-pon/ont/nokia/xs-010x-q/#telnet-credentials)[^ponwiki-xs010xq].
 
+## ONTUSER password
+
+The `ONTUSER` password is generated from the GPON serial number. Firmware 3FE49337BOCK28 uses a different algorithm, so pick the one that matches the active firmware (shown in the web GUI) in the [password generator](#login-and-enable):
+
+| Firmware       | Algorithm   |
+| -------------- | ----------- |
+| 3FE49337AOCK80 | HMAC-MD5    |
+| 3FE49337BOCK10 | HMAC-MD5    |
+| 3FE49337BOCK17 | HMAC-MD5    |
+| 3FE49337BOCK28 | HMAC-SHA256 |
+
 ## EEPROM
 
 The ONT has no SFP cage, but the optical module still has a DDM EEPROM: it is handled by the MACOM M02181 laser driver[^ponwiki-xs010xq].
@@ -82,7 +93,9 @@ Newer firmware versions (starting from 3FE49337BOCK28) disable the serial consol
 
 ## List of software versions
 - 3FE49337AOCK80 - (R4.4.17.063 CIG 25/06/2021)
-- 3FE49337BOCK28
+- 3FE49337BOCK10 - (R4.4.27.010 CIG 10/11/2022)
+- 3FE49337BOCK17 - (R4.4.32.003 CIG 20/03/2023)
+- 3FE49337BOCK28 - (R4.4.41.006 CIG 06/11/2023)
 
 ## List of partitions
 
@@ -132,7 +145,9 @@ The following dumps were taken by the pon.wiki contributors[^ponwiki-xs010xq].
 <<< ./serial_dump/nokia-xs-010x-q/procfs_mtd.txt
 :::
 
-<!--@partial: ./_partials/ont-nokia-use.md-->
+<!--@partial: ./_partials/ont-nokia-use.md
+sha256: true
+-->
 
 <!--@partial: ./_partials/ont-nokia-useful-command.md-->
 
