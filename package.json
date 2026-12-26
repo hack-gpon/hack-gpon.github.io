@@ -14,7 +14,7 @@
     "@types/markdown-it-footnote": "^3.0.4",
     "crypto-js": "^4.2.0",
     "liquidjs": "^10.31.1",
-    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-footnote": "^4.1.0",
     "mermaid": "^13.0.0",
     "sharp": "^0.35.6",
     "vitepress": "^1.6.4",
