@@ -93,7 +93,7 @@ uci set gpon.gtc.nDyingGaspEnable='0'; uci commit gpon
 - [G-010S-A](https://github.com/hwti/G-010S-A)
 - [Usage GPON module SFP in Spain](https://forum.mikrotik.com/viewtopic.php?t=116364&start=300)
 - [Bypassing the HH3K up to 2.5Gbps using a BCM57810S NIC](https://www.dslreports.com/forum/r32230041-Internet-Bypassing-the-HH3K-up-to-2-5Gbps-using-a-BCM57810S-NIC)
-- [Tech Info Depot Wiki](http://en.techinfodepot.shoutwiki.com/wiki/Nokia_G-010S-B)
+- [Tech Info Depot Wiki](https://web.archive.org/web/20240925035421/https://en.techinfodepot.shoutwiki.com/wiki/Nokia_G-010S-B)
 
 
 [^ponwiki-sps]: Chipset information sourced from [pon.wiki](https://pon.wiki/), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

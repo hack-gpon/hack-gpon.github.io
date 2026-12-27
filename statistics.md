@@ -1,7 +1,7 @@
 ---
 title: Statistics
 has_children: false
-nav_order: 3
+nav_order: 6
 description: Linux kernels, SDKs and chipsets of the devices documented on Hack GPON
 ---
 

@@ -7,6 +7,7 @@
     "build": "vitepress build && node scripts/optimize-images.mjs",
     "test": "node --test tests/*.test.js",
     "preview": "vitepress preview",
+    "check-links": "node scripts/check-links.mjs",
     "convert": "node scripts/jekyll-to-vitepress.mjs"
   },
   "devDependencies": {

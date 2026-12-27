@@ -34,6 +34,7 @@ redirect_from: /ont-nokia-g-s010s-p
 | Form Factor      | miniONT SFP                              |
 
 <ImageFigure file="g-010s-p.jpg" alt="G-010S-P" caption="G-010S-P" />
+<ImageFigure file="o-010s-p.jpg" alt="Two G-010S-P from above" caption="Two G-010S-P from above" />
 <br/>
 <ImageFigure file="g-010s-p-and-ma5671a.jpg" alt="G-010S-P and MA5671A Teardown" caption="G-010S-P and MA5671A Teardown" />
 <br/>
@@ -49,6 +50,18 @@ Like the [Nokia G-010S-A](/ont-nokia-g-010s-a), the Nokia / Alcatel-Lucent G-010
 The chip is a Microchip 24LC02B (2 Kbit I²C EEPROM)[^ponwiki-sps].
 
 <ImageFigure file="g-010s-p-and-ma5671a-eeprom.jpg" alt="Physical EEPROM on the G-010S-P, missing on the MA5671A" caption="Physical EEPROM on the G-010S-P (circled in red), missing on the MA5671A" />
+
+### EEPROM conflict
+
+Some firmwares emulate the EEPROM also on this stick, which already has a physical one: both answer at the address A0h, and the router reads garbled names (`@@B@@A` in place of `ALCATELLUCENT`). A user solved it on the OpenWrt 7.5.3 firmware, with two Cisco Catalyst switches, by turning off only the emulated A0h and leaving A2h, where the GPON values are[^eeprom_conflict].
+
+`sfp_i2c -b 0x80`, which should do it, fails on that firmware with `Only single EEPROM 0 address allowed!`: the report has a small program that does the same, and explains how to run it at every start.
+
+::: danger Warning
+Do not do it on the sticks without the physical EEPROM, such as the [Huawei MA5671A](/ont-huawei-ma5671a) and the [FS.com GPON ONU Stick](/ont-fs-com-gpon-onu-stick-with-mac): the router would not recognise them any more.
+:::
+
+On the same firmware the first 96 bytes of A2h, with the alarm thresholds, were all zero, so the switch showed false alarms of temperature, voltage and power. The report also has the values to write, taken from the datasheet of the SourcePhotonics SPS-34-24T-HP-TDFO.
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
 
@@ -356,5 +369,4 @@ FALCON => saveenv
 - [pon.wiki: Source Photonics SPS-34-24T-HP-TDFO](https://pon.wiki/gpon/ont/source-photonics/sps-34-24t-hp-tdfo/#alcatel-lucent-g-010s-p)
 
 [^ponwiki-sps]: [pon.wiki: Source Photonics SPS-34-24T-HP-TDFO](https://pon.wiki/gpon/ont/source-photonics/sps-34-24t-hp-tdfo/), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); boot log and `procfs` dumps imported from the [PONwiki repository](https://github.com/up-n-atom/PONwiki/tree/main/docs/gpon/ont/source-photonics/sps-34-24t-hp-tdfo).
-
-
+[^eeprom_conflict]: *Nokia G-010S-P: Physical EEPROM A0 conflict and DDM fix*, issue 584 https://github.com/hack-gpon/hack-gpon.github.io/issues/584

@@ -116,6 +116,24 @@ The Statistics page also lists every ONT page with a "Hardware Specifications" t
 "Router & HGU" when the page is in the `router` folder, otherwise under "ONT modules". The columns come from the rows of
 that table; the missing ones stay empty.
 
+### Search of the ONTs
+
+The "Find an ONT" page is built from the same tables and from the headings of the ONT pages: a section called
+`Setting ...`, `Getting/Setting ...` or `Changing ...` followed by `serial number`, `PLOAM`, `LOID`, `vendor ID`,
+`equipment ID`, `hardware version`, `software version` or `MAC address` is found by the filters. When the settings are
+explained in another page, list them in the front matter:
+
+```yaml
+settings: serial, ploam, loid, vendor, equipment, mac   # also: hardware, software
+settings_page: /ont-lantiq-print-eeprom
+```
+
+### External links
+
+`npm run check-links` checks the external links, and a workflow does it every week: it opens an issue with the
+broken ones, or adds the new ones to the issue already open. Replace them with a copy of the [Web Archive](https://web.archive.org/) or, if there is none, mark them as dead:
+`~~[Name](https://...)~~`.
+
 ### Wi-Fi of the devices
 
 The pages of the `router` and `sfp-cage` folders document their radios in a `# Wi-Fi` section, right after the "Hardware

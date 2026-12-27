@@ -210,10 +210,9 @@ Use GND wire as ON/OFF switch, otherwise there will be a slight delay before dat
 
 5. The disassembled stick will appear as in the photo: the two pins to be shorted are highlighted in red. In the photo below a wire is used, but a pair of tweezers is sufficient (I used those, in fact). Be careful not to touch anything around the two pins by possibly covering everything else with electrical tape.
 
-<ImageFigure file="ma5671a-root-4.jpg" alt="tweezers" caption="tweezers" />
+<ImageFigure file="ma5671a-root-7.jpg" alt="tweezers" caption="tweezers" />
 <ImageFigure file="ma5671a-root-6.jpg" alt="tweezers" caption="tweezers" />
 <ImageFigure file="ma5671a-root-5.jpg" alt="tweezers and eletrical tape" caption="tweezers and eletrical tape" />
-<ImageFigure file="ma5671a-root-6.jpg" alt="tweezers" caption="tweezers" />
 
 6. For the moment connect all cables to the usb key except the green (ground) or red (voltage), otherwise the stick will boot before you can do the following (N.B. for those who bought the uart above RX and TX are reversed). Open and configure Tera Term for serial connection  by selecting the correct com port, speed 115200 bauds, english language (otherwise in japanese you can't read anything understandable), then insert the key in the PC (the adapter being already installed is taken for granted), short the 2 pins seen above and, while keeping the pins shorted, connect the missing coloured cable
 

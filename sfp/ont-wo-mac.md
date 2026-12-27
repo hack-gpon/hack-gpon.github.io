@@ -83,5 +83,5 @@ Nevertheless, on Hack-GPON routers supporting SFP w/o MAC will arrive, with at l
 [^sfpplusstandard]: *Enhanced Small Form Factor Pluggable Module SFP+* SFF-8431
 [^tibit]: *ONT Tibit MicroPlug Modules: Architecture* https://tibitcom.com/architecture/
 [^SFPP-XGS-ONU-MAC-ASC-I-C]: *ProLabs SFPP-XGS-ONU-MAC-ASC-I-C* https://s3-us-west-2.amazonaws.com/configurator.computer/55/files/99138/218/SFPP-XGS-ONU-MAC-ASC-I-C/SFPP-XGS-ONU-MAC-ASC-I-C_Datasheets_EN.pdf
-[^SFPP-XGS-ONU-N1-I-C]: *ProLabs SFPP-XGS-ONU-N1-I-C* https://www.prolabs.com/product/SFPP-XGS-ONU-N1-I-C
+[^SFPP-XGS-ONU-N1-I-C]: *ProLabs SFPP-XGS-ONU-N1-I-C* ~~https://www.prolabs.com/product/SFPP-XGS-ONU-N1-I-C~~
 [^MSOG22-xD6C-xxT1]: *Mentech MSOG22-xD6C-xxT1* https://www.mnc-optical.com/upload/goods/20201109/202011090724113094.pdf

@@ -47,7 +47,7 @@ The same happens on other OLTs that support any ONU (e.g. Fiberhome, Calix and N
 
 - check again the serial number and the PLOAM password;
 - clone all the identity values of the original ONT: vendor ID, equipment ID, hardware and software versions, OMCC version and, for some OLTs, OUI, hardware serial number and MAC address;
-- some ISPs require vendor specific MEs (350-399), which a stick may not be able to emulate.
+- some ISPs require vendor specific MEs (350-399), which a stick may not be able to emulate. It is common with the Adtran and Calix OLTs, that often do not support the ONTs of other vendors: the GEM ports are not created, whatever ONT you use.
 
 On the Realtek based sticks, `OMCI_FAKE_OK` (reply OK to every OMCI message) and `OMCI_OLT_MODE` (vendor compatibility mode) can help, see for example the [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#gpon-omci-settings). Some ISPs keep the OMCI configuration in cache on the OLT: e.g. Chunghwa Telecom (Taiwan) can reset the line from its support. Some ISPs blacklist the PON port after a few failed attempts (e.g. Movistar Chile after 3 attempts), and the reset requires a technician[^anime4000].
 

@@ -27,6 +27,7 @@ import ImageFigure from './components/ImageFigure.vue'
 import LantiqEeprom from './components/LantiqEeprom.vue'
 import Mermaid from './components/Mermaid.vue'
 import ModuleList from './components/ModuleList.vue'
+import OntFinder from './components/OntFinder.vue'
 import NokiaFirmware from './components/NokiaFirmware.vue'
 import NokiaSerial from './components/NokiaSerial.vue'
 import OmciVlanParser from './components/OmciVlanParser.vue'
@@ -48,6 +49,7 @@ export default {
     app.component('ChipsetFirmwares', ChipsetFirmwares)
     app.component('ChipsetIndex', ChipsetIndex)
     app.component('ModuleList', ModuleList)
+    app.component('OntFinder', OntFinder)
     app.component('CigPassword', CigPassword)
     app.component('CrcVerifier', CrcVerifier)
     app.component('CiteAs', CiteAs)

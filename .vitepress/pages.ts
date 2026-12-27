@@ -18,6 +18,8 @@ import {
   sdks,
   seriesInfo
 } from './theme/lib/kernel.js'
+import { expandPartials } from './partials'
+import { documentedSettings, moduleAccess, moduleSpeed, settingIds } from './theme/lib/ontFinder.js'
 import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
 import { parseWifi, wifiSummary } from './theme/lib/wifi.js'
 
@@ -370,6 +372,12 @@ export interface OntModule {
   ram: string
   /** SFP interfaces, speed of the fastest Ethernet port of an ONT, or Ethernet ports of a router */
   interfaces: string
+  /** speed of the Ethernet side, for the search: `1G`, `2.5G`, `10G`, or empty */
+  speed: string
+  /** documented ways to enter the device: `Web`, `SSH`, `Telnet`, `Serial` */
+  access: string[]
+  /** settings that the page explains how to change, with the link to their section */
+  settings: Record<string, string>
   /** Wi-Fi generation, only for the routers */
   wifi: string
   optics: string
@@ -420,7 +428,8 @@ const deviceChips = new Map<string, DeviceChip[]>()
 for (const page of pages) {
   const type = page.collection && deviceCollections[page.collection]
   if (!type || page.frontmatter.redirect_to) continue
-  const rows = specRows(fs.readFileSync(path.join(root, page.file), 'utf8'))
+  const source = fs.readFileSync(path.join(root, page.file), 'utf8')
+  const rows = specRows(source)
   const chipset = rows.get('Chipset') ?? []
   const system = rows.get('System') ?? []
   const chips: DeviceChip[] = []
@@ -457,6 +466,15 @@ for (const page of pages) {
   if (rows.size) {
     const kind = page.collection === 'router' ? 'hgu' : isSfpModule(cell('Form Factor')) ? 'sfp' : 'ont'
     const speed = ethernetSpeed(cell('2.5GBaseT', '2.5GbaseT'), cell('10GBaseT'), cell('Ethernet ports', 'Ethernet', 'LAN'))
+    const interfaces = knownText(cell('SFP interfaces'))
+    const settings: Record<string, string> = {}
+    for (const { id, anchor } of documentedSettings(expandPartials(source, path.join(root, page.file)))) settings[id] = `${page.url}#${anchor}`
+    // the settings explained in another page, e.g. the EEPROM editor
+    for (const id of String(page.frontmatter.settings ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
+      const url = resolvePageUrl(String(page.frontmatter.settings_page ?? ''))
+      if (!settingIds.includes(id) || !url) throw new Error(`[settings] ${page.file}: unknown setting "${id}", or missing "settings_page"`)
+      settings[id] ??= url
+    }
     moduleList.push({
       kind,
       url: page.url,
@@ -469,8 +487,11 @@ for (const page of pages) {
       ram: memorySize(cell('RAM', 'DRAM')),
       interfaces:
         kind === 'sfp'
-          ? knownText(cell('SFP interfaces'))
+          ? interfaces
           : (kind === 'hgu' && knownText(cell('Ethernet ports', 'Ethernet'))) || speed,
+      speed: kind === 'sfp' ? moduleSpeed(interfaces) : speed,
+      access: moduleAccess({ Web: cell('Web Gui', 'Web GUI'), SSH: cell('SSH'), Telnet: cell('Telnet'), Serial: cell('Serial') }),
+      settings,
       wifi: kind === 'hgu' ? wifiSummary(wifiRadios.get(page.url) ?? []) : '',
       optics: opticalConnector(cell('Optics'))
     })

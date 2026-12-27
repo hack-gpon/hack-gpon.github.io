@@ -271,6 +271,16 @@ sfp_i2c -i7 -s "YOUR_VENDOR_ID"
 sed 's/256 0 HWTC 0000000000000/256 0 HWTC YOUR_ONU_VERSION/' /rom/etc/mibs/data_1g_8q.ini > /etc/mibs/data_1g_8q.ini
 ```
 
+## Frames with the wrong VLAN
+
+With some OLTs the requests leave with the right VLAN, but the answers arrive with another one: on Movistar and O2 in Spain 1421 or 684 in place of 6. The support of FS.com suggests to turn on the compatibility option of the OMCI, which solved it for several users[^iop]:
+
+```sh
+fw_setenv omci_iop_mask 8
+```
+
+It works only after the stick is removed and inserted again.
+
 ## Restoring the default ONU hardware version (ME 256)
 ```sh
 cat /rom/etc/mibs/data_1g_8q.ini > /etc/mibs/data_1g_8q.ini
@@ -609,3 +619,4 @@ For more information, see the SFF-8472 Rev 11.0 specification.
 [^subunit]: The subunit are 10000 times smaller than the specified unit
 
 [^ponwiki-sps]: [pon.wiki: Source Photonics SPS-34-24T-HP-TDFO](https://pon.wiki/gpon/ont/source-photonics/sps-34-24t-hp-tdfo/), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+[^iop]: *FS.com GPON-ONU-34-20BI incorrect tagging*, issue 323 https://github.com/hack-gpon/hack-gpon.github.io/issues/323

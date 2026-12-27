@@ -389,6 +389,10 @@ For example, if the desired S/N is `GPONabcd1234` (`47504f4eabcd1234`):
 #ONT/system/misc> eqsn set "GPONabcd1234"
 ```
 
+::: warning Warning
+On some units `eqsn set` changes only the credentials of the login, and the ONU keeps its serial number: FS.com answered to a user that the command has been disabled[^eqsn]. After a restart check it with `traffic/pon/show onu`. On the [ALLNET ALL-BM410](/xgs/ont-ALL-BM410-XGSPON-GBIC), which has the same hardware, a user reports that it works.
+:::
+
 The get command can also be used to retrieve the configured PON S/N.
 ```console
 #ONT/system/misc> eqsn get
@@ -669,12 +673,15 @@ Jan  1 00:00:13 saturn-sfpplus-eng user.warn kernel: [   13.843922] ca-pon: load
 
 # Known Bugs
 - There is a bug in the `register_id` command in the `misc` CLI option that changes the value of `pon_passwd` (LOID Password) instead of `register_id` (PLOAM).
+- A user reports that, after a loss of the optical signal of some minutes, the stick does not connect again until it is restarted[^los].
 
 
 # Miscellaneous Links
 - [GitHub - CA8271x](https://github.com/YuukiJapanTech/CA8271x)
 - [FS.com XGS-ONU-25-20NI / CIG XG-99S Modification Utility](https://github.com/rssor/fs_xgspon_mod)
 
+[^eqsn]: *FS.com XGSPON can't change gpon_sn*, issue 316 https://github.com/hack-gpon/hack-gpon.github.io/issues/316
+[^los]: *FS XGS-ONU-25-20NI doesn't reconnect after optical signal loss*, issue 404 https://github.com/hack-gpon/hack-gpon.github.io/issues/404
 [^ca8271x_mtd]: *Dump images & Bricked Stick Repair*, YuukiJapanTech/CA8271x https://github.com/YuukiJapanTech/CA8271x/tree/main/mtd
 [^ca8271x_switch]: *Switch between XGS and 10GE*, YuukiJapanTech/CA8271x https://github.com/YuukiJapanTech/CA8271x/tree/main/XG-XE_Switch
 

@@ -1,10 +1,156 @@
 ---
 title: FAQs & Troubleshooting
 has_children: false
-nav_order: 2
-description:  
+nav_order: 5
+description: The most common problems with an ONT, from the symptom to the page that explains how to solve it
 ---
 
 ::: danger Warning
 Playing with ONTs can cause your serial number/PLOAM password to be banned and faults to the optics, ONTs and OLTs. Always pay close attention to the calibration of the laser, under no circumstances should the calibration be changed.
 :::
+
+# Where to start
+
+Read the state of the ONU first: it tells which half of the problem to look at.
+
+| State | What it means | Go to |
+| ----- | ------------- | ----- |
+| `O1` | It does not receive the signal of the OLT | [No signal](#it-stays-in-o1) |
+| `O2`, `O3`, `O4` | It receives, but the OLT has not accepted it yet | [Not accepted](#it-stays-between-o2-and-o4) |
+| `O5` for a moment, then back | It is not accepted, or the signal is bad | [Loop](#it-reaches-o5-and-goes-back) |
+| `O5`, stable | It is registered: the problem is in the OMCI or in the router | [O5 without Internet](#it-is-in-o5-but-there-is-no-internet) |
+| `O7` | The OLT turned it off | [Emergency stop](#it-is-in-o7) |
+
+How to read it:
+
+| ONTs | Command |
+| ---- | ------- |
+| Lantiq sticks | `onu ploamsg`, the state is `curr_state` |
+| Realtek | `diag gpon get onu-state` |
+| CIG XGS-PON sticks (FS.com, ALLNET) | `traffic/pon/show onu` |
+| GalaChip | `gccli gpon status` |
+
+The states are explained in [GPON Auth](/gpon-auth).
+
+# Registration
+
+## It stays in O1
+
+- Check that the PON is the right one: a GPON ONT does not see an XGS-PON line, and the other way round.
+- Check the connector: green (APC) and blue (UPC) must not be mixed.
+- Clean the connectors and check that the fibre is not bent too much.
+- Read the received power. A GPON class B+ ONT works from -8 to -27 dBm[^g9842]: near the limits it is not reliable. Compare it with the original ONT, on the same cable.
+
+## It stays between O2 and O4
+
+The OLT does not know this serial number, or does not answer to it:
+
+- check the serial number again, letter by letter. Pay attention to the format: `HWTC12345678` and `4857544312345678` are the same;
+- read it back after a restart: on some ONTs the command changes only a copy;
+- check that the original ONT is off;
+- some ISPs block the port after a few wrong attempts: connect the original ONT and see if it still works.
+
+## It reaches O5 and goes back
+
+- Check the PLOAM password. Some ONTs want it in ASCII and others in hexadecimal: the page of the device says which one.
+- Check the received power: a dirty or damaged cable gives the same symptom.
+- Clone also the other values: see [Replace the ONT of your ISP](/clone-ont#_1-read-the-values-of-the-original-ont) and the [`O2`-`O5` loop](/gpon-auth#o2-o5-loop).
+
+## It is in O7
+
+The OLT disabled this serial number: the ONT must not transmit until the OLT allows it again. Disconnect it and contact the ISP.
+
+# Connection
+
+## It is in O5 but there is no Internet
+
+`O5` means that the ONT is registered, not that the line is configured. In this order:
+
+1. **Look at what the OLT configured.** If there are no GEM ports or no VLANs, the OLT does not like the identity of the ONT: it is the [Fake O5](/gpon-auth#fake-o5-status). Clone also vendor ID, equipment ID and versions.
+2. **Check the VLAN on the router.** Most ISPs want one, and the ONT usually does not add it.
+3. **Check the connection.** PPPoE or DHCP, user and password. Some ISPs check the MAC address of the router, or keep the old one for some time: leave it disconnected for a few minutes.
+4. **Check if the OLT wants an HGU.** If the original device was a router, the service can be on the [VEIP](/pptp_veip), which an ONT with only the PPTP does not have.
+5. **Capture the traffic on the router.** If the PPPoE requests go out and nothing comes back, the problem is before the router. If the answers come with another VLAN, see the next section.
+
+Adtran and Calix OLTs often use proprietary MEs and do not support the ONTs of other vendors: `O5` arrives, but the GEM ports are not created. It depends on the OLT and not on the stick.
+
+## The answers come with another VLAN
+
+The requests go out with the right VLAN, but the answers come back with a different one, for example 1421 or 684 in place of 6: the ONT does not apply the rule of the OLT in the downstream direction.
+
+- On the FS.com sticks and their clones there is a [setting for it](/ont-fs-com-gpon-onu-stick-with-mac#frames-with-the-wrong-vlan).
+- To understand the rules sent by the OLT paste them in the [VLAN table parser](/gpon-omci-vlan-parser).
+
+## Some sites do not open
+
+If some sites work and others stay loading, it is almost always the MTU:
+
+- with PPPoE the MTU of the connection is 1492, unless the ISP supports the baby jumbo frames;
+- turn on the *MSS clamping* on the router;
+- if you use an MTU over 1500, the ONT must accept it too, VLAN and PPPoE included.
+
+## Only one device does not work
+
+If the other devices use the same ONT without problems, the cause is in the router or in that device: the ONT does not see who sent the packet, because the router uses only one address. Check DNS, IPv6, MTU and the firewall.
+
+# Speed and link
+
+## The link is not at 2.5 Gbps
+
+- The router and the stick must use the same [interface](/sfp-interfaces). HSGMII and 2500BASE-X have the same speed, but they are not always compatible.
+- Often the negotiation must be turned off and the speed set by hand, on both sides.
+- The Realtek sticks also have a setting, `LAN_SDS_MODE`: see [2.5G with the Realtek sticks](/mikrotik#_2-5g-with-the-realtek-sticks).
+
+## The router does not recognise the stick
+
+- Many routers and switches accept only the modules of their brand: look for an option to allow the others.
+- A stick takes some time to start, and some routers read it too early: remove it and insert it again when the router is on.
+- Read its [EEPROM](/ont-ethtool-print-eeprom). If the names are garbled, on a G-010S-P see [EEPROM conflict](/ont-nokia-g-010s-p#eeprom-conflict).
+
+## The upload is slow
+
+- Only to the far servers: it is the buffer of the ONT, see [Slow upload](/slow-upload).
+- To all the servers, with a Realtek stick: see [Slow upload](/chipset-realtek-rtl960x#slow-upload).
+- To know how much you can expect use the [speed calculator](/speed-gpon-eth).
+
+## It stops after some hours or days
+
+- Check the temperature: a stick is hot, 60-70 °C is common, and it needs some air.
+- Look if the state changes: if it goes from `O5` to `O1` and back, it is the line; if it stays in `O5`, look at the router.
+- Try if a restart is enough, or if it must be removed and inserted again. On the GalaChip sticks it is a [known problem](/ont-xicom-xpon-stick#the-laser-stays-off).
+
+# Access
+
+## The page of the ONT does not open
+
+- The ONT has its own address, in the *Hardware Specifications* of its page. The computer, or the router, needs an address in the same network, without VLAN and without PPPoE.
+- Many ISPs disable the web page, Telnet and SSH, sometimes only after the ONT reaches `O5`: try without the fibre.
+- If nothing answers, use the [serial port](/ttl-uart-adapter).
+
+## The changes disappear after a restart
+
+- Some firmwares save them only with a separate command: see the page of the device.
+- The versions are often written back by the firmware. On the Realtek ONTs `OMCI_OLT_MODE` must be `3` to keep the custom ones.
+- An ONT has two images: after an update it can start from the other one, with other values.
+
+## It does not start any more
+
+1. Do not write anything else: a second mistake can make it worse.
+2. Connect the [serial port](/ttl-uart-adapter) and look at the log. If something appears, the boot loader is alive and it can almost always be recovered.
+3. If the ONT has two images, start from the other one: many pages have the section *Booting to a different image*.
+4. Write the backup, or the firmware in the page of the device, from the boot loader.
+
+# Ask for help
+
+If it is not here, look for it in the [issues](https://github.com/hack-gpon/hack-gpon.github.io/issues?q=is%3Aissue) or open a new one. Write:
+
+- the ISP and, if you know it, the brand of the OLT;
+- the original ONT and the new one, with their firmware version;
+- the router and how the ONT is connected;
+- the state of the ONU, the received power and what you have already tried.
+
+Hide the serial number, the passwords and the MAC addresses, also in the images.
+
+<hr>
+
+[^g9842]: *G.984.2 Amendment 1: Industry best practice for 2.488 Gbit/s downstream, 1.244 Gbit/s upstream G-PON* https://www.itu.int/rec/T-REC-G.984.2

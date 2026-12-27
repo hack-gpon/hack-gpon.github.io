@@ -283,7 +283,7 @@ sw_version1=V1_7_8_210412
 # Miscellaneous Links
 
 - [Configuration Manual which explains the Web UI of this ONT](https://www.bt-pon.com/download/Configuration_Manual/BT-7xx_and_BT-3xx_series_xPON_ONU_Configuration_Manual.pdf)
-- [Datasheet](https://www.bt-pon.com/download/Datasheet/BT-PON_BT-G711AX_XPON_ONU_ONT_Datasheet.pdf)
+- [Datasheet](https://web.archive.org/web/20250428193459/https://www.bt-pon.com/download/Datasheet/BT-PON_BT-G711AX_XPON_ONU_ONT_Datasheet.pdf)
 
 
 # Theardown and other photos
