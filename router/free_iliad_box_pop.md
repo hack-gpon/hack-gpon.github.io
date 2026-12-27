@@ -37,12 +37,14 @@ pon: EPON
 
 | Version          | Band    | Standard           | MIMO | Max PHY rate | Chipset |
 | ---------------- | ------- | ------------------ | ---- | ------------ | ------- |
-| Wi-Fi 5 (AC2100) | 2.4 GHz | Wi-Fi 4 (802.11n)  |      |              |         |
-| Wi-Fi 5 (AC2100) | 5 GHz   | Wi-Fi 5 (802.11ac) |      |              |         |
-| Wi-Fi 6          | 2.4 GHz | Wi-Fi 6 (802.11ax) |      |              |         |
-| Wi-Fi 6          | 5 GHz   | Wi-Fi 6 (802.11ax) |      |              |         |
-| Wi-Fi 7          | 2.4 GHz | Wi-Fi 7 (802.11be) | 2x2  |              |         |
+| Wi-Fi 5 (AC2100) | 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     |         |
+| Wi-Fi 5 (AC2100) | 5 GHz   | Wi-Fi 5 (802.11ac) | 2x2  | 1733 Mbps    |         |
+| Wi-Fi 6          | 2.4 GHz | Wi-Fi 6 (802.11ax) | 2x2  | 574 Mbps     |         |
+| Wi-Fi 6          | 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 2402 Mbps    |         |
+| Wi-Fi 7          | 2.4 GHz | Wi-Fi 7 (802.11be) | 2x2  | 688 Mbps     |         |
 | Wi-Fi 7          | 5 GHz   | Wi-Fi 7 (802.11be) | 2x2  |              |         |
+
+The PHY rates are calculated from the standard, the MIMO and the channel width (40 MHz at 2.4 GHz, 160 MHz at 5 GHz).
 
 Sources: [Free](https://www.free.fr/freebox/freebox-pop), [Wi-Fi 5 and 6](https://www.universfreebox.com/article/534495/free-lance-le-wifi-6-sur-la-freebox-pop-sans-surcout/amp), [Wi-Fi 7](https://www.macg.co/ailleurs/2024/03/free-lance-une-nouvelle-freebox-pop-compatible-wi-fi-7-142933).
 
