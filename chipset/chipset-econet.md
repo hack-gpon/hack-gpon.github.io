@@ -5,20 +5,17 @@ has_children: false
 
 The MediaTek / EcoNet SoCs, and their continuation by Airoha:
 
-- MediaTek / EcoNet
-  - MT7511
-  - MT/EN752 series (EN7520T HSGMII)
-  - EN751221 series (EN7512, EN7513, EN7521, EN7526(G/F))
-  - EN7523 series (EN7523, EN7523OT, EN7523DT, EN7529CT)
-  - EN751627 series (EN7516, EN7527)
-  - EN7528
-  - EN7580
-  - EN757x series - PON PHY (EN7570, EN7571)
-- Airoha
-  - AN7551
-  - AN7566
-  - AN7581
-  - AN7583 / AN7553
+## MediaTek / EcoNet
+
+<!--@partial: ./_partials/econet.md-->
+
+The EN7570 and EN7571 (EN757x series) are not PON SoCs, but the PON PHYs used with them. The PON standards of the EcoNet SoCs come from TechInfoDepot[^econet-soc].
+
+## Airoha
+
+<!--@partial: ./_partials/airoha.md-->
+
+The **LAN speed** is the fastest speed towards the LAN (Ethernet port or SFP interface) documented for the chipset or seen on its devices, and the single device can be slower. The empty cells are not known yet.
 
 # Devices
 
@@ -27,3 +24,5 @@ The MediaTek / EcoNet SoCs, and their continuation by Airoha:
 # Firmware
 
 <ChipsetFirmwares />
+
+[^econet-soc]: *TechInfoDepot: EcoNet* https://techinfodepot.shoutwiki.com/wiki/TechInfoDepot:EcoNet
