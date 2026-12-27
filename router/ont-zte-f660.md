@@ -21,7 +21,7 @@ pon: GPON
 | System       | Customized Linux by ZTE                                           |
 | 2.5GBaseT    | No                                                                |
 | Ethernet     | 4x1G                                                              |
-| Wi-Fi        | Yes                                                               |
+| Wi-Fi        | Wi-Fi 4 (802.11n), 2x2 2.4 GHz only                               |
 | Optics       | Unknown                                                           |
 | IP address   | 192.168.1.1                                                       |
 | Web Gui      | ✅ user `admin`, password is device MAC Address, or defined by ISP |

@@ -23,6 +23,7 @@ pon: EPON
 | Load addr        |                                                                                    |
 | SFP              | 1G-BASEX, 10G-BASESR-LR, HSGMII (only AFM0003ILD), PON equivalent symbol EPON 10/1 |
 | Ethernet         | 2 1GbE, 1 2.5GbE LAN/WAN                                                           |
+| Wi-Fi            | Wi-Fi 5, Wi-Fi 6 or Wi-Fi 7 (depends on the version), 2.4 GHz and 5 GHz            |
 | Optics           | SC/UPC                                                                             |
 | IP address       | 192.168.1.254                                                                      |
 | Web Gui          | ✅                                                                                 |

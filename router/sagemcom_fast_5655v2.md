@@ -18,6 +18,7 @@ pon: GPON
 | Flash        |                                       |
 | RAM          |                                       |
 | System       |                                       |
+| Wi-Fi        | Wi-Fi 5 (802.11ac)                    |
 | Optics       |                                       |
 | IP address   | 192.168.1.1                           |
 | Web Gui      | ✅ user `1234`, password `1234`       |

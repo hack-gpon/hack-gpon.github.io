@@ -21,7 +21,7 @@ pon: GPON, EPON
 | Bootloader      | U-Boot 2019.07                                           |
 | Kernel          | Linux 4.19                                               |
 | Ethernet        | 3 1GbE LAN, 1 2.5GbE WAN                               |
-| Wi-Fi           | Broadcom (DHD driver, PCIe)                              |
+| Wi-Fi           | Wi-Fi 6 (802.11ax), Broadcom (DHD driver, PCIe)          |
 | USB             | USB 2.0 + USB 3.0                                       |
 | Optics          | SC/APC                                                   |
 | IP address      | 192.168.1.1                                              |

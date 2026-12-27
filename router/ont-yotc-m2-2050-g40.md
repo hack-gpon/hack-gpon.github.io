@@ -22,7 +22,7 @@ pon: GPON, EPON
 | BogoMIPS        | 597.60MHz / 766.77MHz                                                  |
 | System          | Linux 4.4.140 (GCC Realtek MSDK-4.8.5p1 Build 3068)                    |
 | Ethernet ports  | 2x1G                                                                   |
-| Wi-Fi           | Yes                                                                    |
+| Wi-Fi           | Wi-Fi 5 (802.11ac), RTL8192F and RTL8812FE                             |
 | Optics          | SC/APC                                                                 |
 | IP address      | 192.168.1.1 or 192.168.8.1                                             |
 | Web Gui         | ✅ user `super`, password `opticalink` OR user `User`, password `User` |

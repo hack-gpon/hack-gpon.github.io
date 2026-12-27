@@ -22,6 +22,7 @@ pon: GPON, XGS-PON
 | Load addr       |                                                                          |
 | SFP             | 1GBASE-BX10 (only FRITZ!SFP AON), PON equivalent symbol GPON and XGS-PON |
 | Ethernet        | 4 1GbE, 1 2.5GbE LAN/WAN                                                 |
+| Wi-Fi           | Wi-Fi 6 (802.11ax), 4x4 2.4 GHz and 5 GHz                                |
 | Optics          | SC/UPC                                                                   |
 | IP address      | 192.168.1.254                                                            |
 | Web Gui         | ✅                                                                       |
