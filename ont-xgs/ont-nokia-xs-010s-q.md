@@ -28,6 +28,8 @@ parent: Nokia
 | Telnet           | ✅ Port 23 user: `admin`, password: `1234` (see Telnet Full Shell) |
 | Form Factor      | SFP+                                                               |
 
+<NokiaName name="XS-010S-Q" />
+
 This stick is an OEM of the CIG XG-99S, the same hardware of the [FS.com XGS-ONU-25-20NI](/xgs/ont-fs-XGS-ONU-25-20NI), and it supports only the PPTP[^ca8271x]. A NAND dump is available in the [CA8271x repository](https://github.com/YuukiJapanTech/CA8271x/tree/main/NAND_dump/NOKIA_XS-010S-Q): in that dump the kernel partition had been erased and the uboot is password protected, with an unknown password.
 
 [^ca8271x]: *Hacking CA8271x / CA8289x XGS-PON & 10G-EPON ONTs*, YuukiJapanTech/CA8271x https://github.com/YuukiJapanTech/CA8271x

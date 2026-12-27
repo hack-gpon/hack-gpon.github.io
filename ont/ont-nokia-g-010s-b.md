@@ -30,6 +30,8 @@ sdk: Lantiq FALC ON SDK
 | Serial encoding  | 8-N-1                                    |
 | Form Factor      | miniONT SFP                              |
 
+<NokiaName name="G-010S-B" />
+
 <ImageFigure file="g-010s-b_teardown_1.jpg" alt="G-010S-B Teardown" caption="G-010S-B Teardown" />
 <ImageFigure file="g-010s-b_teardown_2.jpg" alt="G-010S-B Teardown" caption="G-010S-B Teardown" />
 

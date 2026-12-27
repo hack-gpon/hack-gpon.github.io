@@ -19,6 +19,7 @@ import UploadBuffer from './components/UploadBuffer.vue'
 import MolexWiring from './components/MolexWiring.vue'
 import GtcLayers from './components/GtcLayers.vue'
 import ConnectorReflection from './components/ConnectorReflection.vue'
+import NokiaName from './components/NokiaName.vue'
 import OpticalClasses from './components/OpticalClasses.vue'
 import OpticalStatus from './components/OpticalStatus.vue'
 import PonDba from './components/PonDba.vue'
@@ -73,6 +74,7 @@ export default {
     app.component('MolexWiring', MolexWiring)
     app.component('GtcLayers', GtcLayers)
     app.component('ConnectorReflection', ConnectorReflection)
+    app.component('NokiaName', NokiaName)
     app.component('OpticalClasses', OpticalClasses)
     app.component('OpticalStatus', OpticalStatus)
     app.component('PonDba', PonDba)

@@ -26,6 +26,8 @@ sdk: Realtek Unified SDK 2.2
 | Serial encoding  | 8-N-1                                                                        |
 | Form Factor      | ONT                                                                          |
 
+<NokiaName name="G-010G-D" />
+
 ## List of software versions
 - 3TN00816JJLJ25 
 

@@ -33,6 +33,8 @@ kernel: 4.4
 | Serial encoding  | 8-N-1                                                                            |
 | Form Factor      | ONT                                                                              |
 
+<NokiaName name="XS-010X-Q" />
+
 
 ## Default credentials
 
