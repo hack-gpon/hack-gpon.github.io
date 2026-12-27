@@ -51,7 +51,8 @@ const pins = N(60, (i) => {
 })
 
 const labels = {
-  vsol: () => t(350, 50, 17, 'V-SOL') + t(406, 50, 14, 'V2801F') + lines(350, 66, [76, 88, 70, 80]) + matrix(456, 60, 9, 5.6),
+  small: (d) =>
+    t(360, 48, d.brand.length > 6 ? 14 : 18, d.brand) + t(360, 66, 12, d.model) + lines(360, 80, [90, 104, 76]) + matrix(486, 62, 9, 5.6),
   alcatel: () =>
     r(424, 22, 286, 96, 'label', 3) +
     t(438, 46, 19, 'Alcatel-Lucent') +
@@ -399,29 +400,40 @@ const draw = {
     matrix(560, 72, 8, 4.5),
   zteBack: (d) =>
     open(634) +
-    r(0, 0, 240, 140, 'head', 3) +
-    r(-12, 8, 14, 124, 'metal', 2) +
-    p('M2 47H238M2 91H238') +
-    r(178, 47, 22, 44, 'slot', 1) +
-    p('M200 50h36M200 88h36M236 50v14h-14v12h14v12', 'thin') +
-    screw(76, 20) +
-    screw(116, 116) +
+    r(-62, 0, 302, 140, 'head', 3) +
+    r(-74, 8, 14, 124, 'metal', 2) +
+    p('M-60 46H238M-60 92H238') +
+    r(157, 46, 26, 46, 'slot', 1) +
+    p('M183 49h53M183 89h53M236 50v14h-14v12h14v12', 'thin') +
+    screw(26, 20) +
+    screw(77, 118) +
     [8, 106]
-      .map((y) => r(242, y, 52, 26, 'metal', 2) + r(280, y + 6, 10, 12, 'thin', 1) + p(`M242 ${y + 9}h28M242 ${y + 17}h28`, 'thin'))
+      .map((y) => r(242, y, 80, 26, 'metal', 2) + r(296, y + 9, 14, 8, 'thin', 1) + p(`M242 ${y + 9}h24M242 ${y + 17}h24`, 'thin'))
       .join('') +
-    p('M240 46h28v48h-28', 'thin') +
-    p('M258 62L268 70L258 78z', 'ink') +
-    r(336, 18, 184, 104, 'label', 3) +
+    p('M240 46h44v48h-44', 'thin') +
+    p('M270 62L280 70L270 78z', 'ink') +
+    r(346, 18, 204, 104, 'label', 3) +
     (d.label
       ? labels[d.label](d)
-      : t(356, 44, 16, 'GPON ONU SFP') + lines(356, 56, [130]) + bars(356, 66, 140, 24) + lines(366, 106, [104])),
+      : t(362, 44, 16, 'GPON ONU SFP') + lines(362, 56, [150]) + bars(362, 66, 160, 24) + lines(372, 106, [120])),
   zteTop: () =>
     r(236, 3, 484, 134, 'body') +
-    r(0, 0, 244, 140, 'head', 4) +
-    slot(62) +
-    r(-8, 14, 14, 112, 'latch', 4) +
+    r(-62, 0, 306, 140, 'head', 4) +
+    p('M-54 58H0a12 12 0 0 1 0 24H-54z', 'slot') +
+    r(-70, 14, 14, 112, 'latch', 4) +
     N(10, (i) => r(248, 8 + i * 12.8, 26, 8, 'slot', 1)) +
-    p('M244 3H312V137H244M279 3V137M580 3V137', 'thin'),
+    p('M279 3V137M318 3V137M660 3V137', 'thin'),
+  zteSide: () =>
+    r(236, 0, 484, 86, 'body') +
+    r(-62, -4, 306, 116, 'head', 3) +
+    N(14, (i) => p(`M${-42 + i * 21} -2V110`, 'thin')) +
+    p('M244 62H8V66H-48V96') +
+    r(136, 56, 16, 12, 'slot', 2) +
+    r(-70, -12, 16, 16, 'latch', 3) +
+    p('M-68 4V104q0 8 8 8') +
+    N(6, (i) => r(248, 5 + i * 13.4, 26, 8, 'slot', 1)) +
+    p('M318 0V86M318 43H660V0') +
+    r(450, 37, 18, 12, 'slot', 1),
   finTop: (d) =>
     bodyTop() +
     r(8, 0, 236, 140, 'head', 4) +
@@ -786,9 +798,10 @@ const shells = {
     ]
   },
   zte: {
-    left: -20,
+    left: -84,
     views: [
       ['top', 'zteTop', 0, 140],
+      ['side', 'zteSide', 14, 114],
       ['bottom', 'zteBack', 0, 140]
     ]
   },
@@ -861,6 +874,7 @@ export const devices = {
   'alcatel-lucent-o-010s-p': { shell: 'sourcephotonics', brand: 'Alcatel-Lucent', model: 'O-010S-P', latch: blue, sides: ['top'] },
   'avm-g-95sp': { shell: 'cig', brand: 'AVM GmbH', model: 'G-95SP', latch: green },
   'bfw-was-110': { shell: 'was110', brand: 'BFW Solutions', model: 'WAS-110', latch: green },
+  'carlitoxxpro-cpgos03-0490-v2': { shell: 'zte', brand: 'CarlitoxxPro', model: 'CPGOS03-0490 v2', latch: blue, label: 'small' },
   'cig-g-95sp': { shell: 'cig', brand: 'CIG', model: 'G-95SP', latch: green },
   'cig-xe-99s': { shell: 'fins', brand: 'CIG', model: 'XE-99S', latch: blue },
   'conbic-pmg3000-d20b-c': { shell: 'conbic', brand: 'CONBIC', model: 'PMG3000-D20B-C', latch: green },
@@ -886,10 +900,11 @@ export const devices = {
   'odi-dfp-34g-2c2-zte': { shell: 'zte', brand: 'ODI', model: 'DFP-34G-2C2', latch: blue },
   'potron-x-onu-sfpp': { shell: 'potron', brand: 'Potron', model: 'X-ONU-SFPP', latch: blue },
   'sercomm-fgs202': { shell: 'sercomm', brand: 'Sercomm', model: 'FGS202', latch: green },
+  'sourcephotonics-tdfm': { shell: 'sourcephotonics', brand: 'SourcePhotonics', model: 'SPS-34-24T-HP-TDFM', latch: green },
   'technicolor-afm0002': { shell: 'technicolor', brand: 'Technicolor', model: 'AFM0002', latch: green },
   'technicolor-afm0003': { shell: 'technicolor', brand: 'Technicolor', model: 'AFM0003', latch: green },
   'ufiber-uf-instant': { shell: 'ubiquiti', brand: 'UFiber', model: 'UF-Instant', latch: green },
-  'vsol-v2801f': { shell: 'zte', brand: 'V-SOL', model: 'V2801F', latch: blue, label: 'vsol' },
+  'vsol-v2801f': { shell: 'zte', brand: 'V-SOL', model: 'V2801F', latch: blue, label: 'small' },
   'wintop-wt-onu-stick': { shell: 'wintop', brand: 'Wintop', model: 'WT-ONU-STICK', latch: green },
   'zaram-zxos11npi': { shell: 'zaram', brand: 'Zaram', model: 'ZXOS11NPI', latch: green },
   'zisa-op151s': { shell: 'tw', brand: 'ZISA', model: 'OP151S', latch: blue },

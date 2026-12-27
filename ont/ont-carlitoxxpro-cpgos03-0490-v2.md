@@ -16,13 +16,15 @@ sdk: Realtek Luna SDK 1.9
 | RAM          | 64 MB                                 |
 | System       | Linux (Luna SDK 1.9)                   |
 | SFP interfaces | 1 Gbps only, no HSGMII                |
-| Optics       | SC/APC                                |
+| Optics       | SC/UPC, SC/APC on request             |
 | IP address   |                                       |
 | Web Gui      | ✅ user `cpAdmin`, password `cpAdmin` |
 | SSH          |                                       |
 | Telnet       | ✅                                    |
 | Serial       |                                       |
 | Form Factor  | miniONT SFP                           |
+
+<SfpDrawing name="carlitoxxpro-cpgos03-0490-v2" />
 
 # Known Bugs
 
