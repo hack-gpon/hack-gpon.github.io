@@ -299,7 +299,7 @@ OMCC_VER=128
 
 ## Getting/Setting the OMCI traffic management option
 
-How the OLT manages the upstream bandwidth (ME 256 `Traffic management option`): if the upload speed is lower than expected, try the other values[^rtl960x_slow].
+How the OLT manages the upstream bandwidth (ME 256 `Traffic management option`): if the upload speed is lower than expected, try the other values[^rtl960x_slow]. The other things to try are in the [Slow Upload Speed](https://github.com/Anime4000/RTL960x/blob/main/Docs/SlowUploadSpeed.md) guide.
 
 ```sh
 # {{ include.flash }} get OMCI_TM_OPT
