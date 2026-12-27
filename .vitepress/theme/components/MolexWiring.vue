@@ -3,32 +3,33 @@ import { computed, ref, useId } from 'vue'
 import { groundPins, serialSticks } from '../lib/sfpSerial.js'
 import PonFigure from './PonFigure.vue'
 
-/** Wires between a USB-TTL adapter and the SFP connector, for the two groups of Lantiq sticks. */
+/** Wires between a USB-TTL adapter and the SFP connector, for the Lantiq (GPON) and MaxLinear (XGS-PON) sticks. */
 defineProps<{ caption?: string }>()
 const groups = [
-  { label: 'MA5671A / G-010S-P', stick: 'Huawei MA5671A' },
-  { label: 'G-010S-A / G-010S-B', stick: 'Nokia G-010S-A' }
+  { label: 'MA5671A / G-010S-P', lines: ['MA5671A', 'G-010S-P'], stick: 'Huawei MA5671A' },
+  { label: 'G-010S-A / G-010S-B', lines: ['G-010S-A', 'G-010S-B'], stick: 'Nokia G-010S-A' },
+  { label: 'XGS-PON: WAS-110 / X-ONU-SFPP / WT-ONU-STICK', lines: ['WAS-110', 'X-ONU-SFPP', 'WT-ONU-STICK'], stick: 'BFW Solutions WAS-110' }
 ]
 const group = ref(0)
 const name = useId()
 const stick = computed(() => serialSticks.find((s) => s.name === groups[group.value].stick)! as { rx: number; tx: number })
 
-// the pins 1-10 on one side, 20-11 on the other: 1 is in front of 20
+// a board with the Molex: numbered like the one of the page: 20-11 on one side and 10-1 on the other
 const pins = Array.from({ length: 20 }, (_, i) => i + 1)
-const pinX = (n: number) => 116 + (n <= 10 ? n - 1 : 20 - n) * 23.1
+const pinX = (n: number) => 40 + (n <= 10 ? 10 - n : 20 - n) * 17
 const use = (n: number) =>
   n === 14 ? 'ground' : n === 15 || n === 16 ? 'power' : n === stick.value.rx ? 'rx' : n === stick.value.tx ? 'tx' : groundPins.includes(n) ? 'spare' : ''
 const adapter = [
-  { name: 'GND', y: 100, type: 'ground' },
-  { name: '3.3 V', y: 120, type: 'power' },
-  { name: 'RX', y: 140, type: 'rx' },
-  { name: 'TX', y: 160, type: 'tx' }
+  { name: 'GND', x: 88, type: 'ground' },
+  { name: '3.3 V', x: 116, type: 'power' },
+  { name: 'TX', x: 144, type: 'tx' },
+  { name: 'RX', x: 172, type: 'rx' }
 ]
 const wires = computed(() => [
-  { type: 'ground', d: `M68 100H80V30H${pinX(14)}V96` },
-  { type: 'power', d: `M68 120H90V50H${pinX(15)}V96M${pinX(16)} 50V96` },
-  { type: 'rx', d: `M68 140H90V210H${pinX(stick.value.rx)}V164` },
-  { type: 'tx', d: `M68 160H80V230H${pinX(stick.value.tx)}V164` }
+  { type: 'ground', d: `M88 198V180H7V12H${pinX(14)}V58` },
+  { type: 'power', d: `M116 198V169H18V28H${pinX(15)}V58M${pinX(16)} 28V58` },
+  { type: 'rx', d: `M172 198V147H${pinX(stick.value.rx)}V126` },
+  { type: 'tx', d: `M144 198V158H${pinX(stick.value.tx)}V126` }
 ])
 const table = computed(() => [
   { type: 'power', wire: '3.3 V', pin: '15 and 16' },
@@ -46,30 +47,44 @@ const table = computed(() => [
         <input v-model="group" type="radio" :name="name" :value="i" />{{ g.label }}
       </label>
     </fieldset>
-    <svg viewBox="0 0 340 240" role="img" :aria-label="table.map((t) => `${t.wire} of the adapter to pin ${t.pin}`).join(', ')">
-      <rect class="usb" x="1" y="116" width="12" height="28" rx="2" />
-      <rect class="device" x="12" y="84" width="56" height="92" rx="5" />
-      <text x="40" y="76">USB-TTL</text>
-      <template v-for="a in adapter" :key="a.name">
-        <circle :class="['hole', a.type]" cx="62" :cy="a.y" r="4" />
-        <text x="54" :y="a.y + 4" class="end">{{ a.name }}</text>
-      </template>
+    <svg viewBox="0 0 340 236" role="img" :aria-label="`The stick is in the SFP connector of the board. ${table.map((t) => `${t.wire} of the adapter to pin ${t.pin}`).join(', ')}`">
+      <rect class="board" x="28" y="50" width="178" height="84" rx="3" />
+      <rect class="molex" x="140" y="76" width="66" height="32" rx="2" />
+      <text x="168" y="96" class="light">Molex</text>
+      <text x="82" y="96" class="light">SFP board</text>
+      <rect class="edge-pads" x="196" y="80" width="12" height="24" />
 
-      <rect class="device" x="102" y="88" width="236" height="84" rx="5" />
-      <text x="220" y="134">SFP connector (Molex)</text>
+      <rect class="stick" x="204" y="62" width="112" height="60" rx="3" />
+      <path class="latch" d="M216 62v60M306 62v60" />
+      <rect class="sticker" x="222" y="70" width="78" height="44" rx="2" />
+      <text x="261" y="82" class="dark strong">SFP stick</text>
+      <text v-for="(line, i) in groups[group].lines" :key="line" x="261" :y="93 + i * 9.5" class="dark small">{{ line }}</text>
+      <rect class="optic" x="316" y="70" width="20" height="44" rx="2" />
+      <rect class="hole-optic" x="324" y="80" width="12" height="24" />
+      <text x="318" y="136">Fibre</text>
+
       <g v-for="n in pins" :key="n" :class="['pin', use(n)]">
-        <rect :x="pinX(n) - 10" :y="n <= 10 ? 144 : 96" width="20" height="20" rx="3" />
-        <text :x="pinX(n)" :y="n <= 10 ? 158 : 110">{{ n }}</text>
+        <rect :x="pinX(n) - 7.5" :y="n <= 10 ? 111 : 57" width="15" height="16" rx="2" />
+        <text :x="pinX(n)" :y="n <= 10 ? 123 : 69">{{ n }}</text>
       </g>
+
+      <rect class="device" x="68" y="192" width="184" height="40" rx="5" />
+      <rect class="usb" x="252" y="201" width="18" height="22" rx="2" />
+      <text x="221" y="216">USB-TTL</text>
       <template v-for="w in wires" :key="w.type">
         <path class="edge" :d="w.d" />
         <path :class="['wire', w.type]" :d="w.d" />
+      </template>
+      <template v-for="a in adapter" :key="a.name">
+        <circle :class="['hole', a.type]" :cx="a.x" cy="202" r="4.5" />
+        <text :x="a.x" y="222">{{ a.name }}</text>
       </template>
     </svg>
     <ul>
       <li v-for="t in table" :key="t.type"><i :class="t.type" />{{ t.wire }} → pin <b>{{ t.pin }}</b></li>
     </ul>
-    <p>Pin 1 is in front of pin 20: check where they are on your connector. If nothing appears swap RX and TX: some adapters, and the tables of some pages, name them the other way around.</p>
+    <p>Follow the numbers of the pins, their position can be different on your board. If nothing appears swap RX and TX: some adapters, and the tables of some pages, name them the other way around.</p>
+    <p>The 3.3 V of the adapter is often not enough for the stick: see <a href="/ttl-uart-adapter/#power-supply">Power supply</a>.</p>
   </PonFigure>
 </template>
 
@@ -98,8 +113,58 @@ const table = computed(() => [
   font-size: 11px;
 }
 
-.pon-figure svg .end {
-  text-anchor: end;
+.pon-figure svg .pin text {
+  font-size: 10px;
+}
+
+.pon-figure svg .small {
+  font-size: 9px;
+}
+
+.pon-figure svg .strong {
+  font-weight: 700;
+}
+
+.pon-figure svg .light {
+  fill: #fff;
+}
+
+.pon-figure svg .dark {
+  fill: #1b1b1f;
+}
+
+.board {
+  fill: #1f6b3a;
+}
+
+.molex {
+  fill: #1b1b1f;
+  stroke: #6b6b73;
+}
+
+.edge-pads {
+  fill: #d9a520;
+}
+
+.stick {
+  fill: #b9bdc4;
+  stroke: #70747c;
+}
+
+.latch {
+  stroke: #8b9098;
+}
+
+.sticker {
+  fill: #fff;
+}
+
+.optic {
+  fill: #5b5f67;
+}
+
+.hole-optic {
+  fill: #1b1b1f;
 }
 
 .usb {
@@ -109,13 +174,13 @@ const table = computed(() => [
 .wire,
 .edge {
   fill: none;
-  stroke-width: 3.5;
+  stroke-width: 3;
   stroke-linejoin: round;
   stroke: var(--wire);
 }
 
 .edge {
-  stroke-width: 5.5;
+  stroke-width: 5;
   stroke: var(--vp-c-text-2);
 }
 
