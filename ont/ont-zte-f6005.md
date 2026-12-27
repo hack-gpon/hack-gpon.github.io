@@ -221,5 +221,7 @@ The buffer size of the hardware is suboptimal: because of this the ONT is unable
 
 In versions V6.0.10N14 and V6.0.10P2N02 this problem is felt more than with newer firmware as in the new versions (V6.0.10N20, V6.0.10P2N18, V6.0.10P2N19), an attempt is made to avoid buffer filling by means of pause frames. Not all routers support pause frames and some may still suffer from problems with the latest updates.
 
+Why it happens and what can be done on the router: [Slow upload to far servers](/slow-upload).
+
 In version V6.0.10P2N18, problems were found in download speeds with 1 Gbps links.
 

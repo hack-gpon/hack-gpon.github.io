@@ -86,6 +86,8 @@ With the 2.5G modes the upload can be much slower than with the ONT of the ISP, 
 - the bandwidth limits set by hand with `diag`, until the next reboot;
 - on MikroTik, a limit on what the router sends to the stick, see [GPON upstream flooding](/mikrotik#gpon-upstream-flooding).
 
+If the upload is slow only to the far servers the cause is usually the small buffer: see [Slow upload to far servers](/slow-upload).
+
 # Devices
 
 <ChipsetDevices />

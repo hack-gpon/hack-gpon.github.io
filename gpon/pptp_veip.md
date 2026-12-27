@@ -87,6 +87,7 @@ Similarly, all UNI-side modules within a VEIP are invisible to and cannot be man
 
 In some countries, it is also used to allow quick switches between ISPs: ISP A is assigned to Ethernet port 1 of the HGU, ISP B is assigned to Ethernet port 2 of the HGU, and so on[^nanomad_fc],[^anime_rtl960x],[^huawei_veip].
 
+<GponDiagram kind="veip" caption="Service Process of HGU ONU" />
 
 ```mermaid
 flowchart LR

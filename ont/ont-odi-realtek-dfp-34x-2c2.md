@@ -256,7 +256,7 @@ In `ME 6` (`CircuitPack`), replace `0x454c545812345678` with the hex GPON serial
   diag bandwidth set egress port all rate 4194296
   diag bandwidth set ingress port all rate 4194296
   ```
-- With a 2.5G link the host can send more than the ~1.24 Gbps of the GPON upstream, causing drops and bufferbloat: limit the egress on the host, see [MikroTik](/mikrotik#gpon-upstream-flooding)
+- With a 2.5G link the host can send more than the ~1.24 Gbps of the GPON upstream, causing drops and bufferbloat: limit the egress on the host, see [Slow upload to far servers](/slow-upload) and [MikroTik](/mikrotik#gpon-upstream-flooding)
 
 # Miscellaneous Links
 

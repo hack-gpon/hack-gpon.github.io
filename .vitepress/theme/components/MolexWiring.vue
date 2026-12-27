@@ -88,7 +88,7 @@ const table = computed(() => [
     <ul>
       <li v-for="t in table" :key="t.type"><i :class="t.type" />{{ t.wire }} → pin <b>{{ t.pin }}</b></li>
     </ul>
-    <p>Follow the numbers of the pins, their position can be different on your board. <template v-if="neutral">RX and TX are in the table below.</template>
+    <p>Follow the numbers of the pins, their position can be different on your board. <template v-if="neutral">RX and TX are in the table of this page.</template>
       <template v-else>If nothing appears swap RX and TX: some adapters, and the tables of some pages, name them the other way around.</template></p>
     <p>The 3.3 V of the adapter is often not enough for the stick: see <a href="/ttl-uart-adapter/#power-supply">Power supply</a>.</p>
   </PonFigure>

@@ -15,6 +15,7 @@ import FirmwareIndex from './components/FirmwareIndex.vue'
 import FirmwareList from './components/FirmwareList.vue'
 import GtcFrame from './components/GtcFrame.vue'
 import GponDiagram from './components/GponDiagram.vue'
+import UploadBuffer from './components/UploadBuffer.vue'
 import MolexWiring from './components/MolexWiring.vue'
 import GtcLayers from './components/GtcLayers.vue'
 import PonDba from './components/PonDba.vue'
@@ -57,6 +58,7 @@ export default {
     app.component('FirmwareList', FirmwareList)
     app.component('GtcFrame', GtcFrame)
     app.component('GponDiagram', GponDiagram)
+    app.component('UploadBuffer', UploadBuffer)
     app.component('MolexWiring', MolexWiring)
     app.component('GtcLayers', GtcLayers)
     app.component('PonDba', PonDba)

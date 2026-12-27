@@ -3,7 +3,7 @@ import { useId } from 'vue'
 import PonFigure from './PonFigure.vue'
 
 /** Static drawings of the GPON page: the same content of the figures of the G.984.3. */
-defineProps<{ kind: 'upstream' | 'uplane' | 'layers' | 'ethernet'; caption?: string }>()
+defineProps<{ kind: 'upstream' | 'uplane' | 'layers' | 'ethernet' | 'veip'; caption?: string }>()
 const arrow = `gpon-arrow-${useId()}`
 
 // upstream: number of ports of each T-CONT of each ONU
@@ -89,6 +89,13 @@ const stack = <T extends { h: number }>(parts: T[]) => {
   let y = 24
   return parts.map((part) => ({ ...part, y: (y += part.h) - part.h }))
 }
+// veip: the LAN and the WANs of the router, and the three ways after the bridge
+const lans = [47, 129, 211, 293].map((x, i) => ({ x, eth: `eth${i}`, br: `br${i}`, wan: ['WAN0', 'WAN1', 'WAN2', 'WAN2'][i], vlan: ['VID100', 'untag', 'VID300/P2', 'VID400/P2'][i] }))
+const ways = [
+  { x: 57, mapping: true, bridge: 'M27 308L132 280' },
+  { x: 171, mapping: true, bridge: 'M141 308L156 282' },
+  { x: 285, mapping: false, bridge: 'M255 308L206 280' }
+]
 const columns = [
   { x: 24, w: 118, parts: stack(packet) },
   { x: 180, w: 106, parts: stack(gem) }
@@ -147,6 +154,57 @@ const columns = [
       <g v-for="p in protocols" :key="p.name" class="onu1">
         <rect :class="p.gtc ? 'plain' : 'box'" :x="p.x" :y="p.y" :width="p.w" height="22" rx="11" />
         <text :x="p.x + p.w / 2" :y="p.y + 15" class="small">{{ p.name }}</text>
+      </g>
+    </svg>
+
+    <svg v-else-if="kind === 'veip'" viewBox="0 0 340 426" role="img" aria-label="In the RG each Ethernet port goes through a bridge to a WAN with its VLAN, and all the WANs go to the VEIP. In the OMCI the VEIP, with its ExtVlan, goes through a port to the bridge. The bridge has three ports, each with a VlanFIT: two go through a 802.1p mapping to two GEM IWTP, the third directly to one GEM IWTP">
+      <rect class="device" x="2" y="2" width="336" height="142" rx="6" />
+      <text x="10" y="17" class="start strong">RG</text>
+      <path v-for="l in lans.filter((l) => l.eth !== 'eth2')" :key="l.x" class="fibre" :d="`M${l.x} 44V60`" />
+      <path class="fibre" d="M211 44L145 62" />
+      <g v-for="l in lans" :key="l.x">
+        <path class="fibre" :d="`M${l.x} 80V98`" />
+        <path class="wan" :d="`M${l.x} 134V172`" />
+        <rect class="inner" :x="l.x - 24" y="24" width="48" height="20" rx="3" />
+        <text :x="l.x" y="38">{{ l.eth }}</text>
+        <rect class="full onu1" :x="l.x - 24" y="60" width="48" height="20" rx="3" />
+        <text :x="l.x" y="74" class="white">{{ l.br }}</text>
+        <rect class="inner" :x="l.x - 38" y="98" width="76" height="36" rx="3" />
+        <text :x="l.x" y="113">{{ l.wan }}</text>
+        <text :x="l.x" y="127" class="small">({{ l.vlan }})</text>
+      </g>
+      <path class="dashed" d="M2 158H338" />
+      <text x="330" y="222" class="end strong">OMCI</text>
+      <g class="onu3">
+        <path v-for="d in ['M170 196V208', 'M170 230V244']" :key="d" class="flow" :d="d" :marker-start="`url(#${arrow})`" :marker-end="`url(#${arrow})`" />
+        <path class="flow" d="M42 210V198" :marker-end="`url(#${arrow})`" />
+        <rect class="full" x="2" y="172" width="336" height="24" rx="4" />
+        <text x="170" y="188" class="white strong">VEIP</text>
+        <rect class="box" x="10" y="210" width="64" height="22" rx="4" />
+        <text x="42" y="225">ExtVlan</text>
+        <rect class="box" x="146" y="208" width="48" height="22" rx="4" />
+        <text x="170" y="223">Port</text>
+        <ellipse class="box" cx="170" cy="264" rx="54" ry="19" />
+        <text x="170" y="268">Bridge</text>
+        <g v-for="w in ways" :key="w.x">
+          <path class="flow" :d="w.bridge" :marker-end="`url(#${arrow})`" />
+          <path class="dashed" :d="`M${w.x - 10} 319H${w.x}`" />
+          <rect class="box" :x="w.x - 50" y="308" width="40" height="22" rx="4" />
+          <text :x="w.x - 30" y="323">Port</text>
+          <rect class="box" :x="w.x" y="308" width="50" height="22" rx="4" />
+          <text :x="w.x + 25" y="323" class="small">VlanFIT</text>
+          <path class="flow" :d="`M${w.x - 30} 330V${w.mapping ? 344 : 388}`" :marker-end="`url(#${arrow})`" />
+          <template v-if="w.mapping">
+            <rect class="box" :x="w.x - 50" y="346" width="100" height="22" rx="4" />
+            <text :x="w.x" y="361" class="small">802.1p Mapping</text>
+          </template>
+          <g v-for="x in w.mapping ? [w.x - 27, w.x + 27] : [w.x - 27]" :key="x">
+            <path v-if="w.mapping" class="flow" :d="`M${x} 369V389`" :marker-start="`url(#${arrow})`" :marker-end="`url(#${arrow})`" />
+            <rect class="box" :x="x - 23" y="390" width="46" height="34" rx="4" />
+            <text :x="x" y="404" class="small">GEM</text>
+            <text :x="x" y="417" class="small">IWTP</text>
+          </g>
+        </g>
       </g>
     </svg>
 
@@ -223,6 +281,11 @@ const columns = [
   fill: none;
   stroke: var(--vp-c-text-1);
   stroke-width: 1.2;
+}
+
+.wan {
+  stroke: var(--vp-c-text-1);
+  stroke-width: 2.5;
 }
 
 .thick {
