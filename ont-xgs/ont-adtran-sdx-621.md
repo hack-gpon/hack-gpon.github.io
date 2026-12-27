@@ -2,6 +2,7 @@
 title: Adtran SDX 621
 has_children: false
 parent: Adtran
+uni: PPTP
 ---
 
 # Hardware Specifications

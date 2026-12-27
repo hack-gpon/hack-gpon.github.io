@@ -15,6 +15,16 @@ export const settings = [
   { id: 'software', label: 'Software version', short: 'SW version', pattern: /software version|\bHW\/SW version/i },
   { id: 'mac', label: 'MAC address', short: 'MAC', pattern: /\bMAC address/i }
 ]
+/** Kinds of port that an ONT shows to the OLT: front matter `uni` of its page. */
+export const uniTypes = ['PPTP', 'VEIP']
+
+export function parseUni(text = '') {
+  const found = String(text ?? '').split(',').map((t) => t.trim()).filter(Boolean)
+  const unknown = found.find((t) => !uniTypes.includes(t))
+  if (unknown) throw new Error(`unknown "uni" ${unknown}, it must be one of ${uniTypes.join(', ')}`)
+  return found
+}
+
 export const settingIds = settings.map((s) => s.id)
 
 /** Anchor of a heading, as VitePress makes it. */
@@ -57,13 +67,14 @@ export function moduleAccess(rows) {
 }
 
 /** Whether a device passes the filters. An empty filter accepts everything. */
-export function matches(module, { type = '', kind = '', speed = '', settings: wanted = [], firmware = false, access = false, text = '' } = {}) {
+export function matches(module, { type = '', kind = '', speed = '', uni = '', settings: wanted = [], firmware = false, access = false, text = '' } = {}) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean)
   const name = [module.title, module.manufacturer, module.code, ...module.chips.map((c) => c.model)].join(' ').toLowerCase()
   return (
     (!type || module.type === type) &&
     (!kind || module.kind === kind) &&
     (!speed || parseFloat(module.speed || 0) >= parseFloat(speed)) &&
+    (!uni || module.uni.includes(uni)) &&
     wanted.every((id) => module.settings[id]) &&
     (!firmware || module.firmwares.length > 0) &&
     (!access || module.access.some((a) => a !== 'Web')) &&

@@ -4,6 +4,7 @@ has_children: false
 parent: TP-Link
 sdk: Realtek Luna SDK 1.9
 kernel: 2.6.30.9
+uni: PPTP
 ---
 
 # Hardware Specifications

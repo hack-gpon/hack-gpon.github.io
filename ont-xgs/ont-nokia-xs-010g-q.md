@@ -2,6 +2,7 @@
 title: Nokia XS-010G-Q
 has_children: false
 parent: Nokia
+uni: PPTP
 ---
 
 # Hardware Specifications

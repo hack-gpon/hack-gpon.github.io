@@ -12,7 +12,7 @@ const devices = ((theme.value.modules ?? []) as OntModule[])
   .filter((m) => m.kind !== 'hgu')
   .map((m) => ({ ...m, firmwares: firmwares.filter((f) => f.badge !== 'stock' && f.devices.some((d) => d.url === m.url && ['works', 'procedure', 'reported'].includes(d.status))) }))
 
-const empty = () => ({ type: '', kind: '', speed: '', settings: [] as string[], firmware: false, access: false, text: '' })
+const empty = () => ({ type: '', kind: '', speed: '', uni: '', settings: [] as string[], firmware: false, access: false, text: '' })
 const filters = reactive(empty())
 const found = computed(() => devices.filter((d) => matches(d, filters)))
 </script>
@@ -45,6 +45,13 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
             <option value="10G">10 Gbps</option>
           </select>
         </label>
+        <label :for="`${id}-uni`">Port for the OLT
+          <select :id="`${id}-uni`" v-model="filters.uni" class="form-control">
+            <option value="">All</option>
+            <option value="PPTP">PPTP (bridge, SFU)</option>
+            <option value="VEIP">VEIP (router, HGU)</option>
+          </select>
+        </label>
       </div>
       <fieldset>
         <legend>The page explains how to change</legend>
@@ -69,6 +76,7 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
             <th>ONT</th>
             <th>PON</th>
             <th>Ethernet side</th>
+            <th>PPTP or VEIP</th>
             <th>Chipset</th>
             <th>What can be changed</th>
             <th>Access</th>
@@ -80,6 +88,7 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
             <td><a :href="withBase(d.url)">{{ d.title }}</a></td>
             <td class="nowrap">{{ d.type }}</td>
             <td class="nowrap">{{ d.speed && `${parseFloat(d.speed)} Gbps` }}</td>
+            <td>{{ d.uni.join(', ') }}</td>
             <td>{{ d.chips.map((c) => c.model).join(', ') }}</td>
             <td class="links">
               <template v-for="s in settings" :key="s.id">

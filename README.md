@@ -128,6 +128,12 @@ settings: serial, ploam, loid, vendor, equipment, mac   # also: hardware, softwa
 settings_page: /ont-lantiq-print-eeprom
 ```
 
+The port that the ONT shows to the OLT is in the front matter too. Leave it out when it is not documented:
+
+```yaml
+uni: PPTP, VEIP   # or only one of them
+```
+
 ### External links
 
 `npm run check-links` checks the external links, and a workflow does it every week: it opens an issue with the

@@ -83,7 +83,7 @@ If your ONT does not have the one that the profile uses, the OLT cannot complete
 
 1. **See what the original ONT has**, from its shell or from an OMCI capture: ME 329 or ME 11. If it was a router, try first with the VEIP.
 2. **See what the new one has.** On the Realtek ONTs `omcicli mib get 329` and `omcicli mib get 11` list the two MEs.
-3. **Use a stick or a firmware with the right port**, see the table below.
+3. **Use a stick or a firmware with the right port**, see the table below or [Find an ONT](/find-ont).
 4. **Check also the number of the port.** Some OLTs want the same Entity ID as the original: for the VEIP it is often `0x0e01`, see [VEIP slot ID](/ont-odi-realtek-dfp-34x-2c2#getting-setting-the-veip-slot-id). With the PPTP the service can be on a port that a stick does not have, for example the LAN 4: it needs the *4-port emulation*.
 
 | Stick | Port | 4-port emulation |

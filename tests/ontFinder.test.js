@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { documentedSettings, headingAnchor, matches, moduleAccess, moduleSpeed } from '../.vitepress/theme/lib/ontFinder.js';
+import { documentedSettings, headingAnchor, matches, moduleAccess, moduleSpeed, parseUni } from '../.vitepress/theme/lib/ontFinder.js';
 
 test('headingAnchor gives the anchors of VitePress', () => {
     for (const [heading, anchor] of [['Getting/Setting OMCI hardware version (ME 256)', 'getting-setting-omci-hardware-version-me-256'], ['Getting and Setting S/N', 'getting-and-setting-s-n'], ['2.5G ports', '_2-5g-ports']])
@@ -32,12 +32,21 @@ test('moduleAccess keeps only the available ones', () => {
 });
 
 test('matches applies all the filters', () => {
-    const m = { title: 'ODI DFP-34X-2C2', type: 'GPON', kind: 'sfp', speed: '2.5G', manufacturer: 'ODI', code: '', chips: [{ model: 'Realtek RTL9601D' }], settings: { serial: '/x/#s' }, firmwares: [], access: ['Web'] };
+    const m = { title: 'ODI DFP-34X-2C2', type: 'GPON', kind: 'sfp', speed: '2.5G', uni: ['PPTP'], manufacturer: 'ODI', code: '', chips: [{ model: 'Realtek RTL9601D' }], settings: { serial: '/x/#s' }, firmwares: [], access: ['Web'] };
     assert.ok(matches(m));
     assert.ok(matches(m, { type: 'GPON', kind: 'sfp', speed: '1G', settings: ['serial'], text: 'odi 9601d' }));
+    assert.ok(matches(m, { uni: 'PPTP' }));
+    assert.ok(!matches(m, { uni: 'VEIP' }));
+    assert.ok(!matches({ ...m, uni: [] }, { uni: 'PPTP' }));
     assert.ok(!matches(m, { speed: '10G' }));
     assert.ok(!matches({ ...m, speed: '' }, { speed: '1G' }));
     assert.ok(!matches(m, { settings: ['serial', 'ploam'] }));
     assert.ok(!matches(m, { firmware: true }));
     assert.ok(!matches(m, { access: true }));
+});
+
+test('parseUni reads the front matter and refuses other names', () => {
+    assert.deepEqual(parseUni('PPTP, VEIP'), ['PPTP', 'VEIP']);
+    assert.deepEqual(parseUni(undefined), []);
+    assert.throws(() => parseUni('SFU'), /unknown "uni" SFU/);
 });

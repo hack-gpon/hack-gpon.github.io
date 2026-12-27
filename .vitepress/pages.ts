@@ -19,7 +19,7 @@ import {
   seriesInfo
 } from './theme/lib/kernel.js'
 import { expandPartials } from './partials'
-import { documentedSettings, moduleAccess, moduleSpeed, settingIds } from './theme/lib/ontFinder.js'
+import { documentedSettings, moduleAccess, moduleSpeed, parseUni, settingIds } from './theme/lib/ontFinder.js'
 import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
 import { parseWifi, wifiSummary } from './theme/lib/wifi.js'
 
@@ -374,6 +374,8 @@ export interface OntModule {
   interfaces: string
   /** speed of the Ethernet side, for the search: `1G`, `2.5G`, `10G`, or empty */
   speed: string
+  /** port shown to the OLT: `PPTP`, `VEIP`, both, or empty when it is not documented */
+  uni: string[]
   /** documented ways to enter the device: `Web`, `SSH`, `Telnet`, `Serial` */
   access: string[]
   /** settings that the page explains how to change, with the link to their section */
@@ -475,6 +477,12 @@ for (const page of pages) {
       if (!settingIds.includes(id) || !url) throw new Error(`[settings] ${page.file}: unknown setting "${id}", or missing "settings_page"`)
       settings[id] ??= url
     }
+    let uni: string[]
+    try {
+      uni = parseUni(page.frontmatter.uni)
+    } catch (e) {
+      throw new Error(`[uni] ${page.file}: ${(e as Error).message}`)
+    }
     moduleList.push({
       kind,
       url: page.url,
@@ -490,6 +498,7 @@ for (const page of pages) {
           ? interfaces
           : (kind === 'hgu' && knownText(cell('Ethernet ports', 'Ethernet'))) || speed,
       speed: kind === 'sfp' ? moduleSpeed(interfaces) : speed,
+      uni,
       access: moduleAccess({ Web: cell('Web Gui', 'Web GUI'), SSH: cell('SSH'), Telnet: cell('Telnet'), Serial: cell('Serial') }),
       settings,
       wifi: kind === 'hgu' ? wifiSummary(wifiRadios.get(page.url) ?? []) : '',

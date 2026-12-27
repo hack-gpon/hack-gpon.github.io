@@ -4,6 +4,7 @@ has_children: false
 parent: LEOX
 sdk: Realtek Luna SDK 3.3
 kernel: 3.18
+uni: PPTP, VEIP
 ---
 
 # Hardware Specifications

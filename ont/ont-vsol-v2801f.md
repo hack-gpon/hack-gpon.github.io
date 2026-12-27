@@ -3,6 +3,7 @@ title: V-SOL V2801F
 has_children: false
 parent: V-SOL
 sdk: Realtek Luna SDK 1.9
+uni: PPTP, VEIP
 ---
 
 # Hardware Specifications

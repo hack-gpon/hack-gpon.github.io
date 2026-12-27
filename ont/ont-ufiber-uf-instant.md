@@ -3,6 +3,7 @@ title: UFiber UF-Instant
 has_children: false
 parent: UFiber
 sdk: Realtek Luna SDK 1.9
+uni: PPTP
 ---
 
 # Hardware Specifications
