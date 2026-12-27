@@ -10,7 +10,7 @@ export const lossPerConnector = 0.3
  * Classes of the optics. `loss`: minimum and maximum loss of the line in dB; `Tx`: minimum and maximum launched
  * power in dBm; `Rx`: sensitivity and overload in dBm. Only the classes with a source for the power have them.
  * GPON: G.984.2 (08/2019), tables A.1, V.1 and V.2. XG-PON: G.987.2 (02/2023), tables 9-3 and 9-4, variants `a` of
- * N2 and E2. XGS-PON: G.9807.1 (02/2023), tables B.9.3 and B.9.4. PR30: data sheets of an ONT and of an OLT module.
+ * N2 and E2. XGS-PON: G.9807.1 (02/2023), tables B.9.3 and B.9.4.
  */
 export const classes = {
   GPON: {
@@ -32,13 +32,6 @@ export const classes = {
     N2: { loss: [16, 31], oltTx: [4, 7], ontRx: [-28, -9], ontTx: [4, 9], oltRx: [-28, -7] },
     E1: { loss: [18, 33], oltTx: [6, 9], ontRx: [-28, -9], ontTx: [4, 9], oltRx: [-30, -9] },
     E2: { loss: [20, 35], oltTx: [8, 11], ontRx: [-28, -9], ontTx: [4, 9], oltRx: [-32, -11] }
-  },
-  EPON: { PX10: { loss: [5, 20] }, PX20: { loss: [10, 24] } },
-  '10G-EPON': {
-    'PR10, PRX10': { loss: [5, 20] },
-    'PR20, PRX20': { loss: [10, 24] },
-    PR30: { loss: [15, 29], oltTx: [2, 5], ontRx: [-28.5, -10], ontTx: [4, 9], oltRx: [-28, -6] },
-    PRX30: { loss: [15, 29] }
   }
 }
 

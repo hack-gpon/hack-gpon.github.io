@@ -121,8 +121,6 @@ For example `1000BASE-PX20-U` is a 1G-EPON ONU with the 20 power budget, while `
 
 The nominal reach and split are informative only: devices that exceed them are still compliant. PRX30 has no 1G-EPON counterpart in 802.3ah[^hajduczenia-av].
 
-The power in dBm, and the comparison with the other PONs, are in [Laser classes and optical power](/optical-power).
-
 ## Wavelength plan
 
 | Signal                   | Band                          |
