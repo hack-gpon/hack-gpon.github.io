@@ -11,7 +11,7 @@ kernel: 2.6.30.9
 | --------------- | -------------------------------- |
 | Vendor/Brand    | Calix                            |
 | Model           | GigaPoint 801Gv2                 |
-| Chipset         | `5VT2511B` (U3414) |
+| Chipset         | [5VT2511B](/chipset-realtek-rtl960x) (U3414), Realtek based, RTL model unconfirmed |
 | CPU             | MIPS, 400 MHz                    |
 | Flash           | 32 MiB SPI NOR, Winbond JEDEC ID `EF4019` |
 | RAM             | DDR2, 325 MHz (`mem=63M`, fitted capacity unconfirmed) |
