@@ -13,6 +13,7 @@ import FirmwareBadge from './components/FirmwareBadge.vue'
 import FirmwareCompatibility from './components/FirmwareCompatibility.vue'
 import FirmwareIndex from './components/FirmwareIndex.vue'
 import FirmwareList from './components/FirmwareList.vue'
+import GtcFrame from './components/GtcFrame.vue'
 import HisensePloam from './components/HisensePloam.vue'
 import ImageFigure from './components/ImageFigure.vue'
 import LantiqEeprom from './components/LantiqEeprom.vue'
@@ -47,6 +48,7 @@ export default {
     app.component('FirmwareCompatibility', FirmwareCompatibility)
     app.component('FirmwareIndex', FirmwareIndex)
     app.component('FirmwareList', FirmwareList)
+    app.component('GtcFrame', GtcFrame)
     app.component('HisensePloam', HisensePloam)
     app.component('ImageFigure', ImageFigure)
     app.component('LantiqEeprom', LantiqEeprom)
