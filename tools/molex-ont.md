@@ -13,7 +13,7 @@ In some sticks, such as those based on Lantiq chipsets, the serial interface is 
 - the use of a board to which the SFP molex is soldered, exposing the main SFP pins.
 - a ready-made breakout board that already exposes all 20 SFP pins on 2.54 mm headers, if you'd rather not solder an SMD Molex connector yourself (see below).
 
-<ImageFigure file="ma5671a-root-1.jpg" alt="Example of how the SFP-TTL adapter is to be connected" caption="Example of how the SFP-TTL adapter is to be connected" />
+<MolexWiring caption="Example of how the SFP-TTL adapter is to be connected" />
 
 <ImageFigure file="new-root-procedure/board-molex-arduino.jpg" alt="Example of how the SFP-TTL adapter is to be used with a custom board" caption="Example of how the SFP-TTL adapter is to be used with a custom board" />
 

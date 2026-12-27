@@ -14,6 +14,7 @@ import FirmwareCompatibility from './components/FirmwareCompatibility.vue'
 import FirmwareIndex from './components/FirmwareIndex.vue'
 import FirmwareList from './components/FirmwareList.vue'
 import GtcFrame from './components/GtcFrame.vue'
+import MolexWiring from './components/MolexWiring.vue'
 import GtcLayers from './components/GtcLayers.vue'
 import PonDba from './components/PonDba.vue'
 import PonDbaExample from './components/PonDbaExample.vue'
@@ -54,6 +55,7 @@ export default {
     app.component('FirmwareIndex', FirmwareIndex)
     app.component('FirmwareList', FirmwareList)
     app.component('GtcFrame', GtcFrame)
+    app.component('MolexWiring', MolexWiring)
     app.component('GtcLayers', GtcLayers)
     app.component('PonDba', PonDba)
     app.component('PonDbaExample', PonDbaExample)

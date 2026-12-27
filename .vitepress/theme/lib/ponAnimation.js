@@ -92,7 +92,8 @@ export function dbaState(time) {
 }
 
 /**
- * Bandwidth of a T-CONT during the time, in units of the drawing: what it asks for and what the DBA gives it.
+ * Bandwidth of a T-CONT during the time, in units of the drawing: the desired one (`asked`) and the actual one, that
+ * is the one allocated by the DBA (`given`). `curve` is the actual one as it is drawn, it needs some time to change.
  * Same example of "GPON E2E Fundamentals", Zyxel 2018.
  */
 export const dbaExample = {
@@ -100,16 +101,17 @@ export const dbaExample = {
   assured: 11,
   maximum: 15,
   asked: [4, 7, 6, 5, 11, 7, 1, 13, 9, 8, 12, 13, 11, 13, 14, 15, 15, 12, 9, 8],
-  given: [4, 7, 6, 5, 11, 7, 2, 13, 9, 8, 11, 12, 11, 12, 14, 14, 15, 11, 9, 8]
+  given: [4, 7, 6, 5, 11, 7, 2, 12.8, 9, 8, 11.2, 12.6, 11, 12.8, 13.9, 14.7, 14.8, 11.5, 9, 8],
+  curve:
+    'M0 4H1V7H2V6H3V5H4V11H5V7H6V2H7V12.3Q7.1 12.85 7.5 12.85Q7.95 12.85 8 12V9H9V8H10V11C10.6 11.1 11 11.3 11.1 11.8' +
+    'C11.2 12.6 11.4 12.7 11.6 12.6C11.9 12.4 12 12 12.05 11H13V12L13.15 11.7L13.3 11.6L13.5 13H14C14.1 13 14.2 13.9 14.3 14H15V14.5' +
+    'C15.2 14.7 16 14.6 16.4 14.95C16.8 14.3 16.95 14 17 12C17.2 11.4 17.9 11.6 18 11V9H19V8H20'
 }
 
 /** Explanation of one moment of the example. */
 export function dbaMoment(i) {
-  const { fixed, assured } = dbaExample
-  const asked = dbaExample.asked[i]
-  const given = dbaExample.given[i]
-  if (asked < fixed) return 'It asks for less than the fixed bandwidth, that is reserved for it anyway.'
-  if (asked <= assured) return 'It asks for less than the assured bandwidth, or the same: it gets everything.'
-  if (given < asked) return 'It asks for more than the assured bandwidth, but the PON does not have enough free: it gets only a part.'
-  return 'It asks for more than the assured bandwidth, and the PON has some free: it gets everything.'
+  const { fixed, assured, asked } = dbaExample
+  if (asked[i] < fixed) return 'The T-CONT desires less than the fixed bandwidth, but the DBA allocates it anyway: a part is allocated and not used.'
+  if (asked[i] <= assured) return 'The T-CONT desires less than the assured bandwidth, or the same: the actual bandwidth is all the desired one.'
+  return 'The T-CONT desires more than the assured bandwidth: the part above depends on how much is free on the PON, so the actual bandwidth is lower than the desired one.'
 }
