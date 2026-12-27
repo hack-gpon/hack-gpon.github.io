@@ -13,7 +13,7 @@ The Tozed Kangwei ZLT G202 is a dual-band Wi-Fi 5 (AC1200) GPON Optical Network 
 | --------------- | ---------------------------------------------------------------------------------------------- |
 | Vendor/Brand    | Tozed Kangwei                                                                                  |
 | Model           | G202                                                                                           |
-| Chipset         | ZX279128S                                                                                      |
+| Chipset         | [ZTE ZX279128S](/chipset-zte-zx279)                                                            |
 | DRAM            | 128 MB                                                                                         |
 | Flash Size      | 128 MB                                                                                         |
 | CPU Arch        | 32-bit ARMv7-A                                                                                 |

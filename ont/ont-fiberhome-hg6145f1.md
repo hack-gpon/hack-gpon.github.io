@@ -13,7 +13,7 @@ The FiberHome HG6145F1 is a dual-band Wi-Fi 6 (802.11ax) GPON optical network te
 | --------------- | ----------------------------------------------------- |
 | Vendor/Brand    | FiberHome                                             |
 | Model           | HG6145F1                                              |
-| Chipset         | BCM68252CR_A1                                         |
+| Chipset         | [Broadcom BCM68252CR_A1](/chipset-broadcom)           |
 | DRAM            | 512 MB                                                |
 | Flash Size      | 256 MB                                                |
 | CPU Arch        | 32-bit ARMv7-A                                        |

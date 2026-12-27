@@ -13,7 +13,7 @@ The Tozed Kangwei G3000A is a dual-band AX3000 Wi-Fi 6 xPON Optical Network Term
 | --------------- | ---------------------------------------------------------------------------------------------- |
 | Vendor/Brand    | Tozed Kangwei                                                                                  |
 | Model           | G3000A                                                                                         |
-| Chipset         | EN7529CT                                                                                       |
+| Chipset         | [MediaTek/EcoNet EN7529CT](/chipset-econet)                                                    |
 | DRAM            | 256 MB                                                                                         |
 | Flash Size      | 128 MB                                                                                         |
 | CPU Arch        | 32-bit ARMv7-A                                                                                 |
