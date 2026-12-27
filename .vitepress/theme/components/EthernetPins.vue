@@ -10,6 +10,7 @@ import {
   singlePairPins,
   singlePairSpeeds
 } from '../lib/ethernetPins.js'
+import Rj45Connector from './Rj45Connector.vue'
 import SpeedVolume from './SpeedVolume.vue'
 
 /** What goes through each pin at each speed: `type` is `rj45`, `t1` (single pair) or `sfp`. */
@@ -24,6 +25,8 @@ const speed = computed(() => speeds.find((s) => s.id === selected.value)!)
 const pins = computed(() =>
   copper ? rj45Pins(speed.value, wiring.value) : props.type === 't1' ? singlePairPins(speed.value) : sfpPinUses(speed.value)
 )
+const active = ref(1)
+const activePin = computed(() => pins.value.find((p) => p.number === active.value)!)
 const arrows: Record<string, string> = { out: '→', in: '←', both: '↔', none: '' }
 const directions = copper
   ? { out: 'sent', in: 'received', both: 'both directions', none: 'no data' }
@@ -67,9 +70,16 @@ const directions = copper
       </label>
     </fieldset>
 
+    <template v-if="copper">
+      <Rj45Connector v-model="active" :pins="(pins as any)" />
+      <p class="current" aria-live="polite">
+        <strong>Pin {{ activePin.number }}, {{ activePin.name }}</strong> ({{ (activePin as any).wire }}): {{ activePin.text }}
+      </p>
+    </template>
+
     <div class="ends"><span v-for="(end, i) in ends" :key="i">{{ end }}</span></div>
     <ol>
-      <li v-for="pin in pins" :key="pin.number" :class="[pin.direction, pin.type]">
+      <li v-for="pin in pins" :key="pin.number" :class="[pin.direction, pin.type, { active: copper && pin.number === active }]" @mouseenter="active = pin.number">
         <b>{{ pin.number }}</b>
         <span class="name">{{ pin.name }}</span>
         <span
@@ -127,6 +137,16 @@ dd {
   margin: 0;
   font-size: 14px;
   font-weight: 600;
+}
+
+.current {
+  margin: 8px 0 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+li.active {
+  background: var(--vp-c-brand-soft);
 }
 
 .ends {

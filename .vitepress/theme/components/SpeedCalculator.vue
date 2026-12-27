@@ -4,7 +4,7 @@ import { ethernetSpeed, formatMbps, ponSpeed, protocols } from '../lib/speed.js'
 import PonPath from './PonPath.vue'
 
 const ethernetLinks = [10, 100, 200, 500, 1000, 2500, 5000, 10000]
-const pons = { gpon: 'GPON', xgs: 'XG-PON / XGS-PON' }
+const pons = { gpon: 'GPON', xgs: 'XG-PON / XGS-PON', epon: 'EPON', '10g-epon': '10G-EPON' }
 const groups = { data: 'Data', ip: 'IP and TCP', eth: 'Ethernet', line: 'Line' }
 type Group = keyof typeof groups
 
@@ -59,7 +59,7 @@ const percent = (share: number) => `${(share * 100).toFixed(1)}%`
       <label><input v-model="form.timestamps" type="checkbox" /> TCP timestamps</label>
       <label v-if="form.pon === 'gpon'"><input v-model="form.fec" type="checkbox" /> FEC on the fibre</label>
       <label>MTU <input v-model.number="form.mtu" type="number" min="1000" max="10000" /></label>
-      <label>ONTs on the line <input v-model.number="form.allocations" type="number" min="1" max="128" /></label>
+      <label v-if="!form.pon.includes('epon')">ONTs on the line <input v-model.number="form.allocations" type="number" min="1" max="128" /></label>
     </div>
 
     <p v-if="!valid" class="error" role="alert">The MTU goes from 1000 to 10000, the ONTs from 1 to 128.</p>

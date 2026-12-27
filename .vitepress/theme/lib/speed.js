@@ -40,19 +40,24 @@ function result(mbps, parts, line) {
 }
 
 /** Speed on an Ethernet link, that is also the one of the SFP interface. */
-export function ethernetSpeed(mbps, options) {
+export function ethernetSpeed(mbps, options, line = 1, preamble = 'Preamble and start of the frame') {
   return result(mbps, [
-    part('preamble', 'line', 'Preamble', 8, 'Preamble and start of the frame'),
+    part('preamble', 'line', 'Preamble', 8, preamble),
     ...frameParts(options),
     part('gap', 'line', 'Gap', 12, 'Minimum pause between two frames')
-  ], 1)
+  ], line)
 }
 
 /**
  * Downstream of a PON. `allocations` are the entries of the bandwidth map, at least one for each ONT that is online.
  * GPON: the FEC is optional, RS(255,239). XG-PON and XGS-PON: it is always on, 627 codewords RS(248,216) for each frame.
+ * EPON: normal Ethernet frames, with the LLID in the preamble. On 10G-EPON the FEC is always on: 4 blocks of 31.
  */
 export function ponSpeed(type, { allocations = 32, fec = false, ...options }) {
+  if (type === 'epon' || type === '10g-epon') {
+    const text = 'Preamble, with the LLID that tells which ONT the frame is for'
+    return type === 'epon' ? ethernetSpeed(1000, options, 1, text) : ethernetSpeed(10000, options, 27 / 31, text)
+  }
   const frame = frameParts(options)
   const size = sum(frame)
   if (type === 'gpon') {

@@ -13,6 +13,7 @@ In the drawings the **volume is the speed**: the lanes per direction, multiplied
 
 <EthernetPins type="rj45" />
 
+- With the **contacts towards you** and the cable down the pin 1 is on the left; from the side of the **clip** it is on the right. Looking at a port with the clip at the bottom, the pin 1 is on the left.
 - At **10 and 100 Mbps** a pair sends and another one receives. The switch has the two pairs swapped; today almost all the ports swap them by themselves when needed (auto MDI-X).
 - From **1 Gbps** all the four pairs send and receive at the same time: each end subtracts its own signal from what it hears. A cable with only one broken pair falls back to 100 Mbps, or does not link.
 - The dashed lines are the bandwidth of the cable categories: a speed that goes over the line needs a better cable, or a short one. For example 10GBASE-T uses 400 MHz and Cat 6 is specified up to 250 MHz, so it is limited to 55 m.

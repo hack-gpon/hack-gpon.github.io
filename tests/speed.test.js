@@ -27,8 +27,14 @@ test('ponSpeed', () => {
     near(ponSpeed('xgs', { allocations: 10 }).speed, ((135432 - 88) * 0.064 * 1460) / 1528);
 });
 
+test('EPON', () => {
+    near(ponSpeed('epon', {}).speed, 949.28);
+    // RS(255,223): 27 blocks of data and 4 of parity
+    near(ponSpeed('10g-epon', {}).speed, (10000 * (27 / 31) * 1460) / 1538);
+});
+
 test('the shares are the whole link', () => {
-    for (const r of [ethernetSpeed(2500, { vlan: true }), ponSpeed('gpon', { fec: true }), ponSpeed('xgs', { protocol: 'pppoe' })]) {
+    for (const r of [ethernetSpeed(2500, { vlan: true }), ponSpeed('gpon', { fec: true }), ponSpeed('xgs', { protocol: 'pppoe' }), ponSpeed('10g-epon', {})]) {
         near(Object.values(r.shares).reduce((a, b) => a + b), 1);
     }
 });
