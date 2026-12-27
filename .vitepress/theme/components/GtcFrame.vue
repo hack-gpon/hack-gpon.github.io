@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
 import { gtcFrames, gtcRows } from '../lib/gtcFrame.js'
 
 /** How the ONUs share the fibre and what is inside the GTC frames: click a box to open it. */
-const direction = ref<'down' | 'up'>('down')
-const path = ref<string[]>(['pcbd'])
-watch(direction, (value) => (path.value = [value === 'down' ? 'pcbd' : 'burst1']))
+const props = defineProps<{ direction: 'down' | 'up' }>()
+const path = ref<string[]>([props.direction === 'down' ? 'pcbd' : 'burst1'])
 
-const rows = computed(() => gtcRows(direction.value, path.value))
+const rows = computed(() => gtcRows(props.direction, path.value))
 const selected = computed(() => rows.value[path.value.length - 1]?.find((part) => part.id === path.value.at(-1)))
 const select = (row: number, id: string) => (path.value = [...path.value.slice(0, row), id])
 
@@ -17,7 +16,7 @@ const downOrder = [1, 2, 3, 1]
 /** Point between the splitter and the ONU, where `t` goes from 0 to 1. */
 const onLine = (onu: number, t: number) => ({ x: 152 + 138 * t, y: 100 + (onu - 2) * 68 * t })
 const packets = computed(() => {
-  if (direction.value === 'down') {
+  if (props.direction === 'down') {
     return [
       ...downOrder.map((onu, i) => ({ onu, x: 122 - i * 20, y: 100, mine: true })),
       ...onus.flatMap((to) => downOrder.map((onu, i) => ({ onu, ...onLine(to, 0.89 - i * 0.15), mine: onu === to })))
@@ -32,13 +31,6 @@ const packets = computed(() => {
 
 <template>
   <div class="gtc">
-    <fieldset class="hg-choice">
-      <legend>Direction</legend>
-      <label v-for="(name, id) in directions" :key="id" :class="{ active: direction === id }">
-        <input v-model="direction" type="radio" name="gtc-direction" :value="id" />{{ name }}
-      </label>
-    </fieldset>
-
     <svg
       viewBox="0 0 340 200"
       role="img"
@@ -93,7 +85,7 @@ const packets = computed(() => {
 <style scoped>
 .gtc {
   margin: 16px 0;
-  padding: 0 16px 16px;
+  padding: 16px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
 }
