@@ -2,6 +2,7 @@
 title: FiberMall GPON-ONU-STB+
 has_children: false
 parent: FiberMall
+pon: GPON, EPON
 ---
 
 ::: info Info

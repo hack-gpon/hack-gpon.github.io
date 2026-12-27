@@ -3,6 +3,7 @@ title: Tenda HG1
 has_children: true
 parent: Tenda
 kernel: 2.6
+pon: GPON, EPON
 ---
 
 # Hardware Specifications

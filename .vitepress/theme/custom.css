@@ -448,3 +448,43 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 0 16px;
 }
+
+/* Below 960px the same links are in the "Menu" of the sidebar, and the bar has no room for them */
+@media (max-width: 959px) {
+  .VPNavBarMenu.menu {
+    display: none;
+  }
+}
+
+/* Names of the sections in the sidebar, at the same place of the links */
+.VPSidebarItem.level-1:not(.collapsible):not(.is-link) > .item > .text {
+  padding-left: 18px;
+  font-weight: 600;
+}
+
+/* SC/APC and SC/UPC: a plug with the colour of the connector */
+.fibre-plug {
+  white-space: nowrap;
+}
+
+.fibre-plug::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 11px;
+  margin-right: 5px;
+  background: #0055d4;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 11'%3E%3Cpath d='M0 4h3V3l6-1v7l-6-1V7H0zM10 0h9v11h-9zM20 3h4v5h-4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.fibre-plug.apc::before {
+  background: #2a9d63;
+}
+
+.dark .fibre-plug.upc::before {
+  background: #5b9bff;
+}
+
+.dark .fibre-plug.apc::before {
+  background: #3cc285;
+}

@@ -4,6 +4,7 @@ has_children: false
 parent: V-SOL
 sdk: Realtek Luna SDK 1.9
 uni: PPTP, VEIP
+pon: GPON, EPON
 ---
 
 # Hardware Specifications
@@ -13,6 +14,7 @@ uni: PPTP, VEIP
 | Vendor/Brand | V-SOL                                 |
 | Model        | V2801F                                |
 | Chipset      | [Realtek RTL9601CI](/chipset-realtek-rtl960x) |
+| PON          | GPON and EPON, chosen automatically, see the [data of V-SOL](https://es.vsolcn.com/wp-content/uploads/2023/10/XPON-SFP-ONT-V2801F-Datasheet-V1.2-EN.pdf) |
 | Flash        | 8 MB                                  |
 | RAM          | 64 MB                                 |
 | System       | Linux (Luna SDK 1.9)                   |

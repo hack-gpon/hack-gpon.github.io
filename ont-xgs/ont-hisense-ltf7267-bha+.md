@@ -4,6 +4,7 @@ has_children: false
 parent: HiSense
 sdk: Cortina Saturn SDK
 kernel: 4.4
+pon: XGS-PON, EPON
 ---
 
 # Hardware Specifications

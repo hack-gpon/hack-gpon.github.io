@@ -1,5 +1,8 @@
 ---
 title: SFP EEPROM decoder and editor
+section: Decoders and converters
+nav_title: SFP EEPROM
+nav_order: 4
 has_children: false
 description: Decode the EEPROM of a SFP module and change the declared speed, from the output of ethtool
 pageClass: sfp-interfaces

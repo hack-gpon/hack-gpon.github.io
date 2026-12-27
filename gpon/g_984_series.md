@@ -1,7 +1,9 @@
 ---
 title: GPON G.984 Series
+section: PON
+nav_title: GPON and XGS-PON
+nav_order: 1
 has_children: false
-nav_order: 3
 ---
 
 The information on this page is taken from the GPON standard and information from the major vendors of GPON equipment, each individual item containing a verifiable citation in the standard. Feel free to cite this page as: <CiteAs />.

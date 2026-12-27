@@ -1,7 +1,9 @@
 ---
 title: Slow upload to far servers
-has_children: false
+section: Guides
+nav_title: Slow upload
 nav_order: 4
+has_children: false
 description: Why the upload of some GPON and XGS-PON ONTs is slow only to far servers, how to recognise it and what to do
 ---
 

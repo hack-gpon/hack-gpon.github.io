@@ -1,41 +1,43 @@
 <script setup lang="ts">
 import { useData, withBase, type DefaultTheme } from 'vitepress'
 import { computed, ref } from 'vue'
-import type { Chipset, Firmware, OntModule } from '../../pages'
+import type { Firmware, OntModule } from '../../pages'
+import { matches } from '../lib/ontFinder.js'
 
 /** Top of the home page. The numbers and the brands come from the pages of the site. */
 const { theme } = useData()
 const devices = (theme.value.modules as OntModule[]).filter((m) => m.kind !== 'hgu' || m.type)
 const firmwares = (theme.value.firmwares as Firmware[]).filter((f) => f.badge !== 'stock')
-const chipsets = theme.value.chipsets as Chipset[]
 const numbers = [
   { value: devices.length, label: 'ONTs and PON routers', link: '/find-ont/' },
-  { value: firmwares.length, label: 'community firmwares', link: '/firmware/' },
-  { value: chipsets.length, label: 'chipset families', link: '/chipset/' }
+  ...['GPON', 'XGS-PON', 'EPON'].map((pon) => ({ value: devices.filter((d) => matches(d, { type: pon, kind: '', speed: '', uni: '', settings: [], firmware: false, access: false, text: '' })).length, label: pon, link: `/find-ont/?pon=${pon}` })),
+  { value: firmwares.length, label: 'community firmwares', link: '/firmware/' }
 ]
 
 const cards = [
-  { title: 'Replace the ONT of your ISP', text: 'What to read on the original one, where to write it on the new one, how to check it.', link: '/clone-ont/', colour: 'blue', icon: 'M4 8h13l-3-3M20 16H7l3 3' },
-  { title: 'Find an ONT', text: 'Search by PON, form, speed and by the values that you can change.', link: '/find-ont/', colour: 'violet', icon: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20' },
-  { title: 'Solve a problem', text: 'No signal, no Internet, slow upload: from the symptom to the solution.', link: '/faq/', colour: 'orange', icon: 'M12 4L21 20H3zM12 10v4M12 17v.2' },
-  { title: 'Change the firmware', text: 'The firmwares made by the community, and the ONTs where they work.', link: '/firmware/', colour: 'aqua', icon: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4' },
-  { title: 'Calculate the speed', text: 'How much is left of GPON, XGS-PON and EPON after the headers.', link: '/speed-gpon-eth/', colour: 'yellow', icon: 'M4 18a9 9 0 1 1 16 0M12 14l4-5' },
-  { title: 'Open the serial console', text: 'Which adapter you need and how to connect it to a stick.', link: '/ttl-uart-adapter/', colour: 'magenta', icon: 'M3 5h18v14H3zM7 9l3 3l-3 3M12 15h5' }
+  { title: 'Replace the ONT of your ISP', text: 'What to read on the original one, where to write it on the new one, how to check it.', link: '/clone-ont/', icon: 'M4 8h13l-3-3M20 16H7l3 3' },
+  { title: 'Find an ONT', text: 'Search by PON, form, speed and by the values that you can change.', link: '/find-ont/', icon: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20' },
+  { title: 'Solve a problem', text: 'No signal, no Internet, slow upload: from the symptom to the solution.', link: '/faq/', icon: 'M12 4L21 20H3zM12 10v4M12 17v.2' },
+  { title: 'Change the firmware', text: 'The firmwares made by the community, and the ONTs where they work.', link: '/firmware/', icon: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4' },
+  { title: 'Calculate the speed', text: 'How much is left of GPON, XGS-PON and EPON after the headers.', link: '/speed-gpon-eth/', icon: 'M4 18a9 9 0 1 1 16 0M12 14l4-5' },
+  { title: 'Open the serial console', text: 'Which adapter you need and how to connect it to a stick.', link: '/ttl-uart-adapter/', icon: 'M3 5h18v14H3zM7 9l3 3l-3 3M12 15h5' }
 ]
-const more = [
-  { title: 'Tools', links: [['OMCI PCAP Analyzer', '/omcipcap/'], ['OMCI VLAN parser', '/gpon-omci-vlan-parser/'], ['SFP EEPROM editor', '/ont-ethtool-print-eeprom/'], ['ASCII and Hex converter', '/ascii-hex/'], ['Optical power budget', '/optical-budget/'], ['Wi-Fi speeds', '/wifi-speed/']] },
-  { title: 'How it works', links: [['GPON', '/g_984_series/'], ['EPON', '/epon-standard/'], ['Laser classes and optical power', '/optical-power/'], ['PPTP and VEIP', '/pptp_veip/'], ['SFP interfaces', '/sfp-interfaces/'], ['Ethernet and SFP pins', '/ethernet-sfp-pins/']] },
-  { title: 'Data', links: [['Statistics', '/statistics/'], ['Chipsets', '/chipset/'], ['Vendor IDs', '/vendor/'], ['MIBs', '/mib/']] }
-]
+/** Groups of the menu, one panel for each section. */
+const sidebar = theme.value.sidebar as DefaultTheme.SidebarItem[]
+const panels = ['Guides', 'Tools', 'How it works'].flatMap((name) => {
+  const group = sidebar.find((g) => g.text === name)
+  const items = group?.items ?? []
+  return items[0]?.items ? items : [{ text: name, items }]
+})
 
 const groups = computed(() =>
-  (theme.value.sidebar as DefaultTheme.SidebarItem[])
-    .filter((g) => ['ONT GPON', 'ONT XGS-PON', 'ONT EPON', 'Router & HGU'].includes(g.text ?? ''))
+  sidebar
+    .filter((g) => ['ONT GPON', 'ONT XGS-PON', 'ONT EPON', 'Router & HGU', 'SFP cage'].includes(g.text ?? ''))
     .map((g) => ({ name: g.text!, items: (g.items ?? []).filter((i) => i.link) }))
 )
 const group = ref(0)
-const homes = [28, 92, 156]
-const ways = homes.map((y) => `M62 92H142C176 92 172 ${y} 206 ${y}H248`)
+const sticks = [36, 100, 164]
+const ways = sticks.map((y) => `M66 100H142C176 100 168 ${y} 204 ${y}H224`)
 </script>
 
 <template>
@@ -50,16 +52,17 @@ const ways = homes.map((y) => `M62 92H142C176 92 172 ${y} 206 ${y}H248`)
           <a class="btn" :href="withBase('/find-ont/')">Find an ONT</a>
         </p>
       </div>
-      <svg viewBox="0 0 300 184" role="img" aria-label="The fibre of the operator goes through a splitter to three houses">
+      <svg viewBox="0 0 400 200" role="img" aria-label="The fibre of the operator goes through a splitter to three SFP sticks">
         <path v-for="(d, i) in ways" :key="d" :d="d" :class="`fibre way${i}`" />
-        <path d="M62 92H142" class="fibre shared" />
+        <path d="M66 100H142" class="fibre shared" />
         <path v-for="(d, i) in ways" :key="d" :d="d" :class="`light way${i}`" pathLength="100" />
-        <rect x="6" y="66" width="56" height="52" rx="8" class="olt" />
-        <text x="34" y="97">OLT</text>
-        <path d="M126 92L150 72V112z" class="splitter" />
-        <g v-for="(y, i) in homes" :key="y" :class="`way${i}`">
-          <path :d="`M248 ${y + 20}V${y - 4}L271 ${y - 24}L294 ${y - 4}V${y + 20}z`" class="house" />
-          <text x="271" :y="y + 10">ONT</text>
+        <rect x="6" y="70" width="60" height="60" rx="6" class="olt" />
+        <text x="36" y="105">OLT</text>
+        <path d="M128 100L154 78V122z" class="olt" />
+        <!-- the plug and the SFP of the logo -->
+        <g v-for="(y, i) in sticks" :key="y" :class="`stick way${i}`" :transform="`translate(222 ${y})`">
+          <path class="body" d="M0 -4L20 -6V6L0 4zM20 -8H38V8H20zM38 -18H172V18H38z" />
+          <path d="M6 -4.6V1M11 5V-1M16 -5.6V1M26 -8V8M32 -8V8M38 -12H54V12H38M62 -18V18M140 -18V18M140 -11H166V11H140M160 -6V6M160 -6H154M160 -2H154M160 2H154M160 6H154" />
         </g>
       </svg>
     </section>
@@ -70,7 +73,7 @@ const ways = homes.map((y) => `M62 92H142C176 92 172 ${y} 206 ${y}H248`)
 
     <h2>What do you want to do?</h2>
     <div class="cards">
-      <a v-for="c in cards" :key="c.link" :href="withBase(c.link)" :class="['card', c.colour]">
+      <a v-for="c in cards" :key="c.link" :href="withBase(c.link)" class="card">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="c.icon" /></svg>
         <b>{{ c.title }}</b>
         <span>{{ c.text }}</span>
@@ -85,41 +88,44 @@ const ways = homes.map((y) => `M62 92H142C176 92 172 ${y} 206 ${y}H248`)
       <li v-for="item in g.items" :key="item.link"><a :href="withBase(item.link!)">{{ item.text }}</a></li>
     </ul>
 
-    <div class="more">
-      <section v-for="m in more" :key="m.title">
-        <h2>{{ m.title }}</h2>
-        <ul><li v-for="[text, link] in m.links" :key="link"><a :href="withBase(link)">{{ text }}</a></li></ul>
+    <h2>Guides, tools and how it works</h2>
+    <div class="panels">
+      <section v-for="p in panels" :key="p.text" class="panel">
+        <h3>{{ p.text }}</h3>
+        <ul><li v-for="item in p.items" :key="item.link"><a :href="withBase(item.link!)">{{ item.text }}</a></li></ul>
       </section>
     </div>
   </div>
 </template>
 
 <style scoped>
-.home { --blue: #257de0; --orange: #f47230; --aqua: #00b894; --yellow: #f2a600; --magenta: #ee7fac; --violet: #6a4ce2; }
-.dark .home { --blue: #338ced; --orange: #e76624; --aqua: #00a888; --yellow: #d28e05; --magenta: #e24d8b; --violet: #9887ef; }
+/* Violet, blue, green and yellow are the ones of Just the Docs, the first theme of the site */
+.home { --violet: #7253ed; --blue: #2c84fa; --green: #11b584; --orange: #f47230; --pink: #ee7fac; --yellow: #e7af06; }
+.dark .home { --violet: #9887ef; --pink: #e24d8b; --yellow: #d9a406; }
 .home { margin-bottom: 40px; }
 .home ul { margin: 0; padding: 0; list-style: none; }
 .home li { margin: 0; }
 .home h2 { margin: 36px 0 14px; padding: 0; border: 0; font-size: 22px; }
 .home a { text-decoration: none; }
-.intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: 28px; border-radius: 16px; background: linear-gradient(120deg, color-mix(in srgb, var(--violet) 18%, var(--vp-c-bg)), color-mix(in srgb, var(--blue) 14%, var(--vp-c-bg)) 60%, color-mix(in srgb, var(--aqua) 16%, var(--vp-c-bg))); }
+.intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: 28px; border-radius: 16px; background: linear-gradient(120deg, color-mix(in srgb, var(--violet) 18%, var(--vp-c-bg)), color-mix(in srgb, var(--blue) 14%, var(--vp-c-bg)) 60%, color-mix(in srgb, var(--green) 16%, var(--vp-c-bg))); }
 .intro h1 { margin: 0; font-size: 40px; line-height: 1.15; }
 .intro p { margin: 10px 0 0; }
 .intro .tagline { font-size: 18px; font-weight: 600; line-height: 1.4; }
-.intro .actions { margin-top: 18px; }
+.intro .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .intro svg { width: 100%; }
-.intro text { font-size: 12px; font-weight: 600; text-anchor: middle; fill: var(--vp-c-text-1); }
+.intro text { font-size: 14px; font-weight: 600; text-anchor: middle; fill: var(--vp-c-text-1); }
 .way0 { --way: var(--blue); }
 .way1 { --way: var(--orange); }
-.way2 { --way: var(--aqua); }
+.way2 { --way: var(--green); }
 .fibre { fill: none; stroke: color-mix(in srgb, var(--way) 45%, var(--vp-c-bg)); stroke-width: 3; }
 .shared { stroke: var(--vp-c-text-3); }
 .light { fill: none; stroke: var(--way); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 5 95; animation: light 3s linear infinite; }
 .light.way1 { animation-delay: -1s; }
 .light.way2 { animation-delay: -2s; }
 @keyframes light { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
-.olt, .splitter { fill: var(--vp-c-bg); stroke: var(--violet); stroke-width: 2; }
-.house { fill: color-mix(in srgb, var(--way) 20%, var(--vp-c-bg)); stroke: var(--way); stroke-width: 2; stroke-linejoin: round; }
+.olt { fill: var(--vp-c-bg); stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; }
+.stick path { fill: none; stroke: var(--way); stroke-width: 2; stroke-linejoin: round; }
+.stick .body { fill: color-mix(in srgb, var(--way) 20%, var(--vp-c-bg)); }
 .home .numbers { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 16px 0 0; }
 .numbers a { font-weight: 400; color: var(--vp-c-text-2); }
 .numbers b { font-size: 24px; color: var(--vp-c-text-1); }
@@ -128,12 +134,12 @@ const ways = homes.map((y) => `M62 92H142C176 92 172 ${y} 206 ${y}H248`)
 .card:hover { background: color-mix(in srgb, var(--part) 20%, var(--vp-c-bg)); color: var(--vp-c-text-1); }
 .card svg { width: 28px; height: 28px; fill: none; stroke: var(--part); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .card span { font-size: 14px; color: var(--vp-c-text-2); }
-.blue { --part: var(--blue); }
-.violet { --part: var(--violet); }
-.orange { --part: var(--orange); }
-.aqua { --part: var(--aqua); }
-.yellow { --part: var(--yellow); }
-.magenta { --part: var(--magenta); }
+.card:nth-child(6n + 1), .panel:nth-child(6n + 1) { --part: var(--violet); }
+.card:nth-child(6n + 2), .panel:nth-child(6n + 2) { --part: var(--blue); }
+.card:nth-child(6n + 3), .panel:nth-child(6n + 3) { --part: var(--green); }
+.card:nth-child(6n + 4), .panel:nth-child(6n + 4) { --part: var(--orange); }
+.card:nth-child(6n + 5), .panel:nth-child(6n + 5) { --part: var(--pink); }
+.card:nth-child(6n + 6), .panel:nth-child(6n + 6) { --part: var(--yellow); }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tabs button { padding: 4px 14px; border: 1px solid var(--vp-c-divider); border-radius: 8px; font-size: 14px; }
 .tabs button[aria-pressed='true'] { border-color: var(--vp-c-brand-3); background: var(--vp-c-brand-3); color: #fff; font-weight: 600; }
@@ -141,8 +147,12 @@ const ways = homes.map((y) => `M62 92H142C176 92 172 ${y} 206 ${y}H248`)
 .brands a { display: block; padding: 2px 12px; border-radius: 14px; background: var(--vp-c-default-soft); font-size: 14px; font-weight: 500; color: var(--vp-c-text-1); }
 .brands a:hover { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
 .home a:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 2px; }
-.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0 24px; }
-.more li { line-height: 1.9; }
+.panels { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.panel { padding: 14px 16px; border-left: 4px solid var(--part); border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--part) 9%, var(--vp-c-bg)); }
+.panel h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.4; }
+.panel li { line-height: 1.8; }
+.panel a { font-size: 15px; font-weight: 400; color: var(--vp-c-text-1); }
+.panel a:hover { color: var(--vp-c-brand-1); text-decoration: underline; }
 @media (max-width: 640px) {
   .intro { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .intro h1 { font-size: 34px; }

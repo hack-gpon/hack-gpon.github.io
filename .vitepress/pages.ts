@@ -32,13 +32,26 @@ export const collections = [
   { dir: 'ont-xgs', name: 'ONT XGS-PON', prefix: '/xgs/' },
   { dir: 'ont-epon', name: 'ONT EPON', prefix: '/epon/' },
   { dir: 'router', name: 'Router & HGU', prefix: '/router/' },
+  { dir: 'sfp-cage', name: 'SFP cage', prefix: '/' },
   { dir: 'firmware', name: 'Firmware', prefix: '/' },
   { dir: 'chipset', name: 'Chipsets', prefix: '/' },
   { dir: 'tools', name: 'Tools', prefix: '/' },
   { dir: 'sfp', name: 'SFP Resources & standard', prefix: '/' },
-  { dir: 'gpon', name: 'GPON Resources & standard', prefix: '/' },
-  { dir: 'sfp-cage', name: 'SFP cage', prefix: '/' }
+  { dir: 'gpon', name: 'GPON Resources & standard', prefix: '/' }
 ]
+
+/**
+ * Groups of the menu for the pages that are not devices, firmwares or chipsets: they follow what the reader looks for
+ * and not the folders. Each page chooses its place with the `section` key of its front matter.
+ */
+export const menu = [
+  { name: 'Guides', sections: ['Guides'] },
+  { name: 'Tools', sections: ['Calculators', 'Decoders and converters'] },
+  { name: 'How it works', sections: ['PON', 'OMCI', 'SFP'] }
+]
+const sections = menu.flatMap((m) => m.sections)
+/** Folders whose pages are only in the groups of the menu. */
+const menuFolders = ['tools', 'sfp', 'gpon']
 
 /** Markdown files that are not pages. */
 export const srcExclude = ['README.md', 'CONTRIBUTING.md', '**/_partials/**', 'ont/ont-template.md']
@@ -197,22 +210,53 @@ function sidebarItems(list: Page[], parent?: string): DefaultTheme.SidebarItem[]
     .map((p) => {
       const items = p.frontmatter.has_children ? sidebarItems(list, p.frontmatter.title) : []
       return {
-        text: String(p.frontmatter.title),
+        text: String(p.frontmatter.nav_title ?? p.frontmatter.title),
         link: link(p),
         ...(items.length ? { items, collapsed: true } : {})
       }
     })
 }
 
+/** The GPON and XGS-PON devices that also work on EPON: they stay in their folder, the EPON group has a link. */
+function alsoEpon(visible: Page[]): DefaultTheme.SidebarItem[] {
+  const list = visible.filter((p) => ['ont', 'ont-xgs'].includes(p.collection ?? '') && /\bEPON\b/.test(String(p.frontmatter.pon ?? '')))
+  const items = list.sort((a, b) => String(a.frontmatter.title).localeCompare(String(b.frontmatter.title))).map((p) => ({ text: String(p.frontmatter.nav_title ?? p.frontmatter.title), link: link(p) }))
+  return items.length ? [{ text: 'Also GPON or XGS-PON', collapsed: true, items }] : []
+}
+
 export function sidebar(): DefaultTheme.SidebarItem[] {
   const visible = pages.filter((p) => !p.frontmatter.nav_exclude && p.frontmatter.title)
+  for (const p of visible) {
+    const { section } = p.frontmatter
+    if (section ? !sections.includes(section) : menuFolders.includes(p.collection ?? '')) {
+      throw new Error(`[sidebar] ${p.file}: \`section\` must be one of ${sections.join(', ')}`)
+    }
+  }
+  const groups = menu.map((m) => {
+    const items = m.sections.map((s) => ({ text: s, items: sidebarItems(visible.filter((p) => p.frontmatter.section === s)) }))
+    return { text: m.name, collapsed: true, items: items.length > 1 ? items : items[0].items }
+  })
   return [
-    ...sidebarItems(visible.filter((p) => !p.collection)),
-    ...collections.map((c) => ({
-      text: c.name,
-      collapsed: true,
-      items: sidebarItems(visible.filter((p) => p.collection === c.dir))
-    }))
+    ...sidebarItems(visible.filter((p) => !p.collection && !p.frontmatter.section)),
+    groups[0],
+    ...collections
+      .filter((c) => !menuFolders.includes(c.dir))
+      .map((c) => ({
+        text: c.name,
+        collapsed: true,
+        items: [...sidebarItems(visible.filter((p) => p.collection === c.dir && !p.frontmatter.section)), ...(c.dir === 'ont-epon' ? alsoEpon(visible) : [])]
+      })),
+    ...groups.slice(1)
+  ]
+}
+
+/** Menu at the top of the site, with the same groups of the sidebar. */
+export function nav(): DefaultTheme.NavItem[] {
+  const groups = sidebar()
+  return [
+    { text: 'Quick Start', link: '/quick-start/' },
+    { text: 'Find an ONT', link: '/find-ont/' },
+    ...menu.map((m) => ({ text: m.name, items: groups.find((g) => g.text === m.name)!.items as (DefaultTheme.NavItemWithLink | DefaultTheme.NavItemChildren)[] }))
   ]
 }
 
@@ -474,7 +518,8 @@ for (const page of pages) {
   const cell = (...labels: string[]) =>
     labels.map((l) => [...new Set((rows.get(l) ?? []).map(cellText).filter(Boolean))].join('; ')).find(Boolean) ?? ''
   const pon = String(page.frontmatter.pon ?? '').split(',').map((p) => p.trim()).filter(Boolean)
-  if (pon.length && page.collection !== 'router') throw new Error(`[pon] ${page.file}: "pon" is only for the router pages`)
+  // the other devices have the PON of their folder: "pon" is only for the ones that also work on another
+  if (pon.length && page.collection !== 'router' && pon[0] !== type) throw new Error(`[pon] ${page.file}: "pon" must start with ${type}`)
   const unknownPon = pon.find((p) => !ponStandards.includes(p))
   if (unknownPon) throw new Error(`[pon] ${page.file}: unknown "pon" ${unknownPon}, it must be one of ${ponStandards.join(', ')}`)
   if (rows.size) {
@@ -492,7 +537,7 @@ for (const page of pages) {
     let uni: string[]
     try {
       uni = parseUni(page.frontmatter.uni)
-      if (!uni.length) uni = defaultUni(kind, kind === 'hgu' ? pon.join(', ') : type)
+      if (!uni.length) uni = defaultUni(kind, pon.join(', ') || (kind === 'hgu' ? '' : type))
     } catch (e) {
       throw new Error(`[uni] ${page.file}: ${(e as Error).message}`)
     }
@@ -500,7 +545,7 @@ for (const page of pages) {
       kind,
       url: page.url,
       title: String(page.frontmatter.title).trim(),
-      type: kind === 'hgu' ? pon.join(', ') : type,
+      type: pon.join(', ') || (kind === 'hgu' ? '' : type),
       manufacturer: manufacturer(cell('ODM'), cell('Vendor/Brand', 'Vendor')),
       code: knownText(cell('ODM Product Code')),
       chips,
@@ -523,8 +568,9 @@ for (const page of pages) {
 
 const typeOrder = Object.values(deviceCollections)
 
+const ponOrder = (m: OntModule) => (m.kind === 'hgu' ? 0 : typeOrder.indexOf(m.type.split(', ')[0]))
 export const modules: OntModule[] = moduleList.sort(
-  (a, b) => (a.kind === 'hgu' ? 0 : typeOrder.indexOf(a.type)) - (b.kind === 'hgu' ? 0 : typeOrder.indexOf(b.type)) || a.title.localeCompare(b.title)
+  (a, b) => ponOrder(a) - ponOrder(b) || a.title.localeCompare(b.title)
 )
 
 export const chipsets: Chipset[] = chipsetPages

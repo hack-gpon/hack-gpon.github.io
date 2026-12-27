@@ -1,7 +1,8 @@
 ---
 title: Replace the ONT of your ISP
+section: Guides
+nav_order: 1
 has_children: false
-nav_order: 4
 description: What to read on the original ONT, where to write it on the new one and how to check that it works
 ---
 

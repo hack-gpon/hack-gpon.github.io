@@ -11,8 +11,9 @@ description: Worldwide wiki on how to access, change and edit ONTs
 
 # Why change the ONT? {#why}
 
-Most ONTs run customized firmware which implement vendor and ISP-specific integrations and are locked down in functionality to match service requirements.
-ONTs often perform differently depending on the OLT and the settings applied by the ISP; for convenience it is often desirable to switch from an external ONT to an SFP or vice-versa, but most OLTs perform so many checks on the ONT that a simple replacement is almost impossible.
+To have your own router with an SFP stick, one box less, or settings that the ISP hides. It does not make the line faster than your contract, and most OLTs check the ONT before they accept it.
+
+[What you gain, what you lose and the simpler ways](/why-change-ont)
 
 # Help us {#help}
 

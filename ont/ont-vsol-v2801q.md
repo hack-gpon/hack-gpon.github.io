@@ -3,6 +3,7 @@ title: V-SOL V2802Q
 has_children: false
 parent: V-SOL
 sdk: Realtek Luna SDK 1.9
+pon: GPON, EPON
 ---
 
 # Hardware Specifications
@@ -12,6 +13,7 @@ sdk: Realtek Luna SDK 1.9
 | Vendor/Brand | V-SOL                                                                 |
 | Model        | V2802Q                                                                |
 | Chipset      | [Realtek RTL9601D](/chipset-realtek-rtl960x)                          |
+| PON          | GPON and EPON, chosen automatically, see the [data of V-SOL](https://www.vsolcn.com/product/1xpon-2-5gbe-onu-v2801q) |
 | Flash        | GIGADEVICE 25VQ32BS1G                        |
 | RAM          |                                                                  |
 | System       | Linux (Luna SDK 1.9)                                                   |

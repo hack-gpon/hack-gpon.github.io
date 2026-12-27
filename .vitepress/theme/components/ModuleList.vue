@@ -2,6 +2,7 @@
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
 import type { OntModule } from '../../pages'
+import { connectorClass } from '../lib/modules.js'
 import FirmwareLinks from './FirmwareLinks.vue'
 
 const props = defineProps<{ kind: OntModule['kind'] }>()
@@ -48,7 +49,7 @@ const modules = computed(() => ((theme.value.modules ?? []) as OntModule[]).filt
           <td>{{ m.ram }}</td>
           <td>{{ m.interfaces }}</td>
           <td v-if="kind === 'hgu'" class="nowrap">{{ m.wifi }}</td>
-          <td>{{ m.optics }}</td>
+          <td><template v-for="(o, i) in m.optics.split(', ')" :key="o">{{ i ? ', ' : '' }}<span :class="connectorClass(o)">{{ o }}</span></template></td>
         </tr>
       </tbody>
     </table>

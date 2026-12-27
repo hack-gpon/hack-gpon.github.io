@@ -1,5 +1,8 @@
 ---
 title: GPON OMCI VLAN Table parser
+section: Decoders and converters
+nav_title: OMCI VLAN table
+nav_order: 2
 has_children: false
 description: Tool for parsing the GPON OMCI VLAN Table (ME 171)
 ---

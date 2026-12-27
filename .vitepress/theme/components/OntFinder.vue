@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useData, withBase } from 'vitepress'
-import { computed, reactive, useId } from 'vue'
+import { computed, onMounted, reactive, useId } from 'vue'
 import type { Firmware, OntModule } from '../../pages'
 import { matches, settings } from '../lib/ontFinder.js'
 import FirmwareLinks from './FirmwareLinks.vue'
@@ -16,6 +16,11 @@ const devices = ((theme.value.modules ?? []) as OntModule[])
 
 const empty = () => ({ type: '', kind: '', speed: '', uni: '', settings: [] as string[], firmware: false, access: false, text: '' })
 const filters = reactive(empty())
+// the home page opens the search with a PON already chosen
+onMounted(() => {
+  const pon = new URLSearchParams(location.search).get('pon')
+  if (pon && ['GPON', 'XGS-PON', 'EPON'].includes(pon)) filters.type = pon
+})
 const found = computed(() => devices.filter((d) => matches(d, filters)))
 </script>
 

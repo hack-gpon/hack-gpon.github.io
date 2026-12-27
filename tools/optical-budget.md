@@ -1,7 +1,8 @@
 ---
 title: Optical power budget
+section: Calculators
+nav_order: 2
 has_children: false
-nav_order: 5
 description: Loss of a fibre line from its splitters, kilometres and connectors, compared with the class of the optics
 ---
 

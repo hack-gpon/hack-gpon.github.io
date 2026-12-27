@@ -7,6 +7,7 @@ parent: HSGQ (formerly ODI)
 sdk: Realtek Luna SDK 1.9
 redirect_from: /ont-luna-sdk-useful-commands, /luna-sdk-userful-commands, /ont-dfp-34x-2c2, /ont-odi-dfp-34x-2c2, /ont-odi-dfp-34x-c2c
 uni: PPTP, VEIP
+pon: GPON, EPON
 ---
 
 # Hardware Specifications

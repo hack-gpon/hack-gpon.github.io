@@ -1,7 +1,9 @@
 ---
 title: Laser classes and optical power
-has_children: false
+section: PON
+nav_title: Laser classes and power
 nav_order: 4
+has_children: false
 description: Power that the OLT and the ONT send and receive in each class, and how to know if the one of your ONT is good
 ---
 

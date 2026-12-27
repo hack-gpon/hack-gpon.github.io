@@ -4,6 +4,7 @@ has_children: false
 alias: Uplink GP502R
 parent: V-SOL
 sdk: Realtek Luna SDK 1.9
+pon: GPON, EPON
 ---
 
 # Hardware Specifications
@@ -13,6 +14,7 @@ sdk: Realtek Luna SDK 1.9
 | Vendor/Brand | V-SOL                                                                 |
 | Model        | V2802RH                                                               |
 | Chipset      | [Realtek RTL9601D](/chipset-realtek-rtl960x)                          |
+| PON          | GPON and EPON, chosen automatically, see the [data of V-SOL](https://www.vsolcn.com/product/25gbe-1ge-ont-v2802rh) |
 | Flash        | ZB25VQ32BSIG - Zbit Semi 32 Mbit SPI NOR Flash                        |
 | RAM          | 64 MB                                                                 |
 | System       | Linux (Luna SDK 1.9)                                                   |

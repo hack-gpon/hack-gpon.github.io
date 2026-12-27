@@ -1,7 +1,9 @@
 ---
 title: ASCII and Hex converter
-has_children: false
+section: Decoders and converters
+nav_title: ASCII and Hex
 nav_order: 1
+has_children: false
 description: Tool for converting between ASCII and Hex
 ---
 

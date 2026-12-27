@@ -1,7 +1,8 @@
 ---
 title: Ethernet and SFP pins
-has_children: false
+section: SFP
 nav_order: 3
+has_children: false
 description: What goes through each pin of an Ethernet port, of a single pair cable and of a SFP, and at which speed
 ---
 

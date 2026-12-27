@@ -1,5 +1,8 @@
 ---
 title: OMCI Wireshark and PCAP tools
+section: Decoders and converters
+nav_title: OMCI captures and Wireshark
+nav_order: 3
 has_children: false
 description: Capture the OMCI messages of an ONT and analyze them with Wireshark
 ---

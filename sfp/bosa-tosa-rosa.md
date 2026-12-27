@@ -1,7 +1,9 @@
 ---
 title: "BOSA, TOSA and ROSA: the conversion from optical to electrical"
-has_children: false
+section: SFP
+nav_title: BOSA, TOSA and ROSA
 nav_order: 5
+has_children: false
 ---
 
 In optical-electrical conversions, special components called TOSA (Transmitter Optical Sub Assembly) and ROSA (Receiver Optical Sub Assembly) are used to convert the signal.

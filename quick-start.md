@@ -64,9 +64,10 @@ Download and upload travel on the same fibre with two different colours of light
 
 <PonWavelengths caption="Wavelengths of each PON" />
 
-- GPON and XGS-PON can be on the **same fibre**, because their colours are different. To leave room for the 1270 nm of XGS-PON, the GPON ONTs of today use only the part from 1290 to 1330 nm[^g9845].
-- GPON and EPON use the same colours but not the same language: an ONT of one does not work on the other.
-- Some operators also send the TV at 1550 nm, as a radio signal: it needs an ONT with the coaxial output.
+- GPON and XGS-PON can be on the **same fibre**, because their bands are in different places.
+- The dashed line is the wider band of the first ONTs, from 1260 to 1360 nm. It covers the 1270 nm of XGS-PON, so the GPON ONTs of today use only the part from 1290 to 1330 nm[^g9845].
+- GPON and EPON use the same bands but not the same language: an ONT works on both only if it is made for both, see [Find an ONT](/find-ont).
+- Some operators also send the TV between 1550 and 1560 nm, as a radio signal: it needs an ONT with the coaxial output.
 
 ## GPON and EPON {#layering-model}
 
@@ -91,7 +92,7 @@ The operator also configures the ONT in a different way: with **OMCI** on GPON, 
 
 APC and UPC have the same shape but a different tip: the one of APC is cut at 8 degrees, so the light that bounces back goes out of the fibre[^wolon].
 
-<ImageFigure file="quick-start/apc-upc.jpg" alt="In SC UPC the reflected light goes back into the fibre, in SC APC it goes out of it" caption="Reflections with UPC and with APC" />
+<ConnectorReflection caption="Reflections with UPC and with APC" />
 
 - **Never connect green with blue**: the tips do not touch well, much light is lost and they can be damaged.
 - If the ONT has the other colour, use a patch cord with a green end and a blue one.

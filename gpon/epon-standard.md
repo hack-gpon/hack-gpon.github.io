@@ -1,7 +1,9 @@
 ---
 title: EPON IEEE 802.3ah/av Series
+section: PON
+nav_title: EPON
+nav_order: 2
 has_children: false
-nav_order: 5
 ---
 
 The information on this page is taken from the IEEE 802.3 EPON standard and from the presentations of the IEEE P802.3av and NG-EPON task forces, each individual item containing a verifiable citation. Feel free to cite this page as: <CiteAs />.
