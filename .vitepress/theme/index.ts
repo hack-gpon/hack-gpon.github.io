@@ -22,7 +22,10 @@ import PonDba from './components/PonDba.vue'
 import PonDbaExample from './components/PonDbaExample.vue'
 import PonIdentifiers from './components/PonIdentifiers.vue'
 import PonMultiplexing from './components/PonMultiplexing.vue'
+import PonWavelengths from './components/PonWavelengths.vue'
+import PowerBudget from './components/PowerBudget.vue'
 import HisensePloam from './components/HisensePloam.vue'
+import HomePage from './components/HomePage.vue'
 import ImageFigure from './components/ImageFigure.vue'
 import LantiqEeprom from './components/LantiqEeprom.vue'
 import Mermaid from './components/Mermaid.vue'
@@ -70,7 +73,10 @@ export default {
     app.component('PonDbaExample', PonDbaExample)
     app.component('PonIdentifiers', PonIdentifiers)
     app.component('PonMultiplexing', PonMultiplexing)
+    app.component('PonWavelengths', PonWavelengths)
+    app.component('PowerBudget', PowerBudget)
     app.component('HisensePloam', HisensePloam)
+    app.component('HomePage', HomePage)
     app.component('ImageFigure', ImageFigure)
     app.component('LantiqEeprom', LantiqEeprom)
     app.component('Mermaid', Mermaid)

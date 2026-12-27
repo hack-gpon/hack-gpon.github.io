@@ -23,6 +23,10 @@ IEEE 802.3 only defines the physical layer, the multipoint MAC control and the b
 
 # Protocol stack
 
+The services go straight into Ethernet frames: there is no layer like the GEM and the GTC of [GPON](/g_984_series#protocol-stacks).
+
+<GponDiagram kind="epon-layers" caption="EPON Layering" />
+
 EPON reuses the Ethernet layers and adds a Multipoint MAC Control (MPMC) sublayer and an extension of the Reconciliation Sublayer (RS), in order to emulate a point-to-point link for each ONU over the point-to-multipoint plant[^hajduczenia-av].
 
 ```mermaid

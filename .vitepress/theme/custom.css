@@ -441,3 +441,10 @@
 .vp-doc .language-console code {
   padding-right: 64px;
 }
+
+/* Quick start: the layers of EPON and GPON, one next to the other when there is room */
+.layering {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 0 16px;
+}
