@@ -36,6 +36,8 @@ os: ecos
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the SFP connector.
 
+<SfpSerial name="Sercomm FGS202" />
+
 | USB TTL(UART) Adapter | SFP 20pins Molex connector |
 | --------------------- | -------------------------- |
 | 3.3V                  | pin #15 and #16            |

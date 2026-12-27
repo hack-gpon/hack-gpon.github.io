@@ -59,6 +59,8 @@ The [Peter-Pon](/firmware-peter-pon) release includes its own converter, see [Pe
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the SFP connector.
 
+<SfpSerial name="Nokia G-010S-A" />
+
 | USB TTL(UART) Adapter | SFP 20pins Molex connector |
 | --------------------- | -------------------------- |
 | 3.3V                  | pin #15 and #16            |

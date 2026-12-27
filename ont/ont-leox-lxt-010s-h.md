@@ -57,6 +57,8 @@ This stick supports dual boot.
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the top surface. To accept TX line commands, the GND of the TTL adapter should be attached to the stick's shield:
 
+<SfpSerial name="LEOX LXT-010S-H" />
+
 <ImageFigure file="ont-leox-lxt-010s-h_ttl.jpg" alt="Leox LXT-010S-H TTL Pinout" caption="Leox LXT-010S-H TTL Pinout" />
 
 ::: warning Note

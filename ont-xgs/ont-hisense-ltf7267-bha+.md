@@ -36,6 +36,8 @@ kernel: 4.4
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the top surface. It's near the SFP header. TX, RX and ground pads need to be connected to a USB2TTL adapter supporting 3V3 logic.
 
+<SfpSerial name="HiSense LTF7267-BHA+" />
+
 <ImageFigure file="ont-hisense-ltf7267-bha+_inside.jpg" alt="HiSense LTF7267-BHA+ Internals" caption="HiSense LTF7267-BHA+ Internals" />
 
 ::: warning Note

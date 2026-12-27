@@ -68,6 +68,8 @@ Vendor forks of the 8311 firmware are not supported by the 8311 community: ask t
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the SFP connector: Rx on pin 7, Tx on pin 2. See the [TTL UART adapter](/ttl-uart-adapter) page.
 
+<SfpSerial name="BFW Solutions WAS-110" />
+
 To stop the autoboot of the OEM (Azores) U-Boot press <kbd>Esc</kbd> (`Hit Esc key to stop autoboot`).
 
 ## List of partitions

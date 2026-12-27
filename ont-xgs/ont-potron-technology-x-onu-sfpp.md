@@ -64,6 +64,8 @@ Vendor forks of the 8311 firmware are not supported by the 8311 community: ask t
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the SFP connector: Rx on pin 7, Tx on pin 2. See the [TTL UART adapter](/ttl-uart-adapter) page.
 
+<SfpSerial name="Potron X-ONU-SFPP" />
+
 ## EEPROM
 
 The DDM (Digital Diagnostic Monitoring, SFF-8472) interface is driven by the MACOM M02181 laser driver over I²C (`/dev/i2c-0`).

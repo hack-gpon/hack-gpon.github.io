@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { pinUse, serialSticks, serialWires, sfpPins } from '../.vitepress/theme/lib/sfpSerial.js';
 
 test('the wires go to pins of the right type', () => {
@@ -21,5 +21,15 @@ test('each stick has a page', () => {
     for (const { link } of serialSticks) {
         const [, , collection, page] = /^(\/(?=\w+\/)(\w+))?\/(.+)$/.exec(link);
         assert.ok(existsSync(new URL(`../${folder[collection] ?? 'ont/'}${page}.md`, import.meta.url)), link);
+    }
+});
+
+test('the drawing is on the pages with a Serial section, with the name of its stick', () => {
+    const folder = { xgs: 'ont-xgs/', epon: 'ont-epon/' };
+    for (const { name, link } of serialSticks) {
+        const [, collection, page] = /^(?:\/(xgs|epon))?\/(.+)$/.exec(link);
+        const text = readFileSync(new URL(`../${folder[collection] ?? 'ont/'}${page}.md`, import.meta.url), 'utf8');
+        const names = [...text.matchAll(/<SfpSerial name="([^"]+)"/g)].map((m) => m[1]);
+        assert.deepEqual(names, /^#+ Serial *$/m.test(text) ? [name] : [], link);
     }
 });
