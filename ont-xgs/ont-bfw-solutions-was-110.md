@@ -70,6 +70,8 @@ The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be a
 
 <SfpSerial name="BFW Solutions WAS-110" />
 
+<MolexWiring name="BFW Solutions WAS-110" caption="How to connect the stick to the USB-TTL adapter with a Molex board" />
+
 To stop the autoboot of the OEM (Azores) U-Boot press <kbd>Esc</kbd> (`Hit Esc key to stop autoboot`).
 
 ## List of partitions

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { pinUse, serialSticks, serialWires, sfpPins } from '../.vitepress/theme/lib/sfpSerial.js';
+import { molexSticks, pinUse, serialSticks, serialWires, sfpPins } from '../.vitepress/theme/lib/sfpSerial.js';
 
 test('the wires go to pins of the right type', () => {
     assert.equal(sfpPins.length, 20);
@@ -39,5 +39,14 @@ test('the pins of the drawing are the ones of the table of the page', () => {
         const text = readFileSync(new URL(`../ont${link}.md`, import.meta.url), 'utf8');
         const pins = [...text.matchAll(/^\| (?:TX|RX)[^|]*\| pin #(\d+)/gm)].map((m) => Number(m[1]));
         assert.deepEqual(pins.sort(), [rx, tx].sort(), link);
+    }
+});
+
+test('the drawing with the Molex board is on the pages of its sticks', () => {
+    for (const { name, same, rx, tx } of molexSticks) {
+        const { link } = serialSticks.find((s) => s.name === (same ?? name));
+        const text = readFileSync(new URL(`..${link.startsWith('/xgs/') ? link.replace('/xgs/', '/ont-xgs/') : `/ont${link}`}.md`, import.meta.url), 'utf8');
+        assert.ok(text.includes(`<MolexWiring name="${same ?? name}"`), name);
+        assert.ok(rx && tx, name);
     }
 });

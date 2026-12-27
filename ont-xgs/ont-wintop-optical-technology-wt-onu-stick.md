@@ -52,6 +52,14 @@ Vendor forks of the 8311 firmware are not supported by the 8311 community: ask t
 
 <!--@partial: ./_partials/ont-prx126-architecture.md-->
 
+## Serial
+
+The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the SFP connector: Rx on pin 7, Tx on pin 2. See the [TTL UART adapter](/ttl-uart-adapter) page.
+
+<SfpSerial name="Wintop WT-ONU-STICK" />
+
+<MolexWiring name="Wintop WT-ONU-STICK" caption="How to connect the stick to the USB-TTL adapter with a Molex board" />
+
 ## Default credentials
 
 ### Bootloader

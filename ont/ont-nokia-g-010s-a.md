@@ -61,6 +61,8 @@ The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be a
 
 <SfpSerial name="Nokia G-010S-A" />
 
+<MolexWiring name="Nokia G-010S-A" caption="How to connect the stick to the USB-TTL adapter with a Molex board" />
+
 | USB TTL(UART) Adapter | SFP 20pins Molex connector |
 | --------------------- | -------------------------- |
 | 3.3V                  | pin #15 and #16            |

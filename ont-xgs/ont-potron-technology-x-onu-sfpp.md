@@ -66,6 +66,8 @@ The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be a
 
 <SfpSerial name="Potron X-ONU-SFPP" />
 
+<MolexWiring name="Potron X-ONU-SFPP" caption="How to connect the stick to the USB-TTL adapter with a Molex board" />
+
 ## EEPROM
 
 The DDM (Digital Diagnostic Monitoring, SFF-8472) interface is driven by the MACOM M02181 laser driver over I²C (`/dev/i2c-0`).
