@@ -33,6 +33,7 @@ redirect_from: /ont-ziza-op151s
 | Form Factor      | miniONT SFP                                                |
 
 <SfpDrawing name="zisa-op151s" />
+<ImageFigure file="op151s.png" alt="Zisa OP151S" caption="Zisa OP151S" />
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
 

@@ -35,6 +35,7 @@ kernel: 3.10.12, 3.10.49
 | Form Factor      | miniONT SFP                                                |
 
 <SfpDrawing name="zyxel-pmg3000-d20b" />
+<ImageFigure file="pmg3000-d20b.png" alt="PMG3000-D20B" caption="PMG3000-D20B" />
 <ImageFigure file="tw236h-cdel-th.jpg" alt="PMG3000-D20B Teardown" caption="PMG3000-D20B Teardown" />
 <ImageFigure file="tw236h-cdel-th-back.jpg" alt="PMG3000-D20B Teardown" caption="PMG3000-D20B Teardown" />
 <ImageFigure file="pmg3000-d20b_modulediff.jpg" alt="PMG3000-D20B Module comparison" caption="PMG3000-D20B Module comparison" />

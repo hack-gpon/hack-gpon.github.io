@@ -25,6 +25,7 @@ sdk: Realtek Luna SDK 1.9
 | Form Factor  | miniONT SFP                           |
 
 <SfpDrawing name="carlitoxxpro-cpgos03-0490-v2" />
+<ImageFigure file="carlitoxxpro-cpgos03-0490-v2.jpg" alt="CarlitoxxPro CPGOS03-0490 v2" caption="CarlitoxxPro CPGOS03-0490 v2 (image: CarlitoxxPro)" />
 
 # Known Bugs
 

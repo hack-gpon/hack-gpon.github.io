@@ -28,6 +28,7 @@ parent: Wintop Optical Technology
 | Form Factor      | miniONT SFP+                                                       |
 
 <SfpDrawing name="wintop-wt-onu-stick" />
+<ImageFigure file="ont-xgs-wintop-wt-onu-stick.webp" alt="Wintop Optical Technology WT-ONU-STICK" caption="Wintop Optical Technology WT-ONU-STICK (photo: pon.wiki, CC BY-NC-SA 4.0)" />
 
 All the information on this page, unless otherwise stated, comes from [pon.wiki: WT-ONU-STICK](https://pon.wiki/xgs-pon/ont/wintop-optical-technology/wt-onu-stick/)[^ponwiki-wintop].
 

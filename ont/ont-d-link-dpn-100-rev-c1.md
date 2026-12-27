@@ -27,6 +27,7 @@ sdk: Realtek Luna SDK 1.9
 | Form Factor      | miniONT SFP                                              |
 
 <SfpDrawing name="d-link-dpn-100-c1" />
+<ImageFigure file="dpn-100-rev-c1.png" alt="DPN-100 Rev C1" caption="DPN-100 Rev C1" />
 
 ## List of software versions
 - R4.2.104.033e (Wind - has telnet enabled)

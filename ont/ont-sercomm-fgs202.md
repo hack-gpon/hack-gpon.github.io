@@ -28,6 +28,7 @@ os: ecos
 
 
 <SfpDrawing name="sercomm-fgs202" />
+<ImageFigure file="fgs202.jpg" alt="Sercomm FGS202" caption="Sercomm FGS202" />
 <ImageFigure file="fgs202_teardown.jpg" alt="Sercomm FGS202 teardown" caption="Sercomm FGS202 teardown" />
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->

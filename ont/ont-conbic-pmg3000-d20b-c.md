@@ -31,6 +31,7 @@ parent: CONBIC
 | Form Factor      | miniONT SFP                                                |
 
 <SfpDrawing name="conbic-pmg3000-d20b-c" />
+<ImageFigure file="pmg3000-d20b-c.png" alt="PMG3000-D20B-C" caption="PMG3000-D20B-C" />
 
 # GPON settings
 

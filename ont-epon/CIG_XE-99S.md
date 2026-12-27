@@ -34,6 +34,7 @@ epon: 10/10
 | Form Factor      | miniONT SFP                                                                |
 
 <SfpDrawing name="cig-xe-99s" />
+<ImageFigure file="CIG_XE-99S/front.jpg" alt="CIG_XE-99S front plate" caption="CIG_XE-99S front plate" />
 
 ## Serial
 

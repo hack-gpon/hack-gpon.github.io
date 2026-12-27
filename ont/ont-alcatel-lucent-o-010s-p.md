@@ -21,6 +21,7 @@ parent: Nokia
 <NokiaName name="O-010S-P" />
 
 <SfpDrawing name="alcatel-lucent-o-010s-p" />
+<ImageFigure file="o-010s-p.jpg" alt="Two O-010S-P from above" caption="Two O-010S-P from above" />
 
 It is an SFP ONT of the outdoor family of Alcatel-Lucent. The name is almost the same as the one of the [G-010S-P](/ont-nokia-g-010s-p), but it is another device: that one has a Lantiq chipset, so its firmwares and its guides do not work here.
 

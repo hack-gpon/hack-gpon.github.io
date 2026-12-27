@@ -27,6 +27,8 @@ parent: Huawei
 | Form Factor      | miniONT SFP                             |
 
 <SfpDrawing name="huawei-s600e" />
+<ImageFigure file="huawei-optixstar-s600e.jpg" alt="Huawei OptiXstar S600E" caption="Huawei OptiXstar S600E (image: Huawei)" />
+<ImageFigure file="huawei-optixstar-s600e-side.jpg" alt="Huawei OptiXstar S600E side" caption="Huawei OptiXstar S600E side (image: Huawei)" />
 
 The OptiXstar S600E is a GPON SFP ONU designed by Huawei to be plugged into the SFP port of cameras and access points for video or wireless backhaul.
 

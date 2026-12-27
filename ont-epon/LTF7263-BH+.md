@@ -34,6 +34,7 @@ epon: 10/10
 | Form Factor      | miniONT SFP                                                                |
 
 <SfpDrawing name="hisense-ltf7263" />
+<ImageFigure file="LTF-7263-BH/front.jpg" alt="LTF-7263-BH front plate" caption="LTF-7263-BH front plate" />
 
 ## Serial
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the top surface. It’s near the SFP header. TX, RX and ground pads need to be connected to a USB2TTL adapter supporting 3V3 logic.

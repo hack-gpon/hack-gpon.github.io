@@ -33,6 +33,8 @@ to the [FS XGS-ONU-25-20NI](/xgs/ont-fs-XGS-ONU-25-20NI).
 See also its page for further information.
 
 <SfpDrawing name="allnet-bm410" />
+<ImageFigure file="ALL-BM410-XGSPON-GBIC/top.jpg" alt="ALL-BM410-XGSPON-GBIC top" caption="ALLNET ALL-BM410-XGSPON-GBIC top" />
+<ImageFigure file="ALL-BM410-XGSPON-GBIC/bottom.jpg" alt="ALL-BM410-XGSPON-GBIC bottom" caption="ALLNET ALL-BM410-XGSPON-GBIC bottom" />
 
 
 ## Login via Telnet

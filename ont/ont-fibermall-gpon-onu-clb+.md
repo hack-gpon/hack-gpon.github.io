@@ -20,6 +20,7 @@ This is a raw GPON ONU SFP transceiver <strong>without MAC function</strong>. It
 | PON MAC               | ❌ None (raw transceiver, requires external PON MAC)                  |
 
 <SfpDrawing name="fibermall-clb" />
+<ImageFigure file="fibermall-gpon-onu-clb.jpg" alt="FiberMall GPON-ONU-CLB+ bottom" caption="FiberMall GPON-ONU-CLB+ bottom (image: FiberMall)" />
 
 ## Product Variants
 

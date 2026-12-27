@@ -31,6 +31,8 @@ sdk: Lantiq FALC ON SDK
 | Form Factor      | miniONT SFP          |
 
 <SfpDrawing name="halny-hl-gsfp" />
+<ImageFigure file="hl-gsfp-1.png" alt="HALNy HL-GSFP top" caption="HALNy HL-GSFP top" />
+<ImageFigure file="hl-gsfp-2.png" alt="HALNy HL-GSFP bottom" caption="HALNy HL-GSFP bottom" />
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
 
 ## Firmware

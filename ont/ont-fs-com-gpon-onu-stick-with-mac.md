@@ -35,6 +35,7 @@ kernel: 3.10.49
 | Form Factor      | miniONT SFP                              |
 
 <SfpDrawing name="fs-gpon-onu-34-20bi" />
+<ImageFigure file="ont-fs.jpg" alt="FS.com GPON ONU" caption="FS.com GPON ONU" />
 <ImageFigure file="ont-fs-box.jpg" alt="FS.com GPON ONU in the box" caption="FS.com GPON ONU in the box" />
 
 ## Possible clones

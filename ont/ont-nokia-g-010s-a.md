@@ -33,6 +33,7 @@ redirect_from: /ont-alcatel-g-010s-a
 <NokiaName name="G-010S-A" />
 
 <SfpDrawing name="nokia-g-010s-a" />
+<ImageFigure file="g-010s-a.png" alt="G-010S-A" caption="G-010S-A" />
 <ImageFigure file="g-010s-a-teardown.jpg" alt="G-010S-A Teardown" caption="G-010S-A Teardown" />
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->

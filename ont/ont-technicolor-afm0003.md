@@ -31,6 +31,8 @@ sdk: Realtek Luna SDK 1.9
 | Multicast        | ✅                                              |
 
 <SfpDrawing name="technicolor-afm0003" />
+<ImageFigure file="afm0003tim.jpg" alt="AFM0003TIM" caption="AFM0003TIM" />
+<ImageFigure file="afm0003tim-side.jpg" alt="AFM0003TIM side" caption="AFM0003TIM side" />
 
 ## Serial
 

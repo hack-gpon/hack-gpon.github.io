@@ -33,6 +33,7 @@ epon: 10/10
 # External/Internal Photo
 
 <SfpDrawing name="hisense-ltf7267" />
+<ImageFigure file="ont-hisense-ltf7267-bha+_front.jpg" alt="HiSense LTF7267-BHA+ External" caption="HiSense LTF7267-BHA+ External" />
 
 ## Serial
 
