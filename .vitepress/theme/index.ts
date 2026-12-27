@@ -29,6 +29,7 @@ import PonIdentifiers from './components/PonIdentifiers.vue'
 import PonMultiplexing from './components/PonMultiplexing.vue'
 import PonWavelengths from './components/PonWavelengths.vue'
 import PowerBudget from './components/PowerBudget.vue'
+import GuidedDiagnosis from './components/GuidedDiagnosis.vue'
 import HisensePloam from './components/HisensePloam.vue'
 import HomePage from './components/HomePage.vue'
 import ImageFigure from './components/ImageFigure.vue'
@@ -85,6 +86,7 @@ export default {
     app.component('PonMultiplexing', PonMultiplexing)
     app.component('PonWavelengths', PonWavelengths)
     app.component('PowerBudget', PowerBudget)
+    app.component('GuidedDiagnosis', GuidedDiagnosis)
     app.component('HisensePloam', HisensePloam)
     app.component('HomePage', HomePage)
     app.component('ImageFigure', ImageFigure)

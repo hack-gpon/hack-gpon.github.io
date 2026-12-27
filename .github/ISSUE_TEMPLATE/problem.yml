@@ -1,0 +1,60 @@
+name: Problem with an ONT
+description: No signal, no Internet, slow, no access
+title: "Problem: "
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First try the [guided diagnosis](https://hack-gpon.org/faq/#guided-diagnosis): it is a few questions, and it can fill a part of this form.
+
+        **Hide the serial number, the passwords and the MAC addresses**, also in the images and in the logs.
+  - type: input
+    id: ont
+    attributes:
+      label: ONT that you want to use
+      description: Model, hardware and firmware version
+      placeholder: Huawei MA5671A, firmware ...
+    validations:
+      required: true
+  - type: input
+    id: original
+    attributes:
+      label: Original ONT or router of the ISP
+      placeholder: Nokia G-010G-Q
+    validations:
+      required: true
+  - type: input
+    id: isp
+    attributes:
+      label: ISP, country and, if you know it, brand of the OLT
+    validations:
+      required: true
+  - type: input
+    id: router
+    attributes:
+      label: Router, and how the ONT is connected
+      placeholder: MikroTik RB5009, in the SFP+ port
+  - type: dropdown
+    id: state
+    attributes:
+      label: State of the ONU
+      options: [O1, "O2, O3 or O4", O5 and then back, O5 and it stays there, O7, I cannot read it]
+    validations:
+      required: true
+  - type: input
+    id: power
+    attributes:
+      label: Received power
+      placeholder: "-18 dBm"
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what you have already tried
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      render: text

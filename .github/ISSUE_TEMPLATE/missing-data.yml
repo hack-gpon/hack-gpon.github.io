@@ -1,0 +1,40 @@
+name: Missing or wrong data
+description: You know something that a page does not say, or that it says wrong
+title: "Data: "
+labels: [documentation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can also change the page yourself, with *Edit this page on GitHub* at its bottom.
+
+        **Hide the serial number, the passwords and the MAC addresses**, also in the photos and in the dumps.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://hack-gpon.org/ont-nokia-g-010g-q/
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What do you have
+      multiple: true
+      options: [Photos, Chipset / flash / RAM, Login or serial console, Commands, Firmware version, Something else]
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: The data
+      description: If the page is wrong, write also what it says now
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where it comes from
+      description: Your device, a link, a manual. If it comes from your device, add the hardware and the firmware version
+    validations:
+      required: true

@@ -17,7 +17,7 @@ const numbers = [
 const cards = [
   { title: 'Replace the ONT of your ISP', text: 'What to read on the original one, where to write it on the new one, how to check it.', link: '/clone-ont/', icon: 'M4 8h13l-3-3M20 16H7l3 3' },
   { title: 'Find an ONT', text: 'Search by PON, form, speed and by the values that you can change.', link: '/find-ont/', icon: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5L20 20' },
-  { title: 'Solve a problem', text: 'No signal, no Internet, slow upload: from the symptom to the solution.', link: '/faq/', icon: 'M12 4L21 20H3zM12 10v4M12 17v.2' },
+  { title: 'Solve a problem', text: 'No signal, no Internet, slow upload: a few questions lead to the solution.', link: '/faq/', icon: 'M12 4L21 20H3zM12 10v4M12 17v.2' },
   { title: 'Change the firmware', text: 'The firmwares made by the community, and the ONTs where they work.', link: '/firmware/', icon: 'M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4' },
   { title: 'Calculate the speed', text: 'How much is left of GPON, XGS-PON and EPON after the headers.', link: '/speed-gpon-eth/', icon: 'M4 18a9 9 0 1 1 16 0M12 14l4-5' },
   { title: 'Open the serial console', text: 'Which adapter you need and how to connect it to a stick.', link: '/ttl-uart-adapter/', icon: 'M3 5h18v14H3zM7 9l3 3l-3 3M12 15h5' }

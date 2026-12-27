@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Something does not work
+    url: https://hack-gpon.org/faq/#guided-diagnosis
+    about: Answer a few questions and go to the page with the solution, before you open an issue
+  - name: Chat on Telegram
+    url: https://t.me/HackGPON
+    about: For the quick questions
