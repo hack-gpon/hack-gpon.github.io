@@ -21,8 +21,8 @@ To add a device, see [how to document the system of a device](https://github.com
 
 ## SFP modules
 
-The documented SFP and SFP+ ONTs, built from the "Hardware Specifications" table of the device pages. A `?` marks
-what the page does not document.
+The documented SFP and SFP+ ONTs, built from the "Hardware Specifications" table of the device pages. An empty
+cell means that the page does not document the value.
 
 <ModuleList kind="sfp" />
 

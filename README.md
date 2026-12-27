@@ -100,7 +100,7 @@ the `System` row of the table as well: it is the human-readable version of the s
 
 The Statistics page also lists every ONT page with a "Hardware Specifications" table: under "SFP modules" when its
 `Form Factor` row contains `SFP`, e.g. `miniONT SFP`, otherwise under "ONT modules". The columns come from the rows of
-that table; the empty ones show a `?`.
+that table; the missing ones stay empty.
 
 ## Syntax
 

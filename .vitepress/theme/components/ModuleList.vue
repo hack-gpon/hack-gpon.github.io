@@ -30,7 +30,7 @@ const modules = computed(() => ((theme.value.modules ?? []) as OntModule[]).filt
           <td><a :href="withBase(m.url)">{{ m.title }}</a></td>
           <td class="nowrap">{{ m.type }}</td>
           <td>
-            {{ m.manufacturer || '?' }}
+            {{ m.manufacturer }}
             <span v-if="m.code" class="code">{{ m.code }}</span>
           </td>
           <td>
@@ -39,12 +39,11 @@ const modules = computed(() => ((theme.value.modules ?? []) as OntModule[]).filt
               <a v-if="c.family" :href="withBase(c.family)">{{ c.model }}</a>
               <template v-else>{{ c.model }}</template>
             </template>
-            <template v-if="!m.chips.length">?</template>
           </td>
-          <td class="nowrap">{{ m.flash || '?' }}</td>
-          <td>{{ m.ram || '?' }}</td>
-          <td>{{ m.interfaces || '?' }}</td>
-          <td>{{ m.optics || '?' }}</td>
+          <td class="nowrap">{{ m.flash }}</td>
+          <td>{{ m.ram }}</td>
+          <td>{{ m.interfaces }}</td>
+          <td>{{ m.optics }}</td>
         </tr>
       </tbody>
     </table>
