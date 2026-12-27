@@ -67,12 +67,12 @@ const vlan = (vid, from) => ({ vid, label: vid === null ? (from ?? 'any VLAN') :
 
 /**
  * Meaning of a rule of `vlanTableParse`, in the upstream direction: `router` and `operator` are the tags on the two
- * sides of the stick, the outer one first; `vid` is `null` when the rule accepts any VLAN.
+ * sides of the ONT, the outer one first; `vid` is `null` when the rule accepts any VLAN.
  */
 export function vlanRuleExplain(rule) {
     const [outerPrio, outerVid, , innerPrio, innerVid, , type, remove, addOuterPrio, addOuterVid, , addInnerPrio, addInnerVid, , extended] = rule;
     if (rule.slice(7, 14).every((v, i) => v === [3, 15, 8191, 7, 15, 8191, 7][i])) {
-        return { action: 'delete', router: [], operator: [], title: 'Deleted rule', text: 'This row deletes a rule from the table of the stick.', isDefault: false, etherType: '' };
+        return { action: 'delete', router: [], operator: [], title: 'Deleted rule', text: 'This row deletes a rule from the table of the ONT.', isDefault: false, etherType: '' };
     }
     const isDefault = (innerPrio === 14 || innerPrio === 15) && (outerPrio === 14 || outerPrio === 15) && !(innerPrio === 15 && (type || extended));
     const received = (vid) => vlan(vid < 4095 ? vid : null);
@@ -111,7 +111,7 @@ export function vlanRuleExplain(rule) {
         etherType,
         isDefault,
         title: title + (only && `, only${only}`),
-        text: `The router sends ${sends}${only && ` (${etherType})`} → the stick ${text}.`
+        text: `The router sends ${sends}${only && ` (${etherType})`} → the ONT ${text}.`
     };
 }
 

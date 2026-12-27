@@ -10,7 +10,7 @@ Paste the value of the *Received frame VLAN tagging operation table* of the ME 1
 
 # How to read it
 
-- The rules describe the traffic **from the router to the operator**. In the other direction the stick normally does the opposite, but the operator can choose a different behaviour with the *Downstream mode* attribute, that is not in this table.
+- The rules describe the traffic **from the router to the operator**. In the other direction the ONT normally does the opposite, but the operator can choose a different behaviour with the *Downstream mode* attribute, that is not in this table.
 - **swap** changes the VLAN, **add** puts one more tag (on a tagged frame it is QinQ), **remove** takes it away, **pass** leaves the frame as it is, **discard** drops it.
 - When there are two tags the outer one is the first.
 - The gray rules are the default ones: they are used when no other rule matches.

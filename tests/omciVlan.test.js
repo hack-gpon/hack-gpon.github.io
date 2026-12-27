@@ -19,7 +19,7 @@ test('vlanTableParse', () => {
 test('vlanRuleExplain: one tag', () => {
     const swap = explain(15, 4096, 0, 8, 835, 0, 0, 1, 15, 0, 0, 8, 3310, 0);
     assert.deepEqual([swap.action, labels(swap.router), labels(swap.operator)], ['swap', ['VLAN 835'], ['VLAN 3310']]);
-    assert.equal(swap.text, 'The router sends VLAN 835 → the stick changes it to VLAN 3310.');
+    assert.equal(swap.text, 'The router sends VLAN 835 → the ONT changes it to VLAN 3310.');
     assert.equal(explain(15, 4096, 0, 8, 835, 0, 0, 1, 15, 0, 0, 8, 4096, 0).action, 'pass');
     assert.equal(explain(15, 4096, 0, 8, 835, 0, 0, 0, 15, 0, 0, 15, 0, 0).action, 'pass');
     assert.match(explain(15, 4096, 0, 8, 835, 0, 0, 1, 15, 0, 0, 5, 4096, 0).text, /keeps the VLAN and sets the priority to 5/);

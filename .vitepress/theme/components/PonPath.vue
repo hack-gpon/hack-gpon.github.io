@@ -1,71 +1,61 @@
 <script setup lang="ts">
-/** The path operator, stick, router. The columns are at 1/6, 3/6 and 5/6 of the width. */
-defineProps<{ fibre?: string; cable?: string; limit?: 'fibre' | 'cable' | '' }>()
+/** The path from the operator to the computer: columns with the same width, with a link between each one and the next. */
+withDefaults(
+  defineProps<{
+    nodes?: ('operator' | 'ont' | 'router' | 'computer')[]
+    /** Texts over and under each link. */
+    links?: string[][]
+  }>(),
+  { nodes: () => ['operator', 'ont', 'router'], links: () => [['fibre'], ['Ethernet']] }
+)
+
+const ends = {
+  operator: { name: 'Operator', icon: 'M3 21h18M6 21V4h12v17M10 8h1M13 8h1M10 12h1M13 12h1M10 21v-5h4v5' },
+  ont: { name: 'ONT', icon: 'M2 8h14v8H2zM16 10h6v4h-6M5 11h5M19 10v4' },
+  router: { name: 'Router', icon: 'M3 13h18v7H3zM7 13V5M17 13V5M7 16.5h.01M11 16.5h6' },
+  computer: { name: 'Computer', icon: 'M3 4h18v12H3zM8 20h8M12 16v4' }
+}
 </script>
 
 <template>
-  <div class="pon-path">
-    <div class="end">
-      <i><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4h12v17M10 8h1M13 8h1M10 12h1M13 12h1M10 21v-5h4v5" /></svg></i>
-      <b>Operator</b><small>OLT</small>
-    </div>
-    <div :class="['link', 'fibre', { limit: limit === 'fibre' }]"><span>{{ fibre ?? 'fibre' }}</span></div>
-    <div class="end">
-      <i><svg viewBox="0 0 24 24"><path d="M2 8h14v8H2zM16 10h6v4h-6M5 11h5M19 10v4" /></svg></i>
-      <b>Stick</b><small>ONT</small>
-    </div>
-    <div :class="['link', { limit: limit === 'cable' }]"><span>{{ cable ?? 'SFP' }}</span></div>
-    <div class="end">
-      <i><svg viewBox="0 0 24 24"><path d="M3 13h18v7H3zM7 13V5M17 13V5M7 16.5h.01M11 16.5h6" /></svg></i>
-      <b>Router</b><small>Ethernet</small>
+  <div class="pon-path" :style="{ gridTemplateColumns: `repeat(${nodes.length}, minmax(0, 1fr))` }">
+    <div v-for="(node, i) in nodes" :key="node" class="end">
+      <div v-if="i" :class="['link', { fibre: nodes[i - 1] === 'operator' }]">
+        <span v-for="text in links[i - 1]" :key="text">{{ text }}</span>
+      </div>
+      <i><svg viewBox="0 0 24 24"><path :d="ends[node].icon" /></svg></i>
+      <b>{{ ends[node].name }}</b>
     </div>
   </div>
 </template>
 
 <style scoped>
 .pon-path {
+  --icon: 56px;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr;
-  position: relative;
 }
 
 .end {
-  grid-row: 1;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  font-size: 15px;
   line-height: 20px;
-}
-
-.end:nth-child(1) {
-  grid-column: 1 / 3;
-}
-
-.end:nth-child(3) {
-  grid-column: 3 / 5;
-}
-
-.end:nth-child(5) {
-  grid-column: 5 / 7;
-}
-
-.end small {
-  font-size: 12px;
-  color: var(--vp-c-text-2);
 }
 
 i {
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
+  width: var(--icon);
+  height: var(--icon);
   margin-bottom: 4px;
   border: 1.5px solid var(--vp-c-text-3);
   border-radius: 50%;
 }
 
 svg {
-  width: 28px;
+  width: 50%;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -73,55 +63,56 @@ svg {
   stroke-linejoin: round;
 }
 
+/* from the circle of the previous column to the one of this column */
 .link {
-  grid-row: 1;
-  align-self: start;
-  height: 29px;
-  margin: 0 36px;
-  border-bottom: 2px solid var(--vp-c-text-3);
+  position: absolute;
+  top: 0;
+  right: calc(50% + var(--icon) / 2 + 6px);
+  left: calc(-50% + var(--icon) / 2 + 6px);
+  height: var(--icon);
   font-size: 13px;
-  line-height: 20px;
-  text-align: center;
+  line-height: 18px;
   white-space: nowrap;
   color: var(--vp-c-text-2);
 }
 
-.link:nth-child(2) {
-  grid-column: 2 / 4;
+.link::before {
+  content: '';
+  position: absolute;
+  inset: calc(50% - 1px) 0 auto;
+  border-top: 2px solid var(--vp-c-text-3);
 }
 
-.link:nth-child(4) {
-  grid-column: 4 / 6;
+.fibre::before {
+  inset: calc(50% - 2.5px) 0 auto;
+  border-top: 5px double var(--vp-c-brand-1);
 }
 
 .link span {
-  display: flex;
-  justify-content: center;
+  position: absolute;
+  bottom: calc(50% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.fibre {
-  border-bottom: 5px double var(--vp-c-brand-1);
-}
-
-.limit {
-  font-weight: 600;
-  color: var(--vp-c-text-1);
+.link span + span {
+  top: calc(50% + 4px);
+  bottom: auto;
 }
 
 @media (max-width: 640px) {
-  i {
-    width: 44px;
-    height: 44px;
+  .pon-path {
+    --icon: 32px;
   }
 
-  svg {
-    width: 22px;
+  .end {
+    font-size: 13px;
   }
 
   .link {
-    height: 23px;
-    margin: 0 26px;
-    font-size: 11px;
+    right: calc(50% + var(--icon) / 2 + 2px);
+    left: calc(-50% + var(--icon) / 2 + 2px);
+    font-size: 10.5px;
   }
 }
 </style>
