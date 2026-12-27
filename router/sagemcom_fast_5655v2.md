@@ -18,8 +18,9 @@ pon: GPON
 | Flash        |                                       |
 | RAM          |                                       |
 | System       |                                       |
+| Ethernet     | 4 1GbE LAN                            |
 | Wi-Fi        | Wi-Fi 5 (802.11ac)                    |
-| Optics       |                                       |
+| Optics       | SC/APC                                |
 | IP address   | 192.168.1.1                           |
 | Web Gui      | ✅ user `1234`, password `1234`       |
 | SSH          | ✅ user `1234` (see [Enable SSH and Telnet](#enable-ssh-and-telnet)), `su` password `root` |

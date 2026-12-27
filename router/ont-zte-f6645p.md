@@ -19,6 +19,7 @@ pon: GPON
 | RAM          | 315 MB                        |
 | System       |                               |
 | 2.5GBaseT    | Yes                           |
+| Ethernet     | 3 1GbE, 1 2.5GbE LAN          |
 | Wi-Fi        | Wi-Fi 6 (802.11ax), 4x4       |
 | Optics       | SC/APC or SC/UPC              |
 | IP address   | 192.168.1.1                   |
