@@ -1,7 +1,8 @@
 // Create a WebP copy of every JPEG/PNG in the built site, at most MAX_SIZE
 // pixels on the longer side: <ImageFigure> serves it and links to the original.
+// Then a small JPEG of the photos used as `og:image` by the pages, for the previews of the links.
 // Runs after `vitepress build`, so the images in the repository are untouched.
-import { readdir, stat } from 'node:fs/promises'
+import { mkdir, readFile, readdir, stat } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
 import path from 'node:path'
 import sharp from 'sharp'
@@ -30,12 +31,39 @@ async function convert(file) {
   after += converted.size
 }
 
-const queue = [...files]
-await Promise.all(
-  Array.from({ length: availableParallelism() }, async () => {
-    while (queue.length) await convert(queue.shift())
-  })
-)
+/** Runs the work on all the items, one for each CPU at a time. */
+async function each(items, work) {
+  const queue = [...items]
+  await Promise.all(
+    Array.from({ length: availableParallelism() }, async () => {
+      while (queue.length) await work(queue.shift())
+    })
+  )
+}
+
+await each(files, convert)
 
 const mb = (bytes) => (bytes / 1024 / 1024).toFixed(1)
 console.log(`Converted ${files.length} images to WebP: ${mb(before)} MB -> ${mb(after)} MB`)
+
+const DIST = path.resolve('.vitepress/dist')
+const PREVIEW_DIR = path.join(DIST, 'assets/preview')
+const names = new Set()
+await each((await readdir(DIST, { recursive: true })).filter((file) => file.endsWith('.html')), async (file) => {
+  const html = await readFile(path.join(DIST, file), 'utf8')
+  const name = /<meta property="og:image" content="[^"]*\/assets\/preview\/([^"]+)\.jpg">/.exec(html)?.[1]
+  if (name) names.add(name)
+})
+await each(names, async (name) => {
+  const source = files.find((file) => path.relative(IMG_DIR, file).replace(/\\/g, '/').replace(/\.\w+$/, '') === name)
+  if (!source) throw new Error(`The image of the preview ${name} does not exist`)
+  const output = path.join(PREVIEW_DIR, `${name}.jpg`)
+  await mkdir(path.dirname(output), { recursive: true })
+  await sharp(source)
+    .rotate()
+    .resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
+    .flatten({ background: '#fff' })
+    .jpeg({ quality: 75 })
+    .toFile(output)
+})
+console.log(`Made ${names.size} images for the previews of the links`)

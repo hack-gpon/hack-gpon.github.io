@@ -1,0 +1,65 @@
+name: New ONT
+description: A device that is not on the site yet
+title: "New ONT: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write only what you know: an incomplete page is better than no page.
+
+        **Hide the serial number, the passwords and the MAC addresses**, also in the photos and in the dumps.
+  - type: input
+    id: model
+    attributes:
+      label: Brand and model
+      placeholder: Nokia G-010G-Q
+    validations:
+      required: true
+  - type: dropdown
+    id: pon
+    attributes:
+      label: PON
+      multiple: true
+      options: [GPON, XG-PON, XGS-PON, EPON 1/1, 10G-EPON 10/1, 10G-EPON 10/10, I do not know]
+    validations:
+      required: true
+  - type: dropdown
+    id: form
+    attributes:
+      label: Form
+      options: [SFP or SFP+ stick, ONT with Ethernet port, Router with the ONT inside]
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware
+      description: What you can read on the label, on the board or from the shell
+      value: |
+        - Original manufacturer and its model:
+        - Chipset:
+        - Flash:
+        - RAM:
+        - Ethernet or SFP speed:
+        - Optics (SC/APC green, SC/UPC blue):
+  - type: textarea
+    id: access
+    attributes:
+      label: Access
+      description: Only the default logins, the same for all the devices of this model. Not your own ones
+      value: |
+        - IP address:
+        - Web:
+        - SSH or Telnet:
+        - Serial (pins, speed):
+        - Firmware version:
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Outside, label and board, if you opened it. You can drag them here
+  - type: textarea
+    id: more
+    attributes:
+      label: Commands, links and notes

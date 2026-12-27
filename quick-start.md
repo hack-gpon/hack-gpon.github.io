@@ -15,7 +15,7 @@ Playing with ONTs can cause your serial number/PLOAM password to be banned and f
 | replace the ONT or the router of my ISP | [Replace the ONT of your ISP](/clone-ont), step by step |
 | choose an ONT | [Find an ONT](/find-ont), with filters for the PON, the form and the values that can be changed |
 | open the ONT that I already have | its page, with login, commands and firmware: look for the brand in the [home page](/) or for the model in the search bar |
-| understand why it does not work | [FAQs & Troubleshooting](/faq), from the symptom to the solution |
+| understand why it does not work | [Guided diagnosis](/faq#guided-diagnosis), a few questions that lead to the solution |
 | know how fast my line can be | [Maximum speed calculator](/speed-gpon-eth) |
 | connect to the serial console | [TTL UART adapter](/ttl-uart-adapter) |
 

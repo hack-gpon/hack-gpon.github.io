@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createMarkdownRenderer, defineConfig, type MarkdownRenderer } from 'vitepress'
 import { configureMarkdown, extractHardwareSpecs } from './markdown'
+import { deviceSummary, firstImage } from './theme/lib/preview.js'
 import { chipsets, firmwares, isExternal, modules, nav, pages, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
 
 const hostname = 'https://hack-gpon.org'
@@ -41,7 +42,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#27262b' }]
   ],
 
-  transformHead({ pageData }) {
+  transformHead({ pageData, siteConfig, siteData }) {
     const head: [string, Record<string, string>][] = []
     const page = pages.find((p) => p.file === pageData.filePath)
     const redirect = pageData.frontmatter.redirect_to
@@ -51,6 +52,19 @@ export default defineConfig({
       head.push(['link', { rel: 'canonical', href: isExternal(target) ? target : hostname + target }])
     } else if (page) {
       head.push(['link', { rel: 'canonical', href: hostname + page.url }])
+      // preview of the links on Telegram, on the forums and on the social networks. The JPEG copies of the photos are made
+      // by scripts/optimize-images.mjs, that reads their names from these tags
+      const image = firstImage(fs.readFileSync(path.join(siteConfig.srcDir, page.file), 'utf8'))
+      const tags = {
+        'og:site_name': 'Hack GPON',
+        'og:type': page.url === '/' ? 'website' : 'article',
+        'og:title': pageData.title || 'Hack GPON',
+        'og:description': pageData.description || siteData.description,
+        'og:url': hostname + page.url,
+        'og:image': hostname + (image ? `/assets/preview/${image.replace(/\.\w+$/, '.jpg')}` : '/preview.png')
+      }
+      for (const [property, content] of Object.entries(tags)) head.push(['meta', { property, content }])
+      head.push(['meta', { name: 'twitter:card', content: 'summary_large_image' }])
     }
     return head
   },
@@ -91,6 +105,9 @@ export default defineConfig({
   async transformPageData(pageData, { siteConfig }) {
     const file = path.join(siteConfig.srcDir, pageData.filePath)
     if (!fs.existsSync(file)) return
+    // the devices without a description: what is in their table
+    const device = pageData.description ? undefined : modules.find((m) => m.url === pages.find((p) => p.file === pageData.filePath)?.url)
+    if (device) pageData.description = deviceSummary(device)
     const table = extractHardwareSpecs(fs.readFileSync(file, 'utf8'))
     if (!table) return
     specsRenderer ??= createMarkdownRenderer(siteConfig.srcDir, siteConfig.markdown, siteConfig.site.base, siteConfig.logger)

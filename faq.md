@@ -10,9 +10,15 @@ description: The most common problems with an ONT, from the symptom to the page 
 Playing with ONTs can cause your serial number/PLOAM password to be banned and faults to the optics, ONTs and OLTs. Always pay close attention to the calibration of the laser, under no circumstances should the calibration be changed.
 :::
 
+# Guided diagnosis {#guided-diagnosis}
+
+Answer a few questions to go to the right page. Nothing is sent.
+
+<GuidedDiagnosis />
+
 # Where to start
 
-Read the state of the ONU first: it tells which half of the problem to look at.
+If you prefer to look by yourself, read the state of the ONU first: it tells which half of the problem to look at.
 
 | State | What it means | Go to |
 | ----- | ------------- | ----- |
@@ -177,7 +183,7 @@ If the other devices use the same ONT without problems, the cause is in the rout
 
 # Ask for help
 
-If it is not here, look for it in the [issues](https://github.com/hack-gpon/hack-gpon.github.io/issues?q=is%3Aissue) or open a new one. Write:
+If it is not here, look for it in the [issues](https://github.com/hack-gpon/hack-gpon.github.io/issues?q=is%3Aissue) or [open a new one](https://github.com/hack-gpon/hack-gpon.github.io/issues/new?template=problem.yml). Write:
 
 - the ISP and, if you know it, the brand of the OLT;
 - the original ONT and the new one, with their firmware version;
