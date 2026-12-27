@@ -246,7 +246,7 @@ Do not try to install packages directly from the internet with opkg update/insta
 
 ## OpenWrt firmware
 
-The router has been supported by upstream OpenWrt since [this commit](https://github.com/openwrt/openwrt/commit/1c05388ab04c934ec240e8362321908f91381a90) ([pull request #12580](https://github.com/openwrt/openwrt/pull/12580/commits/1c05388ab04c934ec240e8362321908f91381a90)), which also contains the original installation instructions. The same images also work on the **EX5601-T1** and the **T-56**, which OpenWrt lists as alternative names of the EX5601-T0.
+The router has been supported by upstream OpenWrt since [this commit](https://github.com/openwrt/openwrt/commit/1c05388ab04c934ec240e8362321908f91381a90) ([pull request #12580](https://github.com/openwrt/openwrt/pull/12580/commits/1c05388ab04c934ec240e8362321908f91381a90)), which also contains the original installation instructions.
 
 Official images, from the OpenWrt firmware selector:
 - [EX5601-T0 (stock layout)](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=zyxel_ex5601-t0-stock)
