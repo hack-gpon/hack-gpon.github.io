@@ -10,9 +10,9 @@ export const rj45Views = {
   front: { yaw: 20, pitch: 9 }
 }
 
-const scale = 10.4
+const scale = 9.2
 const camera = 75
-export const size = { width: 420, height: 320 }
+export const size = { width: 420, height: 340 }
 
 /** Point of the drawing, with its `depth`: the bigger, the closer. */
 export function project([x, y, z], { yaw, pitch }) {
@@ -92,7 +92,7 @@ export function rj45Scene(view) {
 /** Numbers of the pins, over the end of the plug, and the names of the two sides when they are visible. */
 export function rj45Labels(view) {
   const normal = (y) => project([0, y, -2.5], view).depth
-  const labels = Array.from({ length: 8 }, (_, i) => ({ text: String(i + 1), pin: i + 1, ...project([pinX(i), h - 0.5, l + 2], view) }))
+  const labels = Array.from({ length: 8 }, (_, i) => ({ text: String(i + 1), pin: i + 1, ...project([pinX(i), h + 1, l + 1.8], view) }))
   // seen from the cable the numbers are behind the plug
   const numbers = project([0, 0, 0], view).depth > project([0, 0, -5], view).depth - 4.2 ? labels : []
   return normal(-1) > -0.35 ? [...numbers, { text: 'clip', ...project([0, clipY(-10.5) - 2, -13], view) }] : numbers
