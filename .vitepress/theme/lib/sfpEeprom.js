@@ -42,6 +42,9 @@ export const baseChecksum = (bytes) => bytes.slice(0, checksumAddress).reduce((s
  * Throws when the first 64 bytes are not all there.
  */
 export function parseDump(text) {
+  if (/^\s*Identifier\s*:/m.test(text)) {
+    throw new Error('This is the decoded output of ethtool: add "hex on" to the command, ethtool -m <interface> hex on.')
+  }
   const bytes = []
   let previous
   let repeat = false
@@ -148,4 +151,159 @@ export function i2cCommands(speed, bus, bytes) {
     `s=0; for r in $(seq 0 62); do s=$((s + $(i2cget -y ${bus} 0x50 $r))); done`,
     `i2cset -y ${bus} 0x50 0x3F $((s & 255))`
   ]
+}
+
+/** Lowest byte of the sum of the bytes from `from` to the one before the checksum. */
+export const checksumOk = (bytes, from, checksum) =>
+  bytes.length > checksum && (bytes.slice(from, checksum).reduce((sum, b) => sum + b, 0) & 0xff) === bytes[checksum]
+
+/** True for the dumps of the diagnostics, 0xA2: `ethtool -e` in the command of the first line. */
+export const isDiagnosticsDump = (text) => /\bethtool\s+(-e|--eeprom-dump)\b/.test(text.trimStart().split('\n')[0])
+
+const fromHex = (value = '') => (value.match(/../g) ?? []).map((b) => parseInt(b, 16))
+const word = ([high, low]) => (high << 8) | low
+const flags = (value, names) => names.filter((_, i) => (value >> i) & 1).filter(Boolean)
+
+/*
+ * Decoders of the fields of SFF-8472, from the hexadecimal value of the field to a text. `''` when there is no value.
+ */
+const decoder = (decode) => (value) => (value ? decode(fromHex(value)) : '')
+
+/** Signed, in units of 1/256 °C. */
+export const decodeTemperature = decoder((b) => `${+(((word(b) << 16) >> 16) / 256).toFixed(2)} °C`)
+/** Units of 100 µV. */
+export const decodeVoltage = decoder((b) => `${+(word(b) / 10000).toFixed(3)} V`)
+/** Units of 2 µA. */
+export const decodeBias = decoder((b) => `${+(word(b) / 500).toFixed(3)} mA`)
+/** Units of 0.1 µW. */
+export const decodePower = decoder((b) =>
+  word(b) ? `${(10 * Math.log10(word(b) / 10000)).toFixed(2)} dBm / ${+(word(b) / 10000).toFixed(4)} mW` : '0 mW'
+)
+
+/** ASCII, padded with spaces or zeros; empty for the binary data. */
+export const decodeText = decoder((b) => (b.every((c) => !c || (c >= 0x20 && c < 0x7f)) ? ascii(b, 0, b.length) : ''))
+
+export const decodeTransceiver = decoder((b) => {
+  const codes = [
+    ...flags(b[0], ['1X Copper Passive', '1X Copper Active', '1X LX', '1X SX', '10GBASE-SR', '10GBASE-LR', '10GBASE-LRM', '10GBASE-ER']),
+    ...flags(b[3], ['1000BASE-SX', '1000BASE-LX', '1000BASE-CX', '1000BASE-T', '100BASE-LX/LX10', '100BASE-FX', 'BASE-BX10', 'BASE-PX']),
+    ...flags(b[5], ['', '', 'Passive cable', 'Active cable']),
+    ...flags(b[7], ['100 MB/s', '', '200 MB/s', '3200 MB/s', '400 MB/s', '1600 MB/s', '800 MB/s', '1200 MB/s']).map((s) => `Fibre Channel ${s}`)
+  ]
+  return codes.join(', ') || (b.some(Boolean) ? 'Other codes' : 'No code')
+})
+
+export const decodeOptions = decoder((b) =>
+  flags(word(b), [
+    '',
+    'RX LOS',
+    'RX LOS inverted',
+    'TX FAULT',
+    'TX DISABLE',
+    'RATE SELECT',
+    'Tunable transmitter',
+    'RX decision threshold',
+    'Linear receiver output',
+    'Power level 2',
+    'Cooled transmitter',
+    'Retimer or CDR',
+    'Paged A2',
+    'Power level 3'
+  ]).join(', ')
+)
+
+export const decodeDate = decoder((b) => {
+  const [, year, month, day, lot] = /^(\d\d)(\d\d)(\d\d)(.*)$/.exec(String.fromCharCode(...b)) ?? []
+  return year ? `20${year}-${month}-${day}${lot.trim() ? `, lot ${lot.trim()}` : ''}` : ascii(b, 0, b.length)
+})
+
+/** Value of the fields that cannot be published as they are, by name. */
+const personalFields = [
+  [/^(Vendor SN|Date code|MAC address|GPON SN)/, 'Unique in each SFP'],
+  [/LOID|PLOAM|LPWD/, 'Depends on the configuration of the SFP'],
+  [/^(Reserved|Vendor data|Vendor Specific|Vendor Control|Unknown vendor specific)$/i, "Not sure if it's unique or not"]
+]
+/** Checksums and readings of the moment: they say nothing about the model. */
+const variableFields = /^(CC_\w+|Temperature|Vcc|TX Bias|TX Power|RX Power|Status\/Control|Alarm Flags|Warning Flags)$/
+const subunit = /^Value expressed in (volt|milliampere|watts) subunits$/
+
+/**
+ * Hexadecimal content of the U-Boot variables of the Lantiq sticks, `{ A0, A2 }`: also both of them together, with or
+ * without the name of `fw_printenv`. A value without the name of the variable goes to `fallback`.
+ */
+export function parseLantiq(text, fallback = 'A0') {
+  const areas = {}
+  for (const block of text.replace(/\s+/g, ' ').split(/(?=begin-base64)/)) {
+    const [header, ...lines] = block.split('@')
+    const data = lines.slice(0, lines.findIndex((l) => l.trim() === '====') >>> 0)
+    if (!data.length) continue
+    const area = header.includes('sfp_a2_info') ? 'A2' : header.includes('sfp_a0_low_128') ? 'A0' : fallback
+    try {
+      areas[area] ??= data.map((l) => [...atob(l.trim())].map((c) => hex(c.charCodeAt(0))).join('')).join('')
+    } catch {
+      throw new Error(`The value of ${area} is not complete: a line is not valid base64.`)
+    }
+  }
+  return areas
+}
+
+/** Text of a cell of a Markdown table: the EEPROM can have any character, also the ones of HTML and of Vue. */
+const markdownCell = (value) =>
+  String(value ?? '')
+    .replace(/[^\x20-\x7e\u00a0-\uffff]+/g, ' ')
+    .replace(/[&<>{}|`[\]\\]/g, (c) => `&#${c.charCodeAt(0)};`)
+    .replace(/\s+/g, ' ')
+    .trim()
+
+const uniform = (bytes) => bytes.every((b) => b === bytes[0])
+
+/** The long areas with always the same byte, e.g. the reserved ones, are written as `00 × 128`. */
+export function shortHex(value) {
+  const bytes = value.toUpperCase().match(/../g) ?? []
+  return bytes.length > 16 && uniform(bytes) ? `${bytes[0]} × ${bytes.length}` : bytes.join(' ')
+}
+
+function markdownValue({ name, value, human }, hidePersonal) {
+  const bytes = (value ?? '').toUpperCase().match(/../g) ?? []
+  if (!bytes.length || variableFields.test(name)) return ''
+  const same = bytes.length > 4 && uniform(bytes)
+  const hidden = hidePersonal && personalFields.find(([names]) => names.test(name))
+  if (hidden && !(uniform(bytes) && !hidden[1].startsWith('Depends'))) return hidden[1]
+  const hex = same && bytes.length > 8 ? `${Array(3).fill(`0x${bytes[0]}`).join(' ')}...` : bytes.map((b) => `0x${b}`).join(' ')
+  const text = markdownCell(human)
+  return `\`${hex}\`${text ? ` (${text})` : ''}`
+}
+
+/**
+ * "EEPROM layout" section of the pages of the ONTs. `fields` are the ones of the table of the decoder: `address`,
+ * `size`, `name`, `description`, `value` (hexadecimal) and `human`; the ones without address are the titles. With
+ * `hidePersonal` the serial numbers, the MAC addresses, the passwords and the areas with unknown content are left out.
+ */
+export function eepromMarkdown(area, fields, { hidePersonal = true, revision = 'SFF-8472' } = {}) {
+  const row = (...cells) => `| ${cells.join(' | ')} |`.replace(/ {2,}/g, ' ')
+  const text = (s) => (s ?? '').replaceAll('|', '\\|')
+  const rows = fields.flatMap((f) => {
+    if (!f.address) return row('', '', text(f.name), '', text(f.description))
+    const [first, last] = f.address.split('-')
+    // in the pages the readings are on two rows
+    if (f.size === '2' && variableFields.test(f.name) && !/Flags/.test(f.name)) {
+      return [row(first, 1, `${f.name} MSB`, '', text(f.description)), row(last, 1, `${f.name} LSB`, '', '')]
+    }
+    const description = text(f.description) + (subunit.test(f.description) ? '[^subunit]' : '')
+    return row(f.address, f.size, text(f.name), markdownValue(f, hidePersonal), description)
+  })
+  const lines = [
+    `## EEPROM${area === 'A2' ? 1 : 0} layout`,
+    '',
+    row('address', 'size', 'name', 'default value', 'description'),
+    row('---', '---', '---', '---', '---'),
+    ...rows,
+    '',
+    '::: info Info',
+    `For more information, see the ${revision} specification.`,
+    ':::',
+    '',
+    ...(rows.some((r) => r.includes('[^subunit]')) ? ['[^subunit]: The subunits are 10000 times smaller than the specified unit', ''] : [])
+  ]
+  return lines.join('\n')
 }

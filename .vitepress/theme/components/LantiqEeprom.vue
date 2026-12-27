@@ -1,90 +1,54 @@
-<!-- Decoder/editor of the EEPROM of Lantiq based SFP sticks -->
+<!--
+    Decoder/editor of the EEPROM of Lantiq based SFP sticks. The type `eeprom-decoded` only shows the table of the
+    `bytes` of the `area` (A0 or A2), for the dumps of any SFP module.
+-->
 <template>
     <div>
-        <div class="form-floating mb-3">
-            <textarea v-if="type === 'eeprom-ethtool'" type="text" class="form-control" placeholder="EEPROM input" id="eeprom" v-model="eeprom"></textarea>
-            <input v-else type="text" class="form-control" placeholder="EEPROM input" id="eeprom" v-model="eeprom">
+        <label v-if="type === 'eeprom-lantiq'" class="hg-dump">
+            <span>Value of the variables</span>
+            <textarea class="form-control" id="eeprom" rows="6" spellcheck="false" placeholder="Paste sfp_a0_low_128, sfp_a2_info or both" v-model="eeprom"></textarea>
+        </label>
+        <p v-if="error" class="error" role="alert">{{ error }}</p>
+        <div v-if="type === 'eeprom-rooted-edit'" class="form-floating mb-3">
+            <input type="text" class="form-control" placeholder="EEPROM input" id="eeprom" v-model="eeprom">
             <label for="eeprom">EEPROM input</label>
         </div>
-        <template v-if="type === 'eeprom-lantiq'">
-            <div class="form-floating mb-3">
-                <select class="form-control" placeholder="Select EEPROM" id="eeprom-type" v-model="eeprom_switch">
-                    <option value="A0">EEPROM A0</option>
-                    <option value="A2">EEPROM A2</option>
-                </select>
-                <label for="eeprom-type">Select EEPROM A0 or A2</label>
-            </div>
+        <template v-if="type === 'eeprom-lantiq' || type === 'eeprom-decoded'">
+            <fieldset v-if="type === 'eeprom-lantiq'" class="hg-choice">
+                <legend>Show</legend>
+                <label v-for="(name, id) in { A0: 'A0: serial ID', A2: 'A2: diagnostics' }" :key="id" :class="{ active: eeprom_switch === id }">
+                    <input v-model="eeprom_switch" type="radio" name="eeprom-area" :value="id">{{ name }}
+                </label>
+            </fieldset>
             <div class="table-wrapper">
                 <table>
                     <thead>
                     <tr>
-                        <th>address</th>
-                        <th>size</th>
-                        <th>name</th>
-                        <th>hex value</th>
-                        <th>decoded value</th>
-                        <th>description</th>
+                        <th>Address</th>
+                        <th>Field</th>
+                        <th>Value</th>
+                        <th>Hex</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr v-for="(value, key, index) in eeprom_json" :key="index">
-                        <td>{{ value.address }}</td>
-                        <td>{{ value.size }}</td>
-                        <td v-if="value.name.startsWith('**')"><b>{{ value.name.replaceAll('**', '') }}</b></td>
-                        <td v-else>{{ value.name }}</td>
-                        <td><code v-if="value.value">{{ chunk(value.value)?.map(it => `0x${it}`)?.join(' ') }}</code></td>
-                        <td><span v-if="value.human">{{ value.human }}</span></td>
-                        <td v-if="value.description.startsWith('**')"><b>{{ value.description.replaceAll('**', '') }}</b></td>
-                        <td v-else>{{ value.description }}</td>
+                        <th v-if="!value.address" colspan="4">
+                            {{ [value.name, value.description].filter(Boolean).join(': ').replaceAll('**', '') }}
+                        </th>
+                        <template v-else>
+                            <td>{{ value.address }}</td>
+                            <td>{{ value.name }}<small v-if="value.description && value.description !== value.name">{{ value.description }}</small></td>
+                            <td>{{ value.human }}</td>
+                            <td><code v-if="value.value">{{ shortHex(value.value) }}</code></td>
+                        </template>
                     </tr>
                     </tbody>
                 </table>
             </div>
-            <p v-if="eeprom_decode">
-                <button type="button" class="btn btn-primary" @click="copyMarkdown">{{ copied ? 'Copied!' : 'Copy as Markdown' }}</button>
-            </p>
-            <div class="info custom-block" v-if="revision">
-                <p class="custom-block-title">Info</p>
-                <p>For more information, see the {{ revision }} specification.</p>
+            <div v-if="eeprom_decode?.length" class="export">
+                <button type="button" class="btn btn-primary" @click="copyMarkdown">{{ copied ? 'Copied!' : 'Copy as Markdown for the wiki' }}</button>
+                <label><input v-model="hide_personal" type="checkbox">Hide serial numbers, MAC address, passwords and vendor data</label>
             </div>
-        </template>
-        <template v-if="type === 'eeprom-ethtool'">
-            <div class="form-floating mb-3">
-                <select class="form-control" placeholder="Select EEPROM" id="eeprom-type" v-model="eeprom_switch">
-                    <option value="A0">EEPROM A0</option>
-                    <option value="A2">EEPROM A2</option>
-                </select>
-                <label for="eeprom-type">Select EEPROM A0 or A2</label>
-            </div>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                    <tr>
-                        <th>address</th>
-                        <th>size</th>
-                        <th>name</th>
-                        <th>hex value</th>
-                        <th>decoded value</th>
-                        <th>description</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr v-for="(value, key, index) in eeprom_json" :key="index">
-                        <td>{{ value.address }}</td>
-                        <td>{{ value.size }}</td>
-                        <td v-if="value.name.startsWith('**')"><b>{{ value.name.replaceAll('**', '') }}</b></td>
-                        <td v-else>{{ value.name }}</td>
-                        <td><code v-if="value.value">{{ chunk(value.value)?.map(it => `0x${it}`)?.join(' ') }}</code></td>
-                        <td><span v-if="value.human">{{ value.human }}</span></td>
-                        <td v-if="value.description.startsWith('**')"><b>{{ value.description.replaceAll('**', '') }}</b></td>
-                        <td v-else>{{ value.description }}</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
-            <p v-if="eeprom_decode">
-                <button type="button" class="btn btn-primary" @click="copyMarkdown">{{ copied ? 'Copied!' : 'Copy as Markdown' }}</button>
-            </p>
             <div class="info custom-block" v-if="revision">
                 <p class="custom-block-title">Info</p>
                 <p>For more information, see the {{ revision }} specification.</p>
@@ -130,6 +94,11 @@
     </div>
 </template>
 <script>
+import {
+    checksumOk, decodeBias, decodeDate, decodeOptions, decodePower, decodeTemperature, decodeText, decodeTransceiver, decodeVoltage,
+    eepromMarkdown, parseLantiq, shortHex
+} from '../lib/sfpEeprom.js';
+
 export default {
     data() {
         return {
@@ -170,7 +139,8 @@ export default {
                         "address": "3-10",
                         "size": "8",
                         "name": "Transceiver",
-                        "description": "Code for optical compatibility"
+                        "description": "Code for optical compatibility",
+                        "parse": "decodeTransceiver"
                     },
                     {
                         "address": "11",
@@ -239,14 +209,15 @@ export default {
                         "size": "16",
                         "name": "Vendor name",
                         "description": "SFP vendor name (ASCII)",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "36",
                         "size": "1",
                         "name": "Transceiver",
                         "description": "Code for optical compatibility",
-                        "parse":"table_extended_specification_compliance_codeds"
+                        "parse":"table_extended_specification_compliance_codeds",
+                        "parse": "table_extended_specification_compliance_codeds"
                     },
                     {
                         "address": "37-39",
@@ -259,14 +230,14 @@ export default {
                         "size": "16",
                         "name": "Vendor PN",
                         "description": "Part number provided by SFP vendor (ASCII)",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "56-59",
                         "size": "4",
                         "name": "Vendor rev",
                         "description": "Revision level for part number provided by vendor (ASCII)",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "60-61",
@@ -285,7 +256,8 @@ export default {
                         "address": "63",
                         "size": "1",
                         "name": "CC_BASE",
-                        "description": "Check code for Base ID Fields (addresses 0 to 62)"
+                        "description": "Check code for Base ID Fields (addresses 0 to 62)",
+                        "parse": "ccBase"
                     },
                     {
                         "address": "",
@@ -297,7 +269,8 @@ export default {
                         "address": "64-65",
                         "size": "2",
                         "name": "Options",
-                        "description": "Indicates which optional transceiver signals are implemented"
+                        "description": "Indicates which optional transceiver signals are implemented",
+                        "parse": "decodeOptions"
                     },
                     {
                         "address": "66",
@@ -316,40 +289,45 @@ export default {
                         "size": "16",
                         "name": "Vendor SN",
                         "description": "Serial number provided by vendor (ASCII)",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "84-91",
                         "size": "8",
                         "name": "Date code",
-                        "description": "Vendor's manufacturing date code"
+                        "description": "Vendor's manufacturing date code",
+                        "parse": "decodeDate"
                     },
                     {
                         "address": "92",
                         "size": "1",
                         "name": "Diagnostic Monitoring Type",
                         "description": "Indicates which type of diagnostic monitoring is implemented",
-                        "parse":"table_diagnostic_monitoring_type"
+                        "parse":"table_diagnostic_monitoring_type",
+                        "parse": "table_diagnostic_monitoring_type"
                     },
                     {
                         "address": "93",
                         "size": "1",
                         "name": "Enhanced Options",
                         "description": "Indicates which optional enhanced features are implemented",
-                        "parse":"table_enhanced_options"
+                        "parse":"table_enhanced_options",
+                        "parse": "table_enhanced_options"
                     },
                     {
                         "address": "94",
                         "size": "1",
                         "name": "SFF-8472 Compliance",
                         "description": "Indicates which revision of SFF-8472 the transceiver complies with",
-                        "parse":"table_compliance"
+                        "parse":"table_compliance",
+                        "parse": "table_compliance"
                     },
                     {
                         "address": "95",
                         "size": "1",
                         "name": "CC_EXT",
-                        "description": "Check code for the Extended ID Fields (addresses 64 to 94)"
+                        "description": "Check code for the Extended ID Fields (addresses 64 to 94)",
+                        "parse": "ccExt"
                     },
                     {
                         "address": "",
@@ -362,7 +340,7 @@ export default {
                         "size": "32",
                         "name": "Vendor data",
                         "description": "Vendor specifc data (ASCII)",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "128-255",
@@ -394,141 +372,141 @@ export default {
                         "address": "0-1",
                         "size": "2",
                         "name": "Temp High Alarm",
-                        "description": "",
-                        "parse": "hexToTemp"
+                        "description": "Value expressed in two's complement",
+                        "parse": "decodeTemperature"
                     },
                     {
                         "address": "2-3",
                         "size": "2",
                         "name": "Temp Low Alarm",
-                        "description": "",
-                        "parse": "hexToTemp"
+                        "description": "Value expressed in two's complement",
+                        "parse": "decodeTemperature"
                     },
                     {
                         "address": "4-5",
                         "size": "2",
                         "name": "Temp High Warning",
-                        "description": "",
-                        "parse": "hexToTemp"
+                        "description": "Value expressed in two's complement",
+                        "parse": "decodeTemperature"
                     },
                     {
                         "address": "6-7",
                         "size": "2",
                         "name": "Temp Low Warning",
-                        "description": "",
-                        "parse": "hexToTemp"
+                        "description": "Value expressed in two's complement",
+                        "parse": "decodeTemperature"
                     },
                     {
                         "address": "8-9",
                         "size": "2",
                         "name": "Voltage High Alarm",
-                        "description": "",
-                        "parse": "hexToVolt"
+                        "description": "Value expressed in volt subunits",
+                        "parse": "decodeVoltage"
                     },
                     {
                         "address": "10-11",
                         "size": "2",
                         "name": "Voltage Low Alarm",
-                        "description": "",
-                        "parse": "hexToVolt"
+                        "description": "Value expressed in volt subunits",
+                        "parse": "decodeVoltage"
                     },
                     {
                         "address": "12-13",
                         "size": "2",
                         "name": "Voltage High Warning",
-                        "description": "",
-                        "parse": "hexToVolt"
+                        "description": "Value expressed in volt subunits",
+                        "parse": "decodeVoltage"
                     },
                     {
                         "address": "14-15",
                         "size": "2",
                         "name": "Voltage Low Warning",
-                        "description": "",
-                        "parse": "hexToVolt"
+                        "description": "Value expressed in volt subunits",
+                        "parse": "decodeVoltage"
                     },
                     {
                         "address": "16-17",
                         "size": "2",
                         "name": "Bias High Alarm",
-                        "description": "",
-                        "parse": "hexToMilliAmpere"
+                        "description": "Value expressed in milliampere subunits",
+                        "parse": "decodeBias"
                     },
                     {
                         "address": "18-19",
                         "size": "2",
                         "name": "Bias Low Alarm",
-                        "description": "",
-                        "parse": "hexToMilliAmpere"
+                        "description": "Value expressed in milliampere subunits",
+                        "parse": "decodeBias"
                     },
                     {
                         "address": "20-21",
                         "size": "2",
                         "name": "Bias High Warning",
-                        "description": "",
-                        "parse": "hexToMilliAmpere"
+                        "description": "Value expressed in milliampere subunits",
+                        "parse": "decodeBias"
                     },
                     {
                         "address": "22-23",
                         "size": "2",
                         "name": "Bias Low Warning",
-                        "description": "",
-                        "parse": "hexToMilliAmpere"
+                        "description": "Value expressed in milliampere subunits",
+                        "parse": "decodeBias"
                     },
                     {
                         "address": "24-25",
                         "size": "2",
                         "name": "TX Power High Alarm",
                         "description": "Value expressed in watts subunits",
-                        "parse": "hex_suWTo_dBm"
+                        "parse": "decodePower"
                     },
                     {
                         "address": "26-27",
                         "size": "2",
                         "name": "TX Power Low Alarm",
                         "description": "Value expressed in watts subunits",
-                        "parse": "hex_suWTo_dBm"
+                        "parse": "decodePower"
                     },
                     {
                         "address": "28-29",
                         "size": "2",
                         "name": "TX Power High Warning",
                         "description": "Value expressed in watts subunits",
-                        "parse": "hex_suWTo_dBm"
+                        "parse": "decodePower"
                     },
                     {
                         "address": "30-31",
                         "size": "2",
                         "name": "TX Power Low Warning",
                         "description": "Value expressed in watts subunits",
-                        "parse": "hex_suWTo_dBm"
+                        "parse": "decodePower"
                     },
                     {
                         "address": "32-33",
                         "size": "2",
                         "name": "RX Power High Alarm",
                         "description": "Value expressed in watts subunits",
-                        "parse": "hex_suWTo_dBm"
+                        "parse": "decodePower"
                     },
                     {
                         "address": "34-35",
                         "size": "2",
                         "name": "RX Power Low Alarm",
                         "description": "Value expressed in watts subunits",
-                        "parse": "hex_suWTo_dBm"
+                        "parse": "decodePower"
                     },
                     {
                         "address": "36-37",
                         "size": "2",
                         "name": "RX Power High Warning",
                         "description": "Value expressed in watts subunits",
-                        "parse": "hex_suWTo_dBm"
+                        "parse": "decodePower"
                     },
                     {
                         "address": "38-39",
                         "size": "2",
                         "name": "RX Power Low Warning",
                         "description": "Value expressed in watts subunits",
-                        "parse": "hex_suWTo_dBm"
+                        "parse": "decodePower"
                     },
                     {
                         "address": "40-45",
@@ -631,67 +609,43 @@ export default {
                         "address": "95",
                         "size": "1",
                         "name": "CC_DMI",
-                        "description": "Check code for Base Diagnostic Fields (addresses 0 to 94)"
+                        "description": "Check code for Base Diagnostic Fields (addresses 0 to 94)",
+                        "parse": "ccDmi"
                     },
                     {
-                        "address": "96",
-                        "size": "1",
-                        "name": "Temperature MSB",
-                        "description": "Internally measured module temperature"
+                        "address": "96-97",
+                        "size": "2",
+                        "name": "Temperature",
+                        "description": "Internally measured module temperature",
+                        "parse": "decodeTemperature"
                     },
                     {
-                        "address": "97",
-                        "size": "1",
-                        "name": "Temperature LSB",
-                        "description": ""
+                        "address": "98-99",
+                        "size": "2",
+                        "name": "Vcc",
+                        "description": "Internally measured supply voltage in transceiver",
+                        "parse": "decodeVoltage"
                     },
                     {
-                        "address": "98",
-                        "size": "1",
-                        "name": "Vcc MSB",
-                        "description": "Internally measured supply voltage in transceiver"
+                        "address": "100-101",
+                        "size": "2",
+                        "name": "TX Bias",
+                        "description": "Internally measured TX Bias Current",
+                        "parse": "decodeBias"
                     },
                     {
-                        "address": "99",
-                        "size": "1",
-                        "name": "Vcc LSB",
-                        "description": ""
+                        "address": "102-103",
+                        "size": "2",
+                        "name": "TX Power",
+                        "description": "Measured TX output power",
+                        "parse": "decodePower"
                     },
                     {
-                        "address": "100",
-                        "size": "1",
-                        "name": "TX Bias MSB",
-                        "description": "Internally measured TX Bias Current"
-                    },
-                    {
-                        "address": "101",
-                        "size": "1",
-                        "name": "TX Bias LSB",
-                        "description": ""
-                    },
-                    {
-                        "address": "102",
-                        "size": "1",
-                        "name": "TX Power MSB",
-                        "description": "Measured TX output power"
-                    },
-                    {
-                        "address": "103",
-                        "size": "1",
-                        "name": "TX Power LSB",
-                        "description": ""
-                    },
-                    {
-                        "address": "104",
-                        "size": "1",
-                        "name": "RX Power MSB",
-                        "description": "Measured RX input power"
-                    },
-                    {
-                        "address": "105",
-                        "size": "1",
-                        "name": "RX Power LSB",
-                        "description": ""
+                        "address": "104-105",
+                        "size": "2",
+                        "name": "RX Power",
+                        "description": "Measured RX input power",
+                        "parse": "decodePower"
                     },
                     {
                         "address": "106-109",
@@ -723,16 +677,14 @@ export default {
                         "address": "114",
                         "size": "1",
                         "name": "Tx Input EQ control",
-                        "description": "Tx Input equalization level control",
-                        "parse": "hex_to_dBm"
+                        "description": "Tx Input equalization level control"
 
                     },
                     {
                         "address": "115",
                         "size": "1",
                         "name": "Rx Out Emphasis control",
-                        "description": "Rx Output emphasis level control",
-                        "parse": "hex_to_dBm"
+                        "description": "Rx Output emphasis level control"
                     },
                     {
                         "address": "116-117",
@@ -782,14 +734,14 @@ export default {
                         "size": "24",
                         "name": "GPON LOID or PLOAM",
                         "description": "GPON Logical ONU ID or PLOAM, depends on `GPON LOID/PLOAM switch`",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "215-231",
                         "size": "17",
                         "name": "GPON LPWD",
                         "description": "GPON Logical Password",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "232",
@@ -846,14 +798,14 @@ export default {
                         "size": "20",
                         "name": "GPON Equipment ID",
                         "description": "GPON Equipment ID (ME 257), may not work in some firmwares",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "532-535",
                         "size": "4",
                         "name": "GPON Vendor ID",
                         "description": "GPON Vendor ID (ME 256 and more), may not work in some firmware",
-                        "parse": "hexToAscii"
+                        "parse": "decodeText"
                     },
                     {
                         "address": "536-639",
@@ -864,23 +816,37 @@ export default {
                 ]
                 },
             eeprom_switch: "A0",
-            copied: false
+            copied: false,
+            hide_personal: true,
+            lantiq_areas: {},
+            error: ''
         }
     },
-    props: ['type'],
+    props: ['type', 'bytes', 'area'],
+    created() {
+        if(this.type === 'eeprom-lantiq') {
+            this.$watch('eeprom_switch', this.loadLantiq);
+            this.$watch(() => this.lantiq_areas[this.eeprom_switch], hex => this.eeprom_decode = hex ? [...hex] : null);
+        }
+        if(this.type !== 'eeprom-decoded') return;
+        this.$watch(() => [this.bytes, this.area], () => {
+            this.eeprom_switch = this.area;
+            this.eeprom_decode = [...this.bytes.map(b => b.toString(16).padStart(2, '0')).join('')];
+        }, { immediate: true });
+    },
     computed: {
         revision: {
             get() {
                 if (this.eeprom_switch === "A0") {
                     var rev = this.getPart(94, 94);
-                    return rev !== "00" ? this.table_compliance(rev).slice(0, -1) ?? "SFF-8472" : "SFF-8472";
+                    return rev && rev !== "00" ? (this.table_compliance(rev) || "SFF-8472") : "SFF-8472";
                 }
                 return "SFF-8472";
             }
         },
         eeprom: {
             get() {
-                if(this.type === 'eeprom-lantiq' || this.type === 'eeprom-rooted-edit') {
+                if(this.type === 'eeprom-rooted-edit') {
                     if(this.eeprom_decode){
                         var lantiq_new = (this.eeprom_decode.join('').match(/.{1,90}/g) ?? []).map(it => this.hexToBase64(it));
                         lantiq_new.unshift(this.lantiq_0);
@@ -894,42 +860,18 @@ export default {
             },
             set(val) {
                 this.raw = val;
-                if(this.type === 'eeprom-lantiq' || this.type === 'eeprom-rooted-edit') {
+                if(this.type === 'eeprom-lantiq') {
+                    this.loadLantiq();
+                    // show what was pasted
+                    const areas = Object.keys(this.lantiq_areas);
+                    if(areas.length && !areas.includes(this.eeprom_switch)) this.eeprom_switch = areas[0];
+                }
+                else if(this.type === 'eeprom-rooted-edit') {
                     var lantiq_array = val.split('@');
                     this.lantiq_0 = lantiq_array.shift();
-                    if(this.lantiq_0.includes("sfp_a2_info")) {
-                        this.eeprom_switch = "A2";
-                    }
-                    else if(this.lantiq_0.includes("sfp_a0_low_128")) {
-                        this.eeprom_switch = "A0";
-                    }
                     this.lantiq_last = lantiq_array.slice(-2);
                     var lantiq_decode = lantiq_array.map(it => this.base64ToHex(it)).join('');
                     this.eeprom_decode = [...lantiq_decode];
-                }
-                else if(this.type === 'eeprom-ethtool') {
-                    var ethtool_map = Object.fromEntries(val.split('\n').filter(it => it.startsWith("0x")).map(it => {  var [key, value] = it.split(/[: ]+(.*)/s);
-                                                                                                                        key = parseInt(key, 16);
-                                                                                                                        value = value.replace(/\s+/g, '');
-                                                                                                                        value = [...value];
-                                                                                                                        return [key,value] }));
-                    var eeprom_decode = [];
-                    var max = Math.max(...Object.keys(ethtool_map).map(it => parseInt(it)));
-                    for(var i = 0; i < max; i+=16) {
-                        eeprom_decode.push(...(ethtool_map[i] ?? Array.from({length: 32}, () => 0)));
-                    };
-                    this.eeprom_decode = [...eeprom_decode];
-                    var ethtool_0 = val.split('\n')[0];
-                    const conditions = {
-                        "A0": ['-m', '--dump-module-eeprom', '--module-info'],
-                        "A2": ['-e', '--eeprom-dump']
-                    };
-                    for (const [key, value] of Object.entries(conditions)) {
-                        if (value.some(el => ethtool_0.includes(el))) {
-                            this.eeprom_switch = key;
-                            break;
-                        }
-                    }
                 }
             },
         },
@@ -944,7 +886,9 @@ export default {
                     }
                     return it;
                 });
-                return finalArray;
+                if(this.type !== 'eeprom-decoded') return finalArray;
+                // only the fields in the dump: the ones after 255 exist only in the Lantiq firmwares
+                return finalArray.filter(it => it.address ? it.value && parseInt(it.address) < 256 : !it.description);
             }
         },
         serial: {
@@ -1106,22 +1050,25 @@ export default {
         }
     },
     methods: {
-        eepromMarkdown: function () {
-            const cell = (str) => (str ?? '').toString().replaceAll('**', '').replaceAll('|', '\\|').replace(/\s+/g, ' ').trim();
-            const rows = this.eeprom_json.map(it => {
-                const hex = it.value ? `\`${this.chunk(it.value)?.map(b => `0x${b}`)?.join(' ')}\`` : '';
-                return `| ${cell(it.address)} | ${cell(it.size)} | ${cell(it.name)} | ${hex} | ${cell(it.human)} | ${cell(it.description)} |`;
-            });
-            return [
-                `EEPROM ${this.eeprom_switch} (${this.revision})`,
-                '',
-                '| address | size | name | hex value | decoded value | description |',
-                '| ------- | ---- | ---- | --------- | ------------- | ----------- |',
-                ...rows
-            ].join('\n');
+        loadLantiq: function() {
+            try {
+                this.lantiq_areas = parseLantiq(this.raw ?? '', this.eeprom_switch);
+                this.error = this.raw?.trim() && !Object.keys(this.lantiq_areas).length ? 'This is not the value of sfp_a0_low_128 or sfp_a2_info.' : '';
+            } catch(e) {
+                this.lantiq_areas = {};
+                this.error = e.message;
+            }
         },
+        shortHex, decodeText, decodeTemperature, decodeVoltage, decodeBias, decodePower, decodeTransceiver, decodeOptions, decodeDate,
+        checksum: function(from, address) {
+            const bytes = this.chunk(this.getPart(0, address) ?? '')?.map(b => parseInt(b, 16)) ?? [];
+            return bytes.length ? (checksumOk(bytes, from, address) ? '✅ Correct' : '❌ Wrong') : '';
+        },
+        ccBase: function() { return this.checksum(0, 63); },
+        ccExt: function() { return this.checksum(64, 95); },
+        ccDmi: function() { return this.checksum(0, 95); },
         copyMarkdown: async function () {
-            const markdown = this.eepromMarkdown();
+            const markdown = eepromMarkdown(this.eeprom_switch, this.eeprom_json, { hidePersonal: this.hide_personal, revision: this.revision });
             try {
                 await navigator.clipboard.writeText(markdown);
             } catch (e) {
@@ -1185,55 +1132,35 @@ export default {
         reverseEndian: function(hex) {
             return hex ? this.chunk(hex).reverse().join('') : "";
         },
-        hexToTemp: function(hex) {
-            return hex ? `${this.parseInt2complement((parseInt(this.reverseEndian(hex), 16)).toString(2), 8)}℃` : "";
-        },
-        hexToVolt: function(hex) {
-            return hex ? `${parseInt(hex, 16) / 10000}V` : "";
-        },
-        hexToMilliAmpere: function(hex) {
-            return hex ? `${parseInt(hex, 16) / 10000}mA` : "";
-        },
         hexToMac: function(hex) {
-            return hex ? this.chunk(hex).join(':') : "";
-        },
-        hex_to_dBm: function(hex) {
-            return hex ? `${parseInt(hex, 16)}dBm` : "";
-        },
-        hex_suWTo_dBm: function(hex) {
-            return hex ? `${(10 * Math.log10(parseInt(hex, 16) / 10000)).toFixed(2)}dBm` : "";
-        },
-        hex_dBmTo_mw: function(hex) {
-            return hex ? Math.pow(10, parseInt(hex, 16) / 10) : "";
+            return hex && !/^0*$/.test(hex) ? this.chunk(hex).join(':') : "";
         },
         hexToAscii: function (hex) {
             return hex ? this.chunk(hex)?.map(el => String.fromCharCode(parseInt(el, 16)))?.join('')?.replace(/\0/g, '') : "";
         },
         hexToSerial: function (hex) {
-            return hex ? this.hexToAscii(hex.substring(0,8))+hex.substring(8) : "";
+            return hex && !/^(0*|F*)$/i.test(hex) ? this.hexToAscii(hex.substring(0,8))+hex.substring(8) : "";
         },
-        hexTo_km: function(hex) {
-            return hex ? `${parseInt(hex, 16)}km` : "";
+        // 0x00 is not supported, 0xFF is longer than the maximum of the field
+        length: function(hex, factor, unit) {
+            const value = parseInt(hex, 16);
+            if(!hex) return "";
+            return value === 0 ? "No support" : value === 255 ? `More than ${+(254 * factor).toFixed(1)} ${unit}` : `${+(value * factor).toFixed(1)} ${unit}`;
         },
-        hexTo100m: function(hex) {
-            return hex ? `${parseInt(hex, 16) / 10}km` : "";
-        },
-        hexTo10m: function(hex) {
-            return hex ? `${parseInt(hex, 16) * 10}m` : "";
-        },
-        hexTo_m: function(hex) {
-            return hex ? `${parseInt(hex, 16)}m` : "";
-        },
+        hexTo_km: function(hex) { return this.length(hex, 1, "km"); },
+        hexTo100m: function(hex) { return this.length(hex, 0.1, "km"); },
+        hexTo10m: function(hex) { return this.length(hex, 10, "m"); },
+        hexTo_m: function(hex) { return this.length(hex, 1, "m"); },
         hexTo_nm: function(hex) {
-            return hex ? `${parseInt(hex, 16)}nm` : "";
+            return hex ? `${parseInt(hex, 16)} nm` : "";
         },
         hexToRate: function(hex) {
-            return hex ? `${parseInt(hex, 16) / 10}Gbps` : "";
+            return hex ? `${parseInt(hex, 16) / 10} Gbps` : "";
         },
         flagDecoder: function(element, table, not_table) {
             var list = []
             var flags = parseInt(element, 16)
-            for(const [key, value] of Object.entries(table)) {
+            for(const [key, value] of Object.entries(table).reverse()) {
                 if(flags & key) {
                     list.push(value)
                 } else if(not_table && not_table[key]) {
@@ -1246,37 +1173,28 @@ export default {
             var table = {
                 "01":"GBIC",
                 "02":"Module soldered to motherboard (ex: SFF)",
-                "03":"SFP/SFP+/SFP28"
+                "03":"SFP"
             }
             return hex ?  table[hex] ?? `See ${this.revision} Table 3.2` : "";
         },
         table_phy_device_identifier_value: function (hex) {
-            var table = {
-                "00":"GBIC definition is not specified or the GBIC definition is not compliant with a defined MOD_DEF. See product specification for details",
-                "01":"GBIC is compliant with MOD_DEF 1",
-                "02":"GBIC is compliant with MOD_DEF 2",
-                "03":"GBIC is compliant with MOD_DEF 3",
-                "04":"GBIC/SFP function is defined by serial ID only",
-                "05":"GBIC is compliant with MOD_DEF 5",
-                "06":"GBIC is compliant with MOD_DEF 6",
-                "07":"GBIC is compliant with MOD_DEF 7",
-            }
-            return hex ?  table[hex] ?? `See ${this.revision} Table 3.3` : "";
+            if(!hex) return "";
+            return hex === "00" ? "Not specified" : parseInt(hex, 16) < 8 ? `MOD_DEF ${parseInt(hex, 16)}` : `See ${this.revision} Table 3.3`;
         },
         table_connector_value: function (hex) {
             var table = {
                 "00":"Unknown or unspecified",
-                "01":"SC (Subscriber Connector)",
+                "01":"SC",
                 "02":"Fibre Channel Style 1 copper connector",
                 "03":"Fibre Channel Style 2 copper connector",
-                "04":"BNC/TNC (Bayonet/Threaded Neill-Concelman)",
+                "04":"BNC/TNC",
                 "05":"Fibre Channel coax headers",
                 "06":"Fiber Jack",
-                "07":"LC (Lucent Connector)",
-                "08":"MT-RJ (Mechanical Transfer - Registered Jack)",
-                "09":"MU (Multiple Optical)",
+                "07":"LC",
+                "08":"MT-RJ",
+                "09":"MU",
                 "21":"Copper pigtail",
-                "22":"RJ45 (Registered Jack)"
+                "22":"RJ45"
             }
             return hex ?  table[hex] ?? `See ${this.revision} Table 3.4` : "";
         },
@@ -1323,123 +1241,121 @@ export default {
         },
         table_diagnostic_monitoring_type: function(hex) {
             var table = {
-                64:"Digital diagnostic monitoring implemented",
+                64:"Digital diagnostic",
                 32:"Internally calibrated",
                 16:"Externally calibrated",
-                8:"Received power measurement type: average power",
-                4:"Address change required"
+                8:"Received average power type",
+                4:"address change"
             }
             var not_table = {
-                128:"Reserved for legacy diagnostic implementations",
-                8:"Received power measurement type: OMA",
-                4:"Address change required"
+                8:"Received OMA power type"
             }
             return hex ?  this.flagDecoder(hex, table, not_table)?.join(', ') : "";
         },
         table_enhanced_options: function(hex) {
             var table = {
-                128:"Alarm/warning flags implemented for all monitored quantities",
-                64:"Soft TX_DISABLE control and monitoring implemented",
-                32:"Soft TX_FAULT monitoring implemented",
-                16:"Soft RX_LOS monitoring implemented",
-                8:"Soft RATE_SELECT control and monitoring implemented",
-                4:"Application Select control implemented per SFF-8079",
-                2:"Rate Select control implemented per SFF-8431"
+                128:"Alarm/warning flags",
+                64:"soft TX_DISABLE control",
+                32:"soft TX_FAULT monitoring",
+                16:"soft RX_LOS monitoring",
+                8:"soft RATE_SELECT control",
+                4:"Application Select control (SFF-8079)",
+                2:"Rate Select control (SFF-8431)"
             }
             return hex ?  this.flagDecoder(hex, table)?.join(', ') : "";
         },
         table_compliance: function(hex) {
             var table = {
-                "00":"Digital diagnostic functionality not included or undefined.",
-                "01":"Rev 9.3 of SFF-8472.",
-                "02":"Rev 9.5 of SFF-8472.",
-                "03":"Rev 10.2 of SFF-8472.",
-                "04":"Rev 10.4 of SFF-8472.",
-                "05":"Rev 11.0 of SFF-8472.",
-                "06":"Rev 11.3 of SFF-8472.",
-                "07":"Rev 11.4 of SFF-8472.",
-                "08":"Rev 12.3 of SFF-8472.",
-                "09":"Rev 12.4 of SFF-8472.",
+                "00":"Not specified",
+                "01":"Rev 9.3 of SFF-8472",
+                "02":"Rev 9.5 of SFF-8472",
+                "03":"Rev 10.2 of SFF-8472",
+                "04":"Rev 10.4 of SFF-8472",
+                "05":"Rev 11.0 of SFF-8472",
+                "06":"Rev 11.3 of SFF-8472",
+                "07":"Rev 11.4 of SFF-8472",
+                "08":"Rev 12.3 of SFF-8472",
+                "09":"Rev 12.4 of SFF-8472",
             }
             return hex ?  table[hex] ?? "" : "";
         },
         table_extended_specification_compliance_codeds: function(hex) {
             var table = {
-                "00":"Unspecified.",
-                "01":"100G AOC (Active Optical Cable), retimed or 25GAUI C2M AOC. Providing a worst BER of 5 × 10-5.",
-                "02":"100GBASE-SR4 or 25GBASE-SR.",
-                "03":"100GBASE-LR4 or 25GBASE-LR.",
-                "04":"100GBASE-ER4 or 25GBASE-ER.",
-                "05":"100GBASE-SR10.",
-                "06":"100G CWDM4.",
-                "07":"100G PSM4 Parallel SMF.",
-                "08":"100G ACC (Active Copper Cable), retimed or 25GAUI C2M ACC. Providing a worst BER of 5 × 10-5.",
-                "09":"Obsolete (assigned before 100G CWDM4 MSA required FEC).",
-                "0A":"Reserved.",
-                "0B":"100GBASE-CR4, 25GBASE-CR CA-25G-L or 50GBASE-CR2 with RS (Clause91) FEC.",
-                "0C":"25GBASE-CR CA-25G-S or 50GBASE-CR2 with BASE-R (Clause 74 Fire code) FEC.",
-                "0D":"25GBASE-CR CA-25G-N or 50GBASE-CR2 with no FEC.",
-                "0E":"10 Mb/s Single Pair Ethernet (802.3cg, Clause 146/147, 1000 m copper).",
-                "10":"40GBASE-ER4.",
-                "11":"4 x 10GBASE-SR.",
-                "12":"40G PSM4 Parallel SMF.",
-                "13":"G959.1 profile P1I1-2D1 (10709 MBd, 2km, 1310 nm SM).",
-                "14":"G959.1 profile P1S1-2D2 (10709 MBd, 40km, 1550 nm SM).",
-                "15":"G959.1 profile P1L1-2D2 (10709 MBd, 80km, 1550 nm SM).",
-                "16":"10GBASE-T with SFI electrical interface.",
-                "17":"100G CLR4.",
-                "18":"100G AOC, retimed or 25GAUI C2M AOC. Providing a worst BER of 10-12 or below.",
-                "19":"100G ACC, retimed or 25GAUI C2M ACC. Providing a worst BER of 10-12 or below.",
-                "1A":"100GE-DWDM2 (DWDM transceiver using 2 wavelengths on a 1550 nm DWDM grid with a reach up to 80 km).",
-                "1B":"100G 1550nm WDM (4 wavelengths).",
-                "1C":"10GBASE-T Short Reach (30 meters).",
-                "1D":"5GBASE-T.",
-                "1E":"2.5GBASE-T.",
-                "1F":"40G SWDM4.",
-                "20":"100G SWDM4.",
-                "21":"100G PAM4 BiDi.",
-                "37":"10GBASE-BR (Clause 158).",
-                "38":"25GBASE-BR (Clause 159).",
-                "39":"50GBASE-BR (Clause 160).",
-                "22":"4WDM-10 MSA (10km version of 100G CWDM4 with same RS(528,514) FEC in host system).",
-                "23":"4WDM-20 MSA (20km version of 100GBASE-LR4 with RS(528,514) FEC in host system).",
-                "24":"4WDM-40 MSA (40km reach with APD receiver and RS(528,514) FEC in host system).",
-                "25":"100GBASE-DR (Clause 140), CAUI-4 (no FEC).",
-                "26":"100G-FR or 100GBASE-FR1 (Clause 140), CAUI-4 (no FEC on host interface).",
-                "27":"100G-LR or 100GBASE-LR1 (Clause 140), CAUI-4 (no FEC on host interface).",
-                "28":"100GBASE-SR1 (802.3, Clause 167), CAUI-4 (no FEC on host interface).",
-                "3A":"100GBASE-VR1 (802.3, Clause 167), CAUI-4 (no FEC on host interface).",
-                "29":"100GBASE-SR1, 200GBASE-SR2 or 400GBASE-SR4 (802.3, Clause 167).",
-                "36":"100GBASE-VR1, 200GBASE-VR2 or 400GBASE-VR4 (802.3, Clause 167).",
-                "2A":"100GBASE-FR1 (802.3, Clause 140) or 400GBASE-DR4-2 (P802.3df, Clause 124).",
-                "2B":"100GBASE-LR1 (802.3, Clause 140).",
-                "2C":"100G-LR1-20 MSA, CAUI-4 (no FEC on host interface).",
-                "2D":"100G-ER1-30 MSA, CAUI-4 (no FEC on host interface).",
-                "2E":"100G-ER1-40 MSA, CAUI-4 (no FEC on host interface).",
-                "2F":"100G-LR1-20 MSA.",
-                "34":"100G-ER1-30 MSA.",
-                "35":"100G-ER1-40 MSA.",
-                "30":"Active Copper Cable with 50GAUI, 100GAUI-2 or 200GAUI-4 C2M. Providing a worst BER of 10-6 or below.",
-                "31":"Active Optical Cable with 50GAUI, 100GAUI-2 or 200GAUI-4 C2M. Providing a worst BER of 10-6 or below.",
-                "32":"Active Copper Cable with 50GAUI, 100GAUI-2 or 200GAUI-4 C2M. Providing a worst BER of 2.6x10-4 for ACC, 10-5 for AUI, or below.",
-                "33":"Active Optical Cable with 50GAUI, 100GAUI-2 or 200GAUI-4 C2M. Providing a worst BER of 2.6x10-4 for AOC, 10-5 for AUI, or below.",
-                "3F":"100GBASE-CR1, 200GBASE-CR2 or 400GBASE-CR4 (P802.3ck, Clause 162).",
-                "40":"50GBASE-CR, 100GBASE-CR2, or 200GBASE-CR4.",
-                "41":"50GBASE-SR, 100GBASE-SR2, or 200GBASE-SR4.",
-                "42":"50GBASE-FR or 200GBASE-DR4.",
-                "4A":"50GBASE-ER (IEEE 802.3, Clause 139).",
-                "43":"200GBASE-FR4.",
-                "44":"200G 1550 nm PSM4.",
-                "45":"50GBASE-LR.",
-                "46":"200GBASE-LR4.",
-                "47":"400GBASE-DR4 (802.3, Clause 124), 400GAUI-4 C2M (Annex 120G).",
-                "48":"400GBASE-FR4 (802.3, Clause 151).",
-                "49":"400GBASE-LR4-6 (802.3, Clause 151).",
-                "4B":"400G-LR4-10.",
-                "4C":"400GBASE-ZR (P802.3cw, Clause 156).",
-                "7F":"256GFC-SW4 (FC-PI-7P).",
-                "80":"64GFC (FC-PI-7).",
-                "81":"128GFC (FC-PI-8)."
+                "00":"Unspecified",
+                "01":"100G AOC (Active Optical Cable), retimed or 25GAUI C2M AOC. Providing a worst BER of 5 × 10-5",
+                "02":"100GBASE-SR4 or 25GBASE-SR",
+                "03":"100GBASE-LR4 or 25GBASE-LR",
+                "04":"100GBASE-ER4 or 25GBASE-ER",
+                "05":"100GBASE-SR10",
+                "06":"100G CWDM4",
+                "07":"100G PSM4 Parallel SMF",
+                "08":"100G ACC (Active Copper Cable), retimed or 25GAUI C2M ACC. Providing a worst BER of 5 × 10-5",
+                "09":"Obsolete (assigned before 100G CWDM4 MSA required FEC)",
+                "0A":"Reserved",
+                "0B":"100GBASE-CR4, 25GBASE-CR CA-25G-L or 50GBASE-CR2 with RS (Clause91) FEC",
+                "0C":"25GBASE-CR CA-25G-S or 50GBASE-CR2 with BASE-R (Clause 74 Fire code) FEC",
+                "0D":"25GBASE-CR CA-25G-N or 50GBASE-CR2 with no FEC",
+                "0E":"10 Mb/s Single Pair Ethernet (802.3cg, Clause 146/147, 1000 m copper)",
+                "10":"40GBASE-ER4",
+                "11":"4 x 10GBASE-SR",
+                "12":"40G PSM4 Parallel SMF",
+                "13":"G959.1 profile P1I1-2D1 (10709 MBd, 2km, 1310 nm SM)",
+                "14":"G959.1 profile P1S1-2D2 (10709 MBd, 40km, 1550 nm SM)",
+                "15":"G959.1 profile P1L1-2D2 (10709 MBd, 80km, 1550 nm SM)",
+                "16":"10GBASE-T with SFI electrical interface",
+                "17":"100G CLR4",
+                "18":"100G AOC, retimed or 25GAUI C2M AOC. Providing a worst BER of 10-12 or below",
+                "19":"100G ACC, retimed or 25GAUI C2M ACC. Providing a worst BER of 10-12 or below",
+                "1A":"100GE-DWDM2 (DWDM transceiver using 2 wavelengths on a 1550 nm DWDM grid with a reach up to 80 km)",
+                "1B":"100G 1550nm WDM (4 wavelengths)",
+                "1C":"10GBASE-T Short Reach (30 meters)",
+                "1D":"5GBASE-T",
+                "1E":"2.5GBASE-T",
+                "1F":"40G SWDM4",
+                "20":"100G SWDM4",
+                "21":"100G PAM4 BiDi",
+                "37":"10GBASE-BR (Clause 158)",
+                "38":"25GBASE-BR (Clause 159)",
+                "39":"50GBASE-BR (Clause 160)",
+                "22":"4WDM-10 MSA (10km version of 100G CWDM4 with same RS(528,514) FEC in host system)",
+                "23":"4WDM-20 MSA (20km version of 100GBASE-LR4 with RS(528,514) FEC in host system)",
+                "24":"4WDM-40 MSA (40km reach with APD receiver and RS(528,514) FEC in host system)",
+                "25":"100GBASE-DR (Clause 140), CAUI-4 (no FEC)",
+                "26":"100G-FR or 100GBASE-FR1 (Clause 140), CAUI-4 (no FEC on host interface)",
+                "27":"100G-LR or 100GBASE-LR1 (Clause 140), CAUI-4 (no FEC on host interface)",
+                "28":"100GBASE-SR1 (802.3, Clause 167), CAUI-4 (no FEC on host interface)",
+                "3A":"100GBASE-VR1 (802.3, Clause 167), CAUI-4 (no FEC on host interface)",
+                "29":"100GBASE-SR1, 200GBASE-SR2 or 400GBASE-SR4 (802.3, Clause 167)",
+                "36":"100GBASE-VR1, 200GBASE-VR2 or 400GBASE-VR4 (802.3, Clause 167)",
+                "2A":"100GBASE-FR1 (802.3, Clause 140) or 400GBASE-DR4-2 (P802.3df, Clause 124)",
+                "2B":"100GBASE-LR1 (802.3, Clause 140)",
+                "2C":"100G-LR1-20 MSA, CAUI-4 (no FEC on host interface)",
+                "2D":"100G-ER1-30 MSA, CAUI-4 (no FEC on host interface)",
+                "2E":"100G-ER1-40 MSA, CAUI-4 (no FEC on host interface)",
+                "2F":"100G-LR1-20 MSA",
+                "34":"100G-ER1-30 MSA",
+                "35":"100G-ER1-40 MSA",
+                "30":"Active Copper Cable with 50GAUI, 100GAUI-2 or 200GAUI-4 C2M. Providing a worst BER of 10-6 or below",
+                "31":"Active Optical Cable with 50GAUI, 100GAUI-2 or 200GAUI-4 C2M. Providing a worst BER of 10-6 or below",
+                "32":"Active Copper Cable with 50GAUI, 100GAUI-2 or 200GAUI-4 C2M. Providing a worst BER of 2.6x10-4 for ACC, 10-5 for AUI, or below",
+                "33":"Active Optical Cable with 50GAUI, 100GAUI-2 or 200GAUI-4 C2M. Providing a worst BER of 2.6x10-4 for AOC, 10-5 for AUI, or below",
+                "3F":"100GBASE-CR1, 200GBASE-CR2 or 400GBASE-CR4 (P802.3ck, Clause 162)",
+                "40":"50GBASE-CR, 100GBASE-CR2, or 200GBASE-CR4",
+                "41":"50GBASE-SR, 100GBASE-SR2, or 200GBASE-SR4",
+                "42":"50GBASE-FR or 200GBASE-DR4",
+                "4A":"50GBASE-ER (IEEE 802.3, Clause 139)",
+                "43":"200GBASE-FR4",
+                "44":"200G 1550 nm PSM4",
+                "45":"50GBASE-LR",
+                "46":"200GBASE-LR4",
+                "47":"400GBASE-DR4 (802.3, Clause 124), 400GAUI-4 C2M (Annex 120G)",
+                "48":"400GBASE-FR4 (802.3, Clause 151)",
+                "49":"400GBASE-LR4-6 (802.3, Clause 151)",
+                "4B":"400G-LR4-10",
+                "4C":"400GBASE-ZR (P802.3cw, Clause 156)",
+                "7F":"256GFC-SW4 (FC-PI-7P)",
+                "80":"64GFC (FC-PI-7)",
+                "81":"128GFC (FC-PI-8)"
             }
             return hex ?  table[hex] ?? "" : "";
         },
@@ -1454,9 +1370,48 @@ export default {
 };
 </script>
 <style scoped>
-table td {
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-    word-break: break-word;
+.table-wrapper th {
+    text-align: left;
+}
+
+.table-wrapper td:first-child {
+    white-space: nowrap;
+}
+
+.table-wrapper td:nth-child(3) {
+    min-width: 120px;
+    overflow-wrap: anywhere;
+}
+
+.table-wrapper td:last-child {
+    min-width: 210px;
+}
+
+.error {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--vp-c-danger-soft);
+}
+
+.export {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+}
+
+.export label {
+    font-size: 14px;
+}
+
+.export input {
+    margin-right: 8px;
+}
+
+small {
+    display: block;
+    line-height: 1.4;
+    color: var(--vp-c-text-2);
 }
 </style>

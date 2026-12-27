@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySpeed, baseChecksum, describeModule, i2cCommands, linuxModes, parseDump, sfpFields, sfpSpeeds } from '../.vitepress/theme/lib/sfpEeprom.js';
+import {
+    applySpeed, baseChecksum, checksumOk, decodeBias, decodeDate, decodeOptions, decodePower, decodeTemperature, decodeText, decodeTransceiver,
+    decodeVoltage, describeModule, eepromMarkdown, i2cCommands, isDiagnosticsDump, linuxModes, parseDump, parseLantiq, sfpFields, sfpSpeeds, shortHex
+} from '../.vitepress/theme/lib/sfpEeprom.js';
 
 const speed = (id) => sfpSpeeds.find((s) => s.id === id);
 // a GPON stick that declares 1000BASE-LX at 1300 MBd
@@ -75,4 +78,92 @@ test('i2cCommands writes the changed bytes, the checksum last', () => {
     assert.equal(commands.length, 5);
     assert.deepEqual(i2cCommands(speed('2500BASE-X'), 5, applySpeed(stick(), speed('2500BASE-X'))), []);
     assert.equal(i2cCommands(speed('2500BASE-X'), 5).length, sfpFields.length + 2);
+});
+
+test('the decoders use the units of SFF-8472', () => {
+    assert.equal(decodeTemperature('1A80'), '26.5 °C');
+    assert.equal(decodeTemperature('FF00'), '-1 °C');
+    assert.equal(decodeTemperature('5000'), '80 °C');
+    assert.equal(decodeVoltage('80E8'), '3.3 V');
+    assert.equal(decodeBias('07D0'), '4 mA');
+    assert.equal(decodePower('2710'), '0.00 dBm / 1 mW');
+    assert.equal(decodePower('0000'), '0 mW');
+    assert.equal(decodeTransceiver('0000000200000005'), '1000BASE-LX, Fibre Channel 100 MB/s, Fibre Channel 200 MB/s');
+    assert.equal(decodeTransceiver('2000000000000000'), '10GBASE-LR');
+    assert.equal(decodeTransceiver('0000000000000000'), 'No code');
+    assert.equal(decodeOptions('001A'), 'RX LOS, TX FAULT, TX DISABLE');
+    assert.equal(decodeText('48554157454920200000'), 'HUAWEI');
+    assert.equal(decodeText('000FFD0FFE00'), '');
+    assert.equal(decodeDate('3232303631352020'), '2022-06-15');
+    for (const decode of [decodeTemperature, decodePower, decodeTransceiver, decodeDate]) assert.equal(decode(undefined), '');
+});
+
+test('checksumOk and isDiagnosticsDump', () => {
+    assert.ok(checksumOk(stick(), 0, 63));
+    assert.ok(!checksumOk([...stick().slice(0, 63), 0], 0, 63));
+    assert.ok(!checksumOk([1, 2], 0, 63));
+    assert.ok(isDiagnosticsDump('# ethtool -e eth1\n0x0000: 00'));
+    assert.ok(!isDiagnosticsDump('ethtool -m eth1 hex on\n0x0000: 03'));
+});
+
+test('parseDump explains what to do with the decoded output of ethtool', () => {
+    assert.throws(() => parseDump('\tIdentifier                                : 0x03 (SFP)\n\tExtended identifier : 0x04'), /hex on/);
+});
+
+test('eepromMarkdown has the format of the pages, without the personal data', () => {
+    const field = (address, size, name, value, human, description = '') => ({ address, size, name, value, human, description });
+    const fields = [
+        { name: '**BASE ID FIELDS (SFF-8472)**', description: '' },
+        field('0', '1', 'Identifier', '03', 'SFP', 'Type of transceiver'),
+        field('20-35', '16', 'Vendor name', '3c623e7b7b', '<b>{{ x | y', 'SFP vendor name (ASCII)'),
+        field('63', '1', 'CC_BASE', '93', '✅ Correct', 'Check code'),
+        field('68-83', '16', 'Vendor SN', '53313233', 'S123', 'Serial number'),
+        field('96-127', '32', 'Vendor data', '3132', '12'),
+        field('128-255', '128', 'Reserved', 'ff'.repeat(128), '', 'Reserved'),
+        field('8-9', '2', 'Voltage High Alarm', '8ca0', '3.6 V', 'Value expressed in volt subunits'),
+        field('40-45', '6', 'MAC address', '021122334455', '02:11:22:33:44:55'),
+        field('96-97', '2', 'Temperature', '2d80', '45.5 °C', 'Internally measured module temperature'),
+        field('191-214', '24', 'GPON LOID or PLOAM', '00'.repeat(24), '', 'Password'),
+        field('233-240', '8', 'GPON SN', '4142', 'AB')
+    ];
+    const text = eepromMarkdown('A0', fields, { revision: 'Rev 10.2 of SFF-8472' });
+    assert.deepEqual(text.split('\n'), [
+        '## EEPROM0 layout', '', '| address | size | name | default value | description |', '| --- | --- | --- | --- | --- |',
+        '| | | **BASE ID FIELDS (SFF-8472)** | | |',
+        '| 0 | 1 | Identifier | `0x03` (SFP) | Type of transceiver |',
+        '| 20-35 | 16 | Vendor name | `0x3C 0x62 0x3E 0x7B 0x7B` (&#60;b&#62;&#123;&#123; x &#124; y) | SFP vendor name (ASCII) |',
+        '| 63 | 1 | CC_BASE | | Check code |',
+        '| 68-83 | 16 | Vendor SN | Unique in each SFP | Serial number |',
+        "| 96-127 | 32 | Vendor data | Not sure if it's unique or not | |",
+        '| 128-255 | 128 | Reserved | `0xFF 0xFF 0xFF...` | Reserved |',
+        '| 8-9 | 2 | Voltage High Alarm | `0x8C 0xA0` (3.6 V) | Value expressed in volt subunits[^subunit] |',
+        '| 40-45 | 6 | MAC address | Unique in each SFP | |',
+        '| 96 | 1 | Temperature MSB | | Internally measured module temperature |',
+        '| 97 | 1 | Temperature LSB | | |',
+        '| 191-214 | 24 | GPON LOID or PLOAM | Depends on the configuration of the SFP | Password |',
+        '| 233-240 | 8 | GPON SN | Unique in each SFP | |',
+        '', '::: info Info', 'For more information, see the Rev 10.2 of SFF-8472 specification.', ':::', '',
+        '[^subunit]: The subunits are 10000 times smaller than the specified unit', ''
+    ]);
+    const all = eepromMarkdown('A2', fields, { hidePersonal: false });
+    assert.match(all, /^## EEPROM1 layout/);
+    for (const s of ['(S123)', '(02:11:22:33:44:55)', '`0x31 0x32` (12)']) assert.ok(all.includes(s), s);
+    assert.equal(shortHex('00'.repeat(128)), '00 × 128');
+});
+
+test('parseLantiq reads one or both the variables', () => {
+    const variable = (name, bytes) => {
+        const lines = [];
+        for (let i = 0; i < bytes.length; i += 45) lines.push(Buffer.from(bytes.slice(i, i + 45)).toString('base64'));
+        return `begin-base64 644 ${name} @${lines.join('@')}@====@`;
+    };
+    const a0 = [...stick(), ...Array(512).fill(0)];
+    const a2 = Array.from({ length: 640 }, (_, i) => i % 256);
+    const toHex = (b) => Buffer.from(b).toString('hex').toUpperCase();
+    const both = `${variable('sfp_a0_low_128', a0)}\n---\n\nsfp_a2_info=${variable('sfp_a2_info', a2)}\n`;
+    assert.deepEqual(parseLantiq(both), { A0: toHex(a0), A2: toHex(a2) });
+    assert.deepEqual(parseLantiq(variable('sfp_a2_info', a2)), { A2: toHex(a2) });
+    assert.deepEqual(parseLantiq(variable('other', a0), 'A2'), { A2: toHex(a0) });
+    assert.deepEqual(parseLantiq('nothing'), {});
+    assert.throws(() => parseLantiq('begin-base64 644 sfp_a0_low_128 @AwQBA@====@'), /not complete/);
 });

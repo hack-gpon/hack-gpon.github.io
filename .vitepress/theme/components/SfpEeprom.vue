@@ -7,13 +7,18 @@ import {
   describeModule,
   hex,
   i2cCommands,
+  isDiagnosticsDump,
   linuxModes,
   parseDump,
   sfpFields,
   sfpSpeeds
 } from '../lib/sfpEeprom.js'
+import LantiqEeprom from './LantiqEeprom.vue'
 
-/** Values to write in the EEPROM of a SFP module for each speed; with a dump also the new checksum and the changes. */
+/**
+ * Decoder of the EEPROM of a SFP module, and values to write for each speed: with a dump also the new checksum and
+ * the changes.
+ */
 const groups = [...new Set(sfpSpeeds.map((s) => s.group))]
 const selected = ref('2500BASE-X')
 const speed = computed(() => sfpSpeeds.find((s) => s.id === selected.value)!)
@@ -28,7 +33,18 @@ const parsed = computed<{ bytes?: number[]; error?: string }>(() => {
     return { error: (e as Error).message }
   }
 })
-const bytes = computed(() => parsed.value.bytes)
+// a dump has the serial ID (0xA0) followed by the diagnostics (0xA2) from the byte 256, or only the diagnostics
+const diagnosticsOnly = computed(() => isDiagnosticsDump(dump.value))
+const bytes = computed(() => (diagnosticsOnly.value ? undefined : parsed.value.bytes?.slice(0, 256)))
+const diagnostics = computed(() => (diagnosticsOnly.value ? parsed.value.bytes : parsed.value.bytes?.slice(256, 512)))
+const tab = ref('A0')
+const areas = computed(() => [
+  ...(bytes.value ? [{ id: 'A0', name: 'A0: serial ID', bytes: bytes.value }] : []),
+  ...(diagnostics.value?.length ? [{ id: 'A2', name: 'A2: diagnostics', bytes: diagnostics.value }] : [])
+])
+const tabs = computed(() => [...areas.value, { id: 'speed', name: 'Change the speed' }])
+/** Decoded area, none when the tab is the one of the speed or there is no dump. */
+const shown = computed(() => (tab.value === 'speed' ? undefined : (areas.value.find((a) => a.id === tab.value) ?? areas.value[0])))
 const patched = computed(() => bytes.value && applySpeed(bytes.value, speed.value))
 const info = computed(() => bytes.value && describeModule(bytes.value))
 const badChecksum = computed(() => bytes.value && baseChecksum(bytes.value) !== bytes.value[checksumAddress])
@@ -79,15 +95,8 @@ function download() {
 
 <template>
   <div class="sfp-eeprom">
-    <fieldset v-for="group in groups" :key="group">
-      <legend>{{ group }}</legend>
-      <label v-for="s in sfpSpeeds.filter((s) => s.group === group)" :key="s.id" :class="{ active: s.id === selected }">
-        <input v-model="selected" type="radio" name="sfp-speed" :value="s.id" />{{ s.id }}
-      </label>
-    </fieldset>
-
-    <label class="dump">
-      <span>Dump of the EEPROM of the module (optional)</span>
+    <label class="hg-dump">
+      <span>Dump of the EEPROM</span>
       <textarea
         v-model="dump"
         class="form-control"
@@ -109,49 +118,69 @@ function download() {
     </p>
     <p v-if="info" class="message">
       <strong>{{ [info.vendor, info.model, info.revision].filter(Boolean).join(' ') || 'Unnamed module' }}</strong>
-      <br />Linux sees: {{ linuxModes(bytes!).join(', ') || 'no speed' }} → <strong>{{ linuxModes(patched!).join(', ') }}</strong>
+      <br />Linux sees: <strong>{{ linuxModes(bytes!).join(', ') || 'no speed' }}</strong>
     </p>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Address</th>
-          <th>Field</th>
-          <th v-if="bytes">Now</th>
-          <th>{{ selected }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="row in rows" :key="row.address" :class="{ changed: changed(row.address) }">
-          <td><code>0x{{ hex(row.address) }}</code></td>
-          <td>{{ row.name }}</td>
-          <td v-if="bytes"><code>{{ hex(bytes[row.address]) }}</code></td>
-          <td><code>{{ row.value }}</code></td>
-        </tr>
-      </tbody>
-    </table>
+    <fieldset v-if="areas.length" class="hg-choice">
+      <legend>Show</legend>
+      <label v-for="t in tabs" :key="t.id" :class="{ active: t.id === (shown?.id ?? 'speed') }">
+        <input type="radio" name="sfp-tab" :value="t.id" :checked="t.id === (shown?.id ?? 'speed')" @change="tab = t.id" />{{ t.name }}
+      </label>
+    </fieldset>
+    <LantiqEeprom v-if="shown" type="eeprom-decoded" :area="shown.id" :bytes="shown.bytes" />
 
-    <template v-if="patched">
-      <p class="caption">New EEPROM, the changed bytes are highlighted</p>
-      <div class="grid" tabindex="0">
-        <div v-for="(line, i) in grid" :key="i">
-          <span class="offset">{{ hex(i * 16) }}</span>
-          <span v-for="(b, j) in line" :key="j" :class="{ changed: changed(i * 16 + j) }">{{ hex(b) }}</span>
+    <template v-else>
+      <fieldset v-for="group in groups" :key="group" class="hg-choice">
+        <legend>{{ group }}</legend>
+        <label v-for="s in sfpSpeeds.filter((s) => s.group === group)" :key="s.id" :class="{ active: s.id === selected }">
+          <input v-model="selected" type="radio" name="sfp-speed" :value="s.id" />{{ s.id }}
+        </label>
+      </fieldset>
+
+      <p v-if="patched" class="message">
+        Linux will see: <strong>{{ linuxModes(patched).join(', ') }}</strong>
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Field</th>
+            <th v-if="bytes">Now</th>
+            <th>{{ selected }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="row in rows" :key="row.address" :class="{ changed: changed(row.address) }">
+            <td><code>0x{{ hex(row.address) }}</code></td>
+            <td>{{ row.name }}</td>
+            <td v-if="bytes"><code>{{ hex(bytes[row.address]) }}</code></td>
+            <td><code>{{ row.value }}</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <template v-if="patched">
+        <p class="caption">New EEPROM, the changed bytes are highlighted</p>
+        <div class="grid" tabindex="0">
+          <div v-for="(line, i) in grid" :key="i">
+            <span class="offset">{{ hex(i * 16) }}</span>
+            <span v-for="(b, j) in line" :key="j" :class="{ changed: changed(i * 16 + j) }">{{ hex(b) }}</span>
+          </div>
         </div>
-      </div>
-      <button type="button" class="btn" @click="download">Download the new EEPROM</button>
-    </template>
+        <button type="button" class="btn" @click="download">Download the new EEPROM</button>
+      </template>
 
-    <label class="bus">
-      <span>I2C bus of the SFP port</span>
-      <input v-model="bus" class="form-control" type="number" min="0" />
-    </label>
-    <p v-if="!commands.length" class="message">The module already has these values: there is nothing to write.</p>
-    <div v-else class="language-sh">
-      <button title="Copy Code" class="copy" />
-      <span class="lang">sh</span>
-      <pre><code>{{ commands.join('\n') }}</code></pre>
-    </div>
+      <label class="bus">
+        <span>I2C bus of the SFP port</span>
+        <input v-model="bus" class="form-control" type="number" min="0" />
+      </label>
+      <p v-if="!commands.length" class="message">The module already has these values: there is nothing to write.</p>
+      <div v-else class="language-sh">
+        <button title="Copy Code" class="copy" />
+        <span class="lang">sh</span>
+        <pre><code>{{ commands.join('\n') }}</code></pre>
+      </div>
+    </template>
   </div>
 </template>
 
@@ -160,74 +189,32 @@ function download() {
   margin: 16px 0;
 }
 
-fieldset {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 16px;
-  padding: 0;
-  border: 0;
-}
-
-legend,
-.dump > span,
 .bus > span,
 .caption {
   margin-bottom: 8px;
-  padding: 0;
   font-size: 14px;
   font-weight: 600;
 }
 
-fieldset label {
-  position: relative;
-  padding: 4px 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 16px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-fieldset label:hover {
-  border-color: var(--vp-c-brand-1);
-}
-
-fieldset label.active {
-  border-color: var(--vp-c-brand-1);
-  color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-}
-
-fieldset label:focus-within,
-.file:focus-within {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
-}
-
-fieldset input,
-.file input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-
-.dump,
 .bus {
   display: block;
   margin-top: 16px;
 }
 
-.dump > span,
 .bus > span {
   display: block;
 }
 
-.dump textarea {
-  width: 100%;
-  font-family: var(--vp-font-family-mono);
-  font-size: 13px;
-  resize: vertical;
+.file:focus-within {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.file input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
 }
 
 .bus input {

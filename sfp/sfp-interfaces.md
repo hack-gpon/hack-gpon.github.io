@@ -85,7 +85,7 @@ The hosts and the sticks often support more than one interface: what matters is 
 
 # When the host uses the wrong speed
 
-The host reads the supported speeds from the EEPROM of the module, and many GPON sticks declare 1 Gbps even if they work at 2.5 Gbps. The port of the host can be forced to the right speed or, if it is not possible, the EEPROM can be changed: the [SFP EEPROM editor](/sfp-eeprom) shows the bytes to write for each speed.
+The host reads the supported speeds from the EEPROM of the module, and many GPON sticks declare 1 Gbps even if they work at 2.5 Gbps. The port of the host can be forced to the right speed or, if it is not possible, the EEPROM can be changed: the [SFP EEPROM editor](/ont-ethtool-print-eeprom) shows the bytes to write for each speed.
 
 # How to change the interface of a stick
 
