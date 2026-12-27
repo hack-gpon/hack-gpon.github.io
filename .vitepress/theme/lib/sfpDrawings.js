@@ -252,7 +252,7 @@ const draw = {
     [8, 112].map((y) => r(246, y, 74, 20, 'metal', 4) + r(292, y + 6, 14, 8, 'thin', 1)).join('') +
     r(328, 12, 290, 116, 'recess', 2) +
     r(334, 17, 278, 106, 'label', 7) +
-    t(350, 44, 20, 'Technicolor') +
+    t(350, 44, 20, d.brand) +
     t(350, 64, 13, d.model) +
     lines(350, 78, [96, 130, 224, 240], 12) +
     r(512, 26, 88, 40, 'thin', 2),
@@ -744,6 +744,7 @@ export const devices = {
   'hisense-ltf7263': { shell: 'hisense', brand: 'HiSense', model: 'LTF7263-BH+', latch: blue },
   'hisense-ltf7267': { shell: 'hisense', brand: 'HiSense', model: 'LTF7267-BHA+', latch: green },
   'huawei-ma5671a': { shell: 'sourcephotonics', brand: 'Huawei', model: 'MA5671A', latch: green, label: 'huawei' },
+  'leox-lxt-010s-h': { shell: 'technicolor', brand: 'LEOX', model: 'LXT-010S-H', latch: green },
   'nokia-g-010s-a': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-A', latch: green, label: 'nokia' },
   'nokia-g-010s-b': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-B', latch: blue, label: 'nokia' },
   'nokia-g-010s-p': { shell: 'sourcephotonics', brand: 'Nokia', model: 'G-010S-P', latch: green, label: 'alcatel' },
