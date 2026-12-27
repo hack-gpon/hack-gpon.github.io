@@ -4,6 +4,7 @@ import { Liquid } from 'liquidjs'
 import type MarkdownIt from 'markdown-it'
 import footnote from 'markdown-it-footnote'
 import { resolveLink } from './pages'
+import { sfpInterfacesPage, splitSfpInterfaces } from './theme/lib/sfpInterfaces.js'
 import { wifiBands, wifiGeneration } from './theme/lib/wifi.js'
 
 const liquid = new Liquid()
@@ -139,6 +140,35 @@ function wifiSpecs(md: MarkdownIt) {
   })
 }
 
+// they explain the interfaces: a link on every name would only be noise
+const sfpInterfacesExplained = ['sfp-interfaces.md', 'sfp-standard.md']
+
+/** Tooltip with the speed, and link to the "SFP interfaces" page, on the names of the interfaces (e.g. HSGMII). */
+function sfpInterfaceTooltips(md: MarkdownIt) {
+  md.core.ruler.push('sfp_interfaces', (state) => {
+    if (sfpInterfacesExplained.includes(path.basename(state.env?.realPath ?? state.env?.path ?? ''))) return
+    state.tokens.forEach((block, i) => {
+      if (block.type !== 'inline' || state.tokens[i - 1]?.type === 'heading_open') return
+      let links = 0
+      block.children = (block.children ?? []).flatMap((token) => {
+        if (token.type === 'link_open' || /^<a\b/i.test(token.content)) links++
+        if (token.type === 'link_close' || /^<\/a>/i.test(token.content)) links--
+        if (token.type !== 'text' || links > 0) return [token]
+        return splitSfpInterfaces(token.content).flatMap(({ text, sfpInterface }) => {
+          const content = new state.Token('text', '', 0)
+          content.content = text
+          if (!sfpInterface) return [content]
+          const open = new state.Token('link_open', 'a', 1)
+          open.attrSet('href', `${sfpInterfacesPage}#${sfpInterface.id}`)
+          open.attrSet('class', 'sfp-interface')
+          open.attrSet('title', sfpInterface.tooltip)
+          return [open, content, new state.Token('link_close', 'a', -1)]
+        })
+      })
+    })
+  })
+}
+
 /** ```mermaid code blocks are rendered client side by the <Mermaid> component. */
 function mermaid(md: MarkdownIt) {
   const fence = md.renderer.rules.fence!
@@ -161,5 +191,6 @@ export function configureMarkdown(md: MarkdownIt) {
   md.use(canonicalLinks)
   md.use(hardwareSpecs)
   md.use(wifiSpecs)
+  md.use(sfpInterfaceTooltips)
   md.use(mermaid)
 }

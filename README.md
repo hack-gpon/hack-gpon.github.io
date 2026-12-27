@@ -130,6 +130,12 @@ Specifications" table, with a row for each band. The Statistics page lists them 
 - `Max PHY rate`: the one of the widest channel the radio supports. Leave the values you do not know empty.
 - If the page has more variants of the device, add a column with their name before `Band`, e.g. `Model`.
 
+### SFP interfaces
+
+The names of the interfaces of the SFP port (`SGMII`, `HSGMII`, `2500BASE-X`, `10GBASE-R`, `XGMII`, ...) automatically get
+a tooltip with their speed and a link to the "SFP interfaces" page. The list is in `.vitepress/theme/lib/sfpInterfaces.js`.
+In the SFP cage pages write `No` when an interface is not supported.
+
 ## Syntax
 
 Alerts:

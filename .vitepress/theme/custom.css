@@ -303,6 +303,23 @@
   white-space: nowrap;
 }
 
+/* Names of the SFP interfaces: the tooltip has the speed, the link goes to the page about them */
+.vp-doc a.sfp-interface {
+  font-weight: inherit;
+  color: inherit;
+  text-decoration: underline dotted var(--vp-c-text-3);
+  cursor: help;
+}
+
+.vp-doc a.sfp-interface:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc a.sfp-interface,
+.sfp-interfaces .vp-doc td:first-child {
+  white-space: nowrap;
+}
+
 /* Sidebar: expand arrow on the left of the items (as in Just the Docs) */
 .VPSidebarItem .item > .caret {
   order: -1;
