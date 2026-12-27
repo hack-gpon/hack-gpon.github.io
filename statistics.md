@@ -28,6 +28,12 @@ cell means that the page does not document the value.
 
 ## ONT modules
 
-The other documented ONTs, built from the same table. `Ethernet` is the speed of the fastest port.
+The other documented ONTs, without Wi-Fi, built from the same table. `Ethernet` is the speed of the fastest port.
 
 <ModuleList kind="ont" />
+
+## Router & HGU
+
+The devices with Wi-Fi: ONTs with an integrated router (HGU) and routers with a PON or SFP port.
+
+<ModuleList kind="hgu" />

@@ -16,10 +16,10 @@ export function knownText(text = '') {
 
 /** Memory sizes without the part number. A size in brackets, or in bits, counts only when there is no other. */
 export function memorySize(text = '') {
-  const find = (s, pattern, unit) => [...new Set([...s.matchAll(pattern)].map((m) => `${m[1]} ${m[2]}${unit}`))]
+  const find = (s, pattern, unit) => [...new Set([...s.matchAll(pattern)].map((m) => `${m[1] ?? ''}${m[2]} ${m[3]}${unit}`))]
   const outside = text.replace(/\([^)]*\)/g, ' ')
-  const bytes = /\b(\d+)\s*([KMG])i?B\b/g
-  const bits = /\b(\d+)\s*([MG])(?:bit|b)\b/g
+  const bytes = /\b(\d+x\s*)?(\d+)\s*([KMG])i?B\b(?!\s*(?:erase|block|sector))/g
+  const bits = /\b(\d+x\s*)?(\d+)\s*([MG])(?:bit|b)\b/g
   const found = [find(outside, bytes, 'B'), find(text, bytes, 'B'), find(text, bits, 'bit')].find((l) => l.length)
   return (found ?? []).join(', ')
 }
@@ -44,4 +44,15 @@ export function ethernetSpeed(base2g5 = '', base10g = '', other = '') {
 /** Original manufacturer: a check mark means that the vendor makes the module. */
 export function manufacturer(odm = '', vendor = '') {
   return knownText(odm.includes('✅') ? vendor : odm)
+}
+
+/** Wi-Fi generation, or `Yes` when the text does not tell it. */
+export function wifiStandard(text = '') {
+  const value = knownText(text)
+  if (!value || /^(no\b|❌)/i.test(value)) return ''
+  const generation = /\bWi-?Fi\s*([4-7]E?)\b/i.exec(value)
+  if (generation) return `Wi-Fi ${generation[1].toUpperCase()}`
+  const standards = { be: 7, ax: 6, ac: 5, n: 4 }
+  const found = Object.keys(standards).find((s) => new RegExp(`(\\b|802\\.11)${s}\\b`).test(value))
+  return found ? `Wi-Fi ${standards[found]}` : 'Yes'
 }

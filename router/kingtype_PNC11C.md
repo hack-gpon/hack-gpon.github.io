@@ -3,6 +3,8 @@ title: KingType PNC11C
 has_children: false
 parent: KingType
 os: linux
+redirect_from: /epon/kingtype_PNC11C, /epon/bcctv_PNC11C
+pon: EPON
 ---
 
 The KingType PNC11C is a compact, multi-service EPON Optical Network Unit (ONU) manufactured by Chengdu Kingtype that integrates fiber data access, 2.4 GHz Wi-Fi, and a CATV RF optical receiver into a single subscriber terminal. Designed for triple-play FTTH deployments where cable television and broadband share a single fiber drop via Wavelength Division Multiplexing (WDM), it combines a single Gigabit Ethernet LAN port, 300 Mbps 802.11n wireless, and a coaxial RF video output.
@@ -25,6 +27,7 @@ The KingType PNC11C is a compact, multi-service EPON Optical Network Unit (ONU) 
 | Load addr        |                                             |
 | HSGMII           | No                                          |
 | Ethernet ports   | 1x1G                                        |
+| Wi-Fi            | Wi-Fi 4 (802.11n), 2.4 GHz only             |
 | Optics           | SC/APC                                      |
 | IP address       | 192.168.1.1                                 |
 | Web Gui          | ✅ Username: `super` Password: `kingT#92Su` |

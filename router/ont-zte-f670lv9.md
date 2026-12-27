@@ -2,9 +2,23 @@
 title: ZTE F670Lv9
 has_children: false
 parent: ZTE
+redirect_from: /ont-zte-f670lv9
+pon: GPON
 ---
 
 The ZTE ZXHN F670L is an AC1200 dual-band Wi-Fi 5 (802.11ac) GPON optical network terminal (ONT) gateway commonly issued by ISPs such as Converge ICT in the Philippines for residential fiber broadband, VoIP, and IPTV services. Equipped with an SC/APC optical port supporting 2.488 Gbps downstream and 1.244 Gbps upstream speeds, four RJ-45 Ethernet ports (typically configured as 4 Gigabit Ethernet ports or 1 GE + 3 Fast Ethernet depending on hardware revision), one RJ-11 POTS telephone port, and one to two USB 2.0 ports, it provides simultaneous 2x2 MIMO wireless connectivity across 2.4 GHz (300 Mbps) and 5 GHz (866 Mbps) bands alongside dual-image firmware auto-rollback and remote management via OMCI and TR-069.
+
+# Hardware Specifications
+
+|              |                                                  |
+| ------------ | ------------------------------------------------ |
+| Vendor/Brand | ZTE                                              |
+| Model        | F670L v9                                         |
+| Ethernet     | 4x1G or 1x1G + 3x100M (depends on the revision)  |
+| Wi-Fi        | Wi-Fi 5 (802.11ac)                               |
+| POTS ports   | 1xRJ11                                           |
+| Optics       | SC/APC                                           |
+| Form Factor  | ONT HGU                                          |
 
 # Advanced Configuration
 

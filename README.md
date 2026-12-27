@@ -35,11 +35,14 @@ Alternatively, you can just run `docker compose up` and open http://localhost:51
 | `ont`       | ONT GPON                  | `/<file name>/`      |
 | `ont-xgs`   | ONT XGS-PON               | `/xgs/<file name>/`  |
 | `ont-epon`  | ONT EPON                  | `/epon/<file name>/` |
-| `router`    | Router PON                | `/router/<file name>/` |
+| `router`    | Router & HGU              | `/router/<file name>/` |
 | `tools`     | Tools                     | `/<file name>/`      |
 | `sfp`       | SFP Resources & standard  | `/<file name>/`      |
 | `gpon`      | GPON Resources & standard | `/<file name>/`      |
 | `sfp-cage`  | SFP cage                  | `/<file name>/`      |
+
+The devices with Wi-Fi go in `router`, whatever their PON standard is; the ones without it in the `ont*` folder of their
+standard.
 
 Images and other static files are in `public/assets/` and are served from `/assets/`.
 
@@ -54,6 +57,8 @@ nav_order: 1            # optional, position in the sidebar (otherwise sorted by
 nav_exclude: true       # optional, hide the page from the sidebar
 alias: Some other name  # optional, "Also sold as"
 redirect_to: /other-page # optional, the page redirects to another one
+redirect_from: /old-page, /xgs/old-page # optional, old URLs of the page, comma separated
+pon: GPON, XGS-PON      # optional, only in `router`: GPON, XGS-PON and EPON, comma separated
 search: false           # optional, exclude the page from the search (was `search_exclude`)
 ---
 ```
@@ -61,6 +66,9 @@ search: false           # optional, exclude the page from the search (was `searc
 Only one `key: value` per line is read for the navigation: YAML lists and multi-line values are not supported (the build prints a warning).
 
 Links to a redirect page are replaced at build time by links to its destination.
+
+When you rename or move a page, add its old URL to `redirect_from`: the build writes a redirect there, so that the links
+from other sites keep working. Do not leave a copy of the page in the old place, GitHub would lose its history.
 
 ### Variants of a device
 
@@ -99,7 +107,8 @@ the `System` row of the table as well: it is the human-readable version of the s
 ### Lists of the SFP and ONT modules
 
 The Statistics page also lists every ONT page with a "Hardware Specifications" table: under "SFP modules" when its
-`Form Factor` row contains `SFP`, e.g. `miniONT SFP`, otherwise under "ONT modules". The columns come from the rows of
+`Form Factor` row contains `SFP`, e.g. `miniONT SFP`, under
+"Router & HGU" when the page is in the `router` folder, otherwise under "ONT modules". The columns come from the rows of
 that table; the missing ones stay empty.
 
 ## Syntax

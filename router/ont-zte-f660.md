@@ -2,6 +2,8 @@
 title: ZTE F660
 has_children: false
 parent: ZTE
+redirect_from: /ont-zte-f660
+pon: GPON
 ---
 
 # Hardware Specifications
@@ -19,6 +21,7 @@ parent: ZTE
 | System       | Customized Linux by ZTE                                           |
 | 2.5GBaseT    | No                                                                |
 | Ethernet     | 4x1G                                                              |
+| Wi-Fi        | Yes                                                               |
 | Optics       | Unknown                                                           |
 | IP address   | 192.168.1.1                                                       |
 | Web Gui      | ✅ user `admin`, password is device MAC Address, or defined by ISP |

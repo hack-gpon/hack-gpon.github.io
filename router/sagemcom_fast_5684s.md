@@ -5,6 +5,7 @@ alias: TIM Sagemcom 10 Gb
 parent: Sagemcom
 sdk: Broadcom SDK
 kernel: 4.1.52
+pon: XGS-PON
 ---
 
 # Hardware Specifications

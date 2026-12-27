@@ -3,6 +3,8 @@ title: ZLT G3000A
 has_children: false
 parent: Tozed
 kernel: 4.4.115
+redirect_from: /ont-tozed-g3000a
+pon: GPON, EPON
 ---
 
 The Tozed Kangwei G3000A is a dual-band AX3000 Wi-Fi 6 xPON Optical Network Terminal (ONT) / Home Gateway Unit (HGU) widely deployed by Globe Telecom for its GFiber residential broadband plans in the Philippines. Powered by an EcoNet EN7529CT dual-core ARMv7 SoC with 256 MB of RAM, 128 MB of SPI NAND flash, and an EcoNet EN7571 dual-mode GPON/EPON optical front-end, it delivers multi-gigabit hardware-accelerated routing alongside EasyMesh R2 support. For local connectivity, the gateway pairs a MediaTek MT7916/MT7976 Wi-Fi 6 radio subsystem (supporting 160 MHz channels on 5 GHz) with four Gigabit Ethernet LAN ports and an FXS port for VoIP.
@@ -18,7 +20,7 @@ The Tozed Kangwei G3000A is a dual-band AX3000 Wi-Fi 6 xPON Optical Network Term
 | Flash Size      | 128 MB                                                                                         |
 | CPU Arch        | 32-bit ARMv7-A                                                                                 |
 | CPU Clock       | 1.0GHz                                                                                         |
-| WiFi Radio      | MT7916AN(WED)/MT7976CN(2.4/5GHz)                                                               |
+| Wi-Fi           | Wi-Fi 6 (802.11ax), MT7916AN(WED)/MT7976CN(2.4/5GHz)                                           |
 | Ethernet Switch | EcoNet EN7529CT SoC                                                                            |
 | Bootloader      | U-Boot 2014.04-rc1                                                                             |
 | System          | Linux version 4.4.115                                                                          |

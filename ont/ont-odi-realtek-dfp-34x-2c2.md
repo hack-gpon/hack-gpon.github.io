@@ -5,6 +5,7 @@ has_children: false
 alias: ODI DFP-34G-2C2, ODI DFP-34X-2C3, ODI DFP-34G-2C3, ODI DFP-34X-2IY3, HSGQ XPON stick, Luleey LL-XS2510
 parent: HSGQ (formerly ODI)
 sdk: Realtek Luna SDK 1.9
+redirect_from: /ont-luna-sdk-useful-commands, /luna-sdk-userful-commands, /ont-dfp-34x-2c2, /ont-odi-dfp-34x-2c2, /ont-odi-dfp-34x-c2c
 ---
 
 # Hardware Specifications

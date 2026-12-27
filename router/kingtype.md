@@ -1,6 +1,7 @@
 ---
 title: KingType
 has_children: true
+redirect_from: /epon/kingtype, /epon/bcctv
 ---
 
 # KingType

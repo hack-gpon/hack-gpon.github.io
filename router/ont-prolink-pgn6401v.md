@@ -1,59 +1,51 @@
 ---
-title: YOTC M2-2050-G40
+title: Prolink PGN6401V
 has_children: false
-parent: YOTC
+parent: Prolink
 sdk: Realtek MSDK 4.8
 kernel: 4.4.140
+redirect_from: /ont-prolink-pgn6401v
+pon: GPON, EPON
 ---
 
 # Hardware Specifications
 
 |                 |                                                                        |
 | --------------- | ---------------------------------------------------------------------- |
-| Vendor/Brand    | YOTC                                                                   |
-| Model           | M2-2050-G40                                                            |
-| Chipset         | [Realtek RTL9607C / RTL9607Cv2](/chipset-realtek-rtl960x)              |
+| Vendor/Brand    | Prolink                                                                |
+| Model           | PGN6401V                                                               |
+| Chipset         | [Realtek RTL9607Cv2](/chipset-realtek-rtl960x)                         |
 | Flash           | SPI NAND 128MB                                                         |
 | RAM             | 256MB                                                                  |
 | CPU             | Formosa MIPS interAptiv (multi) V2.0                                   |
-| CPU Clock       | 900MHz / 1150MHz                                                       |
-| BogoMIPS        | 597.60MHz / 766.77MHz                                                  |
+| CPU Clock       | 1150MHz                                                                |
+| BogoMIPS        | 766.77MHz                                                              |
 | System          | Linux 4.4.140 (GCC Realtek MSDK-4.8.5p1 Build 3068)                    |
-| Ethernet ports  | 2x1G                                                                   |
-| Optics          | SC/APC                                                                 |
-| IP address      | 192.168.1.1 or 192.168.8.1                                             |
-| Web Gui         | ✅ user `super`, password `opticalink` OR user `User`, password `User` |
-| Telnet          | ✅ user `super`, password `opticalink` OR user `User`, password `User` |
-| SSH             | NO                                                                     |
+| Ethernet ports  | 4x1G                                                                   |
+| Wi-Fi           | Yes                                                                    |
+| Optics          | SC/UPC                                                                 |
+| IP address      | 192.168.1.1                                                            |
+| Web Gui         | ✅ user `admin`, password `1234`                                       |
+| Telnet          | ✅ user `admin`, password `1234`                                       |
+| SSH             |  ✅ user `admin`, password `1234  `                                    |
 | Serial baud     | 115200                                                                 |
 | Serial encoding | 8-N-1                                                                  |
 | Form Factor     | ONT HGU                                                                |
 
 
-<ImageFigure file="yotc-m2-2050-g40-top.jpg" alt="YOTC M2-2050-G40 Top" caption="YOTC M2-2050-G40 Top" /> 
-<ImageFigure file="yotc-m2-2050-g40-bottom.jpg" alt="YOTC M2-2050-G40 Bottom" caption="YOTC M2-2050-G40 Bottom" />
-<ImageFigure file="yotc-m2-2050-g40-pcb-top.jpg" alt="YOTC M2-2050-G40 PCB Top" caption="YOTC M2-2050-G40 PCB Top" />
-<ImageFigure file="yotc-m2-2050-g40-pcb.jpg" alt="YOTC M2-2050-G40 PCB Bottom" caption="YOTC M2-2050-G40 PCB Bottom" />
+<ImageFigure file="Prolink-PGN6401V-pcbtop.jpg" alt="Prolink PGN6401V PCB top" caption="Prolink PGN6401V PCB top" />
+
+<ImageFigure file="Prolink-PGN6401V-pcbbottom.jpg" alt="Prolink PGN6401V PCB bottom" caption="Prolink PGN6401V PCB bottom" />
+
 
 # Serial
 
-<ImageFigure file="yotc-m2-2050-g40-ttl.jpg" alt="Serial Pinout (dont connect vcc)" caption="Serial Pinout (dont connect vcc)" />
+<ImageFigure file="Prolink-PGN6401V-ttl.jpg" alt="Serial Pinout (dont connect vcc)" caption="Serial Pinout (dont connect vcc)" />
 
-::: details M2-2050-G40 boot dump
-<<< ./serial_dump/yotcm2-2050-g40.txt
+::: details PGN6401V boot dump
+<<< ./serial_dump/Prolink-PGN6401V.txt
 :::
 
-::: details M2-2050-G40 boot dump (newer revision)
-<<< ./serial_dump/yotcm2-2050-g40newrevision.txt
-:::
-
-
-## List of Software versions
-- 518_V300R02B15 (doesn't have upg_app, wget, wget_manage)
-- 518_V300R02B21
-- 518_V300R02B22
-- 518_V300R02B25
-- 518_V300R02B31
 
 ## List of partitions (MTD)
 
@@ -64,22 +56,11 @@ kernel: 4.4.140
 | mtd2  | 00020000 | 00020000  | "env2"        |
 | mtd3  | 00020000 | 00020000  | "static_conf" |
 | mtd4  | 07c60000 | 00020000  | "ubi_device"  |
-| mtd5  | 0081d000 | 0001f000  | "ubi_Config"  |
-| mtd6  | 00516000 | 0001f000  | "ubi_k0"      |
-| mtd7  | 0141a000 | 0001f000  | "ubi_r0"      |
-| mtd8  | 00516000 | 0001f000  | "ubi_k1"      |
-| mtd9  | 0141a000 | 0001f000  | "ubi_r1"      |
-
-## List of volumes (UBI)
-
-| dev    | size       | type    | name         |
-| ------ | ---------- | ------- | ------------ |
-| ubi0_0 | 8507392B   | dynamic | "ubi_Config" |
-| ubi0_1 | 5332992B   | dynamic | "ubi_k0"     |
-| ubi0_2 | 21078016B  | dynamic | "ubi_r0"     |
-| ubi0_3 | 5332992B   | dynamic | "ubi_k1"     |
-| ubi0_4 | 21078016B  | dynamic | "ubi_r1"     |
-
+| mtd5  | 00a89000 | 0001f000  | "ubi_Config"  |
+| mtd6  | 00a0d000 | 0001f000  | "ubi_k0"      |
+| mtd7  | 01911000 | 0001f000  | "ubi_r0"      |
+| mtd8  | 00a0d000 | 0001f000  | "ubi_k1"      |
+| mtd9  | 01911000 | 0001f000  | "ubi_r1"      |
 
 To back up a volume, `cat` the appropriate `/dev/ubi0_X` device to a file or pipe, to restore a volume, use the `ubiupdatevol` utility.
 
@@ -96,24 +77,9 @@ User Configuration:
 /var/config/config.xml
 ```
 
-Custom Default Configuration:
-```
-/var/config/config_custom_default.xml
-```
-
-Custom Configuration (on reset):
-```
-/var/config/custom_config.sh
-```
-
 Hardware Configuration:
 ```
 /var/config/config_hs.xml
-```
-
-Startup Script (ran at rc35 in init.d):
-```
-/var/config/run_test.sh
 ```
 
 # GPON/OMCI settings
@@ -204,7 +170,6 @@ mib set ELAN_MAC_ADDR 1A2B3C4D5E6F
 ```
 mib set LAN_IP_ADDR 192.168.8.1
 ```
-
 ## Switch PON Mode
 ```
 # RJ45 Ethernet Mode
@@ -233,12 +198,19 @@ mib set PON_MODE 3
 
 ## RJ45 Ethernet PON_MODE mapping:
 ```
-#for the first rj45 port (ge1)
+# for the first rj45 port (ge1)
 mib set WAN_PHY_PORT 0
 
-#for the 2nd rj45 port (ge2)
+# for the 2nd rj45 port (ge2)
 mib set WAN_PHY_PORT 1
+
+# for the third rj45 port (ge3)
+mib set WAN_PHY_PORT 2
+
+# for the last rj45 port (ge4)
+mib set WAN_PHY_PORT 3
 ```
+
 
 ## Checking the currently active image
 ```
@@ -273,15 +245,25 @@ reboot
 
 ## Enable Ethernet Ports
 ```
-# enable lan1
+# enable lan 1
 mib set SW_PORT_TBL.0.Enable 1
-# disable lan1 power down state
+# disable lan 1 power down state
 diag port set phy-force-power-down port 0 state disable 
 
 #enable lan 2
 mib set SW_PORT_TBL.1.Enable 1
 # disable lan 2 power down state
 diag port set phy-force-power-down port 1 state disable
+
+# enable lan 3
+mib set SW_PORT_TBL.2.Enable 1
+# disable lan 3 power down state
+diag port set phy-force-power-down port 2 state disable 
+
+#enable lan 4
+mib set SW_PORT_TBL.3.Enable 1
+# disable lan 4 power down state
+diag port set phy-force-power-down port 3 state disable
 
 mib commit
 ```
@@ -292,9 +274,8 @@ mib commit
 mib set WLAN_MBSSIB_TBL.0.wlanDisabled 0
 # 2.4GHz
 mib set WLAN1_MBSSIB_TBL.0.wlanDisabled 0
-wlan_apply restart
+sysconf multi_ap_wlan_reinit
 ```
 
 # Teardown and other photos
-<ImageFigure file="yotc-m2-2050-g40-pcb-top-b21.jpg" alt="YOTC M2-2050-G40 PCB Top (newer revision with RTL9607Cv2)" caption="YOTC M2-2050-G40 PCB Top (newer revision with RTL9607Cv2)" />
-<ImageFigure file="yotc-m2-2050-g40-pcb-b21.jpg" alt="YOTC M2-2050-G40 PCB Bottom (newer revision with RTL9607Cv2)" caption="YOTC M2-2050-G40 PCB Bottom (newer revision with RTL9607Cv2)" />
+<ImageFigure file="Prolink-PGN6401V-twopcb.jpg" alt="Two Prolink PGN6401V PCBs" caption="2 Prolink PGN6401V PCBs" />

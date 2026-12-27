@@ -1,6 +1,7 @@
 ---
 title: FiberHome
 has_children: true
+redirect_from: /ont-fiberhome
 ---
 
 # FiberHome

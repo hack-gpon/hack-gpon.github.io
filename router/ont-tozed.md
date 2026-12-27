@@ -1,6 +1,7 @@
 ---
 title: Tozed
 has_children: true
+redirect_from: /ont-tozed
 ---
 
 # Tozed Kangwei 

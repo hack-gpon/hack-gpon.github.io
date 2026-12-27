@@ -4,6 +4,7 @@ has_children: false
 parent: T3 Technology
 sdk: Huawei Dopra Linux
 kernel: 5.10.0
+pon: GPON
 ---
 
 # Hardware Specifications
@@ -18,6 +19,7 @@ kernel: 5.10.0
 | RAM              | 512 MB DDR (`434M` exposed by the kernel boot arguments)      |
 | System           | Huawei Dopra/WAP-derived Linux 5.10.0                        |
 | Ethernet         | 1x 2.5GbE LAN, 3x 1GbE LAN                                  |
+| Wi-Fi            | Wi-Fi 7                                                      |
 | Voice            | 1x POTS                                                      |
 | Web Gui          | ✅ HTTPS                                                     |
 | SSH              | Disabled by default; vendor WAP CLI when enabled              |

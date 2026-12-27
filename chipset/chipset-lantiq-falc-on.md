@@ -1,6 +1,7 @@
 ---
 title: Lantiq FALC ON
 has_children: false
+redirect_from: /chipset-lantiq-falcon
 ---
 
 The Lantiq FALC ON GPON SoCs (PEB98010, PEB98035, PEB98036). The firmwares are built either on the Lantiq SDK with OpenWrt, see [Lantiq SDK (OpenWrt)](/firmware-lantiq-openwrt), or on other systems like eCos.

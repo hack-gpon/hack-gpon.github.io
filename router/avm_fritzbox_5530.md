@@ -2,13 +2,14 @@
 title: AVM FRITZ!Box 5530
 has_children: false
 parent: AVM
+pon: GPON, XGS-PON
 ---
 
 # Hardware Specifications
 
 |                 |                                                                          |
 | --------------- | ------------------------------------------------------------------------ |
-| Vendor/Brand    | AVM FRITZ!Box 5530                                                       |
+| Vendor/Brand    | AVM                                                                      |
 | Model           | FRITZ!Box 5530                                                           |
 | ODM             | ✅                                                                       |
 | Chipset         | [MaxLinear PRX321B1BI-S-LNEV](/chipset-maxlinear-prx)                    |

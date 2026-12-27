@@ -2,6 +2,8 @@
 title: Sercomm RHG3006
 has_children: false
 parent: Sercomm
+redirect_from: /xgs/ont-sercomm-rhg3006
+pon: GPON
 ---
 
 # Hardware Specifications
@@ -18,6 +20,7 @@ parent: Sercomm
 | Optics          | SC/APC                     |
 | IP address      | 192.168.1.1/24             |
 | POTS            | 2x RJ11                    |
+| Wi-Fi           | Wi-Fi 6 (802.11ax)         |
 | WLAN 2.4Ghz     | 802.11b/g/n/ax 4×4 MU-MIMO |
 | WLAN 5Ghz       | 802.11a/ac/ax  4×4 MU-MIMO |
 | Web Gui         | ✅                         |

@@ -18,7 +18,7 @@ import {
   sdks,
   seriesInfo
 } from './theme/lib/kernel.js'
-import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
+import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector, wifiStandard } from './theme/lib/modules.js'
 
 export const root = path.resolve(__dirname, '..')
 
@@ -27,7 +27,7 @@ export const collections = [
   { dir: 'ont', name: 'ONT GPON', prefix: '/' },
   { dir: 'ont-xgs', name: 'ONT XGS-PON', prefix: '/xgs/' },
   { dir: 'ont-epon', name: 'ONT EPON', prefix: '/epon/' },
-  { dir: 'router', name: 'Router PON', prefix: '/router/' },
+  { dir: 'router', name: 'Router & HGU', prefix: '/router/' },
   { dir: 'firmware', name: 'Firmware', prefix: '/' },
   { dir: 'chipset', name: 'Chipsets', prefix: '/' },
   { dir: 'tools', name: 'Tools', prefix: '/' },
@@ -118,6 +118,26 @@ export function resolvePageUrl(pathname: string): string | undefined {
 
 const pagesByUrl = new Map(pages.map((p) => [p.url.toLowerCase(), p]))
 
+/**
+ * Old URLs of the pages, from their `redirect_from` key (comma separated): old URL -> current URL, both with
+ * trailing slash. The build writes a redirect page for each one, so that the links from other sites keep working.
+ */
+export const redirects: Record<string, string> = {}
+
+for (const p of pages) {
+  for (const from of String(p.frontmatter.redirect_from ?? '').split(',').map((u) => u.trim()).filter(Boolean)) {
+    const fail = (msg: string) => {
+      throw new Error(`[redirect] ${p.file}: "redirect_from" ${from} ${msg}`)
+    }
+    if (!/^(\/[\w+.-]+)+\/?$/.test(from) || from.includes('..')) fail('must be a path such as /old-page')
+    if (from !== from.toLowerCase() && urls.has(from.toLowerCase())) fail('is a page')
+    const url = from.replace(/\/?$/, '/')
+    if (urls.has(url.toLowerCase())) fail('is a page')
+    if (Object.keys(redirects).some((r) => r.toLowerCase() === url.toLowerCase())) fail('is used by another page')
+    redirects[url] = p.url
+  }
+}
+
 export function isExternal(href: string) {
   return /^([a-z][a-z0-9+.-]*:)?\/\//i.test(href)
 }
@@ -129,7 +149,7 @@ export function isExternal(href: string) {
 export function resolveLink(href: string): string | undefined {
   const [, pathname, hrefRest] = /^([^?#]*)(.*)$/.exec(href)!
   let rest = hrefRest
-  let url = resolvePageUrl(pathname)
+  let url = resolvePageUrl(pathname) ?? redirects[pathname.replace(/\/?$/, '/')]
   for (let i = 0; url && i < 10; i++) {
     const redirect: string | undefined = pagesByUrl.get(url.toLowerCase())?.frontmatter.redirect_to
     if (!redirect) return url + rest
@@ -283,7 +303,7 @@ const deviceCollections: Record<string, string> = {
   ont: 'GPON',
   'ont-xgs': 'XGS-PON',
   'ont-epon': 'EPON',
-  router: 'Router'
+  router: 'Router & HGU'
 }
 
 export interface ChipsetDevice {
@@ -332,11 +352,12 @@ function specRows(src: string): Map<string, string[]> {
 const chipsetPages = pages.filter((p) => p.collection === 'chipset' && !p.frontmatter.redirect_to)
 const chipsetDevices = new Map<string, ChipsetDevice[]>(chipsetPages.map((p) => [p.url, []]))
 /**
- * SFP and ONT modules: the ONT pages with a "Hardware Specifications" table, with or without "SFP" in
- * its `Form Factor` row. The statistics page lists them with `<ModuleList kind="sfp | ont" />`.
+ * The pages with a "Hardware Specifications" table: SFP modules (ONT pages with "SFP" in the `Form Factor`
+ * row), other ONTs, and routers and HGUs (`router` collection, the devices with Wi-Fi). The statistics page
+ * lists them with `<ModuleList kind="sfp | ont | hgu" />`.
  */
 export interface OntModule {
-  kind: 'sfp' | 'ont'
+  kind: 'sfp' | 'ont' | 'hgu'
   url: string
   title: string
   type: string
@@ -346,10 +367,15 @@ export interface OntModule {
   chips: DeviceChip[]
   flash: string
   ram: string
-  /** SFP interfaces, or speed of the fastest Ethernet port of an ONT */
+  /** SFP interfaces, speed of the fastest Ethernet port of an ONT, or Ethernet ports of a router */
   interfaces: string
+  /** Wi-Fi generation, only for the routers */
+  wifi: string
   optics: string
 }
+
+/** Values of the `pon` key of the router pages (comma separated). */
+const ponStandards = ['GPON', 'XGS-PON', 'EPON']
 
 const moduleList: OntModule[] = []
 
@@ -389,13 +415,18 @@ for (const page of pages) {
   // tables with more columns (hardware revisions): the values of all of them
   const cell = (...labels: string[]) =>
     labels.map((l) => [...new Set((rows.get(l) ?? []).map(cellText).filter(Boolean))].join('; ')).find(Boolean) ?? ''
-  if (rows.size && page.collection !== 'router') {
-    const kind = isSfpModule(cell('Form Factor')) ? 'sfp' : 'ont'
+  const pon = String(page.frontmatter.pon ?? '').split(',').map((p) => p.trim()).filter(Boolean)
+  if (pon.length && page.collection !== 'router') throw new Error(`[pon] ${page.file}: "pon" is only for the router pages`)
+  const unknownPon = pon.find((p) => !ponStandards.includes(p))
+  if (unknownPon) throw new Error(`[pon] ${page.file}: unknown "pon" ${unknownPon}, it must be one of ${ponStandards.join(', ')}`)
+  if (rows.size) {
+    const kind = page.collection === 'router' ? 'hgu' : isSfpModule(cell('Form Factor')) ? 'sfp' : 'ont'
+    const speed = ethernetSpeed(cell('2.5GBaseT', '2.5GbaseT'), cell('10GBaseT'), cell('Ethernet ports', 'Ethernet', 'LAN'))
     moduleList.push({
       kind,
       url: page.url,
       title: String(page.frontmatter.title).trim(),
-      type,
+      type: kind === 'hgu' ? pon.join(', ') : type,
       manufacturer: manufacturer(cell('ODM'), cell('Vendor/Brand', 'Vendor')),
       code: knownText(cell('ODM Product Code')),
       chips,
@@ -404,7 +435,8 @@ for (const page of pages) {
       interfaces:
         kind === 'sfp'
           ? knownText(cell('SFP interfaces'))
-          : ethernetSpeed(cell('2.5GBaseT', '2.5GbaseT'), cell('10GBaseT'), cell('Ethernet ports', 'Ethernet', 'LAN')),
+          : (kind === 'hgu' && knownText(cell('Ethernet ports', 'Ethernet'))) || speed,
+      wifi: kind === 'hgu' ? wifiStandard(cell('Wi-Fi')) : '',
       optics: opticalConnector(cell('Optics'))
     })
   }
@@ -413,7 +445,7 @@ for (const page of pages) {
 const typeOrder = Object.values(deviceCollections)
 
 export const modules: OntModule[] = moduleList.sort(
-  (a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type) || a.title.localeCompare(b.title)
+  (a, b) => (a.kind === 'hgu' ? 0 : typeOrder.indexOf(a.type)) - (b.kind === 'hgu' ? 0 : typeOrder.indexOf(b.type)) || a.title.localeCompare(b.title)
 )
 
 export const chipsets: Chipset[] = chipsetPages

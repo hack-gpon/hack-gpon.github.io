@@ -2,6 +2,7 @@
 title: ZTE F6645P 
 has_children: false
 parent: ZTE
+pon: GPON
 ---
 
 # Hardware Specifications

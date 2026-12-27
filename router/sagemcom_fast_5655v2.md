@@ -2,6 +2,7 @@
 title: Sagemcom F@st 5655v2
 has_children: false
 parent: Sagemcom
+pon: GPON
 ---
 
 # Hardware Specifications
@@ -17,7 +18,7 @@ parent: Sagemcom
 | Flash        |                                       |
 | RAM          |                                       |
 | System       |                                       |
-| Optics       | GPON                                  |
+| Optics       |                                       |
 | IP address   | 192.168.1.1                           |
 | Web Gui      | ✅ user `1234`, password `1234`       |
 | SSH          | ✅ user `1234` (see [Enable SSH and Telnet](#enable-ssh-and-telnet)), `su` password `root` |
