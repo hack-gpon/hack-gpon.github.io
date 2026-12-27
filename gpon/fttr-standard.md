@@ -1,5 +1,5 @@
 ---
-title: FTTR (Fibre to the room), G.fin G.994x Series
+title: FTTR (Fibre to the room), G.fin (G.9940, G.9941, G.9942)
 has_children: false
 nav_order: 5
 description: The ITU-T standard for the fibre inside the house
@@ -7,7 +7,7 @@ description: The ITU-T standard for the fibre inside the house
 
 The information on this page is taken from the ITU-T recommendations and technical papers, each individual item containing a verifiable citation. Feel free to cite this page as: <CiteAs />.
 
-FTTR (Fibre to the room) brings the fibre from the router to the rooms, where each unit usually has its own Wi-Fi access point. It is a small PON inside the house: it starts where the one of the operator ends. The ITU-T collected the use cases in 2021[^gstp-fttr], with the provisional name *G.fin* for the standard, that became the G.994x series.
+FTTR (Fibre to the room) brings the fibre from the router to the rooms, where each unit usually has its own Wi-Fi access point. It is a small PON inside the house: it starts where the one of the operator ends. The ITU-T collected the use cases in 2021[^gstp-fttr], with the provisional name *G.fin* for the standard, that became G.9940, G.9941 and G.9942. They are not related to G.994.1, with the point, that is for the DSL modems.
 
 ```mermaid
 graph LR
@@ -55,7 +55,16 @@ There are two types of link[^g9940]:
 | Ra   | home                 | 0 - 18 dB   | 8     | 1:8              |
 | Rb   | small and medium enterprise | 13 - 28 dB | 32 | 1:32            |
 
-With the type Ra the unit can be connected directly to the MFU, without attenuation. The type Rb needs at least 13 dB.
+The power of the optics[^g9941]:
+
+| Parameter                       | Ra           | Rb             |
+| ------------------------------- | ------------ | -------------- |
+| Tx power of the MFU             | -4 to 0 dBm  | 1.5 to 5 dBm   |
+| Tx power of the SFU             | -4 to 0 dBm  | 0.5 to 5 dBm   |
+| Rx power accepted by the MFU    | -22 to 0 dBm | -27.5 to -8 dBm |
+| Rx power accepted by the SFU    | -22 to 0 dBm | -26.5 to -8 dBm |
+
+With the type Ra the unit can be connected directly to the MFU, without attenuation. The type Rb needs at least 13 dB: without the splitter the receiver gets too much light.
 
 # Comparison with GPON
 
