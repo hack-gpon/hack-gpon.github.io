@@ -1,7 +1,7 @@
 ---
 title: FAQs & Troubleshooting
 section: Guides
-nav_order: 5
+nav_order: 6
 has_children: false
 description: The most common problems with an ONT, from the symptom to the page that explains how to solve it
 ---

@@ -6,6 +6,7 @@ import ChipsetDevices from './components/ChipsetDevices.vue'
 import ChipsetFirmwares from './components/ChipsetFirmwares.vue'
 import ChipsetIndex from './components/ChipsetIndex.vue'
 import CigPassword from './components/CigPassword.vue'
+import CongestionTest from './components/CongestionTest.vue'
 import CrcVerifier from './components/CrcVerifier.vue'
 import CiteAs from './components/CiteAs.vue'
 import EthernetPins from './components/EthernetPins.vue'
@@ -61,6 +62,7 @@ export default {
     app.component('OntFinder', OntFinder)
     app.component('OntIdentities', OntIdentities)
     app.component('CigPassword', CigPassword)
+    app.component('CongestionTest', CongestionTest)
     app.component('CrcVerifier', CrcVerifier)
     app.component('CiteAs', CiteAs)
     app.component('EthernetPins', EthernetPins)

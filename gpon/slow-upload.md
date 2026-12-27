@@ -38,7 +38,7 @@ On GPON it can also happen with a link at 1 Gbps, when the upload of the profile
 2. Limit the upload on the router a little under the speed of the line, for example to 900 Mbps, and repeat the far test:
    - if it is **faster**, the limit was the buffer of the ONT;
    - if it is **the same**, the limit is somewhere else: the path, the server or the computer.
-3. With `iperf3` compare one stream and eight streams to the same far server (`-P 1` and `-P 8`). If one is slow and the eight together are fast, the limit is of each connection, and not of the line.
+3. With `iperf3` compare one stream and eight streams to the same far server (`-P 1` and `-P 8`). If one is slow and the eight together are fast, the limit is of each connection, and not of the line. Why it happens is in [Congestion control and speed tests](/congestion-control).
 4. If the ONT shows the packets dropped by its upstream queue, read them before and after a test. A few drops are normal when a line is full: alone they do not prove that the buffer is the limit.
 
 A slow upload to **all** the servers usually has another cause: with the 2.5G modes of the Realtek sticks see [Slow upload](/chipset-realtek-rtl960x#slow-upload).
