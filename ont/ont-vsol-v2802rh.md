@@ -17,6 +17,7 @@ sdk: Realtek Luna SDK 1.9
 | RAM          | 64 MB                                                                 |
 | System       | Linux (Luna SDK 1.9)                                                   |
 | HSGMII       | Yes                                                                   |
+| 2.5GBaseT    | Yes                                                                   |
 | Optics       | SC/UPC                                                                |
 | IP address   |                                                                       |
 | Web Gui      | ✅ user `user`, password `user` or user `admin`, password `stdONUi0i` |

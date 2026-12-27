@@ -1,5 +1,27 @@
 <script setup lang="ts">
-import { withBase } from 'vitepress'
+import { useData, withBase } from 'vitepress'
+import { onMounted } from 'vue'
+
+const { site, theme } = useData()
+
+/**
+ * Old URLs with a different case (`/ont-ZTE-F601`) or with the `.html` extension: goes to the page with the
+ * same path in lower case, if it exists. The dev server also needs it for the `redirect_from` URLs.
+ */
+onMounted(async () => {
+  const { pathname, search, hash } = window.location
+  if (!pathname.startsWith(site.value.base)) return
+  const current = '/' + pathname.slice(site.value.base.length)
+  const path = current.toLowerCase().replace(/(\.html|\/)?$/, '/')
+  const redirect = (theme.value.redirects as Record<string, string>)[path]
+  const target = redirect ?? path
+  if (target === current) return
+  if (!redirect) {
+    const response = await fetch(withBase(target), { method: 'HEAD' }).catch(() => undefined)
+    if (!response?.ok) return
+  }
+  window.location.replace(withBase(target) + search + hash)
+})
 </script>
 
 <template>

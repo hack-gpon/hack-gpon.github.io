@@ -4,6 +4,7 @@ has_children: false
 parent: Nokia
 sdk: Lantiq FALC ON SDK
 kernel: 3.10.12
+redirect_from: /ont-nokia-g-s010s-p
 ---
 
 # Hardware Specifications

@@ -35,11 +35,14 @@ Alternatively, you can just run `docker compose up` and open http://localhost:51
 | `ont`       | ONT GPON                  | `/<file name>/`      |
 | `ont-xgs`   | ONT XGS-PON               | `/xgs/<file name>/`  |
 | `ont-epon`  | ONT EPON                  | `/epon/<file name>/` |
-| `router`    | Router PON                | `/router/<file name>/` |
+| `router`    | Router & HGU              | `/router/<file name>/` |
 | `tools`     | Tools                     | `/<file name>/`      |
 | `sfp`       | SFP Resources & standard  | `/<file name>/`      |
 | `gpon`      | GPON Resources & standard | `/<file name>/`      |
 | `sfp-cage`  | SFP cage                  | `/<file name>/`      |
+
+The devices with Wi-Fi go in `router`, whatever their PON standard is; the ones without it in the `ont*` folder of their
+standard.
 
 Images and other static files are in `public/assets/` and are served from `/assets/`.
 
@@ -54,6 +57,8 @@ nav_order: 1            # optional, position in the sidebar (otherwise sorted by
 nav_exclude: true       # optional, hide the page from the sidebar
 alias: Some other name  # optional, "Also sold as"
 redirect_to: /other-page # optional, the page redirects to another one
+redirect_from: /old-page, /xgs/old-page # optional, old URLs of the page, comma separated
+pon: GPON, XGS-PON      # optional, only in `router`: GPON, XGS-PON and EPON, comma separated
 search: false           # optional, exclude the page from the search (was `search_exclude`)
 ---
 ```
@@ -61,6 +66,15 @@ search: false           # optional, exclude the page from the search (was `searc
 Only one `key: value` per line is read for the navigation: YAML lists and multi-line values are not supported (the build prints a warning).
 
 Links to a redirect page are replaced at build time by links to its destination.
+
+When you rename or move a page, add its old URL to `redirect_from`: the build writes a redirect there, so that the links
+from other sites keep working. Do not leave a copy of the page in the old place, GitHub would lose its history.
+
+### Variants of a device
+
+A "Hardware Specifications" table with two columns is shown on the right of the page, above the outline. To document
+more variants of a device (e.g. hardware revisions), add a column for each one, with its name in the header row: a
+table with more than two columns stays in the page, at full width.
 
 ### System of the devices
 
@@ -89,6 +103,38 @@ kernel: 3.10.12, 3.10.49     # optional, the Linux versions found in the firmwar
 The build stops with an error on a malformed version, on a kernel branch that is not in `kernelBranches` (add it
 with its release and end-of-life dates from https://cdn.kernel.org/pub/linux/kernel/) or on an unknown SDK. Keep
 the `System` row of the table as well: it is the human-readable version of the same information.
+
+### Lists of the SFP and ONT modules
+
+The Statistics page also lists every ONT page with a "Hardware Specifications" table: under "SFP modules" when its
+`Form Factor` row contains `SFP`, e.g. `miniONT SFP`, under
+"Router & HGU" when the page is in the `router` folder, otherwise under "ONT modules". The columns come from the rows of
+that table; the missing ones stay empty.
+
+### Wi-Fi of the devices
+
+The pages of the `router` and `sfp-cage` folders document their radios in a `# Wi-Fi` section, right after the "Hardware
+Specifications" table, with a row for each band. The Statistics page lists them all.
+
+```md
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset  |
+| ------- | ------------------ | ---- | ------------ | -------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 2x2  | 574 Mbps     | MT7976CN |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 2402 Mbps    | MT7976CN |
+```
+
+- `Band`: `2.4 GHz`, `5 GHz` or `6 GHz`; `Standard`: the best one of the band, `Wi-Fi 4 (802.11n)`, `Wi-Fi 5 (802.11ac)`,
+  `Wi-Fi 6 (802.11ax)` or `Wi-Fi 7 (802.11be)`. The build fails with other values.
+- `Max PHY rate`: the one of the widest channel the radio supports. Leave the values you do not know empty.
+- If the page has more variants of the device, add a column with their name before `Band`, e.g. `Model`.
+
+### SFP interfaces
+
+The names of the interfaces of the SFP port (`SGMII`, `HSGMII`, `2500BASE-X`, `10GBASE-R`, `XGMII`, ...) automatically get
+a tooltip with their speed and a link to the "SFP interfaces" page. The list is in `.vitepress/theme/lib/sfpInterfaces.js`.
+In the SFP cage pages write `No` when an interface is not supported.
 
 ## Syntax
 

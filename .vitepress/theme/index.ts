@@ -16,12 +16,16 @@ import HisensePloam from './components/HisensePloam.vue'
 import ImageFigure from './components/ImageFigure.vue'
 import LantiqEeprom from './components/LantiqEeprom.vue'
 import Mermaid from './components/Mermaid.vue'
+import ModuleList from './components/ModuleList.vue'
 import NokiaFirmware from './components/NokiaFirmware.vue'
 import NokiaSerial from './components/NokiaSerial.vue'
 import OmciVlanParser from './components/OmciVlanParser.vue'
 import RootLantiq from './components/RootLantiq.vue'
+import SfpEeprom from './components/SfpEeprom.vue'
+import SfpSerial from './components/SfpSerial.vue'
 import SpeedCalculator from './components/SpeedCalculator.vue'
 import SystemStats from './components/SystemStats.vue'
+import WifiList from './components/WifiList.vue'
 import YmodemLantiq from './components/YmodemLantiq.vue'
 import './custom.css'
 
@@ -33,6 +37,7 @@ export default {
     app.component('ChipsetDevices', ChipsetDevices)
     app.component('ChipsetFirmwares', ChipsetFirmwares)
     app.component('ChipsetIndex', ChipsetIndex)
+    app.component('ModuleList', ModuleList)
     app.component('CigPassword', CigPassword)
     app.component('CrcVerifier', CrcVerifier)
     app.component('CiteAs', CiteAs)
@@ -48,8 +53,11 @@ export default {
     app.component('NokiaSerial', NokiaSerial)
     app.component('OmciVlanParser', OmciVlanParser)
     app.component('RootLantiq', RootLantiq)
+    app.component('SfpEeprom', SfpEeprom)
+    app.component('SfpSerial', SfpSerial)
     app.component('SpeedCalculator', SpeedCalculator)
     app.component('SystemStats', SystemStats)
+    app.component('WifiList', WifiList)
     app.component('YmodemLantiq', YmodemLantiq)
 
     // Every page URL ends with a slash (as with Jekyll): fix links written without it

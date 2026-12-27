@@ -28,7 +28,7 @@ parent: CONBIC
 | Serial           |                                                            |
 | Serial baud      |                                                            |
 | Serial encoding  |                                                            |
-| Form Factor      |                                                            |
+| Form Factor      | miniONT SFP                                                |
 
 <ImageFigure file="pmg3000-d20b-c.png" alt="PMG3000-D20B-C" caption="PMG3000-D20B-C" />
 

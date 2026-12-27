@@ -19,6 +19,7 @@ kernel: 3.10
 | CPU Clock       | 300MHz                                                                     |
 | Bootloader      | U-Boot RSDK 2011                                                           |
 | System          | Linux 3.10                                                                 |
+| 2.5GBaseT       | No                                                                         |
 | Optics          | SC/APC                                                                     |
 | IP address      | 192.168.1.1/24                                                             |
 | Web Gui         | ✅  user: `root`, password: `12345`                                        |

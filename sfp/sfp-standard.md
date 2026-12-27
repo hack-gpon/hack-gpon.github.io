@@ -58,6 +58,8 @@ The EEPROM content of a module can be read with `ethtool -m <interface>`.
 
 # Interfaces table
 
+For the speed of each interface and which ones work together, see [SFP interfaces](/sfp-interfaces). To change these values on a module use the [SFP EEPROM editor](/ont-ethtool-print-eeprom).
+
 The following table lists the interfaces used on the SFP pins, with the values that a module should declare in the SFF-8472 EEPROM (address `0xA0`)[^sfpplusmi],[^sff8024]:
 
 - **Compliance**: transceiver compliance codes, byte 3 (10G Ethernet), byte 6 (Ethernet) or byte 36 (extended compliance codes, SFF-8024);
@@ -102,12 +104,6 @@ All these variants use 8B/10B at 1.25 GBd and they are seen by the host as 1000B
 | 1000BASE-T    | Twisted pair (module with a PHY) | -                                | 100 m         | bit 3           |
 
 Note that 1000BASE-PX is the 1G-EPON optical interface (see [EPON](/epon-standard)): in this case the SFP is an OLT or ONU transceiver and the 1.25 GBd signal is the PON signal itself, not an Ethernet link towards the host.
-
-# How the interfaces are reported on Hack GPON
-
-The ONT stick pages report the host interfaces supported by the stick in the **SFP interfaces** row of the hardware specifications table, using the names of the table above, e.g. `SGMII, 1000BASE-X, HSGMII, 2500BASE-X`. The ONT pages report the Ethernet ports (e.g. `2.5GBaseT`), the router pages report the interfaces supported by the SFP cage in the *SFP* row, and the SFP cage pages report the interfaces supported by the host. The sticks without a PON MAC do not use any of these interfaces, see [SFP with PON MAC and w/o PON MAC](/ont-wo-mac).
-
-RGMII, SGMII and 1000BASE-X allow a speed of 1 Gbps, 2500BASE-X and HSGMII of 2.5 Gbps, 5GBASE-R of 5 Gbps, 10GBASE-R, XSGMII and USXGMII of 10 Gbps.
 
 ---
 [^xenpak_xfp]: With the advent of higher speeds MSA has developed several new interfaces, such as XENPAK, X2, XPAK, XFP, but the newest standard is the transceiver is called SFP+. Based on the same form factor as SFP, it is smaller than its predecessors and has lower power than XFP. SFP+ has become the most popular socket on 10GbE systems because it shares a common physical form factor with legacy SFP modules, allowing higher port density than XFP and the reuse of existing designs for 24 or 48 ports in a 19-inch rack width blade.

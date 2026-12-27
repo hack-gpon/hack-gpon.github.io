@@ -2,6 +2,7 @@
 title: D-LINK DPN-100 Rev A2
 has_children: false
 parent: D-LINK
+redirect_from: /ont-d-link-dpn-100-rev-a
 ---
 
 # Hardware Specifications

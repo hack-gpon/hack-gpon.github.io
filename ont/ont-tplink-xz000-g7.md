@@ -17,6 +17,7 @@ kernel: 3.16.0
 | RAM          | 32MB                                                                                        |
 | System       | Linux (Kernel 3.16.0, uClibc)                                                               |
 | HSGMII       | No                                                                                          |
+| 2.5GBaseT    | No                                                                                          |
 | Optics       | UX3320S SC/APC                                                                              |
 | IP address   | `192.168.1.1/24` (v1.0)<br>`192.168.10.254/24` (v1.20 TR)                                   |
 | Web Gui      | ✅ username `admin`, password `admin` (v1.0) or `TsPeLbN<last 4 bytes of LAN MAC>` (v1.20)  |

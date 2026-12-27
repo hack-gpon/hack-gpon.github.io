@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createMarkdownRenderer, defineConfig, type MarkdownRenderer } from 'vitepress'
 import { configureMarkdown, extractHardwareSpecs } from './markdown'
-import { chipsets, firmwares, isExternal, pages, resolveLink, rewrites, sidebar, srcExclude, systemStats } from './pages'
+import { chipsets, firmwares, isExternal, modules, pages, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
 
 const hostname = 'https://hack-gpon.org'
 const repository = 'https://github.com/hack-gpon/hack-gpon.github.io'
@@ -55,6 +55,31 @@ export default defineConfig({
     return head
   },
 
+  // the old URLs of the pages (`redirect_from`), kept as small redirect pages
+  buildEnd({ outDir, site }) {
+    for (const [from, to] of Object.entries(redirects)) {
+      const target = site.base.replace(/\/$/, '') + (resolveLink(to) ?? to)
+      const dir = path.join(outDir, from)
+      fs.mkdirSync(dir, { recursive: true })
+      fs.writeFileSync(
+        path.join(dir, 'index.html'),
+        `<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<link rel="canonical" href="${hostname}${resolveLink(to) ?? to}">
+<script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0; url=${target}">
+<meta name="robots" content="noindex">
+</head>
+<body><a href="${target}">This page has moved</a></body>
+</html>
+`
+      )
+    }
+  },
+
   markdown: {
     config: configureMarkdown,
     // in dev the cache of the rendered pages is not cleared for the rewritten pages when a
@@ -97,6 +122,15 @@ export default defineConfig({
 
     // used by the <SystemStats> component
     systemStats,
+
+    // used by the <ModuleList> component
+    modules,
+
+    // used by the <WifiList> component
+    wifiDevices,
+
+    // used by the <NotFound> component
+    redirects,
 
     socialLinks: [
       { icon: 'github', link: repository, ariaLabel: 'GitHub' },

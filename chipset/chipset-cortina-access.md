@@ -1,6 +1,7 @@
 ---
 title: Cortina Access
 has_children: false
+redirect_from: /chipset-cortina-ca827x, /chipset-realtek-rtl961x
 ---
 
 The Cortina Systems / Cortina Access (previously StorLink) SoCs: the CA8271 series (XGS-PON and 10G-EPON SFU ONTs and SFP+ sticks), the CA8289 (HGU, XGS-PON and 10G-EPON) and its Realtek version RTL9615C. The firmwares run the Cortina Linux of the Saturn SDK.

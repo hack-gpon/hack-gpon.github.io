@@ -2,29 +2,43 @@
 title: ZTE F660
 has_children: false
 parent: ZTE
+redirect_from: /ont-zte-f660
+pon: GPON
 ---
 
 # Hardware Specifications
 
-|              |                                                                   |
-| ------------ | ----------------------------------------------------------------- |
-| Vendor/Brand | ZTE                                                               |
-| Model        | F660                                                              |
-| ODM          | Unknown                                                           |
-| CPU          | ZTE ZX279127@A9                                                   |
-| CPU Clock    | 800MHz                                                            |
-| Chipset      | [ZTE ZX279127EVB](/chipset-zte-zx279)                             |
-| Flash        | 128 MB (SPI NAND Unknown Model)                                   |
-| RAM          | 128 MB                                                            |
-| System       | Customized Linux by ZTE                                           |
-| 2.5GBaseT    | Unknown                                                           |
-| Optics       | Unknown                                                           |
-| IP address   | 192.168.1.1                                                       |
-| Web Gui      | ✅ user `admin`, password is device MAC Address, or defined by ISP |
-| SSH          | N/A                                                               |
-| Telnet       | ✅ [^1]                                                            |
-| Serial       | ✅ [^2]                                                            |
-| Form Factor  | ONT                                                               |
+|                 |                                                                   |
+| --------------- | ----------------------------------------------------------------- |
+| Vendor/Brand    | ZTE                                                               |
+| Model           | F660                                                              |
+| ODM             | Unknown                                                           |
+| CPU             | ZTE ZX279127@A9                                                   |
+| CPU Clock       | 800MHz                                                            |
+| Chipset         | [ZTE ZX279127EVB](/chipset-zte-zx279)                             |
+| Flash           | 128 MB SPI-NAND (GigaDevice GD5F1GQ4UBYIG)                        |
+| RAM             | 128 MB                                                            |
+| System          | Linux 3.4.110, customized by ZTE                                  |
+| 2.5GBaseT       | No                                                                |
+| Ethernet        | 4x1G                                                              |
+| Optics          | Unknown                                                           |
+| IP address      | 192.168.1.1                                                       |
+| Web Gui         | ✅ user `admin`, password is device MAC Address, or defined by ISP |
+| SSH             | N/A                                                               |
+| Telnet          | ✅ [^1]                                                            |
+| Serial          | ✅ [^2]                                                            |
+| Bootloader      | U-Boot 2013.04                                                    |
+| Serial baud     | 115200                                                            |
+| Serial encoding | 8-N-1                                                             |
+| Form Factor     | ONT                                                               |
+
+# Wi-Fi
+
+| Band    | Standard          | MIMO | Max PHY rate | Chipset |
+| ------- | ----------------- | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n) | 2x2  | 300 Mbps     |         |
+
+Source: [ZTE](https://www.zte.com.cn/global/product_index/smart_home_en/ont/zxhn-f660/zxhn-f660.html).
 
 <ImageFigure file="zte-f660/top.jpg" alt="A photo of the ZTE F660's outer bodyshell from the top-front angle. The two rear antennae, as well as the device's status lights, are visible.'" caption="F660 Top and Front Body View" />
 

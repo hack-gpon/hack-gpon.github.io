@@ -16,6 +16,23 @@ has_children: false
 | SGMII    | ✅            | ✅                                  |
 | Type     | Router        | Router                              |
 
+# Wi-Fi
+
+| Model               | Band    | Standard           | MIMO | Max PHY rate | Chipset                  |
+| ------------------- | ------- | ------------------ | ---- | ------------ | ------------------------ |
+| Omnia (2020)        | 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     | Qualcomm Atheros AR9287  |
+| Omnia (2020)        | 5 GHz   | Wi-Fi 5 (802.11ac) | 3x3  | 1300 Mbps    | Qualcomm Atheros QCA9880 |
+| Omnia Wi-Fi 6       | 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     |                          |
+| Omnia Wi-Fi 6       | 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 2402 Mbps    | MediaTek MT7915          |
+| Mox, SDIO add-on    | 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     | Marvell 88W8997          |
+| Mox, SDIO add-on    | 5 GHz   | Wi-Fi 5 (802.11ac) | 2x2  | 867 Mbps     | Marvell 88W8997          |
+| Mox, mPCIe add-on   | 2.4 GHz | Wi-Fi 4 (802.11n)  | 3x3  | 450 Mbps     | Qualcomm Atheros QCA9880 |
+| Mox, mPCIe add-on   | 5 GHz   | Wi-Fi 5 (802.11ac) | 3x3  | 1300 Mbps    | Qualcomm Atheros QCA9880 |
+| Mox, Wi-Fi 6 add-on | 2.4 GHz | Wi-Fi 6 (802.11ax) |      |              | MediaTek MT7915DAN       |
+| Mox, Wi-Fi 6 add-on | 5 GHz   | Wi-Fi 6 (802.11ax) |      |              | MediaTek MT7915DAN       |
+
+The Wi-Fi cards are replaceable. The Mox SDIO and mPCIe (Wi-Fi 5) add-ons work on one band at a time. Sources: [Omnia](https://docs.turris.cz/hw/omnia/omnia/), [Omnia Wi-Fi 6](https://secure.nic.cz/files/Turris-web/Omnia/Omnia_wifi6_datasheet_EN.pdf), [Mox](https://docs.turris.cz/hw/mox/addons/).
+
 
 As the (Turris Forum)[https://forum.turris.cz/t/ma5671a-sfp-issues-on-turris-os-5-0-3/13443] reports, the following SFPs are known to work:
 - Huawei MA5671A (Original Firmware)

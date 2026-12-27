@@ -2,28 +2,42 @@
 title: Sagemcom F@st 5655v2
 has_children: false
 parent: Sagemcom
+pon: GPON
 ---
 
 # Hardware Specifications
 
-|              |                                       |
-| ------------ | ------------------------------------- |
-| Vendor/Brand | Sagemcom                              |
-| Model        | F@st 5655v2                           |
-| ODM          | ✅                                    |
-| CPU          |                                       |
-| CPU Clock    |                                       |
-| Chipset      |                                       |
-| Flash        |                                       |
-| RAM          |                                       |
-| System       |                                       |
-| Optics       | GPON                                  |
-| IP address   | 192.168.1.1                           |
-| Web Gui      | ✅ user `1234`, password `1234`       |
+|              |                                                                                           |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| Vendor/Brand | Sagemcom                                                                                  |
+| Model        | F@st 5655v2                                                                               |
+| ODM          | ✅                                                                                         |
+| CPU          | 2x MIPS (BMIPS4350)                                                                       |
+| CPU Clock    | 600 MHz                                                                                   |
+| Chipset      | [Broadcom BCM68380](/chipset-broadcom)                                                    |
+| Flash        | 128 MB NAND (Spansion S34ML01G1)                                                          |
+| RAM          | 256 MB DDR3                                                                               |
+| System       |                                                                                           |
+| Ethernet     | 4 1GbE LAN                                                                                |
+| USB          | 1 USB 2.0                                                                                 |
+| POTS         | 2x RJ11 (LE9540)                                                                          |
+| Power        | 12 V, 2 A                                                                                 |
+| Optics       | SC/APC                                                                                    |
+| IP address   | 192.168.1.1                                                                               |
+| Web Gui      | ✅ user `1234`, password `1234`                                                            |
 | SSH          | ✅ user `1234` (see [Enable SSH and Telnet](#enable-ssh-and-telnet)), `su` password `root` |
-| Telnet       | ✅ (see [Enable SSH and Telnet](#enable-ssh-and-telnet)) |
-| Serial       |                                       |
-| Form Factor  | CPE with ONT                          |
+| Telnet       | ✅ (see [Enable SSH and Telnet](#enable-ssh-and-telnet))                                   |
+| Serial       |                                                                                           |
+| Form Factor  | CPE with ONT                                                                              |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset           |
+| ------- | ------------------ | ---- | ------------ | ----------------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     | Broadcom BCM43217 |
+| 5 GHz   | Wi-Fi 5 (802.11ac) | 3x3  | 1300 Mbps    | Broadcom BCM43602 |
+
+Sources: [DeviWiki](https://deviwiki.com/wiki/Sagemcom_F@ST_5655_V2), [TechInfoDepot](https://techinfodepot.shoutwiki.com/wiki/Sagemcom_F@ST_5655_V2), [WikiDevi](https://wikidevi.wi-cat.ru/Sagemcom_F@ST_5655_V2), [Telekom Romania](https://media.telekom.ro/images/docs/Legal_docs/Fix/Specificatie_Tehnica_ONT.pdf), [OpenWrt forum](https://forum.openwrt.org/t/add-support-for-sagemcom-f-st-5655v2/60945).
 
 The F@st 5655v2 is the GPON modem of the Spanish ISPs MásMóvil, Pepephone and Yoigo.
 

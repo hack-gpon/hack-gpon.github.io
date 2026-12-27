@@ -2,6 +2,7 @@
 title: TP-Link XB432V 
 has_children: false
 parent: TP-Link
+pon: GPON
 ---
 
 # Hardware Specifications
@@ -20,7 +21,6 @@ parent: TP-Link
 | Bootloader      |                                                          |
 | Kernel          | Linux 5.4                                                |
 | Ethernet        | 2 1GbE LAN, 1 2.5GbE LAN, 1 2.5GbE WAN                |
-| WiFi            | Wi-Fi 7 (802.11be) Dual-Band                             |
 | USB             | 1 USB 3.0                                                |
 | Optics          | SC/APC                                                   |
 | IP address      | 192.168.1.1                                              |
@@ -30,6 +30,15 @@ parent: TP-Link
 | Serial          | Only RX                                                  |
 | Serial baud     | 115200                                                   |
 | Form Factor     | CPE with ONT                                             |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset |
+| ------- | ------------------ | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 7 (802.11be) | 4x4  | 1376 Mbps    |         |
+| 5 GHz   | Wi-Fi 7 (802.11be) | 4x4  | 5760 Mbps    |         |
+
+Source: [TP-Link](https://www.tp-link.com/it/home-networking/wifi-router/xb432v/).
 
 # GPL Source Code
 

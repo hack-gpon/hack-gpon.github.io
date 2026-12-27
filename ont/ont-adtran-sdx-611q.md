@@ -2,6 +2,7 @@
 title: Adtran SDX 611Q
 has_children: false
 parent: Adtran
+redirect_from: /ont-adtran-sdx-611q-
 ---
 
 # Hardware Specifications

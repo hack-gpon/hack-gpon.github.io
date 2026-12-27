@@ -3,6 +3,8 @@ title: HG6145F1
 has_children: false
 parent: FiberHome
 kernel: 4.19.183
+redirect_from: /ont-fiberhome-hg6145f1
+pon: GPON
 ---
 
 The FiberHome HG6145F1 is a dual-band Wi-Fi 6 (802.11ax) GPON optical network terminal (ONT) router built on a Broadcom BCM68252 SoC, commonly deployed by Philippine ISPs like PLDT and Globe for residential fiber broadband, IPTV, and landline services. Featuring a 2.5 Gbps downstream / 1.25 Gbps upstream SC/UPC optical port, four Gigabit Ethernet LAN ports, one RJ-11 telephone port, and two USB 2.0 ports, it delivers high-speed wireless connectivity with 2x2 MIMO across 2.4 GHz and 5 GHz bands while supporting advanced ISP remote management via TR-069.
@@ -13,15 +15,15 @@ The FiberHome HG6145F1 is a dual-band Wi-Fi 6 (802.11ax) GPON optical network te
 | --------------- | ----------------------------------------------------- |
 | Vendor/Brand    | FiberHome                                             |
 | Model           | HG6145F1                                              |
-| Chipset         | BCM68252CR_A1                                         |
+| Chipset         | [Broadcom BCM68252CR_A1](/chipset-broadcom)           |
 | DRAM            | 512 MB                                                |
 | Flash Size      | 256 MB                                                |
 | CPU Arch        | 32-bit ARMv7-A                                        |
 | CPU Clock       | 1.5GHz                                                |
-| WiFi Radio      | BCM6710/BCM6756                                       |
 | Ethernet Switch | Broadcom XRDP / UNIMAC                                |
 | Bootloader      | U-Boot 2019.07-svn14605                               |
 | System          | Linux 4.19.183                                        |
+| Ethernet ports  | 4x1G                                                  |
 | Optics          | SC/UPC                                                |
 | IP address      | 192.168.1.1/24                                        |
 | Web Gui         | ✅ user `adminpldt` / pass `Mj5UI3OPr9vYq8bCxl1rV50E` |
@@ -32,6 +34,15 @@ The FiberHome HG6145F1 is a dual-band Wi-Fi 6 (802.11ax) GPON optical network te
 | Serial baud     | 115200                                                |
 | Serial encoding | 8-N-1                                                 |
 | Form Factor     | ONT                                                   |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset                     |
+| ------- | ------------------ | ---- | ------------ | --------------------------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 2x2  | 574 Mbps     | Broadcom BCM6710 or BCM6756 |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 2402 Mbps    | Broadcom BCM6710 or BCM6756 |
+
+The boot log shows both chips, but not which one drives each band. FiberHome lists the device as [AX3000, 2+2](https://en.fiberhome.com/FASInformation/20240124/46086.html).
 
 ::: details HG6145F1 boot dump
 <<< ./serial_dump/hg6145f1.txt

@@ -18,6 +18,7 @@ This device is designed to be used with the Ubiquiti Fiber OLT. Third-party OLTs
 | Flash        |                                          |
 | RAM          |                                          |
 | System       |                                          |
+| 2.5GBaseT    | No                                       |
 | Optics       | SC/APC                                   |
 | IP address   |                                          |
 | Web Gui      | ✅                                       |

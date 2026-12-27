@@ -17,6 +17,15 @@ has_children: false
 | SGMII    | ✅                                                 |
 | Type     | Router                                             |
 
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset |
+| ------- | ------------------ | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    |         |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 4804 Mbps    |         |
+
+Source: [ZTE](https://www.zte.com.cn/global/product_index/smart_home_en/home_router/zxhn-h6645p/zxhn-h6645p).
+
 
 <hr>
 

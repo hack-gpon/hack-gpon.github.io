@@ -1,6 +1,7 @@
 ---
 title: MikroTik
 has_children: false
+redirect_from: /mikrotik-ccr-2004, /mikrotik-crs-305
 ---
 
 # Hardware Specifications
