@@ -58,7 +58,7 @@ The EEPROM content of a module can be read with `ethtool -m <interface>`.
 
 # Interfaces table
 
-For the speed of each interface and which ones work together, and for the EEPROM bytes to write, see [SFP interfaces](/sfp-interfaces).
+For the speed of each interface and which ones work together, see [SFP interfaces](/sfp-interfaces). To change these values on a module use the [SFP EEPROM editor](/sfp-eeprom).
 
 The following table lists the interfaces used on the SFP pins, with the values that a module should declare in the SFF-8472 EEPROM (address `0xA0`)[^sfpplusmi],[^sff8024]:
 

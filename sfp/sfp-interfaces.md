@@ -82,42 +82,10 @@ The hosts and the sticks often support more than one interface: what matters is 
 
 - An **SFP+ cage** accepts the SFP modules mechanically, but it does not always support 2.5 Gbps: many SFP+ ports only work at 1 and 10 Gbps. Check for HSGMII or 2500BASE-X in the specifications of the host.
 - An **SFP cage** does not reach 10 Gbps: an XGS-PON stick needs an SFP+ cage, or a stick that can also work at 2500BASE-X.
-- Many GPON sticks declare 1 Gbps in the EEPROM even if they support 2.5 Gbps: the port of the host must be forced to 2.5 Gbps.
 
-# EEPROM values for each speed
+# When the host uses the wrong speed
 
-The host reads from the EEPROM of the module (I2C address `0x50`, called `0xA0` in the standard) which speeds it supports. When a stick declares the wrong one, these are the values to write: choose **only one column**. They are the ones that Linux (e.g. OpenWrt) recognizes[^linux-sfpbus], other hosts may follow different rules.
-
-Optical modules and sticks:
-
-| Address | Field               | 1000BASE-X (LX) | 2500BASE-X | 10GBASE-SR | 10GBASE-LR | 10GBASE-LRM | 10GBASE-ER |
-| ------- | ------------------- | --------------- | ---------- | ---------- | ---------- | ----------- | ---------- |
-| `0x03`  | 10G Ethernet        | `00`            | `00`       | `10`       | `20`       | `40`        | `80`       |
-| `0x06`  | 1G Ethernet         | `02`            | `00`       | `00`       | `00`       | `00`        | `00`       |
-| `0x0A`  | Fibre Channel speed | `00`            | `05` [^fc] | `00`       | `00`       | `00`        | `00`       |
-| `0x0B`  | Encoding            | `01`            | `01`       | `06`       | `06`       | `06`        | `06`       |
-| `0x0C`  | Nominal rate        | `0D`            | `1F`       | `67`       | `67`       | `67`        | `67`       |
-| `0x24`  | Extended compliance | `00`            | `00`       | `00`       | `00`       | `00`        | `00`       |
-| `0x3F`  | Checksum            | recalculate     | recalculate | recalculate | recalculate | recalculate | recalculate |
-
-Copper modules, with a PHY inside:
-
-| Address | Field               | 1000BASE-T (SGMII) | 2.5GBASE-T  | 5GBASE-T    | 10GBASE-T   | 10GBASE-T (30 m) |
-| ------- | ------------------- | ------------------ | ----------- | ----------- | ----------- | ---------------- |
-| `0x03`  | 10G Ethernet        | `00`               | `00`        | `00`        | `00`        | `00`             |
-| `0x06`  | 1G Ethernet         | `08`               | `00`        | `00`        | `00`        | `00`             |
-| `0x0A`  | Fibre Channel speed | `00`               | `00`        | `00`        | `00`        | `00`             |
-| `0x0C`  | Nominal rate        | `0D`               | `1F`        | `34`        | `67`        | `67`             |
-| `0x24`  | Extended compliance | `00`               | `1E`        | `1D`        | `16`        | `1C`             |
-| `0x3F`  | Checksum            | recalculate        | recalculate | recalculate | recalculate | recalculate      |
-
-All the values are hexadecimal. The **checksum** at `0x3F` is the lowest byte of the sum of the bytes from `0x00` to `0x3E`: Linux refuses the modules where it is wrong. The one at `0x5F` only covers the bytes from `0x40` to `0x5E` and does not change.
-
-The commands to write them from OpenWrt with `i2cset` are in the [guide by Andrew Yong](https://ndoo.sg/projects:homelab:sfp_gpon_onu:eeprom_editing), which inspired these tables. That guide calls `0x0A` "Extended Compliance": in the standard and in Linux that field is at `0x24`.
-
-::: danger Warning
-Save the whole EEPROM before writing. On many sticks it is write protected or emulated by the firmware: in that case it must be changed from the stick. The EEPROM only tells the host which speed to use, the interface of the stick must also be set to the same one.
-:::
+The host reads the supported speeds from the EEPROM of the module, and many GPON sticks declare 1 Gbps even if they work at 2.5 Gbps. The port of the host can be forced to the right speed or, if it is not possible, the EEPROM can be changed: the [SFP EEPROM editor](/sfp-eeprom) shows the bytes to write for each speed.
 
 # How to change the interface of a stick
 
@@ -137,5 +105,3 @@ With an interface not supported by the host the stick becomes unreachable. On ma
 The names of the interfaces have a tooltip with the speed in all the pages. The sticks without a PON MAC do not use any of these interfaces, see [SFP with PON MAC and w/o PON MAC](/ont-wo-mac).
 
 [^sides]: One of the two must be the PHY side and the other one the MAC side. The routers and the switches are usually the MAC side, so the stick must be in PHY mode.
-[^fc]: It declares 100 and 200 MB/s Fibre Channel: with a nominal rate of at least `1F` Linux enables both 2500BASE-X and 1000BASE-X. With `00`, and no other compliance code, Linux uses the nominal rate and enables only 2500BASE-X.
-[^linux-sfpbus]: `sfp_module_parse_support()`, Linux kernel https://github.com/torvalds/linux/blob/master/drivers/net/phy/sfp-bus.c

@@ -141,7 +141,7 @@ function wifiSpecs(md: MarkdownIt) {
 }
 
 // they explain the interfaces: a link on every name would only be noise
-const sfpInterfacesExplained = ['sfp-interfaces.md', 'sfp-standard.md']
+const sfpInterfacesExplained = ['sfp-interfaces.md', 'sfp-standard.md', 'sfp-eeprom.md']
 
 /** Tooltip with the speed, and link to the "SFP interfaces" page, on the names of the interfaces (e.g. HSGMII). */
 function sfpInterfaceTooltips(md: MarkdownIt) {
