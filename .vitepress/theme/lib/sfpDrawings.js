@@ -164,6 +164,45 @@ const draw = {
     lines(298, 68, [92, 76, 54], 15) +
     p('M458 70a16 16 0 1 0 0 28M496 70a16 16 0 1 0 0 28M482 84h12', 'ce') +
     matrix(520, 36, 9, 5.6),
+  xsTop: (d) =>
+    plug(0, 140) +
+    bodyTop() +
+    r(8, -8, 236, 156, 'head', 4) +
+    N(8, (i) => r([16, 16, 32, 104, 32, 32, 16, 16][i], -5 + i * 19.5, 242 - [16, 16, 32, 104, 32, 32, 16, 16][i], 13, 'metal', 3)) +
+    p('M8 52H50a9 9 0 0 1 0 18H8z', 'slot') +
+    p('M76 53L64 61L76 69M90 52V70') +
+    r(0, 16, 15, 108, 'latch', 4) +
+    label(d, 424, 286),
+  xsSide: () =>
+    plug(-20, 133) +
+    p('M210 0H720V64Q718 86 696 86H210z', 'body') +
+    p('M8 -20H244V44H212V84H244V113H8z', 'head') +
+    N(4, (i) => r(24, -10 + i * 14, 214, 6, 'metal', 3)) +
+    N(2, (i) => r(24, 46 + i * 14, 180, 6, 'metal', 3)) +
+    p('M212 84H24V96', 'thin') +
+    r(2, -26, 15, 16, 'latch', 3) +
+    p('M5 -10V105q0 8 9 8') +
+    p('M326 26H264V54H326', 'hole') +
+    r(640, 24, 20, 16, 'slot', 1),
+  zaTop: (d) =>
+    r(236, 3, 484, 134, 'body') +
+    r(20, 0, 224, 140, 'head', 4) +
+    r(0, -2, 38, 144, 'metal', 4) +
+    p('M22 60L10 70L22 80zM29 58V82') +
+    p('M38 60H56a10 10 0 0 1 0 20H38z', 'slot') +
+    N(7, (i) => r(250, 11 + i * 17.6, 34, 11, 'hole', 2)) +
+    p('M622 3V137') +
+    label(d, 298, 310),
+  zaSide: () =>
+    p('M236 0H720V62L700 86H236z', 'body') +
+    r(20, -4, 224, 114, 'head', 4) +
+    r(0, -6, 38, 118, 'metal', 4) +
+    N(7, (i) => r(58 + i * 25, 14, 9, 82, 'thin', 4)) +
+    N(4, (i) => r(250, 9 + i * 19, 34, 11, 'hole', 2)) +
+    r(330, 28, 252, 34, 'label', 3) +
+    bars(344, 36, 224, 18) +
+    r(598, 16, 14, 7, 'slot', 2) +
+    p('M622 0V86'),
   avmSide: () =>
     p('M210 0H720V64Q718 86 696 86H210z', 'body') +
     p('M10 -4H244V8Q244 18 234 18H222Q212 18 212 28V78H244V110H10z', 'head') +
@@ -630,6 +669,20 @@ const shells = {
       ['bottom', 'ubBack', 0, 140]
     ]
   },
+  nokiaX: {
+    left: -80,
+    views: [
+      ['top', 'xsTop', 6, 150],
+      ['side', 'xsSide', 26, 116]
+    ]
+  },
+  zaram: {
+    left: -8,
+    views: [
+      ['top', 'zaTop', 0, 142],
+      ['side', 'zaSide', 6, 112]
+    ]
+  },
   tw: {
     left: -8,
     views: [
@@ -748,6 +801,7 @@ export const devices = {
   'nokia-g-010s-a': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-A', latch: green, label: 'nokia' },
   'nokia-g-010s-b': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-B', latch: blue, label: 'nokia' },
   'nokia-g-010s-p': { shell: 'sourcephotonics', brand: 'Nokia', model: 'G-010S-P', latch: green, label: 'alcatel' },
+  'nokia-xs-010s-q': { shell: 'nokiaX', brand: 'Nokia', model: 'XS-010S-Q', latch: green },
   'odi-dfp-34x-2c2': { shell: 'odi', brand: 'ODI', model: 'DFP-34X-2C2', latch: blue },
   'odi-dfp-34g-2c2-zte': { shell: 'zte', brand: 'ODI', model: 'DFP-34G-2C2', latch: blue },
   'potron-x-onu-sfpp': { shell: 'potron', brand: 'Potron', model: 'X-ONU-SFPP', latch: blue },
@@ -757,6 +811,7 @@ export const devices = {
   'ufiber-uf-instant': { shell: 'ubiquiti', brand: 'UFiber', model: 'UF-Instant', latch: green },
   'vsol-v2801f': { shell: 'zte', brand: 'V-SOL', model: 'V2801F', latch: blue, label: 'vsol' },
   'wintop-wt-onu-stick': { shell: 'wintop', brand: 'Wintop', model: 'WT-ONU-STICK', latch: green },
+  'zaram-zxos11npi': { shell: 'zaram', brand: 'Zaram', model: 'ZXOS11NPI', latch: green },
   'zisa-op151s': { shell: 'tw', brand: 'ZISA', model: 'OP151S', latch: blue },
   'zyxel-pmg3000-d20b': { shell: 'tw', brand: 'Zyxel', model: 'PMG3000-D20B', latch: green, label: 'zyxel' }
 }
