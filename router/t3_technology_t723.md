@@ -110,7 +110,7 @@ root access.
 
 ## Getting the operational status of the ONU
 
-```text
+```console
 SU_WAP> display onu info
 onuid:<redacted> reg status:O5 xpon module:1
 
@@ -121,7 +121,7 @@ success!
 
 When the Internet WAN is bridged, the ONT has no local PPP client:
 
-```text
+```console
 SU_WAP> display pppoe client all
 ----------------------------------------------------------------------
 Index  Interface HW Addr             State           IP/Netmask

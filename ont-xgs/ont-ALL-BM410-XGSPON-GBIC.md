@@ -53,13 +53,13 @@ Use the following form to generate the password:
 
 After logging in via Telnet, you will first access the MiniShell with user
 privileges:
-```
+```console
 ONT>
 ```
 
 To do anything at all, you have to enter the elevated shell, i.e. execute the
 `enable` command:
-```
+```console
 ONT> enable
 #ONT>
 ```
@@ -78,7 +78,7 @@ A reboot is required for the changes to take effect.
 username and password.
 
 e.g. to change the GPON serial number from `ALLG24NNNNNN` to `AAAANNNNNNNN`:
-```
+```console
 #ONT>/system/misc/eqsn get
 eqsn: ALLG24NNNNNN
 #ONT>/system/misc/eqsn set "AAAANNNNNNNN"
@@ -90,7 +90,7 @@ eqsn: ALLG24NNNNNN
 
 The GPON serial number currently in use can be seen with the
 `/traffic/pon/show onu` command:
-```
+```console
 #ONT>/traffic/pon/show onu
 
 ------------------------- ONU INFO --------------------------
@@ -118,7 +118,7 @@ Registration ID:           0x44454641554c540000000000000000000000000000000000000
 
 Linux shell commands (including `sh`) can be executed from the `/system/shell` menu:
 
-```
+```console
 #ONT>/system/shell
 #ONT/system/shell>uname -a
 Linux saturn-sfpplus-eng 4.4.198.saturn-sfpplus-r1.0.2.8 #1 Mon Feb 5 13:34:49 CST 2024 mips GNU/Linux

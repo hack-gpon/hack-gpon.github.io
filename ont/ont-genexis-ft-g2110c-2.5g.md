@@ -85,7 +85,7 @@ Some variables are write-protected, you need to unlock them before proceeding
 
 Use the following command to unlock write-protected variables:
 
-```sh
+```console
 # nv setenv ProtectEnv 0
 ```
 
@@ -95,14 +95,14 @@ Use the following command to unlock write-protected variables:
 If your serial number has letters after the Vendor ID (e.g. ZTEGAAA01234), put them in lower case (e.g. ZTEGaaa01234)
 :::
 
-```sh
+```console
 # nv setenv GponSn ZTEGaaa01234
 ```
 Reboot the ONT to apply any changes
 
 You can check if the serial number was correctly changed using the following command:
 
-```sh
+```console
 # diag gpon get serialnumber
 ZTEGaaa01234
 ```
@@ -113,7 +113,7 @@ ZTEGaaa01234
 The PLOAM password is stored in ASCII format
 :::
 
-```sh
+```console
 # /etc/scripts/flash get GPON_PLOAM_PASSWD
 GPON_PLOAM_PASSWD=AAAAAAAAAA
 # /etc/scripts/flash set GPON_PLOAM_PASSWD AAAAAAAAAA
@@ -121,7 +121,7 @@ GPON_PLOAM_PASSWD=AAAAAAAAAA
 It seems Genexis has also included a U-Boot variable to store the PLOAM. On currently known firmwares (5.6.1 and 5.7.0) it is not read by the `omci_app` daemon.
 For future-proofing reasons, set your PLOAM also on the before-mentioned U-Boot env using the following command in the OS shell:
 
-```sh
+```console
 # nv setenv ploampwd 1234567890
 ploampwd=1234567890
 ```
@@ -132,7 +132,7 @@ As the ONT uses the Luna SDK, the `/etc/scripts/flash` shell script can be easil
 
 You can then check if the software version was changed correctly with this command (take a look at the `Version` field):
 
-```sh
+```console
 # omcicli mib get 7
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 SWImage
@@ -159,14 +159,14 @@ ImageHash: 0x00000000000000000000000000000000
 
 ## Setting OMCI hardware version (ME 256)
 
-```sh
+```console
 # nv setenv HV G2110CE2V1D0
 ```
 Reboot the ONT to apply the change
 
 ## Setting OMCI equipment ID (ME 257)
 
-```sh
+```console
 # nv setenv ProdName FT-G2110C-2.5G
 ```
 Reboot the ONT to apply the change
@@ -174,7 +174,7 @@ Reboot the ONT to apply the change
 # Advanced settings
 
 ## Setting management IP
-```sh
+```console
 # /etc/scripts/flash get LAN_IP_ADDR
 LAN_IP_ADDR=192.168.1.1
 # /etc/scripts/flash set LAN_IP_ADDR 192.168.1.1

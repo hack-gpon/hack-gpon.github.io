@@ -51,7 +51,7 @@ Pinout (top to bottom starting from the `J2` silkscreen / square pad):
 
 During boot, `U-Boot 2011.12.NA` (loaded by `PRELOADER Bismarck 3.5`) provides a 1-second autoboot countdown (`bootdelay=1`) to drop into the `9601D#` U-Boot prompt:
 
-```text
+```console
 U-Boot 2011.12.NA (Jan 15 2025 - 08:42:35) 143-9bf
 
 Board: RTL9601D, CPU:300MHz, LX:200MHx, MEM:325MHz, Type:DDR2
@@ -66,7 +66,7 @@ Hit any key to stop autoboot:  1
 
 Over UART, press `<Enter>` once `ONU BOOT FINISHED` appears and log in with `ubnt` / `ubnt` to drop directly into a root (`#`) shell:
 
-```text
+```console
 ONU BOOT FINISHED
 
 Please press Enter to activate this console.

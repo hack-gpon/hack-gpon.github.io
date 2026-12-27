@@ -140,7 +140,7 @@ Be aware that kernel panics happen often! If a kernel panic happens wait for the
 :::
 
 
-```shell
+```output
 [   34.612000] Kernel panic - not syncing: Fatal exception in interrupt
 [   34.612000] Rebooting in 3 seconds..
 ```
@@ -235,7 +235,7 @@ If you have done everything correctly, you should see something similar to the p
 <ImageFigure file="ma5671a-root-12.png" alt="falcon shell" caption="falcon shell" />
 
 11. To permanently unlock the bootloader, without having to repeat the previous steps, you must give the following commands:
-```
+```console
 FALCON => setenv bootdelay 5
 FALCON => setenv asc0 0
 FALCON => setenv preboot "gpio set 3;gpio input 100;gpio input 105;gpio input 106;gpio input 107;gpio input 108"
@@ -251,7 +251,7 @@ Instead of taking the next steps, it is recommended to boot and run the `sed` co
 :::
 
 12. If you have done everything correctly you can reboot the stick (if you are convinced that everything is ok you could also close it again), disconnect and reconnect either the ground or voltage cable, then again you will have 5 seconds to lock the bootloader by doing a simple CTRL+C using the terminal. Now upload the firmware image of the first mtd2 partition to the stick with the command
-```
+```console
 FALCON => loadb 0x80800000
 ```
 At this point it will appear:
@@ -262,18 +262,18 @@ At this point it will appear:
 It will start uploading the file at a speed of about 3-4 KBps: it should take more than half an hour for the upload to complete.
 
 1. Once finished, the image loaded on the stick must also be saved to the corresponding system partition (the first of the 2) with the commands
-```
+```console
 FALCON => sf probe 0
 FALCON => sf erase C0000 740000
 FALCON => sf write 80800000 C0000 740000
 ```
 
 1. Check that the stick is configured to boot from partition 0 (We are aware that mtd2 goes on 0 and mtd5 goes on 1, complain to Lantiq about this) with the command:
-```
+```console
 FALCON => printenv committed_image
 ```
 1. If it is 0 there's no need to do anything, otherwise configure the stick to boot from partition 0 with the following commands, then check if the settings were changed correctly.
-```
+```console
 FALCON => setenv committed_image 0
 FALCON => saveenv
 FALCON => printenv committed_image

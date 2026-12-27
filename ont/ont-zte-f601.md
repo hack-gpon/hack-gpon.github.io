@@ -96,7 +96,7 @@ python3 zte_factroymode.py --user admin --pass admin --ip 192.168.1.1 --port 80 
 
 You should get this output and credentials to login over telnet:
 
-```sh
+```output
 trying  user:"admin" pass:"admin"
 reset facTelnetSteps:
 reset OK!
@@ -147,7 +147,7 @@ sendcmd 132 omcidebug showmedata 131
 
 This command will print the following output:
 
-```sh
+```output
 ##################################
 MIB INFO:
          ME CLASS: 131
@@ -173,7 +173,7 @@ sendcmd 132 omcidebug showmedata ID_MIB (eg. 7 for Firmware version)
 
 This command will print the following output:
 
-```sh
+```output
 
 ##################################
 MIB INFO:
@@ -250,7 +250,7 @@ python3 ZTE_Firmware_Mod.py kernel0 V6.0.10N40 fw_mod.bin
 
 The script will output the following messages, ending with instruction on how to install the patched firmware that has been created:
 
-```sh
+```output
 ---------------------------------------
 This script is currently working only for ZTE F601v6 shipped with TIM (V6.0.10N40) or OpenFiber (V6.0.10P6N7) firmware
 All other versions were not tested, USE IT AT YOUR OWN RISK!
@@ -479,7 +479,7 @@ upgradetest sfactoryconf X
 
 Where X is the number of supported regioncode into file `/etc/init.d/regioncode`, here is an example from TIM `V6.0.10N40` firmware:
 
-```sh
+```console
 # cat /etc/init.d/regioncode
 2:Lithuania
 15:Portugal

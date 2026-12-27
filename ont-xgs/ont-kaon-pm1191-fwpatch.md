@@ -10,11 +10,12 @@ Make sure you run all commands as root, otherwise you might get a damaged rootfs
 
 ## Unpacking SquashFS from UBI volume
 
-```sh
-# ubireader_extract_images rootfs1.img
-# cp ubifs-root/X/squashfs_ubi/img-X_vol-squashfs_ubi.ubifs .
-# as root...
-unsquashfs -d rootfs_extracted/ img-X_vol-squashfs_ubi.ubifs
+The `#` prompt means that the command must be run as root:
+
+```console
+$ ubireader_extract_images rootfs1.img
+$ cp ubifs-root/X/squashfs_ubi/img-X_vol-squashfs_ubi.ubifs .
+# unsquashfs -d rootfs_extracted/ img-X_vol-squashfs_ubi.ubifs
 ```
 
 ## Repacking SquashFS

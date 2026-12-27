@@ -393,3 +393,51 @@
   font-size: 13px;
   resize: vertical;
 }
+
+/* Terminal sessions (```console and ```output): prompt, command and output are told apart also without the colours */
+.vp-doc .language-console code {
+  color: var(--vp-c-text-1);
+}
+
+.console-command,
+.console-waiting,
+.console-output {
+  display: block;
+}
+
+.console-command kbd {
+  font: inherit;
+  font-weight: 700;
+}
+
+/* more specific than the colours of the VitePress code blocks */
+.vp-doc .language-console .console-prompt {
+  margin-right: 4px;
+  color: var(--vp-c-text-2);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* like a read-only field */
+.vp-doc .language-console .console-output {
+  margin: 4px 0 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background-color: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+  cursor: default;
+}
+
+.vp-doc .language-console .console-output:last-child {
+  margin-bottom: 0;
+}
+
+/* always visible, also on the touch screens, and not over the end of the long commands */
+.vp-doc .language-console > button.copy {
+  opacity: 1;
+}
+
+.vp-doc .language-console code {
+  padding-right: 64px;
+}

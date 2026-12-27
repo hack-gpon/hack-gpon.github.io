@@ -68,7 +68,7 @@ Make sure the logic of your TTL converter is 3V3 too, otherwise you might damage
 Once everything is ok, any TTY client, such as PuTTY, can be used to open the connection with its baud rate set to 115200. At this point, the ONT can be turned on.
 
 A shell-like prompt will be visible:
-```
+```console
 ONT>
 ```
 

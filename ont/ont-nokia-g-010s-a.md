@@ -321,7 +321,7 @@ Where `CleiCode` is the prefix and `Mnemonic` the postfix.
 If you use a modern OpenSSH version (e.g. >= 8.8) you will have to use the legacy protocol and enable some deprecated algorithms: scp `-oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-dss [...]`
 :::
 
-```sh
+```console
 # scp rootfs.bin root@192.168.1.10:/tmp/
 ```
 

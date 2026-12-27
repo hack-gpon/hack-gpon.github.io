@@ -24,7 +24,7 @@ diag gpon get onu-state
 ```
 
 ## Querying a particular OMCI ME
-```sh
+```console
 # omcicli mib get MIB_IDX
 ```
 
@@ -44,7 +44,7 @@ for ME in 6 7 11 84 131 171 256 257 262 263 264 277 309 329; do echo "MIB: $ME";
 
 ## Getting the GEM ports and the flows
 
-```sh
+```console
 # diag gpon show us-flow
 ============================================================
     GPON ONU MAC U/S Flow Status
@@ -60,7 +60,7 @@ Flow ID | GEM Port | Type | TCont
 
 The L2 table shows the learned MAC addresses with their VLAN (`Vid`): if the internet traffic arrives untagged on the router, this is a way to find which VLAN is used on the PON side[^rtl960x_diag].
 
-```sh
+```console
 # diag l2-table get entry address valid
 ```
 
@@ -76,7 +76,7 @@ done
 
 ## Getting the port status and the bandwidth limits
 
-```sh
+```console
 # diag port get status port all
 Port Status Speed    Duplex TX_FC RX_FC
 ---- ------ -----    ------ ----- -----
@@ -97,7 +97,7 @@ Port Status Speed    Duplex TX_FC RX_FC
 
 To change the link mode use this command:
 
-```sh
+```console
 # {{ include.flash }} get LAN_SDS_MODE
 LAN_SDS_MODE=0
 # {{ include.flash }} set LAN_SDS_MODE 1
@@ -132,7 +132,7 @@ A `LAN_SDS_MODE` not supported by the host makes the stick unreachable: the only
 # GPON/OMCI settings
 
 ## Getting/Setting ONU GPON Serial Number
-```sh
+```console
 # {{ include.flash }} get GPON_SN
 GPON_SN=TMBB00000000
 # {{ include.flash }} set GPON_SN TMBB0A1B2C3D
@@ -145,7 +145,7 @@ GPON_SN=TMBB00000000
 The PLOAM password can be saved in either ASCII or HEX format, without any 0x or separators
 :::
 
-```sh
+```console
 # {{ include.flash }} get GPON_PLOAM_PASSWD
 GPON_PLOAM_PASSWD=AAAAAAAAAA
 # {{ include.flash }} set GPON_PLOAM_PASSWD AAAAAAAAAA
@@ -162,7 +162,7 @@ The PLOAM password is stored in HEX format, without any 0x or separators
 From the firmware `220304` onwards only the HEX format is accepted via telnet/SSH (`GPON_PLOAM_FORMAT` set to `0`): use the Web GUI to enter it in ASCII[^rtl960x_setup].
 {% endif %}
 
-```sh
+```console
 # {{ include.flash }} get GPON_PLOAM_PASSWD
 GPON_PLOAM_PASSWD=41414141414141414141
 # {{ include.flash }} set GPON_PLOAM_PASSWD 41414141414141414141
@@ -173,7 +173,7 @@ GPON_PLOAM_PASSWD=41414141414141414141
 The PLOAM password is stored in ASCII format
 :::
 
-```sh
+```console
 # {{ include.flash }} get GPON_PLOAM_PASSWD
 GPON_PLOAM_PASSWD=AAAAAAAAAA
 # {{ include.flash }} set GPON_PLOAM_PASSWD AAAAAAAAAA
@@ -192,7 +192,7 @@ GPON_PLOAM_PASSWD=AAAAAAAAAA
 {% endif %}
 
 {% if include.flashSwVersion %}
-```sh
+```console
 # {{ include.flash }} get OMCI_SW_VER1
 OMCI_SW_VER1=YOURFIRSTSWVER
 # {{ include.flash }} set OMCI_SW_VER1 YOURFIRSTSWVER
@@ -201,7 +201,7 @@ OMCI_SW_VER1=YOURSECONDSWVER
 # {{ include.flash }} set OMCI_SW_VER2 YOURSECONDSWVER
 ```
 {% else %}
-```sh
+```console
 # nv setenv sw_custom_version0 YOURFIRSTSWVER
 # nv setenv sw_custom_version1 YOURSECONDSWVER
 ```
@@ -218,7 +218,7 @@ OMCI_SW_VER1=YOURSECONDSWVER
 
 {% endif %}
 
-```sh
+```console
 # {{ include.flash }} get HW_HWVER
 HW_HWVER=V2.0
 # {{ include.flash }} set HW_HWVER MYHWVERSION
@@ -235,7 +235,7 @@ HW_HWVER=V2.0
 
 {% endif %}
 
-```sh
+```console
 # {{ include.flash }} get PON_VENDOR_ID  
 PON_VENDOR_ID=ZTEG
 # {{ include.flash }} set PON_VENDOR_ID HWTC
@@ -252,7 +252,7 @@ PON_VENDOR_ID=ZTEG
 
 {% endif %}
 
-```sh
+```console
 # {{ include.flash }} get GPON_ONU_MODEL
 GPON_ONU_MODEL=DFP-34X-2C2
 # {{ include.flash }} set GPON_ONU_MODEL DFP-34X-XXX
@@ -262,7 +262,7 @@ GPON_ONU_MODEL=DFP-34X-2C2
 
 Configure how ONT Stick handle OMCI from OLT:
 
-```sh
+```console
 # {{ include.flash }} get OMCI_OLT_MODE
 OMCI_OLT_MODE=1
 # {{ include.flash }} set OMCI_OLT_MODE 2
@@ -280,7 +280,7 @@ Some vendors/wholesale providers/ISPs have explicit LAN Port Number provisioning
 
 `0` = Disable, `1` = Enable, Default is 0
 
-```sh
+```console
 # {{ include.flash }} get OMCI_FAKE_OK
 OMCI_FAKE_OK=0
 # {{ include.flash }} set OMCI_FAKE_OK 1
@@ -291,7 +291,7 @@ OMCI_FAKE_OK=0
 
 The OMCC version (ME 257) advertised to the OLT, e.g. `128` (`0x80`) or `160` (`0xA0`):
 
-```sh
+```console
 # {{ include.flash }} get OMCC_VER
 OMCC_VER=128
 # {{ include.flash }} set OMCC_VER 160
@@ -301,7 +301,7 @@ OMCC_VER=128
 
 How the OLT manages the upstream bandwidth (ME 256 `Traffic management option`): if the upload speed is lower than expected, try the other values[^rtl960x_slow]. The other things to try are in the [Slow Upload Speed](https://github.com/Anime4000/RTL960x/blob/main/Docs/SlowUploadSpeed.md) guide.
 
-```sh
+```console
 # {{ include.flash }} get OMCI_TM_OPT
 OMCI_TM_OPT=2
 # {{ include.flash }} set OMCI_TM_OPT 0
@@ -317,7 +317,7 @@ OMCI_TM_OPT=2
 
 Some OLTs expect the VEIP (ME 329) with the same Entity ID of the original ONT, usually `0x0e01`. The slot ID is the most significant byte of the Entity ID (`0x0e` = `14`), and it is applied only if the bit `0x100` (`cf_apply_customized_veip_slot_id`) of `OMCI_CUSTOM_ME` is set: the default value on the SFU firmwares is `65536` (`0x10000`), so it must be set to `65792` (`0x10100`)[^rtl960x_veip].
 
-```sh
+```console
 # {{ include.flash }} set OMCI_VEIP_SLOT_ID 14
 # {{ include.flash }} set OMCI_CUSTOM_ME 65792
 ```
@@ -337,7 +337,7 @@ Some OLTs (mostly the ones that accept any ONU, e.g. Fiberhome and Calix) also c
 | `HW_CWMP_PRODUCTCLASS` | TR-069 product class                                           | `HG8240H`                      |
 | `LOID`, `LOID_PASSWD`  | Logical ONU ID and password, used by EPON and some GPON ISPs   |                                |
 
-```sh
+```console
 # {{ include.flash }} set OUI 875773
 # {{ include.flash }} set HW_CWMP_MANUFACTURER 'Huawei Technologies Co., Ltd'
 ```
@@ -368,7 +368,7 @@ Every `{{ include.flash }} set` requires a reboot to be applied[^rtl960x_flash].
 
 ## Setting management IP
 
-```sh
+```console
 # {{ include.flash }} get LAN_IP_ADDR
 LAN_IP_ADDR=192.168.2.1
 # {{ include.flash }} set LAN_IP_ADDR 192.168.1.1
@@ -380,7 +380,7 @@ Settings given via diag are not permanent after reboot
 :::
 
 Getting/Setting the MTU of the L2 bridge
-```sh
+```console
 # diag switch get max-pkt-len port all 
 Port Speed 
 ---------- 
@@ -390,7 +390,7 @@ Port Speed
 ```
 
 ## Checking the currently active image
-```sh
+```console
 # nv getenv sw_active
 sw_active=1
 # nv getenv sw_version0
@@ -403,7 +403,7 @@ sw_version1=V1_7_8_210412
 
 The firmware upgrade always writes the inactive image, so it is possible to go back to the previous firmware[^rtl960x_fw]:
 
-```sh
+```console
 # nv setenv sw_commit 0|1
 # nv setenv sw_active 0|1
 # reboot
@@ -418,7 +418,7 @@ Make a backup of the `env`, `env2` and `config` partitions (see this [guide](htt
 
 The configuration is stored in the `config` partition (`/dev/mtd3`), erasing it restores the default settings[^rtl960x_reset]:
 
-```sh
+```console
 # flash_eraseall /dev/mtd3
 # reboot
 ```
@@ -445,7 +445,7 @@ cat rootfs.new | ssh admin@{{ include.ip | default: "192.168.1.1" }} "cat > /tmp
 
 Via TFTP (a TFTP server must be running on the PC):
 
-```sh
+```console
 # tftp <PC IP>
 tftp> get rootfs.new
 tftp> put <filename> <directory>
@@ -473,7 +473,7 @@ The rootfs is a SquashFS (LZMA) image: on the stick it is in `r0` (`/dev/mtd5`) 
 Run both commands as root, otherwise the rootfs image might be damaged.
 :::
 
-```sh
+```console
 # unsquashfs mtd5.bin
 # mksquashfs squashfs-root rootfs.new -b 131072 -comp lzma -no-recovery
 ```
@@ -484,7 +484,7 @@ The [RTL960x emulator](https://github.com/Anime4000/RTL960x/tree/main/Tools/emul
 
 Check which image is running (`nv getenv sw_active`): flash `mtd6`/`mtd7` if the image 0 is running, `mtd4`/`mtd5` if the image 1 is running. The following commands flash a new rootfs to the image 1 and boot it:
 
-```sh
+```console
 # flash_eraseall /dev/mtd7
 # cat /tmp/rootfs.new > /dev/mtd7
 # nv setenv sw_version1 NEW_SOFTWARE_VERSION
@@ -494,7 +494,7 @@ Check which image is running (`nv getenv sw_active`): flash `mtd6`/`mtd7` if the
 
 If `cat` fails with `cat: write error: Invalid Argument`, write the image to the block device instead:
 
-```sh
+```console
 # flash_eraseall /dev/mtd7
 # cat /tmp/rootfs.new > /dev/mtdblock7
 ```

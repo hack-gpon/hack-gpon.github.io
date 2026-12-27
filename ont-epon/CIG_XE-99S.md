@@ -123,7 +123,7 @@ Download the following firmware files and place them on a TFTP server (e.g., 3CD
 * `SIEPONA_kernel.bin`
 
 ## Log in to the Stick root shell
-```
+```console
 $ ssh root@192.168.0.1
 
 root@XE-99S:~#
@@ -194,7 +194,7 @@ At this point, the stick is successfully connected to the ISP network.
 ## Getting the operational status of the ONT
 Check the ONT Registration State with the following command:
 
-```
+```console
 ca-iros-> wca_epon_mpcp_registration_status_get -device_id 0 -port_id 0x20007 -llid 0
 [deregistration_cause = 0]
 [mpcp_llid = 65535]
@@ -207,7 +207,7 @@ Return Value : 0 - CA_E_OK
 
 Check the ONT auth state with the following command:
 
-```
+```console
 ca-iros-> wca_epon_llid_traffic_enable_get -device_id 0 -port_id 0x20007 -llid 0x0
 [downstream = 1]
 [upstream = 1]
@@ -265,7 +265,7 @@ Menu > TLV Setup > Hardware Version (D7/13)
 # Useful files and binaries
 ## Disguise as Cisco SFP+ module
 To disguise an SFP as a genuine Cisco SFP module, execute the following command :
-```
+```console
 root@saturn-sfpplus-eng:~# BOSA_Write /script/BOSA/cisco.txt
 ```
 The ONT will automatically restart once the process is complete.

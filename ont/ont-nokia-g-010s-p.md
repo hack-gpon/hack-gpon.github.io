@@ -259,7 +259,7 @@ To activate the web-ui you can use [this guide from dslreport forum](https://web
 If you use a modern OpenSSH version (e.g. >= 8.8) you will have to use the legacy protocol and enable some deprecated algorithms: `scp -o KexAlgorithms=+diffie-hellman-group14-sha1 -o HostKeyAlgorithms=+ssh-rsa -o MACs=+hmac-sha1 [...]`
 :::
 
-```sh
+```console
 # scp rootfs.bin root@192.168.1.10:/tmp/
 ```
 
@@ -286,14 +286,14 @@ scp ONTUSER@192.168.1.10:/tmp/mtdX ./
 
 ## Checking the currently active image
 
-```sh
+```console
 # fw_printenv committed_image
 ```
 
 ## Booting to a different image
 
 
-```sh
+```console
 # fw_setenv committed_image 0|1
 # fw_setenv image0|1_is_valid 1
 ```
@@ -305,7 +305,7 @@ Image 0 can be flashed to image 1, while image 1 cannot be flashed to image 0 be
 :::
 
 The following commands are used to clone image0 to image1 and then boot to it
-```sh
+```console
 # cat /dev/mtd2 > /tmp/mtd2.bin
 # mtd -e image1 write /tmp/mtd2.bin image1
 # fw_setenv committed_image 1
@@ -320,7 +320,7 @@ Only the inactive image can be flashed
 :::
 
 The following commands are used to flash a new rootfs to image1 and then boot to it
-```sh
+```console
 # mtd -e image1 write /tmp/rootfs.bin image1
 # fw_setenv committed_image 1
 # fw_setenv image1_is_valid 1
@@ -342,7 +342,7 @@ fw_setenv preboot "gpio set 3;gpio input 100;gpio input 105;gpio input 106;gpio 
 
 In case you need to re-enable it issue the following commands from the bootloader (FALCON)
 
-```sh
+```console
 FALCON => setenv asc0 0
 FALCON => saveenv
 ```

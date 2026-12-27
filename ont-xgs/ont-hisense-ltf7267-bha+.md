@@ -83,7 +83,7 @@ The default `scfg.txt` files of many CA8271x ONTs (LTF-7263-BH+, NATYWISH LTF-72
 
 To access Cortina Shell, needed to check OMCI settings and XGSPON status, use the following command:
 
-```sh
+```console
 # app-cli
 ```
 This console can also be reached by opening a telnet connection to `192.168.0.1:2233`
@@ -95,7 +95,7 @@ Open two telnet sessions, one to `192.168.0.1` and one to `192.168.0.1:2233`
 
 Before running any commands on the second connection, on the first one tail the `/var/log/messages` file (needed to see the output of the next steps)
 
-```sh
+```console
 Cortina> enable
 Cortina# config
 Cortina(config)# aal
@@ -105,7 +105,7 @@ Cortina(config-aal-xgpon)# show activation_state 0
 
 You will see the following output on the first shell:
 
-```sh
+```output
 [260426.782381] XGPON Activation Finite State Machine Information^M
 [260426.788170] ----------------------------------------------------------------^M
 [260426.795428] PON mode                 : 5(XGSPON)^M
@@ -129,7 +129,7 @@ You will see the following output on the first shell:
 
 ## Showing ONT configuration (from app-cli session)
 
-```sh
+```console
 Cortina> enable
 Cortina# config
 Cortina(config)# omci
@@ -138,7 +138,7 @@ Cortina(config-omci)# show info
 
 You will see the following output:
 
-```sh
+```output
 =======================================
 omcc       :0xa3
 ipv4Addr   :0x7f000001
@@ -181,7 +181,7 @@ Please note that some of the above fields are decoded incorrectly, such as `sn` 
 
 ## Getting OLT vendor information (from app-cli session)
 
-```sh
+```console
 Cortina> enable
 Cortina# config
 Cortina(config)# omci
@@ -190,7 +190,7 @@ Cortina(config-omci)# show me olt_g
 
 You will see the following output:
 
-```sh
+```output
 me oltG has [1] instance
 ===========================================
 Me: oltG
@@ -252,7 +252,7 @@ Me: oltG
 
 ## Checking current connection type and configuration (GEM Port+Mac Brige)
 
-```sh
+```console
 Cortina> enable
 Cortina# config
 Cortina(config)# omci
@@ -261,7 +261,7 @@ Cortina(config-omci)# show connection
 
 You will see the following output:
 
-```sh
+```output
 GEM:65534  | (DS, TCONT:NULL)
            --mutilcast no care
              |--Eth   :0x0301
@@ -279,7 +279,7 @@ GEM: 1025  | (BI, TCONT:0x101, allocId:1281)
 
 ## Checking VLAN filter 
 
-```sh
+```console
 Cortina> enable
 Cortina# config
 Cortina(config)# omci
@@ -288,7 +288,7 @@ Cortina(config-omci)# show stream
 
 You will see the following output:
 
-```sh
+```output
 Link to PPTP eth: ------->instance 0x301
     input TPID 0x8100 output TPID 0x8100
     dsMode:Inverse us rules
@@ -310,7 +310,7 @@ Link to PPTP eth: ------->instance 0x301
 
 ## Setting ONU GPON Serial Number
 
-```sh
+```console
 # vi /config/scfg.txt
 ```
 
@@ -366,7 +366,7 @@ BLOCK 2: 0x00003545
 
 And then you can finally make the change persistent by modifying the configuration file:
 
-```sh
+```console
 # vi /config/scfg.txt
 ```
 
@@ -388,7 +388,7 @@ The value 0x0 is null, take note of your LoID and password from the original ONT
 :::
 
 
-```sh
+```console
 # vi /config/scfg.txt
 ```
 
@@ -403,7 +403,7 @@ Reboot ONT to apply the change.
 
 ## Setting OMCI software version (ME 7)
 
-```sh
+```console
 # fw_setenv img_version0 20220527052622
 # fw_setenv img_version1 20220527052622
 ```
@@ -412,7 +412,7 @@ Reboot ONT to apply the change.
 
 ## Setting OMCI hardware version (ME 256)
 
-```sh
+```console
 # vi /config/scfg.txt
 ```
 
@@ -426,7 +426,7 @@ Reboot ONT to apply the change.
 
 ## Setting OMCI equipment ID (ME 257)
 
-```sh
+```console
 # vi /config/scfg.txt
 ```
 
@@ -442,7 +442,7 @@ Reboot ONT to apply the change.
 
 ## Changing OLT Emulation Type
 
-```sh
+```console
 # vi /config/scfg.txt
 ```
 
@@ -457,7 +457,7 @@ Reboot ONT to apply the change.
 ## Changing OMCC Version
 
 
-```sh
+```console
 # vi /config/scfg.txt
 ```
 
@@ -512,7 +512,7 @@ reboot
 
 The images contain the GPON serial number `HBMT00000001` (LTF7267-BH+) or the EPON MAC address `00:13:25:00:00:01` (LTF7263-BH+). The current mode is shown in the boot log:
 
-```sh
+```console
 # grep "app dev mode:1, scfg mode:" /var/log/boot
 Fri May 27 05:31:39 2022: app dev mode:1, scfg mode:[XGS-PON]
 ```

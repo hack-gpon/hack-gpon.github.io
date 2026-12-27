@@ -58,7 +58,7 @@ Modify environment and XML variables with caution, if you enter an invalid value
 ## Getting/Setting ONU GPON Serial Number
 Also sets OMCI vendor ID (ME 256)
 
-```sh
+```console
 # fad config getenv serial_gpon
 serial_gpon=ISKTA1B2C3D4
 # fad config setenv serial_gpon ISKTA1B2C3D4

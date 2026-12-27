@@ -62,13 +62,13 @@ The V2801F firmware checks the `VS_AUTH_KEY` license key, which does not exist o
 
 1. If the stock firmware is newer than `B13`, downgrade it to `B13` or older;
 2. Via telnet, set the stick to 1000BASE-X and to the Ethernet mode, which prevents the reboot loop:
-   ```sh
+   ```console
    # flash set LAN_SDS_MODE 1
    # flash set PON_MODE 3
    ```
 3. Upload the V2801F firmware from the Web GUI and wait;
 4. Set a MAC address, hardware version and key that match:
-   ```sh
+   ```console
    # flash set ELAN_MAC_ADDR 6CEFC6000000
    # flash set HW_HWVER RTL960x
    # flash set VS_AUTH_KEY 00CF646955CCBDB88AB3B68922DB810F

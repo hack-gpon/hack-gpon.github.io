@@ -16,7 +16,7 @@ All results need to be converted from HEX to ASCII. You can use our [Converter](
 
 ## Get information of the OLT vendor
 
-```
+```console
 WAP>omcicmd mib show meid 131 instid 0
 
   -------------------------------------------------------
@@ -36,7 +36,7 @@ success!
 
 ## Getting OMCI software version (ME 7)
 
-```
+```console
 WAP>omcicmd mib show meid 7 instid 0
 
   -------------------------------------------------------
@@ -66,7 +66,7 @@ success!
 
 ## Getting OMCI hardware version and vendor ID (ME 256)
 
-```
+```console
 WAP>omcicmd mib show meid 256 instid 0
 
   -------------------------------------------------------
@@ -95,7 +95,7 @@ success!
 
 ## Getting OMCI equipment ID (ME 257)
 
-```
+```console
 WAP>omcicmd mib show meid 257 instid 0
 
   -------------------------------------------------------

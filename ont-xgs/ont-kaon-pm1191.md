@@ -43,7 +43,7 @@ kernel: 4.14.275
 
 
 # GPON ONU status
-```sh
+```console
 # telnet 127.0.0.1 2323
 Cortina> enable
 Cortina# config
@@ -109,7 +109,7 @@ psk        :0x0000000000000000
 # GPON/OMCI settings
 
 ## Getting/Setting ONU GPON Serial Number
-```sh
+```console
 # fw_printenv serial_number
 serial_number=KAONA1B1C3D4
 # fw_setenv serial_number HWTCA1B2C3D4
@@ -117,14 +117,14 @@ serial_number=KAONA1B1C3D4
 
 ## Getting/Setting ONU GPON PLOAM password
 
-```sh
+```console
 # fw_printenv gpon_passwd
 gpon_passwd=000000000000000000000000000000000000000000000000000000000000000000000000
 # fw_setenv gpon_passwd
 ```
 
 ## Getting/Setting ONU GPON LOID and LOID password
-```sh
+```console
 # fw_getenv loid
 # fw_getenv loid_passwd
 # fw_setenv loid LoidUser
@@ -132,7 +132,7 @@ gpon_passwd=00000000000000000000000000000000000000000000000000000000000000000000
 ```
 
 ## Getting/Setting OMCI software version (ME 7)
-```sh
+```console
 # fw_printenv img_version0
 img_version0=2.0.25_eng
 # fw_printenv img_version1
@@ -197,12 +197,17 @@ setpartlayout=setenv partitions ${flash_id}:4M@0x0(ssb),2M(uboot-env),1M(dtb${ac
 
 
 ## Booting to a different image
-```sh
-Image 0
+Image 0:
+
+```console
 # fw_setenv img_active 1
 # fw_setenv img_commit 1
 # reboot
-Image 1
+```
+
+Image 1:
+
+```console
 # fw_setenv img_active 2
 # fw_setenv img_commit 2
 # reboot
@@ -211,7 +216,7 @@ Image 1
 ## Flashing new firmware
 Only inactive image volumes should be written to.
 
-```sh
+```console
 # cd /tmp
 # wget 192.168.1.100:9999/new_rootfs1.img
 # flash_eraseall /dev/mtd7

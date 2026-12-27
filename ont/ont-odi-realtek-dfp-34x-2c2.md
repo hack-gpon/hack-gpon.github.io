@@ -124,11 +124,11 @@ The sources of the scripts are in the [Firmware_Mod](https://github.com/Anime400
 
 From the firmware `V1.0-220304` onwards, changing `ELAN_MAC_ADDR` requires a matching `MAC_KEY`, the MD5 of `hsgq1.9a` followed by the MAC address in uppercase[^rtl960x_setup]:
 
-```sh
-echo -n "hsgq1.9aFFFFFF000000" | md5sum
+```console
+# echo -n "hsgq1.9aFFFFFF000000" | md5sum
 46f4ea2e3f18ba3bc1f2671b5f7e1f62  -
-flash set ELAN_MAC_ADDR FFFFFF000000
-flash set MAC_KEY 46f4ea2e3f18ba3bc1f2671b5f7e1f62
+# flash set ELAN_MAC_ADDR FFFFFF000000
+# flash set MAC_KEY 46f4ea2e3f18ba3bc1f2671b5f7e1f62
 ```
 
 A key generator by @rajkosto is available [here](https://gist.github.com/rajkosto/29c513b96ea6262d2fb1f965a52ce16f).

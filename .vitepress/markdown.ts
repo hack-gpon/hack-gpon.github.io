@@ -4,6 +4,7 @@ import { Liquid } from 'liquidjs'
 import type MarkdownIt from 'markdown-it'
 import footnote from 'markdown-it-footnote'
 import { resolveLink } from './pages'
+import { renderConsole } from './theme/lib/console.js'
 import { sfpInterfacesPage, splitSfpInterfaces } from './theme/lib/sfpInterfaces.js'
 import { wifiBands, wifiGeneration } from './theme/lib/wifi.js'
 
@@ -181,6 +182,17 @@ function mermaid(md: MarkdownIt) {
   }
 }
 
+/** ```console code blocks (terminal sessions) and ```output code blocks: only the commands are copied. */
+function consoleBlocks(md: MarkdownIt) {
+  const fence = md.renderer.rules.fence!
+  md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+    const { info, content } = tokens[idx]
+    const lang = info.trim()
+    if (lang === 'console' || lang === 'output') return renderConsole(content, lang === 'output')
+    return fence(tokens, idx, options, env, self)
+  }
+}
+
 export function configureMarkdown(md: MarkdownIt) {
   const parse = md.parse.bind(md)
   md.parse = (src, env) => {
@@ -193,4 +205,5 @@ export function configureMarkdown(md: MarkdownIt) {
   md.use(wifiSpecs)
   md.use(sfpInterfaceTooltips)
   md.use(mermaid)
+  md.use(consoleBlocks)
 }

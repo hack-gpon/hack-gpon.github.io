@@ -47,7 +47,7 @@ It supports both VEIP and PPTP, and it is the only RTL9601CI stick that emulates
 
 The recommended version is `V2801F_V1.9.0-240614.tar` because it has a modern WebGUI, 2.5GbE support, patched `runlansds.sh`, `tftpd` and more. Before upgrading to it set `LAN_SDS_MODE` to `1`[^rtl960x_v2801f_fw]:
 
-```sh
+```console
 # flash set LAN_SDS_MODE 1
 ```
 
@@ -55,9 +55,9 @@ The recommended version is `V2801F_V1.9.0-240614.tar` because it has a modern We
 
 The V2801F checks a license key, `VS_AUTH_KEY`, generated from `ELAN_MAC_ADDR` and `HW_HWVER`: if it does not match, the stick reboots in a loop. A new key must be generated every time the MAC address or the hardware version are changed[^rtl960x_key]:
 
-```sh
-VsAuthKeyGen.exe <mac_address> [HW_HWVER]
-VsAuthKeyGen.exe 000000111111 168D.A
+```console
+> VsAuthKeyGen.exe <mac_address> [HW_HWVER]
+> VsAuthKeyGen.exe 000000111111 168D.A
 9E7E54597511D721D3A2932B048C0494
 ```
 
@@ -72,7 +72,7 @@ The `VsAuthKeyGen.exe` key generator is available [here](https://drive.google.co
 | `043389FE8F59`  | `BF9.A`        | `4FF78A9422FCBC797A0A3061186F20B7` |
 | `D0C65BE047E8`  | `168D.A`       | `F2A45DE3ADFD73916F09D9FAB84CEAE0` |
 
-```sh
+```console
 # flash set ELAN_MAC_ADDR 043389FE8F59
 # flash set HW_HWVER BF9.A
 # flash set VS_AUTH_KEY 4FF78A9422FCBC797A0A3061186F20B7
@@ -83,7 +83,7 @@ The `VsAuthKeyGen.exe` key generator is available [here](https://drive.google.co
 
 With a wrong key there are only a few seconds to log in via telnet before the reboot (an [AutoIt script](https://github.com/Anime4000/RTL960x/blob/main/Tools/force-telnet/quick_telnet-login.au3) can do it automatically). The loop stops by switching the stick to Ethernet mode[^rtl960x_reboot]:
 
-```sh
+```console
 # echo 3 > /proc/fiber_mode
 ```
 

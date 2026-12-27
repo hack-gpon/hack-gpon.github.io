@@ -439,7 +439,7 @@ fw_setenv preboot "gpio set 3;gpio input 100;gpio input 105;gpio input 106;gpio 
 
 In case you need to re-enable it, issue the following commands from the bootloader (FALCON)
 
-```sh
+```console
 FALCON => setenv asc0 0
 FALCON => saveenv
 ```

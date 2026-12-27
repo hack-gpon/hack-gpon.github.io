@@ -105,25 +105,25 @@ Volumes `ubi_k0`, `ubi_DTB0` and `ubi_r0` respectively contain kernel and rootfs
 
 ## Getting the operational status of the ONU
 
-```sh
+```console
 # diag rt_gpon get onu-state
 ONU state: Operation State:Associated(O5.1)
 ```
 
 ## Getting OLT vendor information
-```sh
+```console
 # omcicli mib get 131
 ```
 
 ## Querying a particular OMCI ME
-```sh
+```console
 # omcicli mib get MIB_IDX
 ```
 
 # GPON/OMCI settings
 
 ## Getting/Setting ONU GPON Serial Number
-```sh
+```console
 # flash get GPON_SN
 GPON_SN=CMTD33221100
 # flash set GPON_SN HWTC0A1B2C3D
@@ -131,14 +131,14 @@ GPON_SN=CMTD33221100
 
 ## Getting/Setting ONU GPON PLOAM password
 
-```sh
+```console
 # flash get GPON_PLOAM_PASSWD
 GPON_PLOAM_PASSWD=3030303030
 # flash set GPON_PLOAM_PASSWD AAAAAAAAAA
 ```
 
 ## Getting/Setting ONU GPON LOID and LOID password
-```sh
+```console
 # flash get LOID
 LOID=user
 # flash set LOID user
@@ -148,7 +148,7 @@ LOID_PASSWD=user
 ```
 
 ## Getting/Setting OMCI software version (ME 7)
-```sh
+```console
 # flash get OMCI_SW_VER1
 OMCI_SW_VER1=CTN-1.0.8b16
 # flash set OMCI_SW_VER1 V3R017C10S100
@@ -158,21 +158,21 @@ OMCI_SW_VER2=CTN-1.0.8b2
 ```
 
 ## Getting/Setting OMCI hardware version (ME 256)
-```sh
+```console
 # flash get HW_HWVER
 HW_HWVER=V2.0
 # flash set HW_HWVER BF9.A
 ```
 
 ## Getting/Setting OMCI vendor ID (ME 256)
-```sh
+```console
 # flash get PON_VENDOR_ID  
 PON_VENDOR_ID=CMTD
 # flash set PON_VENDOR_ID HWTC
 ```
 
 ## Getting/Setting OMCI equipment ID (ME 257)
-```sh
+```console
 # flash get GPON_ONU_MODEL
 GPON_ONU_MODEL=GRG-4362
 # flash set GPON_ONU_MODEL HG8240H
@@ -182,7 +182,7 @@ GPON_ONU_MODEL=GRG-4362
 
 Configure how ONT handle OMCI from OLT:
 
-```sh
+```console
 # flash get OMCI_OLT_MODE
 OMCI_OLT_MODE=1
 # flash set OMCI_OLT_MODE 2
@@ -199,7 +199,7 @@ Some vendors/wholesale providers/ISPs have explicit LAN Port Number provisioning
 
 `0` = Disable, `1` = Enable, Default is 0
 
-```sh
+```console
 # flash get OMCI_FAKE_OK
 OMCI_FAKE_OK=0
 # flash set OMCI_FAKE_OK 1
@@ -214,14 +214,14 @@ Uploading any file to the FTP server will attempt to use it as a firmware update
 
 
 ## Setting management MAC
-```sh
+```console
 # flash get ELAN_MAC_ADDR
 ELAN_MAC_ADDR=1c6499a1b1c3
 # flash set ELAN_MAC_ADDR 1c6499d4e5f6
 ```
 
 ## Setting management IP
-```sh
+```console
 # flash get LAN_IP_ADDR
 LAN_IP_ADDR=192.168.1.1
 # flash set LAN_IP_ADDR 192.168.2.1
@@ -234,7 +234,7 @@ reboot
 
 ## Getting the MTU of the L2 bridge
 
-```sh
+```console
 # diag switch get max-pkt-len port all 
 Port Speed
 ----------
@@ -250,7 +250,7 @@ Port Speed
 ```
 
 ## Checking the currently active image info
-```sh
+```console
 # nv getenv sw_active
 sw_active=0
 # nv getenv sw_version0
@@ -260,7 +260,7 @@ sw_version1=CTN-1.0.8b2
 ```
 
 ## Booting to a different image
-```sh
+```console
 # nv setenv sw_commit 0|1
 # reboot
 ```
@@ -270,7 +270,7 @@ Enabled by default in Realtek U-Boot, but 10G PHY does not work.
 
 This speeds up boot time by 10 seconds not waiting for a timeout.
 
-```sh
+```console
 # nv setenv mupgrade_en 0
 ```
 
@@ -290,8 +290,9 @@ shell
 ## Maintenance root shell
 By editing U-Boot ENV you can boot this device straight into a root shell, which bypasses all firmware restrictions and allows for configuration changes.
 
-```sh
-# Make sure to save your original variable content before re-writing.
+Make sure to save your original variable content before re-writing.
+
+```console
 TAURUS# setenv basicargs 'earlycon=serial,0xf43291b0 console=ttyS0,115200 init=/bin/bash'
 TAURUS# saveenv
 ```
@@ -342,7 +343,7 @@ EOF
 Make sure you run both commands as root, otherwise you might get a damaged rootfs image
 :::
 
-```sh
+```console
 # unsquashfs -d rootfs_extracted/ rootfs.img
 # mksquashfs rootfs_extracted/ rootfs_new.img -comp xz -b 131072 -always-use-fragments -no-recovery -noappend
 ```

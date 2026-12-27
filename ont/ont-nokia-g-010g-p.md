@@ -46,7 +46,7 @@ sdk: Realtek Luna SDK 1.9
 ## Access Full Shell
 
 To access a complete linux shell just type:
-```sh
+```console
 #ONT>system
 #ONT/system>shell
 ```

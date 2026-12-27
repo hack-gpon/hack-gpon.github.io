@@ -83,7 +83,7 @@ Now you can flash the file `mod-boot_flash_dump.bin` back to your SPI.
 
 After powering up the ONT, the serial port will print this message:
 
-```sh
+```output
 **************************************
 *                                    *
 *  KEY -- Enter console terminal     *
@@ -99,7 +99,7 @@ If Tera Term is used, create a simple MACRO file that contains this code:
 
 Configure Tera Term with the correct serial parameters (refer to **Serial** paragraph), select the created MACRO file **BEFORE** powering up the ONT but **DON'T OPEN IT NOW**, power-up the ONT and when you see the above message, quickly open the macro to reach the U-Boot prompt:
 
-```sh
+```console
 9601D#
 ```
 
@@ -116,7 +116,7 @@ Here is the procedure to flash a custom firmware on the ONT via the U-Boot conso
 - Launch TFTP server and place custom firmware inside its root folder renamed into `cramfs.img.crc`. Be sure that the file has this name, otherwise the upgrade procedure will stop immediately
 - Run this command on U-Boot prompt:
 
-```sh
+```console
 9601D# upgdimage
 start : 0x00200000 size :0x00700000
 Using LUNA GMAC  device
@@ -194,7 +194,7 @@ The password can be generated using the following form:
 
 <CigPassword username="ont" />
 
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>
