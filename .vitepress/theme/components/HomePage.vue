@@ -23,8 +23,8 @@ const cards = [
   { title: 'Open the serial console', text: 'Which adapter you need and how to connect it to a stick.', link: '/ttl-uart-adapter/', colour: 'magenta', icon: 'M3 5h18v14H3zM7 9l3 3l-3 3M12 15h5' }
 ]
 const more = [
-  { title: 'Tools', links: [['OMCI PCAP Analyzer', '/omcipcap/'], ['OMCI VLAN parser', '/gpon-omci-vlan-parser/'], ['SFP EEPROM editor', '/ont-ethtool-print-eeprom/'], ['ASCII and Hex converter', '/ascii-hex/'], ['Wi-Fi speeds', '/wifi-speed/']] },
-  { title: 'How it works', links: [['GPON', '/g_984_series/'], ['EPON', '/epon-standard/'], ['PPTP and VEIP', '/pptp_veip/'], ['SFP interfaces', '/sfp-interfaces/'], ['Ethernet and SFP pins', '/ethernet-sfp-pins/']] },
+  { title: 'Tools', links: [['OMCI PCAP Analyzer', '/omcipcap/'], ['OMCI VLAN parser', '/gpon-omci-vlan-parser/'], ['SFP EEPROM editor', '/ont-ethtool-print-eeprom/'], ['ASCII and Hex converter', '/ascii-hex/'], ['Optical power budget', '/optical-budget/'], ['Wi-Fi speeds', '/wifi-speed/']] },
+  { title: 'How it works', links: [['GPON', '/g_984_series/'], ['EPON', '/epon-standard/'], ['Laser classes and optical power', '/optical-power/'], ['PPTP and VEIP', '/pptp_veip/'], ['SFP interfaces', '/sfp-interfaces/'], ['Ethernet and SFP pins', '/ethernet-sfp-pins/']] },
   { title: 'Data', links: [['Statistics', '/statistics/'], ['Chipsets', '/chipset/'], ['Vendor IDs', '/vendor/'], ['MIBs', '/mib/']] }
 ]
 

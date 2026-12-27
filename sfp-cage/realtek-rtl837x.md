@@ -1,6 +1,7 @@
 ---
 title: Realtek RTL8372/RTL8373 switches
 has_children: false
+redirect_from: /rtl837x-switches
 ---
 
 # Hardware Specifications
@@ -18,6 +19,7 @@ the same boards.
 | HSGMII   | ✅          | ✅                              | ✅          |
 | SGMII    | ✅          | ✅                              | ✅          |
 | Type     | Switch      | Switch                          | Switch      |
+| Open source firmware | [RTLPlayground](https://github.com/RTLPlayground/firmware) | [RTLPlayground](https://github.com/RTLPlayground/firmware) | [RTLPlayground](https://github.com/RTLPlayground/firmware) |
 
 All the SFP+ ports support modules at 1, 2.5 and 10 Gbps[^sfp].
 
@@ -115,6 +117,13 @@ can be sold with different boards: check the name printed on the PCB before flas
 There are also unmanaged 16-port switches with 2 SFP+ ports, built with 4 independent RTL8372, such as the
 [GigaPlus GP-S25-1602](https://www.servethehome.com/gigaplus-gp-s25-1602-review-a-cheap-16-port-2-5gbe-and-2-port-10g-switch/)
 and the Vimin VM-S251602P. RTLPlayground does not provide a central control for them[^devices].
+
+# RTLPlayground
+
+It gives a web interface, VLANs, port mirroring and link aggregation also to the unmanaged switches. The CLI and the web interface show
+the data of the SFP modules, with temperature and optical power.
+
+Before you install it, save the original flash with a SOIC clip: it is the way back if something goes wrong.
 
 # SFP port speed
 

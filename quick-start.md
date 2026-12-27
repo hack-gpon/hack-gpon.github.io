@@ -102,22 +102,12 @@ APC and UPC have the same shape but a different tip: the one of APC is cut at 8 
 
 Each splitter, kilometre and connector takes away some light. The optics are divided in classes, and each class supports a loss between a minimum and a maximum.
 
-<PowerBudget />
+The most common ones are B+ for GPON, from 13 to 28 dB, and N1 for XGS-PON, from 14 to 29 dB.
 
-- It is an estimate, with the highest loss of each splitter[^zyxel],[^cisco], 0.35 dB for each kilometre and 0.3 dB for each connector. You usually do not know the splitters of your operator: the common total is 1:32 or 1:64.
-- The real value is the **received power** in the page of the ONT. It is the power of the OLT less the loss: with 3 dBm and 24 dB, the ONT receives -21 dBm.
-- A GPON class B+ ONT works from -8 to -27 dBm[^g9842]. Near the two limits it is not reliable, see [It stays in O1](/faq#it-stays-in-o1).
-- The most common classes are B+ for GPON and N1 for XGS-PON.
-
-| Splitter | Highest loss |
-| -------- | ------------ |
-| 1:2      | 3.5 dB       |
-| 1:4      | 7.0 dB       |
-| 1:8      | 10.5 dB      |
-| 1:16     | 14.0 dB      |
-| 1:32     | 17.5 dB      |
-| 1:64     | 20.5 dB      |
-| 1:128    | 24.0 dB      |
+- What counts is the **received power** in the page of the ONT. A GPON class B+ ONT works from -8 to -27 dBm[^g9842]: near the two limits it is not reliable.
+- [Laser classes and optical power](/optical-power) has the limits of each class, and tells if your value is good.
+- The [optical power budget](/optical-budget) calculates the loss of a line from its splitters, kilometres and connectors.
+- If the ONT receives nothing, see [It stays in O1](/faq#it-stays-in-o1).
 
 # 4. Choose the ONT {#choose-the-ont}
 
@@ -132,6 +122,4 @@ Then go on with [Replace the ONT of your ISP](/clone-ont).
 
 [^g9842]: *G.984.2: Gigabit-capable Passive Optical Networks (GPON): Physical Media Dependent (PMD) layer specification* https://www.itu.int/rec/T-REC-G.984.2
 [^g9845]: *G.984.5: Gigabit-capable passive optical networks (GPON): Enhancement band* https://www.itu.int/rec/T-REC-G.984.5
-[^zyxel]: *GPON E2E Fundamentals*, Zyxel 2018
 [^wolon]: *Fiber SFP Module Compatibility with APC, UPC, PC* https://web.archive.org/web/20230206164842/https://www.wolonte.com/news.asp?id=599
-[^cisco]: *Understand GPON Technology* https://www.cisco.com/c/en/us/support/docs/switches/catalyst-pon-series/216230-understand-gpon-technology.html

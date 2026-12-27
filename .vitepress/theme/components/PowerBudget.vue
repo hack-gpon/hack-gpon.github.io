@@ -4,14 +4,18 @@ import { budgetState, classes, lineLoss, splitters } from '../lib/opticalBudget.
 
 /** Loss of a line, compared with the one that the optics support. */
 type Range = [number, number]
+interface OpticalClass { loss: Range; oltTx?: Range }
 const form = reactive({ optics: 'GPON|B+', split1: 8, split2: 8, km: 5, connectors: 4 })
 const colours = ['#257de0', '#f47230', '#00a888']
 const scale = 45
 
-const range = computed(() => {
+const optics = computed(() => {
   const [pon, name] = form.optics.split('|')
-  return (classes as unknown as Record<string, Record<string, Range>>)[pon][name]
+  return (classes as unknown as Record<string, Record<string, OpticalClass>>)[pon][name]
 })
+const range = computed(() => optics.value.loss)
+/** Power that arrives to the ONT, from the weakest to the strongest OLT of the class. */
+const received = computed(() => optics.value.oltTx?.map((p) => (p - loss.value.total).toFixed(1)))
 const valid = computed(() => [form.km, form.connectors].every((n) => typeof n === 'number' && n >= 0 && n <= 60))
 const loss = computed(() => lineLoss(form))
 const verdict = computed(() => {
@@ -34,7 +38,7 @@ const share = (db: number) => `${Math.min(100, (db / scale) * 100)}%`
       <label>Class of the optics
         <select v-model="form.optics" class="form-control">
           <optgroup v-for="(list, pon) in classes" :key="pon" :label="pon">
-            <option v-for="(r, name) in list" :key="name" :value="`${pon}|${name}`">{{ pon }}, {{ name }}</option>
+            <option v-for="(_, name) in list" :key="name" :value="`${pon}|${name}`">{{ pon }}, {{ name }}</option>
           </optgroup>
         </select>
       </label>
@@ -54,7 +58,7 @@ const share = (db: number) => `${Math.min(100, (db / scale) * 100)}%`
         <div class="bar"><i v-for="(p, i) in loss.parts" :key="p.name" :style="{ width: share(p.loss), background: colours[i] }" /></div>
       </div>
       <p class="legend"><span v-for="(p, i) in loss.parts" :key="p.name"><i :style="{ background: colours[i] }" />{{ p.name }} {{ p.loss.toFixed(1) }} dB</span><b>Total {{ loss.total.toFixed(1) }} dB</b></p>
-      <p :class="['verdict', state]" aria-live="polite">{{ verdict }}</p>
+      <p :class="['verdict', state]" aria-live="polite">{{ verdict }}<template v-if="received"> The ONT should receive from {{ received[0] }} to {{ received[1] }} dBm.</template></p>
     </template>
   </div>
 </template>

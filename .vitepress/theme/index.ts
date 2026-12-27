@@ -18,6 +18,8 @@ import GponDiagram from './components/GponDiagram.vue'
 import UploadBuffer from './components/UploadBuffer.vue'
 import MolexWiring from './components/MolexWiring.vue'
 import GtcLayers from './components/GtcLayers.vue'
+import OpticalClasses from './components/OpticalClasses.vue'
+import OpticalStatus from './components/OpticalStatus.vue'
 import PonDba from './components/PonDba.vue'
 import PonDbaExample from './components/PonDbaExample.vue'
 import PonIdentifiers from './components/PonIdentifiers.vue'
@@ -69,6 +71,8 @@ export default {
     app.component('UploadBuffer', UploadBuffer)
     app.component('MolexWiring', MolexWiring)
     app.component('GtcLayers', GtcLayers)
+    app.component('OpticalClasses', OpticalClasses)
+    app.component('OpticalStatus', OpticalStatus)
     app.component('PonDba', PonDba)
     app.component('PonDbaExample', PonDbaExample)
     app.component('PonIdentifiers', PonIdentifiers)

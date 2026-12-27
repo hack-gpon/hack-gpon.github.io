@@ -81,6 +81,9 @@ The power budget is described by the optical classes. The *Channel Insertion Los
 | B+    | 13 dB    | 28 dB    | the most common class for the ONUs and the OLTs             |
 | C     | 15 dB    | 30 dB    |                                                             |
 | C+    | 17 dB    | 32 dB    | used for longer reach or higher split ratios (e.g. 1:128)   |
+| D     | 20 dB    | 35 dB    | only the OLT is different from B+, as in C+                 |
+
+The power of each class, in dBm, is in [Laser classes and optical power](/optical-power).
 
 For example a 1:32 splitter introduces about 17 dB of loss, plus about 0.35 dB/km of fiber at 1310 nm: with a class B+ optic a 1:32 split on 20 km of fiber is within the budget.
 
