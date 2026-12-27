@@ -8,6 +8,7 @@ import ChipsetIndex from './components/ChipsetIndex.vue'
 import CigPassword from './components/CigPassword.vue'
 import CrcVerifier from './components/CrcVerifier.vue'
 import CiteAs from './components/CiteAs.vue'
+import EthernetPins from './components/EthernetPins.vue'
 import FirmwareBadge from './components/FirmwareBadge.vue'
 import FirmwareCompatibility from './components/FirmwareCompatibility.vue'
 import FirmwareIndex from './components/FirmwareIndex.vue'
@@ -41,6 +42,7 @@ export default {
     app.component('CigPassword', CigPassword)
     app.component('CrcVerifier', CrcVerifier)
     app.component('CiteAs', CiteAs)
+    app.component('EthernetPins', EthernetPins)
     app.component('FirmwareBadge', FirmwareBadge)
     app.component('FirmwareCompatibility', FirmwareCompatibility)
     app.component('FirmwareIndex', FirmwareIndex)

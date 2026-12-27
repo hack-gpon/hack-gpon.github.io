@@ -1,7 +1,7 @@
 ---
 title: SFP with PON MAC and w/o PON MAC
 has_children: false
-nav_order: 3
+nav_order: 4
 ---
 
 PON technologies, unlike Ethernet, are not P2P but one-to-many with two device types: ONU (Optical Network Unit)/ONT (Optical Network Terminal) and OLT (Optical Line Terminal). Both devices can be manufactured using the SFP form factor[^tibit].

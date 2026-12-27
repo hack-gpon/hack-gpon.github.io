@@ -20,7 +20,7 @@ The logic and the power supply of the sticks are at 3.3 V: 5 V can destroy them.
 
 # Wiring
 
-The SFP standard does not have a serial port, so the manufacturers reuse some of the slow pins of the connector, or leave the console on pads of the PCB. Choose the stick to see where the wires go:
+The SFP standard does not have a serial port, so the manufacturers reuse some of the slow pins of the connector, or leave the console on pads of the PCB. The normal use of each pin is in [Ethernet and SFP pins](/ethernet-sfp-pins#sfp). Choose the stick to see where the wires go:
 
 <SfpSerial />
 

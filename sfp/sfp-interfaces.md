@@ -7,7 +7,7 @@ pageClass: sfp-interfaces
 
 The SFP interface is the electrical signal between the module and its host (router, switch, media converter, network card). It sets the speed of the link and it is independent of the speed of the PON: a GPON stick can receive up to 2.5 Gbps from the fiber, but with a 1 Gbps interface only 1 Gbps reaches the router.
 
-The module and the host must use the same interface, or two compatible ones. This page explains which one is which; the encodings, the EEPROM values and the Linux names are in the [SFP standard](/sfp-standard#interfaces-table) page.
+The module and the host must use the same interface, or two compatible ones. This page explains which one is which; the encodings, the EEPROM values and the Linux names are in the [SFP standard](/sfp-standard#interfaces-table) page, what goes through each pin is in [Ethernet and SFP pins](/ethernet-sfp-pins).
 
 # At a glance
 
