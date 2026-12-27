@@ -122,7 +122,7 @@ Note that 1000BASE-PX is the 1G-EPON optical interface (see [EPON](/epon-standar
 [^intel]: *L- and H-Tile Transceiver PHY User Guide*, Intel https://www.intel.com/content/www/us/en/docs/programmable/683621/current/the-xgmii-interface-scheme-in-10gbase-r.html
 [^10gbasecx4]: *Physical Coding Sublayer (PCS) and Physical Medium Attachment (PMA) sublayer, type 10GBASE-X* https://www.ieee802.org/3/ak/public/jan03/WPcls48_1_0.pdf
 [^aquantia]: *AQR405 10GBASE-T Ethernet PHY Transceiver* https://www.verical.com/datasheet/aquantia-corp.-phy-aqr405-b1-eg-y-3825278.pdf
-[^xilinx]: *USXGMII Ethernet Subsystem v1.2* https://www.xilinx.com/content/dam/xilinx/support/documents/ip_documentation/usxgmii/v1_2/pg251-usxgmii.pdf
+[^xilinx]: *USXGMII Ethernet Subsystem v1.2* https://docs.amd.com/r/en-US/pg251-usxgmii
 [^sff8024]: *SFF Module Management Reference Code Tables* SFF-8024
 [^linux-phylink]: *SFP and phylink*, The Linux Kernel documentation https://docs.kernel.org/networking/sfp-phylink.html
 [^linux-sfpbus]: `sfp_parse_support()`, Linux kernel https://github.com/torvalds/linux/blob/master/drivers/net/phy/sfp-bus.c

@@ -395,6 +395,6 @@ See [GPON PPTP and VEIP](/pptp_veip) for more details.
 [^cisco]: *Understand GPON Technology* https://www.cisco.com/c/en/us/support/docs/switches/catalyst-pon-series/216230-understand-gpon-technology.html
 [^medium]: *HTFuture: EPON vs GPON Standard* https://medium.com/@ivyhtfuture/epon-vs-gpon-standard-b8ec20c55bb3
 [^huaweiveip]: *VEIP knowledge* https://forum.huawei.com/enterprise/en/veip-knowledge/thread/771975-100181
-[^cdatatec]: *Differences between HGU ONU and SFU ONU* https://cdatatec.com/differences-hgu-onu-sfu-onu/
+[^cdatatec]: *Differences between HGU ONU and SFU ONU* https://web.archive.org/web/20221130152844/https://cdatatec.com/differences-hgu-onu-sfu-onu/
 [^arsat]: *Gpon: Tecnology*, ARSAT
 

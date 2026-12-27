@@ -18,7 +18,10 @@ import {
   sdks,
   seriesInfo
 } from './theme/lib/kernel.js'
+import { expandPartials } from './partials'
+import { documentedSettings, moduleAccess, moduleSpeed, defaultUni, parseUni, settingIds } from './theme/lib/ontFinder.js'
 import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
+import { firmwareLinks, variantFirmwares } from './theme/lib/openFirmware.js'
 import { parseWifi, wifiSummary } from './theme/lib/wifi.js'
 
 export const root = path.resolve(__dirname, '..')
@@ -357,6 +360,11 @@ const chipsetDevices = new Map<string, ChipsetDevice[]>(chipsetPages.map((p) => 
  * row), other ONTs, and routers and HGUs (`router` collection, the devices with Wi-Fi). The statistics page
  * lists them with `<ModuleList kind="sfp | ont | hgu" />`.
  */
+export interface FirmwareLink {
+  title: string
+  url: string
+}
+
 export interface OntModule {
   kind: 'sfp' | 'ont' | 'hgu'
   url: string
@@ -370,6 +378,16 @@ export interface OntModule {
   ram: string
   /** SFP interfaces, speed of the fastest Ethernet port of an ONT, or Ethernet ports of a router */
   interfaces: string
+  /** speed of the Ethernet side, for the search: `1G`, `2.5G`, `10G`, or empty */
+  speed: string
+  /** port shown to the OLT: `PPTP`, `VEIP` or both, empty for the EPON devices */
+  uni: string[]
+  /** documented ways to enter the device: `Web`, `SSH`, `Telnet`, `Serial` */
+  access: string[]
+  /** settings that the page explains how to change, with the link to their section */
+  settings: Record<string, string>
+  /** `Open source firmware` row */
+  openFirmwares: FirmwareLink[]
   /** Wi-Fi generation, only for the routers */
   wifi: string
   optics: string
@@ -383,6 +401,7 @@ export interface WifiRadio {
   mimo: string
   rate: string
   chipset: string
+  openFirmwares: FirmwareLink[]
 }
 
 export interface WifiDevice {
@@ -396,8 +415,11 @@ const wifiRadios = new Map<string, WifiRadio[]>()
 for (const page of pages) {
   if (!['router', 'sfp-cage'].includes(page.collection ?? '') || page.frontmatter.redirect_to) continue
   try {
-    const radios = parseWifi(fs.readFileSync(path.join(root, page.file), 'utf8')) as WifiRadio[]
-    if (radios.length) wifiRadios.set(page.url, radios.map((r) => ({ ...r, chipset: cellText(r.chipset) })))
+    const source = fs.readFileSync(path.join(root, page.file), 'utf8')
+    const radios = parseWifi(source) as WifiRadio[]
+    const rows = specRows(source)
+    const open = (variant: string) => variantFirmwares(rows.get('Model') ?? [], rows.get('Open source firmware') ?? [], variant)
+    if (radios.length) wifiRadios.set(page.url, radios.map((r) => ({ ...r, chipset: cellText(r.chipset), openFirmwares: open(r.variant) })))
   } catch (e) {
     throw new Error(`[wifi] ${page.file}: ${(e as Error).message}`)
   }
@@ -420,7 +442,8 @@ const deviceChips = new Map<string, DeviceChip[]>()
 for (const page of pages) {
   const type = page.collection && deviceCollections[page.collection]
   if (!type || page.frontmatter.redirect_to) continue
-  const rows = specRows(fs.readFileSync(path.join(root, page.file), 'utf8'))
+  const source = fs.readFileSync(path.join(root, page.file), 'utf8')
+  const rows = specRows(source)
   const chipset = rows.get('Chipset') ?? []
   const system = rows.get('System') ?? []
   const chips: DeviceChip[] = []
@@ -457,6 +480,22 @@ for (const page of pages) {
   if (rows.size) {
     const kind = page.collection === 'router' ? 'hgu' : isSfpModule(cell('Form Factor')) ? 'sfp' : 'ont'
     const speed = ethernetSpeed(cell('2.5GBaseT', '2.5GbaseT'), cell('10GBaseT'), cell('Ethernet ports', 'Ethernet', 'LAN'))
+    const interfaces = knownText(cell('SFP interfaces'))
+    const settings: Record<string, string> = {}
+    for (const { id, anchor } of documentedSettings(expandPartials(source, path.join(root, page.file)))) settings[id] = `${page.url}#${anchor}`
+    // the settings explained in another page, e.g. the EEPROM editor
+    for (const id of String(page.frontmatter.settings ?? '').split(',').map((s) => s.trim()).filter(Boolean)) {
+      const url = resolvePageUrl(String(page.frontmatter.settings_page ?? ''))
+      if (!settingIds.includes(id) || !url) throw new Error(`[settings] ${page.file}: unknown setting "${id}", or missing "settings_page"`)
+      settings[id] ??= url
+    }
+    let uni: string[]
+    try {
+      uni = parseUni(page.frontmatter.uni)
+      if (!uni.length) uni = defaultUni(kind, kind === 'hgu' ? pon.join(', ') : type)
+    } catch (e) {
+      throw new Error(`[uni] ${page.file}: ${(e as Error).message}`)
+    }
     moduleList.push({
       kind,
       url: page.url,
@@ -469,8 +508,13 @@ for (const page of pages) {
       ram: memorySize(cell('RAM', 'DRAM')),
       interfaces:
         kind === 'sfp'
-          ? knownText(cell('SFP interfaces'))
+          ? interfaces
           : (kind === 'hgu' && knownText(cell('Ethernet ports', 'Ethernet'))) || speed,
+      speed: kind === 'sfp' ? moduleSpeed(interfaces) : speed,
+      uni,
+      access: moduleAccess({ Web: cell('Web Gui', 'Web GUI'), SSH: cell('SSH'), Telnet: cell('Telnet'), Serial: cell('Serial') }),
+      settings,
+      openFirmwares: (rows.get('Open source firmware') ?? []).flatMap(firmwareLinks),
       wifi: kind === 'hgu' ? wifiSummary(wifiRadios.get(page.url) ?? []) : '',
       optics: opticalConnector(cell('Optics'))
     })

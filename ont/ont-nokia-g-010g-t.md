@@ -42,6 +42,7 @@ sdk: Realtek Luna SDK 1.9
 ## List of software versions
 - 3FE49717AOCK12 
 - 3FE49717AOCK49 
+- 3FE49717AOCK87 (Fiberhost / INEA, Poland): web page, SSH and Telnet do not answer, and the known passwords do not open the Linux shell from the serial port[^aock87]
 
 ## List of partitions
 
@@ -94,3 +95,5 @@ There is no running webserver.  Telnet and Dropbear are running (if you disable 
 # Miscellaneous Links
 - [MIB file parser](https://github.com/nanomad/nokia-ont-mib-parser) for NOKIA's GPON ONTs (*helps you parsing the .mib file located in `/mnt/rwdir`*)
 - [ispreview.co.uk](https://www.ispreview.co.uk/index.php/2022/09/pictured-openreachs-future-2-5gbps-ont-for-fttp-broadband.html)
+
+[^aock87]: *Nokia G-010G-T: firmware 3FE49717AOCK87*, issue 513 https://github.com/hack-gpon/hack-gpon.github.io/issues/513

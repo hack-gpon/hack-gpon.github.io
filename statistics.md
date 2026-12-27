@@ -1,7 +1,7 @@
 ---
 title: Statistics
 has_children: false
-nav_order: 3
+nav_order: 6
 description: Linux kernels, SDKs and chipsets of the devices documented on Hack GPON
 ---
 
@@ -41,6 +41,6 @@ The devices with Wi-Fi: ONTs with an integrated router (HGU) and routers with a 
 ## Wi-Fi
 
 The radios of the routers, HGUs and SFP cages with Wi-Fi, one row for each band. The PHY rate is the highest one of
-the radio with the MIMO streams and the channel width it supports: the real throughput is lower.
+the radio with the MIMO streams and the channel width it supports: the real throughput is lower. Click on it to see [where it comes from](/wifi-speed).
 
 <WifiList />

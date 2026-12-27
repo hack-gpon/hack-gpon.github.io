@@ -114,4 +114,4 @@ With the possiblility to unsolder and clone the NAND (I wrote my own C-Tool usin
 # Miscellaneous Links
 
 - [CA8271x documentation and tools](https://github.com/YuukiJapanTech/CA8271x) - includes mtd dumps, root shell methods, and CIG backdoor packet info
-- [pon.wiki: Nokia XS-010X-R](https://pon.wiki/xgs-pon/ont/nokia/xs-010x-r/)
+- [pon.wiki: Nokia XS-010X-Q](https://pon.wiki/xgs-pon/ont/nokia/xs-010x-q/)

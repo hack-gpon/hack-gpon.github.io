@@ -31,4 +31,4 @@ parent: Calix
 
 # Miscellaneous Links
 
-- [Calix GigaPoint ONTs](https://www.calix.com/platforms/premises-systems.html)
+- ~~[Calix GigaPoint ONTs](https://www.calix.com/platforms/premises-systems.html)~~

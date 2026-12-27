@@ -25,8 +25,10 @@ sdk: Huawei Dopra Linux
 | Serial       |                                                                 |
 | Form Factor  | ONT                                                             |
 
+<ImageFigure file="huawei-hn8010ts-20/top_board_view.jpg" alt="Huawei HN8010Ts board with the heatsinks" caption="Huawei HN8010Ts board with the heatsinks" />
 <ImageFigure file="huawei-hn8010ts-20/top_board_view2.jpg" alt="Huawei HN8010Ts teardown top" caption="Huawei HN8010Ts teardown top" />
 <ImageFigure file="huawei-hn8010ts-20/bottom_board_view.jpg" alt="Huawei HN8010Ts teardown bottom" caption="Huawei HN8010Ts teardown bottom" />
+<ImageFigure file="huawei-hn8010ts-20/broadcom_heatsink.jpg" alt="Huawei HN8010Ts Broadcom chipset without its heatsink" caption="Huawei HN8010Ts Broadcom chipset without its heatsink" />
 <ImageFigure file="huawei-hn8010ts-20/broadcom_bcm84891.jpg" alt="Huawei HN8010Ts Broadcom chipset" caption="Huawei HN8010Ts Broadcom chipset" />
 <ImageFigure file="huawei-hn8010ts-20/chip_sd5.82s_rfiv100__9657_cn_05.jpg" alt="Huawei HN8010Ts HiSilicon PON chipset" caption="Huawei HN8010Ts HiSilicon PON chipset" />
 <ImageFigure file="huawei-hn8010ts-20/nand_ds35q1ga.jpg" alt="Huawei HN8010Ts NAND" caption="Huawei HN8010Ts NAND" />

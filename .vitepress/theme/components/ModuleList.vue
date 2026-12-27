@@ -2,6 +2,7 @@
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
 import type { OntModule } from '../../pages'
+import FirmwareLinks from './FirmwareLinks.vue'
 
 const props = defineProps<{ kind: OntModule['kind'] }>()
 
@@ -16,6 +17,7 @@ const modules = computed(() => ((theme.value.modules ?? []) as OntModule[]).filt
       <thead>
         <tr>
           <th>Module</th>
+          <th v-if="kind === 'hgu'">Open source firmware</th>
           <th>{{ kind === 'hgu' ? 'PON' : 'Type' }}</th>
           <th>Manufacturer</th>
           <th>Chipset</th>
@@ -29,6 +31,7 @@ const modules = computed(() => ((theme.value.modules ?? []) as OntModule[]).filt
       <tbody>
         <tr v-for="m in modules" :key="m.url">
           <td><a :href="withBase(m.url)">{{ m.title }}</a></td>
+          <td v-if="kind === 'hgu'"><FirmwareLinks :links="m.openFirmwares" /></td>
           <td :class="{ nowrap: kind !== 'hgu' }">{{ m.type }}</td>
           <td>
             {{ m.manufacturer }}

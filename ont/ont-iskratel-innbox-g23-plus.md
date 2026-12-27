@@ -4,6 +4,7 @@ has_children: false
 parent: Iskratel
 sdk: Realtek Luna SDK 1.9
 kernel: 2.6.30.9
+uni: PPTP, VEIP
 ---
 
 # Hardware Specifications

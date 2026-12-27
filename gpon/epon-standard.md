@@ -176,7 +176,7 @@ See [GPON G.984 Series](/g_984_series) for the GPON standard.
 
 ---
 
-[^802.3-2015]: *IEEE Standard for Ethernet*, IEEE Std 802.3-2015, Section Five https://www.onetel.de/wp-content/uploads/2016/11/802.3-2015_SECTION5.pdf
+[^802.3-2015]: *IEEE Standard for Ethernet*, IEEE Std 802.3-2015, Section Five https://web.archive.org/web/20241209220537/https://www.onetel.de/wp-content/uploads/2016/11/802.3-2015_SECTION5.pdf
 [^hajduczenia-av]: Hajduczenia M., *Overview of 10G-EPON*, IEEE P802.3av interim, Shanghai, June 2009 https://grouper.ieee.org/groups/802/3/av/public/2009_06/3av_0906_hajduczenia_1.pdf
 [^hamano]: Hamano H., *75.6 Dual-rate (coexistence) mode*, IEEE P802.3av, November 2008 https://www.ieee802.org/3/av/public/2008_11/3av_0811_hamano_1.pdf
 [^hajduczenia-ng]: Hajduczenia M., *WDM coexistence for 1G/10G/NG-EPON*, IEEE 802.3 NG-EPON Study Group, September 2015 https://www.ieee802.org/3/NGEPONSG/public/2015_09/ngepon_1509_hajduczenia_2.pdf

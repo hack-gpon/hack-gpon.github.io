@@ -78,7 +78,7 @@ From the CIG platform briefing (version 2, Jan 2018):
 # Miscellaneous Links
 
 - [GPON ONT G-95SP Platform Briefing (archive.org)](https://web.archive.org/web/20221022023845/https://www.cigtech.com/wp-content/uploads/2018/03/G-95SP_DataSheet_V2.pdf)
-- [Tech Info Depot Wiki](http://en.techinfodepot.shoutwiki.com/wiki/Cigtech_G-95SP)
+- [Tech Info Depot Wiki](https://web.archive.org/web/20240925035432/https://en.techinfodepot.shoutwiki.com/wiki/Cigtech_G-95SP)
 - [AVM GmbH (G-95SP)](/ont-avm-g-95sp)
 
 [^ponwiki-sps]: Chipset information sourced from [pon.wiki](https://pon.wiki/), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

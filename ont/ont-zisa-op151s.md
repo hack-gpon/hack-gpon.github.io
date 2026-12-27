@@ -65,7 +65,7 @@ Enabling RSTP bridge mode with `set rstp bridge enable` may cause loss of telnet
 
 # Miscellaneous Links
 
-- [Tech Info Depot Wiki](http://en.techinfodepot.shoutwiki.com/wiki/ZISA_OP151S)
-- [Zisa OP151S 1GE GPON SFU SFP module](https://www.zisacom.com/admin/ewebeditor/uploadfile/20181116154842842.pdf)
+- [Tech Info Depot Wiki](https://web.archive.org/web/20250514084232/https://en.techinfodepot.shoutwiki.com/wiki/ZISA_OP151S)
+- [Zisa OP151S 1GE GPON SFU SFP module](https://web.archive.org/web/20250208213744/https://www.zisacom.com/admin/ewebeditor/uploadfile/20181116154842842.pdf)
 
 [^ponwiki-sps]: Chipset information sourced from [pon.wiki](https://pon.wiki/), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

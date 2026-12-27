@@ -17,6 +17,7 @@ alias: Single Slot, Dual Shot
 | HSGMII   | ✅                                                    |
 | SGMII    | ✅                                                    |
 | Type     | Router                                                |
+| Open source firmware | [OpenWrt for Single Shot](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mvebu%2Fcortexa72&id=marvell_macchiatobin-singleshot), [OpenWrt for Double Shot](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mvebu%2Fcortexa72&id=marvell_macchiatobin-doubleshot) |
 
 
 - [Come avere i 2.5 Gbps su un unico dispositivo senza il Fastgate](https://forum.fibra.click/d/17836-come-avere-i-25-gbps-su-un-unico-dispositivo-senza-il-fastgate)

@@ -25,6 +25,7 @@ alias: EX5601-T0
 | FXS      | 2                                        |
 | Power    | 12 V, 3 A                                |
 | Type     | Router                                   |
+| Open source firmware | [OpenWrt](/zyxel#openwrt-firmware) |
 
 # Wi-Fi
 

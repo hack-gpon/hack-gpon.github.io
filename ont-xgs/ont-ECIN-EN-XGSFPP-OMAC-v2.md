@@ -3,6 +3,7 @@ title: E.C.I. Networks EN-XGSPP-OMAC V2
 has_children: false
 parent: E.C.I. Networks
 sdk: MaxLinear PRX SDK
+uni: PPTP, VEIP
 ---
 
 # Hardware Specifications
@@ -59,5 +60,5 @@ pond -v
 
 # Miscellaneous Links
 
-- [E.C.I. Networks product page](https://ecin.ca/custom-xgs-pon-sfp-stick-module-xgspon-ont-w-t-mac-function-mounted-on-sfp-package/)
+- [E.C.I. Networks product page](https://web.archive.org/web/20260306062233/https://ecin.ca/custom-xgs-pon-sfp-stick-module-xgspon-ont-w-t-mac-function-mounted-on-sfp-package/)
 - [MaxLinear 10G PON Chipset Solution](https://maxlinear-assets.azureedge.net/web/documents/10g%20pon%20chipset%20solution%20flyer_006flr01.pdf)

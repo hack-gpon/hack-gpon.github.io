@@ -2,6 +2,8 @@
 title: Huawei MA5671A
 has_children: true
 parent: Huawei
+settings: serial, ploam, loid, vendor, equipment, mac
+settings_page: /ont-lantiq-print-eeprom
 sdk: Lantiq FALC ON SDK
 redirect_from: /ont-huawei-ma5671a-china, /ont-huawei-cm5671a
 ---
@@ -421,7 +423,7 @@ For more information, see the SFF-8472 Rev 10.2 specification.
 - [General setting of lantiq](https://forum.fibra.click/d/23881-ma5671a-e-vodafone-25-gbps/64)
 - [HUAWEI MA5671A SFP module](https://github.com/nikbyte/huawei_ma5671a)
 - [Usage GPON module SFP in Spain](https://forum.mikrotik.com/viewtopic.php?t=116364&start=300)
-- [Tech Info Depot Wiki](http://en.techinfodepot.shoutwiki.com/wiki/Huawei_MA5671A)
+- [Tech Info Depot Wiki](https://web.archive.org/web/20240925035316/https://en.techinfodepot.shoutwiki.com/wiki/Huawei_MA5671A)
 - [pon.wiki: Source Photonics SPS-34-24T-HP-TDFO](https://pon.wiki/gpon/ont/source-photonics/sps-34-24t-hp-tdfo/#huawei-ma5671a)
 
 ---

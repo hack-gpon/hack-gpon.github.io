@@ -27,6 +27,8 @@ import ImageFigure from './components/ImageFigure.vue'
 import LantiqEeprom from './components/LantiqEeprom.vue'
 import Mermaid from './components/Mermaid.vue'
 import ModuleList from './components/ModuleList.vue'
+import OntFinder from './components/OntFinder.vue'
+import OntIdentities from './components/OntIdentities.vue'
 import NokiaFirmware from './components/NokiaFirmware.vue'
 import NokiaSerial from './components/NokiaSerial.vue'
 import OmciVlanParser from './components/OmciVlanParser.vue'
@@ -36,6 +38,7 @@ import SfpSerial from './components/SfpSerial.vue'
 import SpeedCalculator from './components/SpeedCalculator.vue'
 import SystemStats from './components/SystemStats.vue'
 import WifiList from './components/WifiList.vue'
+import WifiSpeed from './components/WifiSpeed.vue'
 import YmodemLantiq from './components/YmodemLantiq.vue'
 import './custom.css'
 
@@ -48,6 +51,8 @@ export default {
     app.component('ChipsetFirmwares', ChipsetFirmwares)
     app.component('ChipsetIndex', ChipsetIndex)
     app.component('ModuleList', ModuleList)
+    app.component('OntFinder', OntFinder)
+    app.component('OntIdentities', OntIdentities)
     app.component('CigPassword', CigPassword)
     app.component('CrcVerifier', CrcVerifier)
     app.component('CiteAs', CiteAs)
@@ -78,6 +83,7 @@ export default {
     app.component('SpeedCalculator', SpeedCalculator)
     app.component('SystemStats', SystemStats)
     app.component('WifiList', WifiList)
+    app.component('WifiSpeed', WifiSpeed)
     app.component('YmodemLantiq', YmodemLantiq)
 
     // Every page URL ends with a slash (as with Jekyll): fix links written without it
