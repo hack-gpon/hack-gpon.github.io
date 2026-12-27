@@ -122,6 +122,48 @@ const draw = {
     r(324, 26, 40, 34, 'metal', 5) +
     p('M334 26v34M354 26v34', 'thin') +
     r(572, 16, 22, 24, 'slot', 2),
+  ubTop: () =>
+    r(218, 5, 476, 130, 'body') +
+    p('M218 70H352M372 17L352 70L372 123', 'thin') +
+    p('M372 17H694V123H372L352 70z', 'recess') +
+    [22, 86].map((y) => N(3, (i) => r(232, y + i * 11, 42, 5, 'slot', 2))).join('') +
+    r(386, 26, 280, 88, 'dkh', 4) +
+    t(404, 58, 20, 'UFiber') +
+    t(404, 82, 14, 'UF-Instant') +
+    lines(404, 94, [110]) +
+    matrix(606, 48, 8, 5.6) +
+    r(0, 8, 34, 124, 'metal', 3) +
+    r(30, 1, 188, 138, 'dkf', 6) +
+    p('M92 58L76 70L92 82zM118 58L134 70L118 82z', 'metal') +
+    r(4, 14, 24, 112, 'latch', 5),
+  ubSide: () =>
+    p('M234 0Q256 -14 280 0') +
+    p('M218 0H694V42H674V70H583V79H218z', 'body') +
+    r(230, 9, 60, 60, 'thin', 2) +
+    N(4, (i) => p(`M232 ${17 + i * 15.6}h38`, 'thin') + r(272, 14 + i * 15.6, 18, 6, 'slot', 1)) +
+    r(610, 12, 21, 16, 'hole', 2) +
+    r(2, -6, 34, 106, 'metal', 2) +
+    p('M22 -16V92q0 8 10 8') +
+    r(82, -21, 14, 8, 'dkf', 1) +
+    r(120, -21, 14, 8, 'dkf', 1) +
+    r(32, -16, 186, 119, 'dkf', 5) +
+    p('M0 -20L18 -30H26a4 4 0 0 1 4 4V-18H4z', 'latch'),
+  avmSide: () =>
+    p('M210 0H720V64Q718 86 696 86H210z', 'body') +
+    p('M10 -4H244V8Q244 18 234 18H222Q212 18 212 28V78H244V110H10z', 'head') +
+    p('M212 78H36V88H26V78', 'thin') +
+    r(10, -10, 16, 16, 'latch', 3) +
+    p('M12 6V104q0 8 10 6') +
+    p('M326 26H264V54H326', 'hole') +
+    r(640, 34, 20, 16, 'slot', 1),
+  avmBack: () =>
+    r(244, 3, 476, 134, 'body') +
+    end(626) +
+    r(644, 28, 62, 84, 'pcb', 2) +
+    N(10, (i) => r(664, 32 + i * 7.8, 38, 4.8, 'gold', 1)) +
+    r(12, 0, 232, 140, 'head', 3) +
+    r(0, 34, 14, 72, 'metal', 3) +
+    r(36, 58, 34, 24, 'slot', 2),
   aBack: (d) =>
     r(244, 3, 476, 134, 'body') +
     end(626) +
@@ -556,6 +598,21 @@ const shells = {
       ['bottom', 'aBack', 0, 140]
     ]
   },
+  cig: {
+    left: -8,
+    views: [
+      ['top', 'aTop', 6, 146],
+      ['side', 'avmSide', 10, 110],
+      ['bottom', 'avmBack', 0, 140]
+    ]
+  },
+  ubiquiti: {
+    left: -8,
+    views: [
+      ['top', 'ubTop', 0, 140],
+      ['side', 'ubSide', 32, 104]
+    ]
+  },
   tw: {
     left: -8,
     views: [
@@ -654,13 +711,13 @@ const blue = '#2c84fa'
 /** `latch` is the colour of the connector (green SC/APC, blue SC/UPC), `sides` the only sides known for that device. */
 export const devices = {
   'alcatel-lucent-o-010s-p': { shell: 'sourcephotonics', brand: 'Alcatel-Lucent', model: 'O-010S-P', latch: blue, sides: ['top'] },
-  'avm-g-95sp': { shell: 'arrows', brand: 'AVM GmbH', model: 'G-95SP', latch: green },
+  'avm-g-95sp': { shell: 'cig', brand: 'AVM GmbH', model: 'G-95SP', latch: green },
   'bfw-was-110': { shell: 'was110', brand: 'BFW Solutions', model: 'WAS-110', latch: green },
-  'cig-g-95sp': { shell: 'arrows', brand: 'CIG', model: 'G-95SP', latch: green },
+  'cig-g-95sp': { shell: 'cig', brand: 'CIG', model: 'G-95SP', latch: green },
   'cig-xe-99s': { shell: 'fins', brand: 'CIG', model: 'XE-99S', latch: blue },
   'conbic-pmg3000-d20b-c': { shell: 'conbic', brand: 'CONBIC', model: 'PMG3000-D20B-C', latch: green },
   'd-link-dpn-100-a2': { shell: 'tw', brand: 'D-Link', model: 'DPN-100 Rev A2', latch: blue },
-  'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green },
+  'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green, sides: ['top'] },
   'allnet-bm410': { shell: 'fins', brand: 'ALLNET', model: 'ALL-BM410-XGSPON-GBIC', latch: green },
   'fs-gpon-onu-34-20bi': { shell: 'sourcephotonics', brand: 'FS.com', model: 'GPON-ONU-34-20BI', latch: green },
   'fs-xgs-onu-25-20ni': { shell: 'fins', brand: 'FS.com', model: 'XGS-ONU-25-20NI', latch: green },
@@ -679,6 +736,7 @@ export const devices = {
   'sercomm-fgs202': { shell: 'sercomm', brand: 'Sercomm', model: 'FGS202', latch: green },
   'technicolor-afm0002': { shell: 'technicolor', brand: 'Technicolor', model: 'AFM0002', latch: green },
   'technicolor-afm0003': { shell: 'technicolor', brand: 'Technicolor', model: 'AFM0003', latch: green },
+  'ufiber-uf-instant': { shell: 'ubiquiti', brand: 'UFiber', model: 'UF-Instant', latch: green },
   'vsol-v2801f': { shell: 'zte', brand: 'V-SOL', model: 'V2801F', latch: blue, label: 'vsol' },
   'wintop-wt-onu-stick': { shell: 'wintop', brand: 'Wintop', model: 'WT-ONU-STICK', latch: green },
   'zisa-op151s': { shell: 'tw', brand: 'ZISA', model: 'OP151S', latch: blue },
