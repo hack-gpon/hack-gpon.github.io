@@ -33,3 +33,11 @@ test('the drawing is on the pages with a Serial section, with the name of its st
         assert.deepEqual(names, /^#+ Serial *$/m.test(text) ? [name] : [], link);
     }
 });
+
+test('the pins of the drawing are the ones of the table of the page', () => {
+    for (const { link, table, rx, tx } of serialSticks.filter((s) => s.table)) {
+        const text = readFileSync(new URL(`../ont${link}.md`, import.meta.url), 'utf8');
+        const pins = [...text.matchAll(/^\| (?:TX|RX)[^|]*\| pin #(\d+)/gm)].map((m) => Number(m[1]));
+        assert.deepEqual(pins.sort(), [rx, tx].sort(), link);
+    }
+});

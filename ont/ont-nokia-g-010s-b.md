@@ -63,8 +63,8 @@ The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be a
 | USB TTL(UART) Adapter | SFP 20pins Molex connector |
 | --------------------- | -------------------------- |
 | 3.3V                  | pin #15 and #16            |
-| TX                    | pin #2                     |
-| RX                    | pin #7                     |
+| TX                    | pin #3                     |
+| RX                    | pin #6                     |
 | GND                   | pin #14 and #10            |
 
 ::: warning Note

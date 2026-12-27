@@ -47,7 +47,7 @@ export const serialSticks = [
   { name: 'Huawei MA5671A', link: '/ont-huawei-ma5671a', access: 'pins', table: true, ...pins27 },
   { name: 'LEOX LXT-010S-H', link: '/ont-leox-lxt-010s-h', access: 'pads' },
   { name: 'Nokia G-010S-A', link: '/ont-nokia-g-010s-a', access: 'pins', table: true, ...pins36 },
-  { name: 'Nokia G-010S-B', link: '/ont-nokia-g-010s-b', access: 'pins', table: true, ...pins27 },
+  { name: 'Nokia G-010S-B', link: '/ont-nokia-g-010s-b', access: 'pins', table: true, ...pins36 },
   { name: 'Nokia G-010S-P', link: '/ont-nokia-g-010s-p', access: 'pins', table: true, ...pins27 },
   { name: 'ODI DFP-34X-2C2', link: '/ont-odi-realtek-dfp-34x-2c2', access: 'pads', reported: true },
   { name: 'Potron X-ONU-SFPP', link: '/xgs/ont-potron-technology-x-onu-sfpp', access: 'pins', ...pins27 },
