@@ -21,7 +21,6 @@ pon: GPON
 | System       | Customized Linux by ZTE                                           |
 | 2.5GBaseT    | No                                                                |
 | Ethernet     | 4x1G                                                              |
-| Wi-Fi        | Wi-Fi 4 (802.11n), 2x2 2.4 GHz only                               |
 | Optics       | Unknown                                                           |
 | IP address   | 192.168.1.1                                                       |
 | Web Gui      | ✅ user `admin`, password is device MAC Address, or defined by ISP |
@@ -29,6 +28,14 @@ pon: GPON
 | Telnet       | ✅ [^1]                                                            |
 | Serial       | ✅ [^2]                                                            |
 | Form Factor  | ONT                                                               |
+
+# Wi-Fi
+
+| Band    | Standard          | MIMO | Max PHY rate | Chipset |
+| ------- | ----------------- | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n) | 2x2  | 300 Mbps     |         |
+
+Source: [ZTE](https://www.zte.com.cn/global/product_index/smart_home_en/ont/zxhn-f660/zxhn-f660.html).
 
 <ImageFigure file="zte-f660/top.jpg" alt="A photo of the ZTE F660's outer bodyshell from the top-front angle. The two rear antennae, as well as the device's status lights, are visible.'" caption="F660 Top and Front Body View" />
 

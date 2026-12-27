@@ -22,7 +22,6 @@ pon: GPON, EPON
 | BogoMIPS        | 597.60MHz / 766.77MHz                                                  |
 | System          | Linux 4.4.140 (GCC Realtek MSDK-4.8.5p1 Build 3068)                    |
 | Ethernet ports  | 2x1G                                                                   |
-| Wi-Fi           | Wi-Fi 5 (802.11ac), RTL8192F and RTL8812FE                             |
 | Optics          | SC/APC                                                                 |
 | IP address      | 192.168.1.1 or 192.168.8.1                                             |
 | Web Gui         | ✅ user `super`, password `opticalink` OR user `User`, password `User` |
@@ -31,6 +30,15 @@ pon: GPON, EPON
 | Serial baud     | 115200                                                                 |
 | Serial encoding | 8-N-1                                                                  |
 | Form Factor     | ONT HGU                                                                |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset           |
+| ------- | ------------------ | ---- | ------------ | ----------------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     | Realtek RTL8192F  |
+| 5 GHz   | Wi-Fi 5 (802.11ac) | 2x2  | 867 Mbps     | Realtek RTL8812FE |
+
+Deduced from the chips in the boot log.
 
 
 <ImageFigure file="yotc-m2-2050-g40-top.jpg" alt="YOTC M2-2050-G40 Top" caption="YOTC M2-2050-G40 Top" /> 

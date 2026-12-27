@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector, wifiStandard } from '../.vitepress/theme/lib/modules.js';
+import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from '../.vitepress/theme/lib/modules.js';
 
 test('isSfpModule recognizes only the SFP modules', () => {
     for (const s of ['miniONT SFP', 'miniONT SFP+', 'SFP+']) assert.equal(isSfpModule(s), true, s);
@@ -55,16 +55,4 @@ test('ethernetSpeed finds the fastest port', () => {
     assert.equal(ethernetSpeed('No'), '1G');
     assert.equal(ethernetSpeed('Unknown'), '');
     assert.equal(ethernetSpeed(), '');
-});
-
-test('wifiStandard finds the generation', () => {
-    assert.equal(wifiStandard('Wi-Fi 7 (802.11be) Dual-Band'), 'Wi-Fi 7');
-    assert.equal(wifiStandard('Wi-Fi 6 (802.11ax) 2.4 GHz and 5 GHz, 4x4'), 'Wi-Fi 6');
-    assert.equal(wifiStandard('RTL8192XBR 2x2 2.4Ghz (bgn+ax), RTL8832BR 2x2 5Ghz (an+ac+ax)'), 'Wi-Fi 6');
-    assert.equal(wifiStandard('802.11ac'), 'Wi-Fi 5');
-    assert.equal(wifiStandard('Wi-Fi 5, Wi-Fi 6 or Wi-Fi 7 (depends on the version)'), 'Wi-Fi 5/6/7');
-    assert.equal(wifiStandard('Broadcom (DHD driver, PCIe)'), 'Yes');
-    assert.equal(wifiStandard('Yes'), 'Yes');
-    assert.equal(wifiStandard('No'), '');
-    assert.equal(wifiStandard(), '');
 });

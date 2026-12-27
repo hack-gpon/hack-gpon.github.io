@@ -21,7 +21,6 @@ pon: GPON, EPON
 | Bootloader      | U-Boot 2019.07                                           |
 | Kernel          | Linux 4.19                                               |
 | Ethernet        | 3 1GbE LAN, 1 2.5GbE WAN                               |
-| Wi-Fi           | Wi-Fi 6 (802.11ax), Broadcom (DHD driver, PCIe)          |
 | USB             | USB 2.0 + USB 3.0                                       |
 | Optics          | SC/APC                                                   |
 | IP address      | 192.168.1.1                                              |
@@ -32,6 +31,15 @@ pon: GPON, EPON
 | Serial baud     | 115200                                                   |
 | Serial encoding | 8-N-1                                                    |
 | Form Factor     | CPE with ONT                                             |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset  |
+| ------- | ------------------ | ---- | ------------ | -------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    | Broadcom |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 4804 Mbps    | Broadcom |
+
+Source: [TP-Link datasheet](https://manuals.plus/m/4f59727ddc9588b36f378c8a77960ba6b8c9c4dd1f9d496e2b82d92dac0990c2).
 
 The XX800V is a GPON router provided by WINDTRE (Italian ISP). It is based on the Broadcom BCM6856 PON SoC with quad-core Cortex-A53 processor. The SDK configuration also enables EPON (with 10G support) and VoIP.
 

@@ -27,7 +27,6 @@ The KingType PNC11C is a compact, multi-service EPON Optical Network Unit (ONU) 
 | Load addr        |                                             |
 | HSGMII           | No                                          |
 | Ethernet ports   | 1x1G                                        |
-| Wi-Fi            | Wi-Fi 4 (802.11n), 2.4 GHz only             |
 | Optics           | SC/APC                                      |
 | IP address       | 192.168.1.1                                 |
 | Web Gui          | ✅ Username: `super` Password: `kingT#92Su` |
@@ -37,3 +36,9 @@ The KingType PNC11C is a compact, multi-service EPON Optical Network Unit (ONU) 
 | Serial baud      | 115200                                      |
 | Serial encoding  |                                             |
 | Form Factor      | ONU                                         |
+
+# Wi-Fi
+
+| Band    | Standard          | MIMO | Max PHY rate | Chipset |
+| ------- | ----------------- | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n) | 2x2  | 300 Mbps     |         |

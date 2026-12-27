@@ -20,7 +20,6 @@ pon: GPON
 | System       |                               |
 | 2.5GBaseT    | Yes                           |
 | Ethernet     | 3 1GbE, 1 2.5GbE LAN          |
-| Wi-Fi        | Wi-Fi 6 (802.11ax), 4x4       |
 | Optics       | SC/APC or SC/UPC              |
 | IP address   | 192.168.1.1                   |
 | Web Gui      | Random password               |
@@ -28,6 +27,15 @@ pon: GPON
 | Telnet       | ✅ [^1]                       |
 | Serial       | Only RX                       |
 | Form Factor  | ONT                           |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset |
+| ------- | ------------------ | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    |         |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 4804 Mbps    |         |
+
+Source: [ZTE](https://www.zte.com.cn/global/product_index/smart_home_en/ont/zxhn-f6645p/zxhn-f6645p.html).
 
 ## List of partitions 
 

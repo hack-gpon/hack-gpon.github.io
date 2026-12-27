@@ -19,7 +19,6 @@ pon: GPON
 | RAM          |                                       |
 | System       |                                       |
 | Ethernet     | 4 1GbE LAN                            |
-| Wi-Fi        | Wi-Fi 5 (802.11ac)                    |
 | Optics       | SC/APC                                |
 | IP address   | 192.168.1.1                           |
 | Web Gui      | ✅ user `1234`, password `1234`       |
@@ -27,6 +26,15 @@ pon: GPON
 | Telnet       | ✅ (see [Enable SSH and Telnet](#enable-ssh-and-telnet)) |
 | Serial       |                                       |
 | Form Factor  | CPE with ONT                          |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset           |
+| ------- | ------------------ | ---- | ------------ | ----------------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     | Broadcom BCM43217 |
+| 5 GHz   | Wi-Fi 5 (802.11ac) | 3x3  | 1300 Mbps    | Broadcom BCM43602 |
+
+Sources: [DeviWiki](https://deviwiki.com/wiki/Sagemcom_F@ST_5655_V2), [TechInfoDepot](https://techinfodepot.shoutwiki.com/wiki/Sagemcom_F@ST_5655_V2).
 
 The F@st 5655v2 is the GPON modem of the Spanish ISPs MásMóvil, Pepephone and Yoigo.
 

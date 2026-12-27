@@ -22,7 +22,6 @@ pon: GPON, XGS-PON
 | Load addr       |                                                                          |
 | SFP             | 1GBASE-BX10 (only FRITZ!SFP AON), PON equivalent symbol GPON and XGS-PON |
 | Ethernet        | 2 1GbE, 1 2.5GbE LAN/WAN                                                 |
-| Wi-Fi           | Wi-Fi 6 (802.11ax), 2x2 2.4 GHz and 5 GHz                                |
 | Optics          | SC/UPC                                                                   |
 | IP address      | 192.168.1.254                                                            |
 | Web Gui         | ✅                                                                       |
@@ -32,5 +31,14 @@ pon: GPON, XGS-PON
 | Serial baud     | 115200                                                                   |
 | Serial encoding | 8-N-1                                                                    |
 | Form Factor     | CPE with SFP w/o MAC support                                             |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset |
+| ------- | ------------------ | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 2x2  | 574 Mbps     |         |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 2402 Mbps    |         |
+
+Source: [FRITZ!](https://fritz.com/en/products/fritzbox/fritzbox-5530-fiber/technical-specifications).
 
 <!--@partial: ./_partials/avm_fritzbox.md-->

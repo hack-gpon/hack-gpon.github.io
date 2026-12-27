@@ -17,6 +17,18 @@ has_children: false
 | SGMII        | ✅                   | ✅                   | ✅                   |
 | Type         | Router               | Router               | Router               |
 
+# Wi-Fi
+
+| Model                       | Band    | Standard           | MIMO | Max PHY rate | Chipset                       |
+| --------------------------- | ------- | ------------------ | ---- | ------------ | ----------------------------- |
+| BPI-R3                      | 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    | MediaTek MT7975N              |
+| BPI-R3                      | 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 4804 Mbps    | MediaTek MT7975P              |
+| BPI-R4 with BPI-R4-NIC-BE14 | 2.4 GHz | Wi-Fi 7 (802.11be) | 2x2  | 688 Mbps     | MediaTek MT7995AV + MT7976CN  |
+| BPI-R4 with BPI-R4-NIC-BE14 | 5 GHz   | Wi-Fi 7 (802.11be) | 3x3  | 4323 Mbps    | MediaTek MT7995AV + MT7976CN  |
+| BPI-R4 with BPI-R4-NIC-BE14 | 6 GHz   | Wi-Fi 7 (802.11be) | 3x3  | 8647 Mbps    | MediaTek MT7995AV + MT7977IAN |
+
+The BPI-R4 has no Wi-Fi on board: the values are those of the optional [BPI-R4-NIC-BE14](https://docs.banana-pi.org/en/BPI-R4/BananaPi_BPI-R4-NIC-BE14) (BE13500) module.
+
 # Notes
 ## SFP power behavior on the Banana Pi R4  
 Unlike some devices, the Banana Pi R4 does not apply 3.3 V to the SFP cage immediately when a module is inserted.  

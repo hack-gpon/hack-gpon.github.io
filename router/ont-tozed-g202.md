@@ -20,7 +20,6 @@ The Tozed Kangwei ZLT G202 is a dual-band Wi-Fi 5 (AC1200) GPON Optical Network 
 | Flash Size      | 128 MB                                                                                         |
 | CPU Arch        | 32-bit ARMv7-A                                                                                 |
 | CPU Clock       | 1.0GHz                                                                                         |
-| Wi-Fi           | Wi-Fi 5 (802.11ac), MT7603E(2.4)/MT7613E(5GHz)                                                 |
 | Ethernet Switch | ZTE ZX279128S SoC                                                                              |
 | Bootloader      | U-Boot 2013.04                                                                                 |
 | System          | Linux 4.1.25+                                                                                  |
@@ -35,6 +34,13 @@ The Tozed Kangwei ZLT G202 is a dual-band Wi-Fi 5 (AC1200) GPON Optical Network 
 | Serial baud     | 115200                                                                                         |
 | Serial encoding | 8-N-1                                                                                          |
 | Form Factor     | ONT(Can be change to EPON)                                                                     |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset          |
+| ------- | ------------------ | ---- | ------------ | ---------------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     | MediaTek MT7603E |
+| 5 GHz   | Wi-Fi 5 (802.11ac) | 2x2  | 867 Mbps     | MediaTek MT7613E |
 
 ::: details G202 boot dump
 <<< ./serial_dump/g202.txt

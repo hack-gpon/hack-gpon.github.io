@@ -37,3 +37,10 @@ The other documented ONTs, without Wi-Fi, built from the same table. `Ethernet` 
 The devices with Wi-Fi: ONTs with an integrated router (HGU) and routers with a PON or SFP port.
 
 <ModuleList kind="hgu" />
+
+## Wi-Fi
+
+The radios of the routers, HGUs and SFP cages with Wi-Fi, one row for each band. The PHY rate is the highest one of
+the radio with the MIMO streams and the channel width it supports: the real throughput is lower.
+
+<WifiList />

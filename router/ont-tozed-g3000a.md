@@ -20,7 +20,6 @@ The Tozed Kangwei G3000A is a dual-band AX3000 Wi-Fi 6 xPON Optical Network Term
 | Flash Size      | 128 MB                                                                                         |
 | CPU Arch        | 32-bit ARMv7-A                                                                                 |
 | CPU Clock       | 1.0GHz                                                                                         |
-| Wi-Fi           | Wi-Fi 6 (802.11ax), MT7916AN(WED)/MT7976CN(2.4/5GHz)                                           |
 | Ethernet Switch | EcoNet EN7529CT SoC                                                                            |
 | Bootloader      | U-Boot 2014.04-rc1                                                                             |
 | System          | Linux version 4.4.115                                                                          |
@@ -35,6 +34,13 @@ The Tozed Kangwei G3000A is a dual-band AX3000 Wi-Fi 6 xPON Optical Network Term
 | Serial baud     | 115200                                                                                         |
 | Serial encoding | 8-N-1                                                                                          |
 | Form Factor     | ONT(Can be change to EPON)                                                                     |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset                      |
+| ------- | ------------------ | ---- | ------------ | ---------------------------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 2x2  | 574 Mbps     | MediaTek MT7916AN + MT7976CN |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 2402 Mbps    | MediaTek MT7916AN + MT7976CN |
 
 ::: details G3000A boot dump
 <<< ./serial_dump/g3000a.txt

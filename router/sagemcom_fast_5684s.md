@@ -23,7 +23,6 @@ pon: XGS-PON
 | System       | Linux 4.1.52 (Broadcom SDK 5.02L.07)                                    |
 | Ethernet     | 4x 1GbE LAN, 1x 10GbE (LAN or WAN for an external ONT)                  |
 | SFP          | 1x SFP+ (XGS-PON stick Sagemcom CS50001)                                |
-| Wi-Fi        | Wi-Fi 6 (802.11ax) 2.4 GHz and 5 GHz, 4x4                               |
 | USB          | 2x USB (1x USB 3.0)                                                     |
 | Phone        | 2x FXS (Phone1, Phone2)                                                 |
 | IP address   |                                                                         |
@@ -32,6 +31,13 @@ pon: XGS-PON
 | Telnet       |                                                                         |
 | Serial       |                                                                         |
 | Form Factor  | CPE with SFP                                                            |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset |
+| ------- | ------------------ | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  |              |         |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  |              |         |
 
 The F@st 5684S is the modem of the TIM FTTH offers up to 10 Gbps (TIM Sagemcom 10 Gb). The XGS-PON line is terminated by the Sagemcom CS50001 SFP+ stick installed in the SFP+ cage of the modem; on the 2.5 Gbps lines TIM can install an external ONT connected to the 10GbE port.
 

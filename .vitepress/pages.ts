@@ -18,7 +18,8 @@ import {
   sdks,
   seriesInfo
 } from './theme/lib/kernel.js'
-import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector, wifiStandard } from './theme/lib/modules.js'
+import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
+import { parseWifi, wifiSummary } from './theme/lib/wifi.js'
 
 export const root = path.resolve(__dirname, '..')
 
@@ -374,6 +375,40 @@ export interface OntModule {
   optics: string
 }
 
+/** Radio of a device: a row of its "Wi-Fi" table, see `theme/lib/wifi.js`. */
+export interface WifiRadio {
+  variant: string
+  band: string
+  standard: string
+  mimo: string
+  rate: string
+  chipset: string
+}
+
+export interface WifiDevice {
+  url: string
+  title: string
+  radios: WifiRadio[]
+}
+
+const wifiRadios = new Map<string, WifiRadio[]>()
+
+for (const page of pages) {
+  if (!['router', 'sfp-cage'].includes(page.collection ?? '') || page.frontmatter.redirect_to) continue
+  try {
+    const radios = parseWifi(fs.readFileSync(path.join(root, page.file), 'utf8')) as WifiRadio[]
+    if (radios.length) wifiRadios.set(page.url, radios.map((r) => ({ ...r, chipset: cellText(r.chipset) })))
+  } catch (e) {
+    throw new Error(`[wifi] ${page.file}: ${(e as Error).message}`)
+  }
+}
+
+/** The statistics page lists them with the `<WifiList />` component. */
+export const wifiDevices: WifiDevice[] = pages
+  .filter((p) => wifiRadios.has(p.url))
+  .map((p) => ({ url: p.url, title: String(p.frontmatter.title).trim(), radios: wifiRadios.get(p.url)! }))
+  .sort((a, b) => a.title.localeCompare(b.title))
+
 /** Values of the `pon` key of the router pages (comma separated). */
 const ponStandards = ['GPON', 'XGS-PON', 'EPON']
 
@@ -436,7 +471,7 @@ for (const page of pages) {
         kind === 'sfp'
           ? knownText(cell('SFP interfaces'))
           : (kind === 'hgu' && knownText(cell('Ethernet ports', 'Ethernet'))) || speed,
-      wifi: kind === 'hgu' ? wifiStandard(cell('Wi-Fi')) : '',
+      wifi: kind === 'hgu' ? wifiSummary(wifiRadios.get(page.url) ?? []) : '',
       optics: opticalConnector(cell('Optics'))
     })
   }

@@ -45,14 +45,3 @@ export function ethernetSpeed(base2g5 = '', base10g = '', other = '') {
 export function manufacturer(odm = '', vendor = '') {
   return knownText(odm.includes('✅') ? vendor : odm)
 }
-
-/** Wi-Fi generation (all of them, when it depends on the version), or `Yes` when the text does not tell it. */
-export function wifiStandard(text = '') {
-  const value = knownText(text)
-  if (!value || /^(no\b|❌)/i.test(value)) return ''
-  const generations = new Set([...value.matchAll(/\bWi-?Fi\s*([4-7]E?)\b/gi)].map((m) => m[1].toUpperCase()))
-  if (generations.size) return `Wi-Fi ${[...generations].join('/')}`
-  const standards = { be: 7, ax: 6, ac: 5, n: 4 }
-  const found = Object.keys(standards).find((s) => new RegExp(`(\\b|802\\.11)${s}\\b`).test(value))
-  return found ? `Wi-Fi ${standards[found]}` : 'Yes'
-}

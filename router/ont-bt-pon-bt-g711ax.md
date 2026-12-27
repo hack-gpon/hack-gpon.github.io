@@ -19,7 +19,6 @@ pon: GPON, EPON
 | RAM             | DDR3 256MiB                                                                |
 | CPU             | Formosa MIPS interAptiv (multi) V2.0                                       |
 | CPU Clock       | 1150MHz                                                                    |
-| Wi-Fi           | RTL8192XBR 2x2 2.4Ghz (bgn+ax), RTL8832BR 2x2 5Ghz (an+ac+ax)              |
 | Bootloader      | U-Boot 2020.01                                                             |
 | System          | Linux 4.4.140 (Realtek MSDK-4.8.5p1 Build 3068)                            |
 | Load addr       | 80010000                                                                   |
@@ -35,6 +34,15 @@ pon: GPON, EPON
 | Serial baud     | 115200                                                                     |
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT HGU                                                                    |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset            |
+| ------- | ------------------ | ---- | ------------ | ------------------ |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 2x2  | 574 Mbps     | Realtek RTL8192XBR |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 1201 Mbps    | Realtek RTL8832BR  |
+
+Source: [TechInfoDepot](https://techinfodepot.shoutwiki.com/wiki/BT-PON_BT-G711AX).
 
 ## Serial
 <ImageFigure file="bt-g711ax-serial.jpg" alt="BT-G711AX" caption="BT-G711AX: serial pinout" />

@@ -19,6 +19,13 @@ alias: EX5601-T0
 | SGMII    | ✅                                       |
 | Type     | Router                                   |
 
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset          |
+| ------- | ------------------ | ---- | ------------ | ---------------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    | MediaTek MT7986a |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 4804 Mbps    | MediaTek MT7986a |
+
 # Zyxel EX5601-T0
 ## List of partitions
 

@@ -4,6 +4,7 @@ import { Liquid } from 'liquidjs'
 import type MarkdownIt from 'markdown-it'
 import footnote from 'markdown-it-footnote'
 import { resolveLink } from './pages'
+import { wifiBands, wifiGeneration } from './theme/lib/wifi.js'
 
 const liquid = new Liquid()
 
@@ -97,6 +98,47 @@ function hardwareSpecs(md: MarkdownIt) {
   }
 }
 
+/** "Wi-Fi" table: coloured bands and standards, one cell for all the bands of a variant, as in the `<WifiList />` component. */
+function wifiSpecs(md: MarkdownIt) {
+  md.core.ruler.push('wifi_specs', (state) => {
+    const tokens = state.tokens
+    const heading = tokens.findIndex((t, i) => t.type === 'heading_open' && tokens[i + 1]?.content.trim() === 'Wi-Fi')
+    const table = heading + 3
+    if (heading === -1 || tokens[table]?.type !== 'table_open') return
+    tokens[table].attrJoin('class', 'wifi-specs')
+    for (let i = table; tokens[i].type !== 'table_close'; i++) {
+      const text = tokens[i].content
+      const generation = wifiGeneration(text)
+      if (tokens[i].type !== 'inline') continue
+      const badge = wifiBands.includes(text)
+        ? ['wifi-band', 'data-band', text]
+        : generation
+          ? ['wifi-standard', 'data-generation', String(generation)]
+          : /^\d+ Mbps$/.test(text)
+            ? ['wifi-rate']
+            : undefined
+      if (!badge) continue
+      const open = new state.Token('span_open', 'span', 1)
+      open.attrSet('class', badge[0])
+      if (badge[1]) open.attrSet(badge[1], badge[2])
+      tokens[i].children = [open, ...(tokens[i].children ?? []), new state.Token('span_close', 'span', -1)]
+    }
+    if (tokens.slice(table).find((t) => t.type === 'inline')?.content === 'Band') return
+    // the first cell (td_open, inline, td_close) of the consecutive rows of the same variant
+    let first: { cell: (typeof tokens)[number]; name: string; rows: number } | undefined
+    for (let i = table; tokens[i].type !== 'table_close'; i++) {
+      if (tokens[i].type !== 'tr_open' || tokens[i + 1].type !== 'td_open') continue
+      const name = tokens[i + 2].content
+      if (first?.name === name) {
+        first.cell.attrSet('rowspan', String(++first.rows))
+        tokens.splice(i + 1, 3)
+      } else {
+        first = { cell: tokens[i + 1], name, rows: 1 }
+      }
+    }
+  })
+}
+
 /** ```mermaid code blocks are rendered client side by the <Mermaid> component. */
 function mermaid(md: MarkdownIt) {
   const fence = md.renderer.rules.fence!
@@ -118,5 +160,6 @@ export function configureMarkdown(md: MarkdownIt) {
   md.use(footnote)
   md.use(canonicalLinks)
   md.use(hardwareSpecs)
+  md.use(wifiSpecs)
   md.use(mermaid)
 }

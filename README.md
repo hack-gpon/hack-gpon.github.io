@@ -111,6 +111,25 @@ The Statistics page also lists every ONT page with a "Hardware Specifications" t
 "Router & HGU" when the page is in the `router` folder, otherwise under "ONT modules". The columns come from the rows of
 that table; the missing ones stay empty.
 
+### Wi-Fi of the devices
+
+The pages of the `router` and `sfp-cage` folders document their radios in a `# Wi-Fi` section, right after the "Hardware
+Specifications" table, with a row for each band. The Statistics page lists them all.
+
+```md
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset  |
+| ------- | ------------------ | ---- | ------------ | -------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 2x2  | 574 Mbps     | MT7976CN |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 2402 Mbps    | MT7976CN |
+```
+
+- `Band`: `2.4 GHz`, `5 GHz` or `6 GHz`; `Standard`: the best one of the band, `Wi-Fi 4 (802.11n)`, `Wi-Fi 5 (802.11ac)`,
+  `Wi-Fi 6 (802.11ax)` or `Wi-Fi 7 (802.11be)`. The build fails with other values.
+- `Max PHY rate`: the one of the widest channel the radio supports. Leave the values you do not know empty.
+- If the page has more variants of the device, add a column with their name before `Band`, e.g. `Model`.
+
 ## Syntax
 
 Alerts:

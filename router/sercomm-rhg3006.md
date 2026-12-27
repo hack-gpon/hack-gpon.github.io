@@ -20,9 +20,6 @@ pon: GPON
 | Optics          | SC/APC                     |
 | IP address      | 192.168.1.1/24             |
 | POTS            | 2x RJ11                    |
-| Wi-Fi           | Wi-Fi 6 (802.11ax)         |
-| WLAN 2.4Ghz     | 802.11b/g/n/ax 4×4 MU-MIMO |
-| WLAN 5Ghz       | 802.11a/ac/ax  4×4 MU-MIMO |
 | Web Gui         | ✅                         |
 | SSH             |                            |
 | Telnet          |                            |
@@ -30,6 +27,15 @@ pon: GPON
 | Serial baud     | 115200                     |
 | Serial encoding | 8-N-1                      |
 | Form Factor     | ONT HGU                    |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset           |
+| ------- | ------------------ | ---- | ------------ | ----------------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    | Broadcom BCM43684 |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 4804 Mbps    | Broadcom BCM43684 |
+
+Source: [BandaAncha](https://bandaancha.eu/articulos/router-wifi-6-vodafone-sercomm-rhg3006-9804).
 
 
 <ImageFigure file="rhg3006/rhg3006-pcb-top.jpg" alt="Sercomm RHG3006 top" caption="Sercomm RHG3006 top" />

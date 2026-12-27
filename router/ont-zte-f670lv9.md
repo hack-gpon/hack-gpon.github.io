@@ -15,10 +15,16 @@ The ZTE ZXHN F670L is an AC1200 dual-band Wi-Fi 5 (802.11ac) GPON optical networ
 | Vendor/Brand | ZTE                                              |
 | Model        | F670L v9                                         |
 | Ethernet     | 4x1G or 1x1G + 3x100M (depends on the revision)  |
-| Wi-Fi        | Wi-Fi 5 (802.11ac)                               |
 | POTS ports   | 1xRJ11                                           |
 | Optics       | SC/APC                                           |
 | Form Factor  | ONT HGU                                          |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset |
+| ------- | ------------------ | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     |         |
+| 5 GHz   | Wi-Fi 5 (802.11ac) | 2x2  | 867 Mbps     |         |
 
 # Advanced Configuration
 

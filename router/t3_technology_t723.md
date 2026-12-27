@@ -19,13 +19,19 @@ pon: GPON
 | RAM              | 512 MB DDR (`434M` exposed by the kernel boot arguments)      |
 | System           | Huawei Dopra/WAP-derived Linux 5.10.0                        |
 | Ethernet         | 1x 2.5GbE LAN, 3x 1GbE LAN                                  |
-| Wi-Fi            | Wi-Fi 7                                                      |
 | Voice            | 1x POTS                                                      |
 | Web Gui          | ✅ HTTPS                                                     |
 | SSH              | Disabled by default; vendor WAP CLI when enabled              |
 | Telnet           | Disabled by default; vendor WAP CLI when enabled              |
 | Serial           | `ttyAMA1`, 115200 baud in boot arguments; physical access untested |
 | Form Factor      | Wi-Fi 7 CPE with integrated GPON ONT                         |
+
+# Wi-Fi
+
+| Band    | Standard           | MIMO | Max PHY rate | Chipset |
+| ------- | ------------------ | ---- | ------------ | ------- |
+| 2.4 GHz | Wi-Fi 7 (802.11be) |      |              |         |
+| 5 GHz   | Wi-Fi 7 (802.11be) |      |              |         |
 
 <ImageFigure file="t3-t723/top.jpg" alt="TrueOnline-branded T3 Technology T723" caption="TrueOnline-branded T3 Technology T723 (credentials redacted)" />
 
