@@ -59,9 +59,9 @@ const labels = {
     lines(588, 56, [70, 56, 62]) +
     bars(438, 62, 128, 40) +
     bars(588, 96, 112, 14),
-  nokia: () =>
+  nokia: (d) =>
     r(424, 22, 286, 96, 'label', 3) +
-    t(436, 42, 15, 'G-010S-A') +
+    t(436, 42, 15, d.model) +
     lines(436, 52, [110, 88, 64], 10) +
     bars(436, 84, 132, 26) +
     bars(586, 38, 14, 64) +
@@ -86,7 +86,7 @@ const labels = {
 }
 const label = (d, x, w) =>
   d.label
-    ? labels[d.label]()
+    ? labels[d.label](d)
     : r(x, 22, w, 96, 'label', 4) +
       t(x + 14, 46, 17, d.brand) +
       t(x + 14, 65, 13, d.model) +
@@ -253,7 +253,7 @@ const draw = {
     p('M258 62L268 70L258 78z', 'ink') +
     r(336, 18, 184, 104, 'label', 3) +
     (d.label
-      ? labels[d.label]()
+      ? labels[d.label](d)
       : t(356, 44, 16, 'GPON ONU SFP') + lines(356, 56, [130]) + bars(356, 66, 140, 24) + lines(366, 106, [104])),
   zteTop: () =>
     r(236, 3, 484, 134, 'body') +
@@ -671,6 +671,7 @@ export const devices = {
   'hisense-ltf7267': { shell: 'hisense', brand: 'HiSense', model: 'LTF7267-BHA+', latch: green },
   'huawei-ma5671a': { shell: 'sourcephotonics', brand: 'Huawei', model: 'MA5671A', latch: green, label: 'huawei' },
   'nokia-g-010s-a': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-A', latch: green, label: 'nokia' },
+  'nokia-g-010s-b': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-B', latch: blue, label: 'nokia' },
   'nokia-g-010s-p': { shell: 'sourcephotonics', brand: 'Nokia', model: 'G-010S-P', latch: green, label: 'alcatel' },
   'odi-dfp-34x-2c2': { shell: 'odi', brand: 'ODI', model: 'DFP-34X-2C2', latch: blue },
   'odi-dfp-34g-2c2-zte': { shell: 'zte', brand: 'ODI', model: 'DFP-34G-2C2', latch: blue },

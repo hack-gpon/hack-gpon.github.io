@@ -30,6 +30,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Install the font of the previews of the links
+        run: sudo apt-get update -q && sudo apt-get install -qy --no-install-recommends fonts-inter
       - name: Install Node deps
         run: npm ci
       - name: Run serial protocol tests
