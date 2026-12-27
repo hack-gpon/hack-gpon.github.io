@@ -48,8 +48,8 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
         <label :for="`${id}-uni`">Port for the OLT
           <select :id="`${id}-uni`" v-model="filters.uni" class="form-control">
             <option value="">All</option>
-            <option value="PPTP">PPTP (bridge, SFU)</option>
-            <option value="VEIP">VEIP (router, HGU)</option>
+            <option value="PPTP">PPTP (SFU)</option>
+            <option value="VEIP">VEIP (HGU)</option>
           </select>
         </label>
       </div>
