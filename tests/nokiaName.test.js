@@ -12,10 +12,10 @@ test('nokiaName explains each part of the name', () => {
     assert.equal(nokiaName('XS-010X-Q').map((p) => p.code).join(''), 'XS010XQ');
 });
 
-test('nokiaName knows the rebranded products and the exception', () => {
+test('nokiaName knows who makes the ONT', () => {
     assert.equal(texts('XS-010S-Z')[5], 'rebranded product');
     assert.equal(texts('G-010S-B')[5], 'Nokia / Alcatel-Lucent');
-    assert.match(texts('G-010G-D')[5], /another manufacturer/);
+    assert.equal(texts('G-010G-D')[5], 'Nokia / Alcatel-Lucent');
 });
 
 test('nokiaName refuses the names with another form', () => {

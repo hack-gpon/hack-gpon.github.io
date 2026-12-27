@@ -11,7 +11,6 @@ Choose a model to see what its name says. Below it there are all the codes.
 <NokiaName pon="GPON" />
 
 - The last letter tells who makes the ONT. Two models that differ only in this letter are different devices, with another hardware and another firmware.
-- The only exception is the [G-010G-D](/ont-nokia-g-010g-d): its letter is one of those of Nokia, but the ONT is made by others.
 - There can be two interfaces, such as `WX` in the XS-250WX-A: Wi-Fi and 10 Gigabit Ethernet.
 - The business models have one more digit after the TV, for the E1 or T1 ports.
 

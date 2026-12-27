@@ -26,9 +26,6 @@ export const nokiaOthers = {
 const codes = Object.fromEntries(nokiaKey.map((p) => [p.id, Object.fromEntries(p.codes)]))
 const count = (n, one) => (n === '0' ? 'none' : `${n} ${one}${n === '1' ? '' : 's'}`)
 
-/** The only one with a letter from A to M that Nokia does not make. */
-const exceptions = ['G-010G-D']
-
 /** Splits a name in its parts: `[{ id, code, title, text }]`, empty when the name has another form. */
 export function nokiaName(name) {
   const [, pon, phones, lan, rf, port, maker] = /^(G|XS|E|I|O)-(\d)(\d)([01])([A-Z]{1,2})-([A-Z])$/.exec(name) ?? []
@@ -41,7 +38,7 @@ export function nokiaName(name) {
     rf: codes.rf[rf],
     port: [...port].map((l) => codes.port[l]).join(' and '),
     // the slide gives A-M and P-Z, nothing for the two letters between them
-    maker: exceptions.includes(name) ? 'another manufacturer, it is the exception' : (codes.maker[made] ?? '')
+    maker: codes.maker[made] ?? ''
   }
   const code = { pon, phones, lan, rf, port, maker }
   return nokiaKey.map(({ id, title }) => ({ id, title, code: code[id], text: text[id] }))
