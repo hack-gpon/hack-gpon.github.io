@@ -25,6 +25,8 @@ parent: CIG
 | Serial           |                 |
 | Form Factor      | miniONT SFP     |
 
+<SfpDrawing name="cig-g-97sp" />
+
 The G-97SP is the newer CIG GPON SFP stick, based on a Realtek board. The older Lantiq based model is the [CIG G-95SP](/ont-cig-g-95sp).
 
 # Miscellaneous Links

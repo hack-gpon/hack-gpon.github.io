@@ -29,6 +29,7 @@ alias: CIG G-97S
 
 <NokiaName name="G-010S-Q" />
 
+<SfpDrawing name="nokia-g-010s-q" />
 <ImageFigure file="g-010s-q-teardown-1.jpg" alt="Nokia G-010S-Q Teardown Up" caption="Nokia G-010S-Q Teardown Up" />
 <ImageFigure file="g-010s-q-teardown-2.jpg" alt="Nokia G-010S-Q Teardown Down" caption="Nokia G-010S-Q Teardown Down" />
 

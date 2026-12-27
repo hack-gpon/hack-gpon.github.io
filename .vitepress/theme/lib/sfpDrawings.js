@@ -632,6 +632,20 @@ const draw = {
     p('M52 88H140v-6h12v6H236', 'thin') +
     combS(250, 44, 4) +
     r(312, 34, 16, 16, 'thin', 1),
+  wasBack: (d) =>
+    plug(0, 140) +
+    open(616) +
+    r(0, 0, 244, 140, 'head', 3) +
+    p('M40 0V140', 'thin') +
+    [6, 88].map((y) => r(56, y, 184, 46, 'metal', 5)).join('') +
+    p('M74 18H232M56 122H136v6h12v-6H232', 'thin') +
+    r(24, 61, 206, 18, 'metal', 4) +
+    r(12, 30, 20, 22, 'metal', 3) +
+    r(12, 88, 20, 22, 'metal', 3) +
+    p('M250 14q26 -10 52 0q-26 12 -52 0zM250 126q26 -12 52 0q-26 10 -52 0z', 'hole') +
+    r(258, 44, 56, 52, 'thin', 1) +
+    p('M290 62L304 70L290 78z', 'ink') +
+    label(d, 344, 256),
   ptTop: (d) =>
     r(244, 3, 476, 134, 'body') +
     p('M334 3H398V22L420 40V100L398 118V137H334', 'thin') +
@@ -848,7 +862,8 @@ const shells = {
     left: -80,
     views: [
       ['top', 'wasTop', 0, 140],
-      ['side', 'wasSide', 94, 112]
+      ['side', 'wasSide', 94, 112],
+      ['bottom', 'wasBack', 0, 140]
     ]
   },
   potron: {
@@ -877,11 +892,13 @@ export const devices = {
   'bfw-was-110': { shell: 'was110', brand: 'BFW Solutions', model: 'WAS-110', latch: green },
   'carlitoxxpro-cpgos03-0490-v2': { shell: 'zte', brand: 'CarlitoxxPro', model: 'CPGOS03-0490 v2', latch: blue, label: 'small' },
   'cig-g-95sp': { shell: 'cig', brand: 'CIG', model: 'G-95SP', latch: green },
+  'cig-g-97sp': { shell: 'cig', brand: 'CIG', model: 'G-97SP', latch: green },
   'cig-xe-99s': { shell: 'fins', brand: 'CIG', model: 'XE-99S', latch: blue },
   'conbic-pmg3000-d20b-c': { shell: 'conbic', brand: 'CONBIC', model: 'PMG3000-D20B-C', latch: green },
   'd-link-dpn-100-a2': { shell: 'tw', brand: 'D-Link', model: 'DPN-100 Rev A2', latch: blue },
   'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green, sides: ['top'] },
   'allnet-bm410': { shell: 'fins', brand: 'ALLNET', model: 'ALL-BM410-XGSPON-GBIC', latch: green },
+  'ecin-en-xgsfpp-omac-v2': { shell: 'was110', brand: 'E.C.I. Networks', model: 'EN-XGSFPP-OMAC-V2', latch: green },
   'fs-gpon-onu-34-20bi': { shell: 'sourcephotonics', brand: 'FS.com', model: 'GPON-ONU-34-20BI', latch: green },
   'fs-xgs-onu-25-20ni': { shell: 'fins', brand: 'FS.com', model: 'XGS-ONU-25-20NI', latch: green },
   'halny-hl-gsfp': { shell: 'halny', brand: 'HALNy', model: 'HL-GSFP', latch: green },
@@ -896,6 +913,7 @@ export const devices = {
   'nokia-g-010s-a': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-A', latch: green, label: 'nokia' },
   'nokia-g-010s-b': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-B', latch: blue, label: 'nokia' },
   'nokia-g-010s-p': { shell: 'sourcephotonics', brand: 'Nokia', model: 'G-010S-P', latch: green, label: 'alcatel' },
+  'nokia-g-010s-q': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-Q', latch: green, label: 'nokia' },
   'nokia-xs-010s-q': { shell: 'nokiaX', brand: 'Nokia', model: 'XS-010S-Q', latch: green },
   'odi-dfp-34x-2c2': { shell: 'odi', brand: 'ODI', model: 'DFP-34X-2C2', latch: blue },
   'odi-dfp-34g-2c2-zte': { shell: 'zte', brand: 'ODI', model: 'DFP-34G-2C2', latch: blue },

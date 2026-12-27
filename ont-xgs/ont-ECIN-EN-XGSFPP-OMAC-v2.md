@@ -1,5 +1,5 @@
 ---
-title: E.C.I. Networks EN-XGSPP-OMAC V2
+title: E.C.I. Networks EN-XGSFPP-OMAC V2
 has_children: false
 parent: E.C.I. Networks
 sdk: MaxLinear PRX SDK
@@ -11,7 +11,7 @@ uni: PPTP, VEIP
 |                  |                                          |
 | ---------------- | ---------------------------------------- |
 | Vendor/Brand     | E.C.I. Networks                          |
-| Model            | EN-XGSPP-OMAC-V2                        |
+| Model            | EN-XGSFPP-OMAC-V2                       |
 | Chipset          | [MaxLinear PRX126](/chipset-maxlinear-prx) |
 | Flash            |                                          |
 | RAM              |                                          |
@@ -26,6 +26,8 @@ uni: PPTP, VEIP
 | Serial baud      | 115200                                   |
 | Serial encoding  | 8-N-1                                    |
 | Form Factor      | miniONT SFP+                             |
+
+<SfpDrawing name="ecin-en-xgsfpp-omac-v2" />
 
 ::: warning Note
 This is the V2 version of the E.C.I. Networks stick, based on the MaxLinear PRX126 chipset. It is **not** the same hardware as the [V1](/xgs/ont-ECIN-EN-XGSFPP-OMAC-v1), which is a Cortina CA8271A-based stick identical to the [FS.com XGS-ONU-25-20NI](/xgs/ont-fs-XGS-ONU-25-20NI). The firmware, commands, and configuration procedures are completely different between V1 and V2.
