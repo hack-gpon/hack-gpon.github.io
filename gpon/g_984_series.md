@@ -33,7 +33,7 @@ GPON is the second generation of the ITU-T PONs. The following generations reuse
 
 Since the wavelengths are different, GPON and XGS-PON can share the same ODN: the OLT uses either two ports combined with an external WDM filter (the *coexistence element*, WDM1r, defined in G.984.5), or a single *combo PON* port with both transceivers and the WDM filter integrated in the same optic. Each ONU only sees its own wavelengths, so a GPON ONU keeps working when XGS-PON is added to the same fiber.
 
-The IEEE alternative to the ITU-T PONs is EPON, see [EPON IEEE 802.3ah/av Series](/epon-standard).
+The IEEE alternative to the ITU-T PONs is EPON, see [EPON IEEE 802.3ah/av Series](/epon-standard). For the fibre inside the house there is a standard similar to GPON, see [FTTR](/fttr-standard).
 
 # General Concepts[^zyxel]
 
@@ -54,6 +54,8 @@ The IEEE alternative to the ITU-T PONs is EPON, see [EPON IEEE 802.3ah/av Series
 | 2.48832                | 2.48832                  |
 
 1.24416 Gbps up, 2.48832 Gbps down is the most supported speed combination at current time.
+
+See the [speed calculator](/speed-gpon-eth) for the real speed, without the overhead.
 
 ## Physical layer (G.984.2)[^g9842]
 
@@ -84,7 +86,7 @@ For example a 1:32 splitter introduces about 17 dB of loss, plus about 0.35 dB/k
 
 # GPON Terminology
 
-<ImageFigure file="quick-start/gpon-terminology.png" alt="Overview of GPON Terminology" caption="Overview of GPON Terminology" />
+<PonIdentifiers caption="Overview of GPON Terminology" />
 
 ## ONU Identifier (ONU-ID)[^zyxel]
 * 8 bit identifier (0~255)
@@ -126,7 +128,7 @@ A Transmission Container (T-CONT) is an ONU object representing a group of logic
 
 ## Dynamic Bandwidth Allocation (DBA)
 
-<ImageFigure file="quick-start/pon_dba.jpg" alt="PON DBA Abstraction" caption="PON DBA Abstraction" />
+<PonDba caption="PON DBA Abstraction" />
 
 
 Dynamic Bandwidth Allocation (DBA) is a technique by which traffic bandwidth in a shared telecommunications medium can be allocated on demand and fairly between different users of that bandwidth. It is performed on the upstream traffic[^zyxel].
@@ -139,7 +141,7 @@ DBA basic model supports[^zyxel]:
 - Non-assured bandwidth
 - Best-effort bandwidth (lowest priority)
 
-<ImageFigure file="quick-start/bda-pratical.jpg" alt="Bandwidth Assignment practical example" caption="Bandwidth Assignment practical example" />
+<PonDbaExample caption="Bandwidth Assignment practical example" />
 
 ## GPON transmission basics[^cisco]
 
@@ -165,15 +167,15 @@ ITU-T G.984 defines GEM as the only data transport scheme for GPON. Bandwidth al
 
 As shown in the image, the difference between a downstream and upstream frame. 
 
-<ImageFigure file="quick-start/gtc-layer-framing.png" alt="Downstream and Upstream GTC frame" caption="Downstream and Upstream GTC frame" />
+<GtcLayers kind="timing" caption="Downstream and Upstream GTC frame" />
 
 ### Downstream[^zyxel],[^broadbandforum],[^cisco]
 
-<ImageFigure file="quick-start/gpon-downstream.jpg" alt="GPON Downstream" caption="GPON Downstream" />
+<GtcFrame direction="down" />
 
 A downstream GPON frame has a fixed length of 125 μs and is 38880 bytes long which corresponds to the downstream data rate of 2.48832 Gbps, comprised of two components: physical control block downstream (PCBd) and payload.
 
-<ImageFigure file="quick-start/gtc-layer-frame.png" alt="GTC Layer framing" caption="GTC Layer framing" />
+<GtcLayers kind="sequence" caption="GTC Layer framing" />
 
 The PCBd length range depends on the number of allocation structures per frame. 
 
@@ -187,7 +189,7 @@ PCBd consists of the GTC header and BWmap:
 - GTC Header - Used for frame delimitation, synchronization, and forward error correction (FEC).
 - BWmap - Field notifies every ONU of upstream bandwidth allocation. Specifies the start and end upstream time slots for the T-CONTs of each ONU. This ensures that all ONUs send data based on the time slots specified by the OLT to prevent data conflict.
 
-<ImageFigure file="quick-start/downstream-multiplexing.png" alt="Downstream multiplexing (shaded GEM port indicates multicast)" caption="Downstream multiplexing (shaded GEM port indicates multicast)" />
+<PonMultiplexing caption="Downstream multiplexing (shaded GEM port indicates multicast)" />
 
 1. The OLT sends Ethernet frames from Uplink ports to the GPON service processing module based on configured rules to the PON ports.
 2. The GPON service processing module then encapsulates the Ethernet frames into GEM port data packets for downstream transmission. 
@@ -197,7 +199,7 @@ PCBd consists of the GTC header and BWmap:
 
 ### Upstream[^zyxel],[^broadbandforum],[^cisco]
 
-<ImageFigure file="quick-start/gpon-upstream.jpg" alt="GPON Upstream" caption="GPON Upstream" />
+<GtcFrame direction="up" />
 
 In the Upstream channel, GEM traffic is carried over one or more T-CONTs. The OLT receives the transmission associated with the T-CONT and the frames are forwarded to the GEM TC adapter and then the GEM client.
 
@@ -221,7 +223,7 @@ In the Upstream channel, GEM traffic is carried over one or more T-CONTs. The OL
 - Burst Technology: Upstream packet flow is achieved via bursts, with each ONU/ONT responsible for data transmission within its allocated time slots. When an ONU/ONT is not within its time slot, the device disables transmission of its optical transceiver to prevent other ONU/ONT impact. 
 
 
-<ImageFigure file="quick-start/upstream-multiplexing.png" alt="Upstream multiplexing" caption="Upstream multiplexing" />
+<GponDiagram kind="upstream" caption="Upstream multiplexing" />
 
 1. ONT/ONUs send Ethernet frames to GEM ports based on configured rules that map service ports and GEM ports.
 2. GEM ports encapsulate the Ethernet frames into GEM PDUs and add these PDUs to T-CONT queues based on rules that map GEM ports and T-CONT queues.
@@ -236,7 +238,7 @@ PLOAM and OMCI. The embedded OAM and PLOAM channels manage the functions of the 
 and the GTC layers. The OMCI provides a uniform system for managing higher (service-defining)
 layers.
 
-<ImageFigure file="quick-start/uplane.png" alt="The U-plane protocol stack and identification by Port-ID" caption="The U-plane protocol stack and identification by Port-ID" />
+<GponDiagram kind="uplane" caption="The U-plane protocol stack and identification by Port-ID" />
 
 ## Configuration Methods[^zyxel]
 
@@ -271,6 +273,8 @@ PLOAM (Physical Layer OAM) is the message channel between the OLT and the ONU us
 | `Dying_Gasp`          | ONU → OLT | the ONU is losing the power                                                    |
 
 The serial number is the identifier of the ONU and the password is the only credential checked at the PLOAM level: this is why on Hack GPON the GPON serial number and the PLOAM password are the first parameters to change when an ONU is replaced. Other credentials, such as the LOID, are checked later through OMCI.
+
+See [GPON Auth](/gpon-auth) for the authentication and the ONU states.
 
 ## Security
 
@@ -312,13 +316,13 @@ In GPON the FEC is optional and it is enabled by the OLT independently for each 
 
 GPON has its own layer 2 (the GTC sublayer) below Ethernet: the services (data, POTS, video, TDM) are carried over Ethernet/IP or directly over GEM, and everything is framed by the GTC layer over the PON physical layer.
 
-<ImageFigure file="gpon.jpg" alt="GPON Layering" caption="GPON Layering" />
+<GponDiagram kind="layers" caption="GPON Layering" />
 
 ### Ethernet over GEM[^standardgpon]
 
 The Ethernet frames are carried directly in the GEM frame payload. The preamble and start frame delimiter (SFD) bytes are discarded prior to GEM encapsulation. Each Ethernet frame shall be mapped to a single GEM frame (as shown in Figure) or multiple GEM frames, in which case the fragmentation rules apply.
 
-<ImageFigure file="quick-start/gem_frame.jpg" alt="Frame structure for Ethernet mapping into GEM frame" caption="Frame structure for Ethernet mapping into GEM frame" />
+<GponDiagram kind="ethernet" caption="Frame structure for Ethernet mapping into GEM frame" />
 
 Resolves Ethernet frames and directly maps the data of Ethernet frames into the GEM payload. GEM frames automatically encapsulate header information.
 
@@ -356,6 +360,8 @@ OMCI constitutes the protocol which supports the set of actions performed over a
 - Notifications (Alarm, AVC, TCA, Test Result)
 - There can be multiple instances of any Managed Entity: each instance has the same attributes, actions and notifications even though the values of the attributes may be different from one another.
 
+See [GPON MIB](/mib) for the list of the MEs, [Vendor-Specific MIBs](/vendor-mib) for those of the single vendors, and the [OMCI VLAN parser](/gpon-omci-vlan-parser) to read the VLAN tables.
+
 ### VEIP and PPTP[^huaweiveip],[^cdatatec]
 
 According to the application, ONU can be divided into six types, namely SFU (Single Family Unit) ONU, HGU (Home Gateway Unit) ONU, MDU (Multi-Dwelling Unit) ONU, SBU (Single Business Unit) ONU, MTU (Multi-Tenant Unit) ONU and CBU (Cellular Backhaul Unit) ONU. However, only SFU (Single Family Unit) ONU and HGU (Home Gateway Unit) ONU are used by the end-users in practical applications.
@@ -366,7 +372,7 @@ When the ONU uploads MIBs, the ONU reports only the mandatory MEs and supported 
 
 The ONU should be used according to the device type and report either VEIP or PPTP during MIB upload. The SFU only uses and reports PPTP. VEIP should not be used. HGUs can only use and report VEIPs. PPTP should not be used. The OLT determines the ONU type based on the ONU Type attribute in ME:ONU Capability. Only one VEIP is allowed in each HGU. ONUs will report VEIP or PPTP (Physical Path Termination Point) when MIB is uploaded according to the type of the device, while HGUs can only use and report VEIP rather than PPTP. The OLT will judge the type of each ONU device according to the ONU type attribute in ONU capability.
 
-<ImageFigure file="quick-start/veip.jpg" alt="Service Process of HGU ONU" caption="Service Process of HGU ONU" />
+<GponDiagram kind="veip" caption="Service Process of HGU ONU" />
 
 
 SFU ONUs only support the OMCI management domain. PPTP is what SFU uses and reports, while VEIP is not available. The processing mode of OMCI configured data flow is different from that of RG flow. For OMCI data flow, there is a one-to-one mapping between the GEM port on the WAN side and the UNI port on the LAN side. All data packets can pass through without MAC address learning or forwarding. Wireless interfaces are not allowed in OMCI.
@@ -374,6 +380,8 @@ SFU ONUs only support the OMCI management domain. PPTP is what SFU uses and repo
 SFU ONUs are designed for a single family unit with broadband access terminal function without a more complex home gateway function from the perspective of application and ONU capacity. SFU ONUs, mainly used in FTTH scenarios, typically have 1 or 4 Ethernet interfaces and are available for Ethernet / IP services, optional VoIP services (built-in IAD), or CATV services.
 
 SFU ONUs work under bridging mode (layer 2 of ISO model), support multiple VLAN functions, and their Ethernet port can be configured and managed by the OLT through OMCI / OAM. Combined with a home gateway, SFU ONUs are good at providing strong service capability.
+
+See [GPON PPTP and VEIP](/pptp_veip) for more details.
 
 <hr>
 

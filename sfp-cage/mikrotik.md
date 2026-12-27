@@ -54,6 +54,8 @@ The GPON upstream is ~1.24 Gbps: with a 2.5G link the router can send faster tha
 /queue interface set sfp-sfpplus1 queue=multi-queue-ethernet-default
 ```
 
+Why it happens, and how to check it: [Slow upload to far servers](/slow-upload).
+
 On the devices without a switch chip (e.g. CCR2004-1G-12S+2XS) use a CAKE queue instead:
 
 ```

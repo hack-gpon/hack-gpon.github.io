@@ -222,7 +222,7 @@ Now reboot the ONT and you can access telnet with `ONTUSER` and full power :)
 
 ## Fix upload speed
 
-Switching the upstream buffer from the default dynamic size to a fixed size fixes slow upload. The ONT keeps the setting across reboots.
+Switching the upstream buffer from the default dynamic size to a fixed size fixes slow upload. The ONT keeps the setting across reboots. Why a small buffer makes the upload slow: [Slow upload to far servers](/slow-upload).
 
 Log in as `ONTUSER` (UART or telnet), then:
 ```sh

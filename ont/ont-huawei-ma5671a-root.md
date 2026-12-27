@@ -57,8 +57,8 @@ pip install pyserial
 ```
 1. Make the connections as shown to a TTL adapter except for GND (which should remain detached as it is used as a switch)
 
-<ImageFigure file="ma5671a-root-1.jpg" alt="Example of how the sfp-ttl connection should look like" caption="Example of how the sfp-ttl connection should look like" />
-<ImageFigure file="new-root-procedure/board-molex-arduino.jpg" alt="Example of how the sfp-ttl connection should look like with a custom board" caption="Example of how the sfp-ttl connection should look like with a custom board" />
+<MolexWiring name="Huawei MA5671A" caption="Example of how the sfp-ttl connection should look like with a custom board" />
+
 <ImageFigure file="ma5671a-root-2.jpg" alt="SFP Molex" caption="SFP Molex" />
 
 2. Open Tera Term (or other serial terminal emulators), find the correct serial port of the TTL adapter, change the port on the script on line 7 instead of `COM8`.
@@ -194,7 +194,8 @@ This procedure requires the physical disassembly of the stick, and the use of tw
 Use GND wire as ON/OFF switch, otherwise there will be a slight delay before data is displayed on the console (putty/TeraTerm).
 :::
 
-<ImageFigure file="ma5671a-root-1.jpg" alt="Example of how the sfp-ttl connection should look like" caption="Example of how the sfp-ttl connection should look like" />
+<MolexWiring name="Huawei MA5671A" caption="Example of how the sfp-ttl connection should look like" />
+
 <ImageFigure file="ma5671a-root-2.jpg" alt="Molex SFP" caption="Molex SFP" />
 
 2. Disassemble the stick by releasing the metal tabs that hold the cover in place. There are two tabs, one on each side, inside these holes:

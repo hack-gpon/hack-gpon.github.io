@@ -36,6 +36,8 @@ kernel: 4.4
 
 ## Serial
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the top surface. It’s near the SFP header. TX, RX and ground pads need to be connected to a USB2TTL adapter supporting 3V3 logic.
+
+<SfpSerial name="HiSense LTF7263-BH+" />
 <ImageFigure file="LTF-7263-BH/UART.png" alt="LTF-7263-BH UART" caption="LTF-7263-BH UART" />
 
 ## Custom firmware is interchangeable with

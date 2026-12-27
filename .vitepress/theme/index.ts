@@ -8,10 +8,20 @@ import ChipsetIndex from './components/ChipsetIndex.vue'
 import CigPassword from './components/CigPassword.vue'
 import CrcVerifier from './components/CrcVerifier.vue'
 import CiteAs from './components/CiteAs.vue'
+import EthernetPins from './components/EthernetPins.vue'
 import FirmwareBadge from './components/FirmwareBadge.vue'
 import FirmwareCompatibility from './components/FirmwareCompatibility.vue'
 import FirmwareIndex from './components/FirmwareIndex.vue'
 import FirmwareList from './components/FirmwareList.vue'
+import GtcFrame from './components/GtcFrame.vue'
+import GponDiagram from './components/GponDiagram.vue'
+import UploadBuffer from './components/UploadBuffer.vue'
+import MolexWiring from './components/MolexWiring.vue'
+import GtcLayers from './components/GtcLayers.vue'
+import PonDba from './components/PonDba.vue'
+import PonDbaExample from './components/PonDbaExample.vue'
+import PonIdentifiers from './components/PonIdentifiers.vue'
+import PonMultiplexing from './components/PonMultiplexing.vue'
 import HisensePloam from './components/HisensePloam.vue'
 import ImageFigure from './components/ImageFigure.vue'
 import LantiqEeprom from './components/LantiqEeprom.vue'
@@ -41,10 +51,20 @@ export default {
     app.component('CigPassword', CigPassword)
     app.component('CrcVerifier', CrcVerifier)
     app.component('CiteAs', CiteAs)
+    app.component('EthernetPins', EthernetPins)
     app.component('FirmwareBadge', FirmwareBadge)
     app.component('FirmwareCompatibility', FirmwareCompatibility)
     app.component('FirmwareIndex', FirmwareIndex)
     app.component('FirmwareList', FirmwareList)
+    app.component('GtcFrame', GtcFrame)
+    app.component('GponDiagram', GponDiagram)
+    app.component('UploadBuffer', UploadBuffer)
+    app.component('MolexWiring', MolexWiring)
+    app.component('GtcLayers', GtcLayers)
+    app.component('PonDba', PonDba)
+    app.component('PonDbaExample', PonDbaExample)
+    app.component('PonIdentifiers', PonIdentifiers)
+    app.component('PonMultiplexing', PonMultiplexing)
     app.component('HisensePloam', HisensePloam)
     app.component('ImageFigure', ImageFigure)
     app.component('LantiqEeprom', LantiqEeprom)

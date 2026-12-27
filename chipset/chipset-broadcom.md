@@ -5,16 +5,9 @@ has_children: false
 
 The Broadcom PON SoCs:
 
-- BCM68 series
-  - BCM6838 / BCM68380
-  - BCM6848
-  - BCM68360
-- BCM685x series (routers with integrated PON)
-  - BCM6855 (BCM68252)
-  - BCM6856
-  - BCM6858
-- BCM63153 (routers with integrated PON)
-- BCM55030 (10G-EPON)
+<!--@partial: ./_partials/broadcom.md-->
+
+The **LAN speed** is the fastest speed towards the LAN (Ethernet port or SFP interface) documented for the chipset or seen on its devices, and the single device can be slower. The empty cells are not known yet.
 
 # Devices
 

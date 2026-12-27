@@ -64,6 +64,10 @@ Unlike the [Nokia / Alcatel-Lucent G-010S-P](/ont-nokia-g-010s-p#eeprom), the GP
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the SFP connector.
 
+<SfpSerial name="FS.com GPON-ONU-34-20BI" />
+
+<MolexWiring name="FS.com GPON-ONU-34-20BI" caption="How to connect the stick to the USB-TTL adapter with a Molex board" />
+
 | USB TTL(UART) Adapter | SFP 20pins Molex connector |
 | --------------------- | -------------------------- |
 | 3.3V                  | pin #15 and #16            |

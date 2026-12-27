@@ -63,6 +63,8 @@ ssh ubnt@192.168.1.1 'cat /dev/mtd0' > dev_mtd0
 
 The UART pads are, from the front (SC connector) to the back (SFP connector): GND, VCC, RX, TX[^rtl960x_uf]. On the RTL9601CI (76 pins) the UART is on the pins 12 (TX) and 13 (RX)[^rtl960x_uart].
 
+<SfpSerial name="UFiber UF-Instant" />
+
 # Know Bugs
 
 VLAN swap issue (MEID 171), auto-sensing mode to switch between SGMII/HiSGMII

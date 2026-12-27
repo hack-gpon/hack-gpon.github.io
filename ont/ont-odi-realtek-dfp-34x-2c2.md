@@ -160,6 +160,8 @@ This stick supports dual boot.
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the top surface: it's near the SFP header. TX, RX and ground pads need to be connected to a USB2TTL adapter supporting 3V3 logic.
 
+<SfpSerial name="ODI DFP-34X-2C2" />
+
 <ImageFigure file="ont-odi-realtek-dfp-34x-2c2/ttl.jpg" alt="DFP-34X-2C2 TTL Connection" caption="DFP-34X-2C2 TTL Connection" />
 <ImageFigure file="ont-odi-realtek-dfp-34x-2c2/ttl-2.jpg" alt="DFP-34X-2C2 TTL Pin" caption="DFP-34X-2C2 TTL Pin" />
 
@@ -254,7 +256,7 @@ In `ME 6` (`CircuitPack`), replace `0x454c545812345678` with the hex GPON serial
   diag bandwidth set egress port all rate 4194296
   diag bandwidth set ingress port all rate 4194296
   ```
-- With a 2.5G link the host can send more than the ~1.24 Gbps of the GPON upstream, causing drops and bufferbloat: limit the egress on the host, see [MikroTik](/mikrotik#gpon-upstream-flooding)
+- With a 2.5G link the host can send more than the ~1.24 Gbps of the GPON upstream, causing drops and bufferbloat: limit the egress on the host, see [Slow upload to far servers](/slow-upload) and [MikroTik](/mikrotik#gpon-upstream-flooding)
 
 # Miscellaneous Links
 

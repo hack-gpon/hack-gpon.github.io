@@ -58,11 +58,15 @@ sdk: Lantiq FALC ON SDK
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the SFP connector.
 
+<SfpSerial name="Nokia G-010S-B" />
+
+<MolexWiring name="Nokia G-010S-B" caption="How to connect the stick to the USB-TTL adapter with a Molex board" />
+
 | USB TTL(UART) Adapter | SFP 20pins Molex connector |
 | --------------------- | -------------------------- |
 | 3.3V                  | pin #15 and #16            |
-| TX                    | pin #2                     |
-| RX                    | pin #7                     |
+| TX                    | pin #3                     |
+| RX                    | pin #6                     |
 | GND                   | pin #14 and #10            |
 
 ::: warning Note

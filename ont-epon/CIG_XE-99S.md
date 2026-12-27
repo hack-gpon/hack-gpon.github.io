@@ -38,6 +38,8 @@ kernel: 4.4
 
 The stick has a TTL 3.3V UART console (configured as 115200 8-N-1) that can be accessed from the SFP connector, but no components are mounted.
 
+<SfpSerial name="CIG XE-99S" />
+
 The UART can be accessed by any of the following methods.
 - Touch the needle to a specific point
 - Shorting a specific pad to access from SFP

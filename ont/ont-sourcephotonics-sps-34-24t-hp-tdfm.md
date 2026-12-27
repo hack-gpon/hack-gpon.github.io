@@ -26,10 +26,18 @@ parent: SourcePhotonics
 | Web Gui            |                    |
 | SSH                |                    |
 | Telnet             |                    |
-| Serial             |                    |
+| Serial             | ✅ on SFP          |
 | Form Factor        | miniONT SFP        |
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
+
+## Serial
+
+The stick has a TTL 3.3v UART console that can be accessed from the SFP connector. See the [TTL UART adapter](/ttl-uart-adapter) page.
+
+<SfpSerial name="SourcePhotonics SPS-34-24T-HP-TDFM" />
+
+<MolexWiring name="SourcePhotonics SPS-34-24T-HP-TDFM" caption="How to connect the stick to the USB-TTL adapter with a Molex board" />
 
 # Miscellaneous Links
 

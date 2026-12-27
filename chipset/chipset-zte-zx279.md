@@ -5,13 +5,9 @@ has_children: false
 
 The ZTE SoCs of the ZTE ONTs, running a ZTE Linux:
 
-- FA626TE
-- ZX279110a1
-- ZX279125
-- ZX279127S
-- ZX279128S
-- ZX279133 (HSGMII)
-- ZX279127EVB
+<!--@partial: ./_partials/zte.md-->
+
+The **LAN speed** is the fastest speed towards the LAN (Ethernet port or SFP interface) documented for the chipset or seen on its devices, and the single device can be slower. The empty cells are not known yet.
 
 # Devices
 
