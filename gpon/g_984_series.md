@@ -74,20 +74,45 @@ For example a 1:32 splitter introduces about 17 dB of loss, plus about 0.35 dB/k
 - **Downstream**: the frame starts with a header for all the ONUs, the PCBd, that also has the turns of the upstream (BWmap). The rest is a sequence of GEM frames.
 - **Upstream**: each ONU sends a burst in its turn. The ONUs are at different distances, so during the activation the OLT measures the delay of each one (*ranging*) and gives it an equalization delay: in this way all the ONUs look at the same distance and the bursts do not overlap.
 
+The downstream and the upstream frames both last 125 μs. The upstream one is shifted, and it is made of the bursts of the ONUs:
+
+<ImageFigure file="quick-start/gtc-layer-framing.png" alt="Downstream and Upstream GTC frame" caption="Downstream and Upstream GTC frame" />
+
+The downstream frames follow each other without pauses, and the payload of each one is a sequence of GEM frames:
+
+<ImageFigure file="quick-start/gtc-layer-frame.png" alt="GTC Layer framing" caption="GTC Layer framing" />
+
+## Downstream: from the OLT to the user[^zyxel],[^cisco]
+
+The key is the GEM Port-ID: each ONU has a filter, and keeps only the GEM frames of its ports.
+
+<ImageFigure file="quick-start/downstream-multiplexing.png" alt="Downstream multiplexing (shaded GEM port indicates multicast)" caption="Downstream multiplexing (shaded GEM port indicates multicast)" />
+
+1. The OLT receives the Ethernet frames from the uplink ports and, with its rules, chooses the PON port.
+2. It puts the Ethernet frames into GEM frames, with the Port-ID of the connection.
+3. The GTC frames with the GEM frames go to all the ONUs of the PON port.
+4. Each ONU reads the Port-ID, keeps the GEM frames of its ports and discards the rest.
+5. The ONU takes out the Ethernet frames and sends them to the user.
+
+## Upstream: from the user to the OLT[^zyxel],[^cisco]
+
+The GEM ports are grouped in the T-CONTs, and each T-CONT sends in the turns given by the OLT.
+
+<ImageFigure file="quick-start/upstream-multiplexing.png" alt="Upstream multiplexing" caption="Upstream multiplexing" />
+
+1. The ONU receives the Ethernet frames and, with its rules, chooses the GEM port.
+2. It puts them into GEM frames, and adds these to the queue of the T-CONT of that GEM port.
+3. The T-CONT sends the GEM frames in its turn.
+4. The OLT takes out the Ethernet frames.
+5. The OLT sends them to the uplink port, with its rules.
+
 # Identifiers[^standardgpon]
 
-An ONU has one ONU-ID, one or more T-CONTs, each one with its Alloc-ID, and many GEM ports. The numbers are an example:
+An ONU has one ONU-ID, one or more T-CONTs, each one with its Alloc-ID, and many GEM ports. In this example there are 2 T-CONTs, one for the internet and the TV and one for the phone, and one GEM port for each VLAN:
 
-```mermaid
-graph LR
-    ONU[ONU-ID 12] --- T0[Alloc-ID 12]
-    ONU --- T1[T-CONT 1, Alloc-ID 256]
-    ONU --- T2[T-CONT 2, Alloc-ID 257]
-    T0 --- O[OMCI]
-    T1 --- G1[GEM port 256: Internet, VLAN 10]
-    T1 --- G2[GEM port 257: IPTV, VLAN 11]
-    T2 --- G3[GEM port 258: VoIP, VLAN 20]
-```
+<ImageFigure file="quick-start/gpon-terminology.png" alt="Overview of GPON Terminology" caption="Overview of GPON Terminology" />
+
+`BWG` is the bandwidth given to the T-CONT. The T-CONT of the OMCI, with the Alloc-ID equal to the ONU-ID, is not in the drawing.
 
 | Identifier  | Size    | What it identifies                        | Assigned with                                   |
 | ----------- | ------- | ----------------------------------------- | ----------------------------------------------- |
@@ -108,17 +133,9 @@ The ONU-ID is valid until the ONU is turned off or deactivated by the OLT.
 
 A T-CONT (Transmission Container) is a queue of the ONU for the upstream: the OLT gives the bandwidth to the T-CONTs, not to the single GEM ports. Typically an ONU has 4 T-CONTs, one for each class of traffic, plus one for the OMCI[^broadbandforum].
 
-With the DBA (Dynamic Bandwidth Assignment) the OLT changes the turns in real time, looking at how much data is waiting[^zyxel]:
+With the DBA (Dynamic Bandwidth Assignment) the OLT changes the turns in real time, looking at how much data is waiting[^zyxel]. The ONU can say it with the DBRu of its burst, the OLT answers with the BWmap of the next frames:
 
-```mermaid
-sequenceDiagram
-    participant ONU
-    participant OLT
-    ONU->>OLT: DBRu: data waiting in the T-CONT
-    Note over OLT: DBA: divides the upstream between all the T-CONTs
-    OLT->>ONU: BWmap: start and stop of the next turn
-    ONU->>OLT: Burst with the data
-```
+<ImageFigure file="quick-start/pon_dba.jpg" alt="PON DBA Abstraction" caption="PON DBA Abstraction" />
 
 The bandwidth is given in this order[^standardgpon]: fixed, assured, non-assured, best effort. The type of T-CONT tells which ones it can have:
 
@@ -131,6 +148,32 @@ The bandwidth is given in this order[^standardgpon]: fixed, assured, non-assured
 | 5    | Yes   | Yes     | any           | >= fixed + assured   | everything                                  |
 
 The type is only a name for the configuration of the OLT: it is not sent to the ONU.
+
+An example of a T-CONT during the time, in blue the bandwidth that it asks for and in green the one that it gets:
+
+<ImageFigure file="quick-start/bda-pratical.jpg" alt="Bandwidth Assignment practical example" caption="Bandwidth Assignment practical example" />
+
+- The fixed bandwidth is always given, also when the T-CONT asks for less.
+- Up to the assured bandwidth, the T-CONT gets what it asks for.
+- Above the assured bandwidth it depends on the other ONUs, so it can get less than what it asks for.
+
+# Protocol stack[^cisco],[^fs]
+
+GPON has its own layer 2, the GTC layer, below Ethernet:
+
+<ImageFigure file="gpon.jpg" alt="GPON Layering" caption="GPON Layering" />
+
+The ATM cells on the left were only in the first version of G.984.3: they were removed in 2008, and the devices in use do not have them.
+
+The GTC layer has two parts. The framing puts together the header, the PLOAM and the GEM frames, and filters them by Alloc-ID. The adaptation filters them by Port-ID and gives the data to the client:
+
+<ImageFigure file="quick-start/uplane.png" alt="The U-plane protocol stack and identification by Port-ID" caption="The U-plane protocol stack and identification by Port-ID" />
+
+## Ethernet over GEM[^standardgpon]
+
+The Ethernet frame goes in the GEM frame without the preamble and the start delimiter (SFD), and with 5 bytes of GEM header. Usually an Ethernet frame is one GEM frame, but it can also be divided into more of them.
+
+<ImageFigure file="quick-start/gem_frame.jpg" alt="Frame structure for Ethernet mapping into GEM frame" caption="Frame structure for Ethernet mapping into GEM frame" />
 
 # Channels between OLT and ONU[^standardgpon]
 
@@ -176,6 +219,10 @@ The configuration is a list of objects, the *Managed Entities* (ME), that togeth
 | ME of the single vendors                        | [Vendor-Specific MIBs](/vendor-mib)           |
 | ONU as a bridge (PPTP) or as a router (VEIP)    | [GPON PPTP and VEIP](/pptp_veip)              |
 | VLAN table                                      | [OMCI VLAN parser](/gpon-omci-vlan-parser)    |
+
+In an ONU with the router (HGU) the OMCI arrives up to the VEIP, the rest is managed by the router:
+
+<ImageFigure file="quick-start/veip.jpg" alt="Service Process of HGU ONU" caption="Service Process of HGU ONU" />
 
 ## Activation and authentication
 
@@ -232,4 +279,4 @@ In GPON the FEC is optional and it is enabled by the OLT independently for each 
 [^zyxel]: *GPON E2E Fundamentals*, Zyxel 2018
 [^broadbandforum]: *GPON in FTTx Broadband Deployments*, Broadband Forum 2010 https://www.broadband-forum.org/download/MR-246.pdf
 [^cisco]: *Understand GPON Technology* https://www.cisco.com/c/en/us/support/docs/switches/catalyst-pon-series/216230-understand-gpon-technology.html
-
+[^fs]: *Comparison of EPON and GPON* https://community.fs.com/blog/comparison-of-epon-and-gpon.html
