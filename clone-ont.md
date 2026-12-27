@@ -29,20 +29,26 @@ Write them all down **before** you disconnect it. The first two are often enough
 
 The label can write the serial number in letters or in hexadecimal: the [ASCII and Hex converter](/ascii-hex) goes from one to the other.
 
-If you cannot read them, two projects have lists of original ONTs, with vendor ID, equipment ID and versions:
-
-- **Peter-Pon**: the [identity of 81 ONTs](https://github.com/metal-stress/peter-pon-openwrt-falcon/blob/main/tree/package/gpon/omci-utils-ng/src/src/presets/labels.json), often with the OMCC version and the ISP, and [33 models](https://github.com/metal-stress/peter-pon-openwrt-falcon/tree/main/tree/package/gpon/omci-utils-ng/src/src/presets/devices.d) studied in more detail. Each entry says where the data comes from, and many were never tested on a line.
-- **RTL960x**: a shorter [list of original ONTs](https://github.com/Anime4000/RTL960x/blob/main/Docs/Stock_ONU.md), mostly included in the one of Peter-Pon, and the [settings that worked with some ISPs](https://github.com/Anime4000/RTL960x/blob/main/Docs/ISP_specific_configuration.md).
-
-In the list of Peter-Pon the names are the numbers of the MEs: `256.1` vendor ID, `256.2` hardware version, `257.1` equipment ID, `257.2` OMCC version, `7.0.1` and `7.1.1` software versions. The serial number and the passwords must always be yours.
-
-The equipment ID can be different from the name of the model: a Huawei HG8245H says `245H`, and a Nokia G-010G-R can say `__________G-010G-R__`[^peterpon].
+If you cannot read them, look for your model in the [values of the original ONTs](#values-of-the-original-onts).
 
 To see exactly what the ONT tells the OLT, read its MEs from the shell, if its page explains how, or capture the OMCI messages and open them with [Wireshark](/omci-wireshark) or with the [OMCI PCAP Analyzer](/omcipcap).
 
 ::: warning
 These values identify your line. Hide the serial number, the passwords and the MAC address before you publish a photo, a dump or a log.
 :::
+
+## Values of the original ONTs
+
+The serial number and the passwords must always be yours: the list has only the other values. Under each name there is the source, and many entries were never tested on a line.
+
+<OntIdentities />
+
+The equipment ID can be different from the name of the model: a Huawei HG8245H says `245H`, and a Nokia G-010G-R can say `__________G-010G-R__`[^peterpon].
+
+Other lists:
+
+- the [33 models](https://github.com/metal-stress/peter-pon-openwrt-falcon/tree/main/tree/package/gpon/omci-utils-ng/src/src/presets/devices.d) that Peter-Pon studied in more detail;
+- the [original ONTs](https://github.com/Anime4000/RTL960x/blob/main/Docs/Stock_ONU.md) of RTL960x, mostly included in the table, and the [settings that worked with some ISPs](https://github.com/Anime4000/RTL960x/blob/main/Docs/ISP_specific_configuration.md).
 
 ## The values of the router
 
