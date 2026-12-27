@@ -53,7 +53,7 @@ const fill = computed(() => (result.value.kept / buffer.value) * 72)
       <text x="310" y="66">OLT</text>
       <text x="95" y="42" class="small">{{ speed(link) }}</text>
       <text x="246" y="42" class="small">{{ speed(line) }}</text>
-      <text x="170" y="122" :class="{ lost: result.lost }">{{ result.lost ? `✕ ${size(result.lost)} lost` : '✓ nothing lost' }}</text>
+      <text x="170" y="122" :class="{ lost: result.lost }">{{ result.lost ? `${size(result.lost)} lost` : 'nothing lost' }}</text>
     </svg>
     <p aria-live="polite">
       To fill the line TCP keeps <b>{{ size(result.burst) }}</b> in flight.

@@ -654,13 +654,13 @@ const blue = '#2c84fa'
 /** `latch` is the colour of the connector (green SC/APC, blue SC/UPC), `sides` the only sides known for that device. */
 export const devices = {
   'alcatel-lucent-o-010s-p': { shell: 'sourcephotonics', brand: 'Alcatel-Lucent', model: 'O-010S-P', latch: blue, sides: ['top'] },
-  'avm-g-95sp': { shell: 'arrows', brand: 'AVM GmbH', model: 'G-95SP', latch: green, sides: ['top'] },
+  'avm-g-95sp': { shell: 'arrows', brand: 'AVM GmbH', model: 'G-95SP', latch: green },
   'bfw-was-110': { shell: 'was110', brand: 'BFW Solutions', model: 'WAS-110', latch: green },
-  'cig-g-95sp': { shell: 'arrows', brand: 'CIG', model: 'G-95SP', latch: green, sides: ['top'] },
+  'cig-g-95sp': { shell: 'arrows', brand: 'CIG', model: 'G-95SP', latch: green },
   'cig-xe-99s': { shell: 'fins', brand: 'CIG', model: 'XE-99S', latch: blue },
   'conbic-pmg3000-d20b-c': { shell: 'conbic', brand: 'CONBIC', model: 'PMG3000-D20B-C', latch: green },
   'd-link-dpn-100-a2': { shell: 'tw', brand: 'D-Link', model: 'DPN-100 Rev A2', latch: blue },
-  'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green, sides: ['top'] },
+  'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green },
   'allnet-bm410': { shell: 'fins', brand: 'ALLNET', model: 'ALL-BM410-XGSPON-GBIC', latch: green },
   'fs-gpon-onu-34-20bi': { shell: 'sourcephotonics', brand: 'FS.com', model: 'GPON-ONU-34-20BI', latch: green },
   'fs-xgs-onu-25-20ni': { shell: 'fins', brand: 'FS.com', model: 'XGS-ONU-25-20NI', latch: green },
@@ -761,7 +761,7 @@ export function previewCard(name, pageTitle, text = '') {
   const x = area.x + (area.w - width * scale) / 2 - left * scale
   const y = area.y + (area.h - height * scale) / 2
   const size = Math.min(60, 1700 / title.length)
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, 'DejaVu Sans', sans-serif">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, sans-serif">
 <style>${paint(lightColors, devices[name].latch)}</style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ece8fe"/></linearGradient></defs>
 <rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="12" fill="#7253ed"/>

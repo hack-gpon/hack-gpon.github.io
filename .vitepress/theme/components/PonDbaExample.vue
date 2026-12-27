@@ -40,7 +40,7 @@ const text = computed(() => dbaMoment(moment.value))
       </template>
       <path class="line" :d="line" />
       <path class="axis" :d="`M${left} 172H${x(20)}`" />
-      <text class="time" :x="x(10)" y="188">Time →</text>
+      <text class="time" :x="x(10)" y="188">Time</text>
       <rect
         v-for="(v, i) in asked"
         :key="i"

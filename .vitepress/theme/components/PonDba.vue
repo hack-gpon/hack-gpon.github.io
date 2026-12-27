@@ -38,7 +38,7 @@ const moving = computed(() =>
           <rect class="device" x="2" :y="4 + i * 120" width="126" height="108" rx="6" />
           <text x="12" :y="20 + i * 120" class="start">ONU {{ onu }}</text>
         </g>
-        <text x="65" y="121">⋯</text>
+        <path class="more" d="M57 118h0M65 118h0M73 118h0" />
         <template v-for="(q, i) in dbaQueues" :key="q.id">
           <path class="fibre" :d="`M122 ${rows[i] + 7}L184 131H262`" />
           <path :class="['fibre', 'map', { on: state.step === 1 }]" :d="`M122 ${rows[i] - 7}L184 117H262`" />
@@ -79,6 +79,12 @@ const moving = computed(() =>
 
 .pon-figure svg .small {
   font-size: 11px;
+}
+
+.more {
+  stroke: var(--vp-c-text-2);
+  stroke-width: 3;
+  stroke-linecap: round;
 }
 
 .tcont {

@@ -20,7 +20,7 @@ The converter checks the boot loader against the two builds it knows (`U-Boot 20
 
 The original layout has two firmware slots of 3648 KiB (`ImageA` and `ImageB`), each with a 512-byte T&W header followed by the kernel and a SquashFS root filesystem, the JFFS2 settings partition `Config` (mounted on `/tmp/config`) and the factory record `SECTION_EGIS` (laser calibration, MAC address, factory identity). Peter-Pon is written as it is (uImage, EROFS root filesystem, settings) over `ImageA`, `ImageB` and `Config`, as one 7680 KiB slot called `linux`. Boot loader, environment and `SECTION_EGIS` do not move, and `Boot` and `SECTION_EGIS` are never written.
 
-<svg viewBox="0 0 740 300" width="100%" role="img" aria-label="Flash layout of the Zyxel PMG3000-D20B before and after pmg3000.sh: ImageA, ImageB and Config, from 0x070000 to 0x7F0000, become one linux partition of 7680 KiB with Peter-Pon and its settings; Boot, Env and SECTION_EGIS do not move" style="font-family:var(--vp-font-family-mono);font-size:13px">
+<svg viewBox="0 0 740 300" width="100%" role="img" aria-label="Flash layout of the Zyxel PMG3000-D20B before and after pmg3000.sh: ImageA, ImageB and Config, from 0x070000 to 0x7F0000, become one linux partition of 7680 KiB with Peter-Pon and its settings; Boot, Env and SECTION_EGIS do not move" style="font-size:13px">
   <text x="10" y="16" style="fill:var(--vp-c-text-1);font-weight:600">Original layout (8 MiB)</text>
   <rect x="10" y="28" width="33.75" height="50" style="fill:var(--vp-c-default-soft);stroke:var(--vp-c-text-2)" />
   <rect x="43.75" y="28" width="5.625" height="50" style="fill:var(--vp-c-warning-soft);stroke:var(--vp-c-warning-1)" />
@@ -44,7 +44,7 @@ The original layout has two firmware slots of 3648 KiB (`ImageA` and `ImageB`), 
   <rect x="49.375" y="178" width="585" height="50" style="fill:var(--vp-c-brand-soft);stroke:var(--vp-c-brand-1)" />
   <rect x="634.375" y="178" width="90" height="50" style="fill:var(--vp-c-bg-soft);stroke:var(--vp-c-brand-1);stroke-dasharray:4 3" />
   <rect x="724.375" y="178" width="5.625" height="50" style="fill:var(--vp-c-danger-soft);stroke:var(--vp-c-danger-1)" />
-  <text x="26.9" y="207" text-anchor="middle" style="fill:var(--vp-c-text-1)">uboot</text>
+  <text x="26.9" y="207" text-anchor="middle" style="font-size:10px;fill:var(--vp-c-text-1)">uboot</text>
   <text x="341.9" y="200" text-anchor="middle" style="fill:var(--vp-c-text-1);font-weight:600">linux: Peter-Pon</text>
   <text x="341.9" y="217" text-anchor="middle" style="fill:var(--vp-c-text-2)">uImage + EROFS</text>
   <text x="679.4" y="202" text-anchor="middle" style="fill:var(--vp-c-text-3);font-size:10px">settings</text>

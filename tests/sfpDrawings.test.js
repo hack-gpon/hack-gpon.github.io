@@ -23,5 +23,5 @@ test('the drawings are complete', () => {
 test('the caption names only the sides that are drawn', () => {
     assert.equal(drawingCaption('huawei-ma5671a'), 'Huawei MA5671A: top, side and bottom');
     assert.equal(drawingCaption('halny-hl-gsfp'), 'HALNy HL-GSFP: top and bottom');
-    assert.equal(drawingCaption('avm-g-95sp'), 'AVM GmbH G-95SP: top');
+    assert.equal(drawingCaption('alcatel-lucent-o-010s-p'), 'Alcatel-Lucent O-010S-P: top');
 });
