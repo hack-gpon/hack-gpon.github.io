@@ -1,7 +1,7 @@
 # GPON ONU status
 
 ## Getting the operational status of the ONU
-```sh
+```console
 #ONT>traffic
 #ONT/system>pon
 #ONT/system/pon>show link
@@ -14,7 +14,7 @@
 
 ## Querying a particular OMCI ME
 
-```sh
+```console
 #ONT>system
 #ONT/system>mib
 #ONT/system/mib>show 256
@@ -39,14 +39,14 @@ OntState                  = 1
 # GPON/OMCI settings
 
 ## Committing changes to the OMCI MIB tables for GPON operation
-```sh
+```console
 #ONT>system
 #ONT/system>mib
 #ONT/system/mib>reset
 ```
 
 ## Getting/Setting ONU GPON Serial Number
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>eqsn set "ALCL00000001"
@@ -57,7 +57,7 @@ eqsn: ALCL00000001
 ```
 
 ## Getting/Setting PLOAM
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>pon_passwd set "123456789"
@@ -73,12 +73,12 @@ pon_passwd: 31323334353637383900
 ```
 
 ## Setting OMCI software version (ME 7)
-```sh
+```console
 # echo SWVER=3FE49337AOCK80 > /mnt/rwdir/sys.cfg
 ```
 
 ## Getting/Setting OMCI hardware version (ME 256)
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>eqvid get
@@ -89,7 +89,7 @@ hex_eqvid: 0x3346453435343538414241413036
 ```
 
 ## Getting/Setting OMCI vendor ID (ME 256)
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>vendor get
@@ -100,7 +100,7 @@ vendor: ALCL
 ```
 
 ## Getting/Setting OMCI equipment ID (ME 257)
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>eqid set "YOUR_CUSTOM_EQUID"
@@ -114,7 +114,7 @@ hex_eqid: 0x594F55525F435553544F4D5F4551554944000000000000
 # Advanced settings
 
 ## Setting management IP
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>admin_ip get

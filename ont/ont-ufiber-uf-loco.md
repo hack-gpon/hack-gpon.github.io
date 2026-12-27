@@ -58,7 +58,7 @@ Log in via UART (`consoled`), Telnet, or SSH using the default credentials (`ubn
 
 Over UART, once `bcm_boot_launcher` finishes starting (~50–60 seconds), `consoled` presents the Broadcom CMS CLI (`>`). Type `sh` to drop into a root (`#`) shell:
 
-```text
+```console
 Start bcm_boot_launcher
 starting pid 725, tty '': '-/bin/sh -l -c consoled'
 starting pid 726, tty '': '-/bin/ubnt_displayd > /dev/kmsg 2>&1'
@@ -143,7 +143,7 @@ While [UFiber.Configurator](https://github.com/Unifi-Tools/UFiber.Configurator#s
 
 1. Connect to **`J4`** at `115200 8N1` and press any key during the 5-second countdown to enter the `CFE>` prompt.
 2. Run `b` to step through the board parameters (`<Enter>` keeps the current value, `-` goes back, `.` clears, `x` exits):
-   ```text
+   ```console
    CFE> b
    ...
    OLT Vendor Id                     :  2

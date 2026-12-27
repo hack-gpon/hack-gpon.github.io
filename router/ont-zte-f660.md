@@ -173,7 +173,7 @@ The difference between this video and my case, was that my board also appends so
 
 ## Boot Log
 
-```
+```output
 Boot SPI NAND
 13
 
@@ -249,14 +249,14 @@ Uncompressing Linux... done, booting the kernel.
 
 I saw an entry point at the following lines in the boot log:
 
-```
+```output
 Hit 1 to upgrade software version
 Hit any key to stop autoboot:  0 
 ```
 
 It counts down for 2 seconds and when it hits 0, it continues the boot. If I press anything (except `1`) before that, it shows a prompt, thus 
 
-```
+```console
 Hit 1 to upgrade software version
 Hit any key to stop autoboot:  0 
 => 
@@ -268,7 +268,7 @@ I'm not an expert in embedded device hacking, so it's anyone's guess what these 
 
 ### `help`
 
-```
+```console
 => help
 ?       - alias for 'help'
 base    - print or set address offset
@@ -318,7 +318,7 @@ xmodem  - xmodem
 
 ### `coninfo`
 
-```
+```console
 => coninfo
 List of available devices:
 serial   80000003 SIO stdin stdout stderr 
@@ -327,7 +327,7 @@ zte_serial 00000003 .IO
 
 ### `printenv`
 
-```
+```console
 => printenv
 baudrate=115200
 bootcmd=setenv bootargs console=$(console) root=/dev/mtdblock9 ro rootfstype=jffs2  mem=$(memsize);bootm 0x44000000;
@@ -359,7 +359,7 @@ Environment size: 616/131068 bytes
 
 ### `ls`
 
-```
+```console
 => ls     
 addr=1a00000
 addr=3a00000
@@ -400,7 +400,7 @@ Interesting trivia: at the `Scanning JFFS2 FS:` part, it waited some time (hence
 
 ### `fsinfo`
 
-```
+```console
 => fsinfo
 
 ---mtdparts_init--current_mtd_partnum=0-
@@ -440,7 +440,7 @@ Compression: ZLIB
 
 ### `nand info`
 
-```
+```console
 => nand info   
 
 Device 0: nand0, sector size 128 KiB
@@ -451,7 +451,7 @@ Erase size   131072 b
 
 ### `version`
 
-```
+```console
 => version  
 
 U-Boot 2013.04 (Nov 25 2021 - 21:45:49)
@@ -463,7 +463,7 @@ GNU ld (GNU Binutils) 2.23.1
 
 Interesting method to crash the system, which scared me when I was investigating this at 4 in the morning.
 
-```
+```console
 => cmp 
 cmp - memory compare
 
@@ -475,7 +475,7 @@ If you try to compare two random bytes, in memory, the system immediately reboot
 
 What I find cool is that this crash seems to dump all the registers and CPU flags to console. This might come in handy later, though I still don't know how to use it for anything.
 
-```
+```console
 => cmp 30 29 1
 
 
@@ -533,7 +533,7 @@ Hit any key to stop autoboot:  0
 
 I am not sure what i2c devices are connected to the ONT, but I assume it might be the two radio antennae.
 
-```
+```console
 => i2c
 i2c - I2C sub-system
 
@@ -553,7 +553,7 @@ i2c speed [speed] - show or set I2C bus speed
 
 I found the below functionality by complete accident: you can search for a whole range of device IDs, up to 128 on this device.
 
-```
+```console
 => i2c probe
 Valid chip addresses:zx_i2c_wait I2C_ERROR_DEVICE occur 
 zx_i2c_wait I2C_ERROR_DEVICE occur 
@@ -685,7 +685,7 @@ zx_i2c_wait I2C_ERROR_DEVICE occur
 
 Two device IDs, `50` and `51` seem to exist. Verifying with the below command, this is true.
 
-```
+```console
 => i2c probe 50
 Valid chip addresses: 50
 => i2c probe 51
@@ -700,7 +700,7 @@ I have not been able to investigate or confirm any exploits, jailbreak paths/met
 
 I have seen what looks like a public key and username, the default SSID of the ONT's default-included Wi-Fi network, as well as Linux Kernel and Compiler details:
 
-```
+```console
 $ strings decompressed.bin | grep -a "Linux version"
 Linux version 3.4.110 (root@19638b498751) (gcc version 4.7.2 (Buildroot 2013.02) ) #96 Thu Nov 25 21:50:05 CST 2021
 Linux version 3.4.110 (hanwen@localhost.localdomain) (gcc version 4.7.2 (Buildroot 2013.02) ) #107 SMP Thu Apr 20 14:33:52 CST 2017

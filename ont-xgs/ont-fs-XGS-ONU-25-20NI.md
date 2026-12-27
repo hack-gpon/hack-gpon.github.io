@@ -118,7 +118,7 @@ The settings are overwritten and loaded at startup with the following priority:
 
 ## Misc Command
 To configure settings using the MISC command, execute the following command:
-```
+```console
 #ONT> system/misc
 #ONT/system/misc>
 ```
@@ -149,19 +149,19 @@ UART does not ask for a login, it is possible to get a root shell without knowin
 
 ## Root procedure
 After logging in via `telnet` or `UART`, you will first access the MiniShell with user privileges:
-```
+```console
 ONT>
 ```
 
 The root MiniShell can be accessed by executing the `enable` command on this MiniShell:
-```
+```console
 ONT> enable
 #ONT>
 ```
 
 Switching to the Linux root shell is possible by executing the following command:
 
-```
+```console
 #ONT> system/shell
 #ONT/system/Shell> sh
 #
@@ -173,7 +173,7 @@ Switching to the Linux root shell is possible by executing the following command
 ## Getting the operational status of the ONU
 Check the ONU Registration State with the following command:
 
-```
+```console
 #ONT> traffic/pon/show onu
 
 ------------------------- ONU INFO --------------------------
@@ -195,7 +195,7 @@ Registration ID:           0x44454641554c540000000000000000000000000000000000000
 
 Check the ONU operation state with the following command:
 
-```
+```console
 #ONT>traffic/pon/show link
 
  ----------------- LINK STATE -----------------
@@ -207,7 +207,7 @@ Check the ONU operation state with the following command:
 
 When the ONU is registered on the OLT, the state is `OPERATION (O5)`:
 
-```
+```console
 #ONT>traffic/pon/show link
 
  ----------------- LINK STATE -----------------
@@ -224,7 +224,7 @@ The `O5` state does not guarantee data service. If the ISP has not provisioned t
 ## Getting the optical levels
 Check the optical levels with the following command:
 
-```
+```console
 #ONT/system/misc> show trans state
 Power           : 3V3 (3.4)
 Temperature     : 51.64 C
@@ -239,7 +239,7 @@ If the stick is not receiving light from the fiber, `Data Rx Power` shows `No in
 
 Check the transceiver alarms with the following command. The output is empty if there are no alarms:
 
-```
+```console
 #ONT/system/misc> show trans alarm
 #ONT/system/misc>
 ```
@@ -247,7 +247,7 @@ Check the transceiver alarms with the following command. The output is empty if 
 ## Getting the optical levels from the host
 If the host supports it, the optical levels can be read with `ethtool`. This also works when the management IP is not reachable:
 
-```
+```console
 # ethtool -m eth2
 Laser bias current                        : 20.096 mA
 Laser output power                        : 4.0884 mW / 6.12 dBm
@@ -258,7 +258,7 @@ etc...
 ## Getting OLT vendor information
 OLT information can be extracted from MIB 131 with the following command:
 
-```
+```console
 #ONT>system/mib/show 131
 Table Oltg, Olt-g, total 1 instances
 
@@ -273,14 +273,14 @@ TimeOfDay                 = 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 
 ## Querying a particular OMCI ME
 You can browse the MIB with the following command:
-```
+```console
 #ONT> system/mib
 #ONT/system/mib> 
 ```
 
 ### Showing a list of supported MIBs
 
-```
+```console
 #ONT/system/mib> show
 This command prints out the content of a MIB table.
 Usage: show CLASSID
@@ -295,7 +295,7 @@ etc...
 ### Showing a specific MIB
 For example, to display MIB 256 (Ont-g):
 
-```
+```console
 #ONT/system/mib>show 256
 Table Ontg, Ont-g, total 1 instances
 
@@ -319,7 +319,7 @@ OntState                  = 1
 
 ### Dumping a MIB
 Output a dump of MIB to `/tmp/mibdump.txt`
-```
+```console
 #ONT/system/mib> dump
 MIB is saved to the file /tmp/mibdump.txt.
 #ONT/system/mib>
@@ -328,7 +328,7 @@ MIB is saved to the file /tmp/mibdump.txt.
 ## Getting Speed LAN Mode
 LAN Speed Mode can be verified from the `Status` column displayed by the following command:
 
-```
+```console
 #ONT>traffic/eth/show pack
 
 build time Apr 26 2023: 06:23:15
@@ -383,12 +383,12 @@ The telnet credentials change as soon as `eqsn set` is executed: the next login 
 ## Getting/Setting ONU GPON Serial Number
 This setting must be changed with the `misc` CLI option and the `eqsn set "<serialnumber>"` command.
 For example, if the desired S/N is `GPONabcd1234` (`47504f4eabcd1234`):
-```
+```console
 #ONT/system/misc> eqsn set "GPONabcd1234"
 ```
 
 The get command can also be used to retrieve the configured PON S/N.
-```
+```console
 #ONT/system/misc> eqsn get
 eqsn: GPONabcd1234
 ```
@@ -396,13 +396,13 @@ eqsn: GPONabcd1234
 ## Getting/Setting ONU GPON PLOAM password
 This setting must be changed with the `misc` CLI option and the `exeep_w8 "<password>"` command.
 For example, if the desired PLOAM password is `0123456789`:
-```
+```console
 #ONT/system/misc> exeep_w8 "0123456789"
 ```
 
 The `exeep_r8` command can also be used to retrieve the configured PLOAM password.
 
-```
+```console
 #ONT/system/misc> exeep_r8
 [00, 000] 44 45 46 41 55 4c 54 00 - 00 00 00 00 00 00 00 00     |  DEFAULT......
 [10, 016] 00 00 00 00 00 00 00 00 - 00 00 00 00 00 00 00 00     |  .............
@@ -426,12 +426,12 @@ The `exeep_r8` command can also be used to retrieve the configured PLOAM passwor
 This setting must be changed with the `misc` CLI option and the `xgspon_regid set <hex>` command.
 The Registration ID must be hex-encoded, the stick fills the remaining bytes with zeros (72 hex digits in total).
 For example, if the desired Registration ID is `DEFAULT` (`44454641554c54`):
-```
+```console
 #ONT/system/misc> xgspon_regid set 44454641554c54
 ```
 
 The `get` option can also be used to retrieve the configured Registration ID.
-```
+```console
 #ONT/system/misc> xgspon_regid get
 xgspon_regid: 44454641554c540000000000000000000000000000000000000000000000000000000000
 ```
@@ -451,12 +451,12 @@ CHAR-ARRAY CFG_ID_LOID = { 0x30,0x31,0x32,0x33, 0x34,0x35,0x36,0x00, 0x00,0x00,0
 ## Getting/Setting ONU GPON LOID password
 This setting must be changed with the `misc` CLI option and the `pon_passwd set <password>` command.
 For example, if the desired LOID password is `0123456789`:
-```
+```console
 #ONT/system/misc> pon_passwd set 0123456789
 ```
 
 The `get` option can also be used to retrieve the configured LOID password:
-```
+```console
 #ONT/system/misc> pon_passwd get
 pon_passwd: 01234567890000000000
 ```
@@ -464,12 +464,12 @@ pon_passwd: 01234567890000000000
 ## Getting/Setting OMCI hardware version (ME 256)
 This setting must be changed with the `misc` CLI option and the `eqvid set "<hwver>"` command.
 For example, if the desired hardware version is `abc123`:
-```
+```console
 #ONT/system/misc> eqvid set "abc123"
 ```
 
 The `get` option can also be used to retrieve the configured hardware version.
-```
+```console
 #ONT/system/misc> eqvid get
 eqvid: abc123
 ```
@@ -477,18 +477,18 @@ eqvid: abc123
 ## Getting/Setting OMCI vendor ID (ME 256)
 This setting must be changed with the `misc` CLI option and the `vendor set "<vendor>"` command.
 For example, if the desired vendor is `GPON`:
-```
+```console
 #ONT/system/misc> vendor set "GPON"
 ```
 
 The `get` option can also be used to retrieve the configured PON S/N vendor field:
-```
+```console
 #ONT/system/misc> vendor get
 vendor: GPON
 ```
 
 In this ONT, the MIB OntG Vendor can be set to a value different from the S/N vendor value:
-```
+```console
 #ONT/system/misc> eqsn get
 eqsn: GPONabcd1234
 #ONT/system/misc> vendor get
@@ -502,30 +502,30 @@ See the link below for other MiniShell commands.
 
 ## Transferring files to the stick
 Stick's busybox (Linux shell) supports netcat and TFTP, which allow to send and receive files:
-```
+```console
 # tar cf - localfile | nc remotehost-ip 10000
 ```
 
-```
+```console
 # tftp -r remotefile.bin -g remotehost-ip
 ```
 
 ## Backing up all partitions
 To obtain a backup, use the `dd` command to save it on `/tmp`: 
-```
+```console
 # dd if=/dev/mtdX of=/tmp/mtdX.bin
 # tftp -p -l /tmp/mtdX.bin -r mtdX.bin remotehost-ip
 ```
 
 Or use the `cat` command to transfer it via netcat:
 
-```
+```console
 # cat /dev/mtdX | nc remotehost-ip 10000
 ```
 
 When partition writing to the stick, use the flash command set.
 (Do not write with the `dd` command because ECC is enabled).
-```
+```console
 # flash_eraseall /dev/mtdX
 # flashcp -v targetfile /dev/mtdX
 ```
@@ -533,13 +533,13 @@ When partition writing to the stick, use the flash command set.
 ## Setting management IP
 To change the management IP, set it with the `misc` CLI option and the `admin_ip set <ip>` command.
 For example, if the desired management IP is `192.168.1.1`:
-```
+```console
 #ONT/system/misc> admin_ip set 192.168.1.1
 ```
 
 To change the management IP netmask, set it with the `misc` CLI option and the `admin_mask set <netmask>` command.
 For example, if the desired management IP mask is `255.255.255.0`:
-```
+```console
 #ONT/system/misc> admin_mask set 255.255.255.0
 ```
 
@@ -549,14 +549,14 @@ When the stick is installed on the WAN port of a Linux router, the management IP
 If `arp_ignore=1` is set on the WAN port, the router does not reply to the stick's ARP requests for an address configured on another interface, and the connection fails.
 
 To avoid this, add a temporary address and a host route on the WAN port. For example, if the WAN port is `eth2`:
-```
+```console
 # ip addr add 192.168.100.2/32 dev eth2
 # ip route add 192.168.100.1/32 dev eth2 src 192.168.100.2
 # telnet 192.168.100.1
 ```
 
 To remove them when finished:
-```
+```console
 # ip route del 192.168.100.1/32 dev eth2
 # ip addr del 192.168.100.2/32 dev eth2
 ```
@@ -576,7 +576,7 @@ This is an external file ([mtd dump](https://github.com/YuukiJapanTech/CA8271x))
 If the stick is bricked, it can be repaired by accessing uboot from the UART.
 
 If stick fails to boot, uboot will enable text input.
-```
+```console
 ERROR: can't get kernel image!
 SATURN#
 ```
@@ -586,7 +586,7 @@ If the stick still boots, the uboot prompt can be reached while `Hit any key to 
 Download the stick's mtd dump from [GitHub.](https://github.com/YuukiJapanTech/CA8271x/tree/main/mtd)
 
 Enable NAND with the following command:
-```
+```console
 SATURN# spi_nand probe 0
 SPI_NAND ID: 0x12c200
 SPI-NAND: MX35LF1GE4AB is found.
@@ -599,7 +599,7 @@ SATURN#
 ```
 
 Receive the file with the `loadb` command.
-```
+```console
 SATURN# loadb 0x80000000
 ## Ready for binary (kermit) download to 0x80000000 at 115200 bps...
 ```
@@ -608,7 +608,7 @@ Using Tera Term, send the Kernel image (mtd3 or mtd6) by kermit transfer.
 <ImageFigure file="XGS-ONU-25-20NI/Stick_Rep.png" alt="XGS-ONU-25-20NI Repair" caption="XGS-ONU-25-20NI Repair" />
 
 Erase the NAND and write the transferred kernel.
-```
+```console
 SATURN# spi_nand erase 0x000000600000 0x600000
 SATURN# spi_nand erase 0x000003500000 0x600000
 SATURN# spi_nand write 0x80000000 0x000000600000 0x600000
@@ -617,13 +617,13 @@ SATURN# spi_nand write 0x80000000 0x000003500000 0x600000
 
 Receive the file with the `loadb` command.
 Using Tera Term, send the rootfs image (mtd4 or mtd7) by kermit transfer.
-```
+```console
 SATURN# loadb 0x81000000
 ## Ready for binary (kermit) download to 0x81000000 at 115200 bps...
 ```
 
 Erase the NAND and write the transferred rootfs.
-```
+```console
 SATURN# spi_nand erase 0x000000c00000 0x2800000
 SATURN# spi_nand erase 0x000003b00000 0x2800000
 SATURN# spi_nand write 0x81000000 0x000000c00000 0x2800000
@@ -653,14 +653,14 @@ The following must be replaced, using the [images](https://github.com/YuukiJapan
 
 Each partition is written with:
 
-```sh
+```console
 # flash_eraseall /dev/mtd3
 # flashcp -v kernel.bin /dev/mtd3
 ```
 
 The full procedure, with the uboot environment for both directions, is in the [CA8271x repository](https://github.com/YuukiJapanTech/CA8271x/tree/main/XG-XE_Switch). The current mode is shown in the kernel log:
 
-```sh
+```console
 # grep "ca-pon: load PON_MAC_MODE:" /var/log/messages
 Jan  1 00:00:13 saturn-sfpplus-eng user.warn kernel: [   13.843922] ca-pon: load PON_MAC_MODE: XGSPON
 ```

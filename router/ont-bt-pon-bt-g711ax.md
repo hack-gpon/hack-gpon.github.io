@@ -51,7 +51,7 @@ You can easily communicate with the ONT using a TTL converter (for example the C
 Once everything is ok, any TTY client, such as PuTTY, can be used to open the connection with its baud rate set to 115200. At this point, the ONT can be turned on.
 
 Press any key once you see `Hit any key to stop autoboot` (You only have 1 second to do this so be quick) after which you get access to bootloader console which looks like this:
-```sh
+```console
 Phoebus#
 ```
 
@@ -114,7 +114,7 @@ Curiously, there is also `ssh` and `ssh_port` in there but changing these doesn'
 :::
 
 After logining in using the credentials in the table above, use the `su` command to gain root access to the shell.
-```sh
+```console
 $ su
 # 
 ```
@@ -128,19 +128,19 @@ diag gpon get onu-state
 ```
 
 ## Getting OLT vendor information
-```sh
+```console
 # omcicli mib get 131
 ```
 
 ## Querying a particular OMCI ME
-```sh
+```console
 # omcicli mib get MIB_IDX
 ```
 
 # GPON/OMCI settings
 
 ## Getting/Setting ONU GPON Serial Number
-```sh
+```console
 # flash get GPON_SN
 GPON_SN=TMBB00000000
 # flash set GPON_SN TMBB0A1B2C3D
@@ -151,14 +151,14 @@ GPON_SN=TMBB00000000
 The PLOAM password is stored in ASCII format
 :::
 
-```sh
+```console
 # flash get GPON_PLOAM_PASSWD
 GPON_PLOAM_PASSWD=AAAAAAAAAA
 # flash set GPON_PLOAM_PASSWD AAAAAAAAAA
 ```
 
 ## Getting/Setting ONU GPON LOID and LOID password
-```sh
+```console
 # flash get LOID
 LOID=user
 # flash set LOID user
@@ -168,7 +168,7 @@ LOID_PASSWD=user
 ```
 
 ## Getting/Setting OMCI software version (ME 7)
-```sh
+```console
 # flash get OMCI_SW_VER1
 OMCI_SW_VER1=YOURFIRSTSWVER
 # flash set OMCI_SW_VER1 YOURFIRSTSWVER
@@ -178,21 +178,21 @@ OMCI_SW_VER2=YOURSECONDSWVER
 ```
 
 ## Getting/Setting OMCI hardware version (ME 256)
-```sh
+```console
 # flash get HW_HWVER
 HW_HWVER=V2.0
 # flash set HW_HWVER MYHWVERSION
 ```
 
 ## Getting/Setting OMCI vendor ID (ME 256)
-```sh
+```console
 # flash get PON_VENDOR_ID  
 PON_VENDOR_ID=ZTEG
 # flash set PON_VENDOR_ID HWTC
 ```
 
 ## Getting/Setting OMCI equipment ID (ME 257)
-```sh
+```console
 # flash get GPON_ONU_MODEL
 GPON_ONU_MODEL=DFP-34X-2C2
 # flash set GPON_ONU_MODEL DFP-34X-XXX
@@ -202,7 +202,7 @@ GPON_ONU_MODEL=DFP-34X-2C2
 
 Configure how ONT Stick handle OMCI from OLT:
 
-```sh
+```console
 # flash get OMCI_OLT_MODE
 OMCI_OLT_MODE=1
 # flash set OMCI_OLT_MODE 2
@@ -219,7 +219,7 @@ Some vendors/wholesale providers/ISPs have explicit LAN Port Number provisioning
 
 `0` = Disable, `1` = Enable, Default is 0
 
-```sh
+```console
 # flash get OMCI_FAKE_OK
 OMCI_FAKE_OK=0
 # flash set OMCI_FAKE_OK 1
@@ -232,14 +232,14 @@ OMCI_FAKE_OK=0
 This router has a capability of sharing files using ftp, tftp and netcat.
 
 ## Setting management MAC
-```sh
+```console
 # flash get ELAN_MAC_ADDR
 ELAN_MAC_ADDR=xxxxxxxxxxxx
 # flash set ELAN_MAC_ADDR xxxxxxxxxxxx
 ```
 
 ## Setting management IP
-```sh
+```console
 # flash get LAN_IP_ADDR
 LAN_IP_ADDR=192.168.2.1
 # flash set LAN_IP_ADDR 192.168.1.1
@@ -255,7 +255,7 @@ reboot
 Settings given via diag are not permanent after reboot
 :::
 
-```sh
+```console
 # diag switch get max-pkt-len port all 
 Port Speed 
 ---------- 
@@ -265,7 +265,7 @@ Port Speed
 ```
 
 ## Checking the currently active image
-```sh
+```console
 # nv getenv sw_active
 sw_active=1
 # nv getenv sw_version0
@@ -275,7 +275,7 @@ sw_version1=V1_7_8_210412
 ```
 
 ## Booting to a different image
-```sh
+```console
 # nv setenv sw_commit 0|1
 # reboot
 ```

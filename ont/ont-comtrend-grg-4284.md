@@ -67,7 +67,7 @@ shell
 Make sure you run both commands as root, otherwise you might get a damaged rootfs image
 :::
 
-```sh
+```console
 # unsquashfs mtd5.bin
 # mksquashfs squashfs-root rootfs -b 131072 -comp lzma -no-recovery
 ```
@@ -99,7 +99,7 @@ run upk1;run upr1
 
 Or from linux system
 
-```sh
+```console
 # tftp <IP>
 tftp> mode octet
 tftp> get rootfs.img /tmp/rootfs.new 

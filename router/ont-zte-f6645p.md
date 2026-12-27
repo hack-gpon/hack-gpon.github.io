@@ -83,7 +83,7 @@ python3 zte_factroymode.py --user admin --pass admin --ip 192.168.1.1 --port 80 
 
 You should get this output and credentials to login over telnet:
 
-```sh
+```output
 trying  user:"admin" pass:"admin"
 reset facTelnetSteps:
 reset OK!
@@ -134,7 +134,7 @@ sendcmd 132 omcidebug showmedata 131
 
 This command will print the following output:
 
-```sh
+```output
 ##################################
 MIB INFO:
          ME CLASS: 131
@@ -160,7 +160,7 @@ sendcmd 132 omcidebug showmedata ID_MIB (eg. 7 for Firmware version)
 
 This command will print the following output:
 
-```sh
+```output
 
 ##################################
 MIB INFO:

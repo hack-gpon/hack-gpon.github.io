@@ -132,7 +132,7 @@ The flash holds two firmware images:
 The partition names follow the running image: `dtb0`, `kernel0` and `rootfs0` are always the image that booted, `dtb1`, `kernel1` and `rootfs1` the other one. On a unit running image B, `mtd2`-`mtd4` are named `dtb1`, `kernel1` and `rootfs1`.
 
 The active and the committed image can be read and changed in `system/misc` (`0` is image A, `1` is image B):
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>act_img get
@@ -187,7 +187,7 @@ Port 22 is filtered by default and the SSH daemon can be only enabled in runtime
 Access UART with `ONTUSER`, then enter `system\misc`.
 
 Set `ssh_en` to `1` with the command:
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>ssh_en set 1
@@ -195,7 +195,7 @@ Set `ssh_en` to `1` with the command:
 ```
 
 Go back to `system`, then `shell` and run this command:
-```sh
+```console
 #ONT/system/misc>exit
 #ONT/system>shell
 #ONT/system/shell>iptables -F
@@ -210,7 +210,7 @@ Here is the procedure to change `admin_mask`:
 Access UART with `ONTUSER`, then enter `system\misc`.
 
 Set `admin_mask` to `255.255.255.255` with the command:
-```sh
+```console
 #ONT>system
 #ONT/system>misc
 #ONT/system/misc>admin_mask set 255.255.255.255
@@ -225,7 +225,7 @@ Now reboot the ONT and you can access telnet with `ONTUSER` and full power :)
 Switching the upstream buffer from the default dynamic size to a fixed size fixes slow upload. The ONT keeps the setting across reboots.
 
 Log in as `ONTUSER` (UART or telnet), then:
-```sh
+```console
 #ONT>traffic
 #ONT/traffic>omci
 #ONT/traffic/omci>debug
@@ -235,7 +235,7 @@ Log in as `ONTUSER` (UART or telnet), then:
 The size can be anything from `0xe00` to `0x7800`.
 
 To go back to the default dynamic buffer, delete the saved setting and reboot:
-```sh
+```console
 #ONT>system
 #ONT/system>shell
 #ONT/system/shell>rm /userdata/nbi

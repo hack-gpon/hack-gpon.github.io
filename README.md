@@ -44,6 +44,11 @@ Alternatively, you can just run `docker compose up` and open http://localhost:51
 The devices with Wi-Fi go in `router`, whatever their PON standard is; the ones without it in the `ont*` folder of their
 standard.
 
+Use ` ```console ` for a terminal session: write the prompt before each command, and the output as it is. The prompts
+(`# `, `$ `, `> `, `#ONT/system>`, `=>`, `WAP>`…) and the output are shown differently from the commands, and only the
+commands are copied. In these blocks a line that starts with `# ` is a command run as root, not a comment: for scripts and
+commands with comments use ` ```sh `, without prompts. Use ` ```output ` for a block with only output.
+
 Images and other static files are in `public/assets/` and are served from `/assets/`.
 
 The sidebar is generated from the front matter of the pages:

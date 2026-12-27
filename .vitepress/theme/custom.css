@@ -393,3 +393,74 @@
   font-size: 13px;
   resize: vertical;
 }
+
+/* Terminal sessions (```console and ```output): prompt, command and output are told apart also without the colours */
+.vp-doc .language-console code {
+  color: var(--vp-c-text-1);
+}
+
+.console-command,
+.console-waiting,
+.console-output {
+  display: block;
+}
+
+.console-command kbd {
+  font: inherit;
+  font-weight: 700;
+}
+
+/* more specific than the colours of the VitePress code blocks */
+.vp-doc .language-console .console-prompt {
+  margin-right: 4px;
+  color: var(--vp-c-text-2);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.console-waiting {
+  padding-left: 32px;
+}
+
+.vp-doc .language-console .console-output {
+  margin: 4px 0 12px 32px;
+  padding-left: 12px;
+  border-left: 3px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+}
+
+.vp-doc .language-console .console-output:last-child {
+  margin-bottom: 0;
+}
+
+/* the empty alternative text: the group already has the "Output" label */
+.console-output::before {
+  content: 'Output';
+  content: 'Output' / '';
+  display: block;
+  font-family: var(--vp-font-family-base);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.copy-command {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 4px;
+  vertical-align: middle;
+  background: var(--vp-icon-copy) center / 16px no-repeat;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.copy-command:hover,
+.copy-command:focus-visible {
+  background-color: var(--vp-c-default-soft);
+}
+
+.copy-command.copied {
+  background-image: var(--vp-icon-copied);
+}

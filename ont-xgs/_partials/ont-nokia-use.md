@@ -4,7 +4,7 @@
 
 Once you're logged in, a custom menu will be shown and you'll be able to access the linux shell by first typing `system` followed by `shell`:
 
-```sh
+```console
 ONT>enable
 #ONT>login
 User name:ONTUSER
@@ -22,7 +22,7 @@ Pick the algorithm that matches the active firmware (see [ONTUSER password](#ont
 # Access Full Shell
 
 To access a complete linux shell just type:
-```sh
+```console
 #ONT>system
 #ONT/system>shell
 ```

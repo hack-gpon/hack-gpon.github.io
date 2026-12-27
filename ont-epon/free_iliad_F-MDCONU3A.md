@@ -90,7 +90,7 @@ The serial port is easily accessible at TP5 and TP6 (3.3 V levels). A prompt is 
 
 Boot log of an unmodified unit:
 
-```
+```console
 TK2000 BOOT F3.27 Jan 10 2016 21:41:50  Chip: 4701 B2110816
 Mode: Boot
 .......starting App 2
@@ -397,7 +397,7 @@ The FDS is a record store in flash. It has four partitions, `Nvs`, `Cust`, `Pers
 ### `load/info` output
 
 ::: details Full `load/info` output (Boot, App 0/1/2, Diag)
-```
+```output
 TK2000 APP 3.27 May 13 2016 02:48:05  Chip: 4701 B2110816
 Mode: App Normal
 EPON MAC: 0xXXXXXXXXXXXX

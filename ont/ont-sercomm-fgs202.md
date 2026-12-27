@@ -65,7 +65,7 @@ Telnet access on LAN side can be unlocked by modifying factory environment varia
 
 ## Getting the operational status of the ONU
 
-```sh
+```console
 # show gpon
 
 PON STATUS      :O5
@@ -85,7 +85,7 @@ gem_port_id     gem_port_index  tx_frames       tx_bytes        rx_frames       
 ```
 
 ## Querying a particular OMCI ME
-```sh
+```console
 # show me [cla_id][ins_id]
 # show me 7
 Class ID    = 7 (Software image)
@@ -130,7 +130,7 @@ Alarms      = -
 
 ## Setting ONU GPON PLOAM password
 
-```sh
+```console
 # set gpon_password PASSWORD
 Set command exectue successfully.
 ```
@@ -138,8 +138,10 @@ Set command exectue successfully.
 ## Getting ONU GPON PLOAM password
 PLOAM Password at offset 0x1B8-0x1C1
 
-```sh
-FGS202:/# show i2c (ASCII view added for readability)
+The ASCII view has been added for readability:
+
+```console
+FGS202:/# show i2c
 00000000: 0304 0100 0000 0000 0000 0003 0c00 14c8  ................
 00000010: 0000 0000 5345 5243 4f4d 4d20 2020 2020  ....SERCOMM
 00000020: 2020 2020 0000 0000 4647 5332 3032 2020      ....FGS202
@@ -175,7 +177,7 @@ It can also be read and written using an external I2C reader.
 
 ## Showing live OMCI messages
 
-```sh
+```console
 # show omci
 1970-01-01 02:34:53 ploam us: onu id - 0 / rei
 ploam us|00 08 00 00 00 00 9b 00 00 00 00 00

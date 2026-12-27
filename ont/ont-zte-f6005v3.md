@@ -79,7 +79,7 @@ syn_version
 
 You can check currenlty running image using this command:
 
-```sh
+```console
 # cat /proc/csp/versionstates
 
 baseaddress    : 0x1b00000
@@ -96,7 +96,7 @@ Index   Running Latest  CRC     Integrality     Type
 
 And check if the backup image has a valid CRC:
 
-```sh
+```console
 # upgradetest bakver
 backup version crc is ok
 success!
@@ -125,7 +125,7 @@ If Telnet is not opening, you are probably running a newer firmware, in that cas
 
 You should get this output and credentials to login over telnet:
 
-```sh
+```output
 ZteONU 0.0.7, built at 09/10/2024
 source: https://github.com/stich86/zteOnu
 -----------------------------------
@@ -167,7 +167,7 @@ sendcmd 132 omcidebug showmedata 131
 
 This command will print the following output:
 
-```sh
+```output
 ##################################
 MIB INFO:
          ME CLASS: 131
@@ -193,7 +193,7 @@ sendcmd 132 omcidebug showmedata ID_MIB (eg. 7 for Firmware version)
 
 This command will print the following output:
 
-```sh
+```output
 
 ##################################
 MIB INFO:
@@ -265,8 +265,8 @@ setmac 1 32770 "5::F6005V3.0:"
 
 ## Check Images CRC
 
-```sh
-upgradetest bakver
+```console
+# upgradetest bakver
 
 backup version crc is ok
 success!
@@ -293,7 +293,7 @@ Just run the enabled with `--telnet` flag to make Telnet persisten across Reboot
 ./zteOnu -i 192.168.1.1 -u admin -p admin --telnet
 ```
 
-```sh
+```output
 ZteONU 0.0.7, built at 09/10/2024
 source: https://github.com/stich86/zteOnu
 -----------------------------------
@@ -368,7 +368,7 @@ upgradetest sfactoryconf X
 
 Where X is the number of supported regioncode into file `/etc/init.d/regioncode`, here is an example from TIM `V3.0.10N06` firmware:
 
-```sh
+```console
 # cat /etc/init.d/regioncode
 14:Thailand
 97:ItalyTi

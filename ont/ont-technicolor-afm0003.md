@@ -89,7 +89,7 @@ On this stick the files are usually transferred via TFTP (see [Transferring file
 :::
 
 ## Enabling the Web UI
-```sh
+```console
 # /bin/iptables -D INPUT -p tcp --dport 80 -j DROP
 ```
 

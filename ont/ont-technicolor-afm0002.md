@@ -101,13 +101,13 @@ ip: "192.168.2.1"
 -->
 
 ## Enabling the Web UI
-```sh
+```console
 # /bin/iptables -D INPUT -p tcp --dport 80 -j DROP
 ```
 
 ## Copying the configuration and the logs
 The same commands of [Transferring files from/to the stick](#transferring-files-from-to-the-stick) work for the configuration and the logs:
-```sh
+```console
 # ssh admin@192.168.2.1 "cat /tmp/omcilog" > omcilog.log
 # cat lastgood.xml | ssh admin@192.168.2.1  "cat > /var/config/lastgood.xml"
 ```
@@ -279,7 +279,7 @@ AwMAAAAAAAAAAAAfiwgAAAAAAAADY2BoYGZgYFjh9Uq/aNcZQdXsOh3R5ktr/fd0sTEwcuTnJmfG
 JxYUYJVlZGAA0gCHsMK2QQAAAAAAAEQlWERaMDA0JQ==
 ```
 Save it as `omci_app.xdelta.base64`, then run:	
-```sh
+```console
 # base64 -d omci_app.xdelta.base64 > omci_app.xdelta
 # xdelta patch omci_app.xdelta bin/omci_app bin/omci_app.new
 # mv bin/omci_app.new bin/omci_app

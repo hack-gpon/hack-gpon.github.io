@@ -137,7 +137,7 @@ These files are not linked from the firmware pages:
 If you use a modern OpenSSH version (e.g. >= 8.8) you will have to use the legacy protocol and enable some deprecated algorithms: scp `-oKexAlgorithms=+diffie-hellman-group1-sha1 -oHostKeyAlgorithms=+ssh-dss [...]`
 :::
 
-```sh
+```console
 # scp rootfs.bin root@192.168.1.10:/tmp/
 ```
 
@@ -177,13 +177,13 @@ cat /dev/mtdX | nc 192.168.1.11 1234
 
 ## Checking the currently active image
 
-```sh
+```console
 # fw_printenv committed_image
 ```
 
 ## Booting to a different image
 
-```sh
+```console
 # fw_setenv committed_image 0|1
 # fw_setenv image0|1_is_valid 1
 ```
@@ -195,7 +195,7 @@ Image 0 can be flashed to image 1, while image 1 cannot be flashed to image 0 be
 :::
 
 The following commands are used to clone image0 to image1 and then boot to it
-```sh
+```console
 # cat /dev/mtd2 > /tmp/mtd2.bin
 # mtd -e image1 write /tmp/mtd2.bin image1
 # fw_setenv committed_image 1
@@ -210,7 +210,7 @@ Only the inactive image can be flashed
 :::
 
 The following commands are used to flash a new rootfs to image1 and then boot to it
-```sh
+```console
 # mtd -e image1 write /tmp/rootfs.bin image1
 # fw_setenv committed_image 1
 # fw_setenv image1_is_valid 1
@@ -236,7 +236,7 @@ Use this procedure only if you are unable to do the procedure from SSH
 1. Connecting the molex-serial adapter and the serial to the computer as indicated in [Root Procedure](/ont-huawei-ma5671a-root-web)
 2. Open Tera Term (or any other programme capable of connecting to the serial terminal)
 3. Connect the SFP stick to the SFP molex, from the terminal you will have 5 seconds to lock the bootloader by doing a simple CTRL+C. Now upload the firmware image of the new rootfs partition to the stick with the command
-```
+```console
 FALCON => loady 0x80800000
 ```
 At this point it will appear:
@@ -247,7 +247,7 @@ At this point it will appear:
 It will start uploading the file at a speed of about 3-4 KBps. Now you will have to wait more than half an hour for the upload to complete.
 
 1. Once finished, the image loaded on the stick must also be saved to the corresponding system partition (the first of the 2) with the commands
-```
+```console
 FALCON => setenv committed_image 0
 FALCON => setenv image0_is_valid 1
 FALCON => saveenv

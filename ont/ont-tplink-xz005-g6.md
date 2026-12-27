@@ -159,7 +159,7 @@ dev
 ```
 
 ::: details Example: dev show output (firmware XZ005-G6_1.0_WI_20251116)
-```
+```console
 TP-Link(conf)# dev version
 cmd:SUCC:softwareVersion=XZ005-G6_1.0_WI_20251116
 

@@ -56,7 +56,7 @@ The enable password generator may not work on all variants. If the `ONT>` consol
 
 ## Boot log
 
-```text
+```output
 CIG Version: 3.09.08
 
 U-Boot 2011.12.NA-svn145270 (Aug 18 2021 - 15:54:14)
@@ -233,13 +233,13 @@ username: "ONTUSER"
 # SSH
 
 The image contains dropbear.
-```text
+```console
 #ONT/system/shell>dropbear -V
 Dropbear v2019.78
 ```
 
 The SSH port (22) is blocked per default by iptables rules.
-```text
+```console
 #ONT/system/shell>iptables --list
 Chain INPUT (policy ACCEPT)
 target     prot opt source               destination
@@ -270,12 +270,12 @@ target     prot opt source               destination
 ```
 
 The corresponding rules can simply be deleted as the default policy allows any traffic.
-```text
+```console
 #ONT/system/shell>iptables -D ACL 1
 ```
 
 Since the root user does not have a password set and dropbear disallows logins with empty passwords for security reasons, there is no login possible.
-```text
+```console
 #ONT/system/shell>cat /etc/passwd
 root:x:0:0:root:/root:/bin/sh
 bin:x:1:1:bin:/bin:/bin/false

@@ -103,7 +103,7 @@ The following procedure is provided as-is, if you damage the device this communi
 5. As soon as you read that press enter, type root and than press enter again (just do it, don't care about the logs scrolling).
 6. Most likely the router is still printing the boot log, leave it boot until it stops.
 7. If everything went ok you should have full root access: 
-```
+```console
 root@EX5601-T0:/#
 ```
 8. type the following command and press enter:
@@ -113,7 +113,7 @@ fw_setenv EngDebugFlag 0x1
 9. Reboot the router.
 10. As soon as you read `Hit any key to stop autoboot:` press Enter.
 11. If everything went ok you should have the following prompt:
-```
+```console
 ZHAL>
 ```
 You have successfully unlocked zloader access, this procedure must be done only once.
@@ -202,7 +202,7 @@ atgu
 atgu
 ```
 9. You should now have entered the u-boot command line interface:
-```
+```console
 MT7986>
 ```
 
