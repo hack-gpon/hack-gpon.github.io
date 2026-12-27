@@ -29,7 +29,14 @@ Write them all down **before** you disconnect it. The first two are often enough
 
 The label can write the serial number in letters or in hexadecimal: the [ASCII and Hex converter](/ascii-hex) goes from one to the other.
 
-If you cannot read them, the RTL960x project has a [list of original ONTs](https://github.com/Anime4000/RTL960x/blob/main/Docs/Stock_ONU.md) with vendor ID, equipment ID and versions, and the [settings that worked with some ISPs](https://github.com/Anime4000/RTL960x/blob/main/Docs/ISP_specific_configuration.md). The serial number and the passwords must always be yours.
+If you cannot read them, two projects have lists of original ONTs, with vendor ID, equipment ID and versions:
+
+- **Peter-Pon**: the [identity of 81 ONTs](https://github.com/metal-stress/peter-pon-openwrt-falcon/blob/main/tree/package/gpon/omci-utils-ng/src/src/presets/labels.json), often with the OMCC version and the ISP, and [33 models](https://github.com/metal-stress/peter-pon-openwrt-falcon/tree/main/tree/package/gpon/omci-utils-ng/src/src/presets/devices.d) studied in more detail. Each entry says where the data comes from, and many were never tested on a line.
+- **RTL960x**: a shorter [list of original ONTs](https://github.com/Anime4000/RTL960x/blob/main/Docs/Stock_ONU.md), mostly included in the one of Peter-Pon, and the [settings that worked with some ISPs](https://github.com/Anime4000/RTL960x/blob/main/Docs/ISP_specific_configuration.md).
+
+In the list of Peter-Pon the names are the numbers of the MEs: `256.1` vendor ID, `256.2` hardware version, `257.1` equipment ID, `257.2` OMCC version, `7.0.1` and `7.1.1` software versions. The serial number and the passwords must always be yours.
+
+The equipment ID can be different from the name of the model: a Huawei HG8245H says `245H`, and a Nokia G-010G-R can say `__________G-010G-R__`[^peterpon].
 
 To see exactly what the ONT tells the OLT, read its MEs from the shell, if its page explains how, or capture the OMCI messages and open them with [Wireshark](/omci-wireshark) or with the [OMCI PCAP Analyzer](/omcipcap).
 
@@ -68,3 +75,5 @@ If the original ONT is inside the router of the ISP, also write down what your r
 5. Do a speed test. If only the upload to far servers is slow, see [Slow upload](/slow-upload).
 
 If something does not work, look for the symptom in [FAQs & Troubleshooting](/faq). After a few failed attempts connect the original ONT again: it must still work.
+
+[^peterpon]: *Peter-Pon*, metal-stress/peter-pon-openwrt-falcon https://github.com/metal-stress/peter-pon-openwrt-falcon
