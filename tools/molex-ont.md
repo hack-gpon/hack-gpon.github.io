@@ -15,8 +15,6 @@ In some sticks, such as those based on Lantiq chipsets, the serial interface is 
 
 <MolexWiring caption="Example of how the SFP-TTL adapter is to be connected" />
 
-<ImageFigure file="new-root-procedure/board-molex-arduino.jpg" alt="Example of how the SFP-TTL adapter is to be used with a custom board" caption="Example of how the SFP-TTL adapter is to be used with a custom board" />
-
 If you want to make your own board, here are some ideas:
 
 <ImageFigure file="board-dupont/top.svg" alt="Example of an SFP-TTL custom board" caption="Example of an SFP-TTL custom board" />

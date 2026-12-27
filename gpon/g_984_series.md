@@ -223,7 +223,7 @@ In the Upstream channel, GEM traffic is carried over one or more T-CONTs. The OL
 - Burst Technology: Upstream packet flow is achieved via bursts, with each ONU/ONT responsible for data transmission within its allocated time slots. When an ONU/ONT is not within its time slot, the device disables transmission of its optical transceiver to prevent other ONU/ONT impact. 
 
 
-<ImageFigure file="quick-start/upstream-multiplexing.png" alt="Upstream multiplexing" caption="Upstream multiplexing" />
+<GponDiagram kind="upstream" caption="Upstream multiplexing" />
 
 1. ONT/ONUs send Ethernet frames to GEM ports based on configured rules that map service ports and GEM ports.
 2. GEM ports encapsulate the Ethernet frames into GEM PDUs and add these PDUs to T-CONT queues based on rules that map GEM ports and T-CONT queues.
@@ -238,7 +238,7 @@ PLOAM and OMCI. The embedded OAM and PLOAM channels manage the functions of the 
 and the GTC layers. The OMCI provides a uniform system for managing higher (service-defining)
 layers.
 
-<ImageFigure file="quick-start/uplane.png" alt="The U-plane protocol stack and identification by Port-ID" caption="The U-plane protocol stack and identification by Port-ID" />
+<GponDiagram kind="uplane" caption="The U-plane protocol stack and identification by Port-ID" />
 
 ## Configuration Methods[^zyxel]
 
@@ -316,13 +316,13 @@ In GPON the FEC is optional and it is enabled by the OLT independently for each 
 
 GPON has its own layer 2 (the GTC sublayer) below Ethernet: the services (data, POTS, video, TDM) are carried over Ethernet/IP or directly over GEM, and everything is framed by the GTC layer over the PON physical layer.
 
-<ImageFigure file="gpon.jpg" alt="GPON Layering" caption="GPON Layering" />
+<GponDiagram kind="layers" caption="GPON Layering" />
 
 ### Ethernet over GEM[^standardgpon]
 
 The Ethernet frames are carried directly in the GEM frame payload. The preamble and start frame delimiter (SFD) bytes are discarded prior to GEM encapsulation. Each Ethernet frame shall be mapped to a single GEM frame (as shown in Figure) or multiple GEM frames, in which case the fragmentation rules apply.
 
-<ImageFigure file="quick-start/gem_frame.jpg" alt="Frame structure for Ethernet mapping into GEM frame" caption="Frame structure for Ethernet mapping into GEM frame" />
+<GponDiagram kind="ethernet" caption="Frame structure for Ethernet mapping into GEM frame" />
 
 Resolves Ethernet frames and directly maps the data of Ethernet frames into the GEM payload. GEM frames automatically encapsulate header information.
 
