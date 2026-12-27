@@ -24,6 +24,7 @@ The KingType PNC11C is a compact, multi-service EPON Optical Network Unit (ONU) 
 | System           | Linux                                       |
 | Load addr        |                                             |
 | HSGMII           | No                                          |
+| Ethernet ports   | 1x1G                                        |
 | Optics           | SC/APC                                      |
 | IP address       | 192.168.1.1                                 |
 | Web Gui          | ✅ Username: `super` Password: `kingT#92Su` |

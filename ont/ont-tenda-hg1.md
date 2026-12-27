@@ -18,6 +18,7 @@ kernel: 2.6
 | CPU Clock       | 300MHz                                                                     |
 | Bootloader      | U-Boot RSDK 2011                                                           |
 | System          | Linux 2.6                                                                  |
+| 2.5GBaseT       | No                                                                         |
 | Optics          | SC/APC                                                                     |
 | IP address      | 192.168.1.1/24                                                             |
 | Web Gui         | ✅ user `admin`, password `admin`                                          |

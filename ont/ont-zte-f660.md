@@ -17,7 +17,8 @@ parent: ZTE
 | Flash        | 128 MB (SPI NAND Unknown Model)                                   |
 | RAM          | 128 MB                                                            |
 | System       | Customized Linux by ZTE                                           |
-| 2.5GBaseT    | Unknown                                                           |
+| 2.5GBaseT    | No                                                                |
+| Ethernet     | 4x1G                                                              |
 | Optics       | Unknown                                                           |
 | IP address   | 192.168.1.1                                                       |
 | Web Gui      | ✅ user `admin`, password is device MAC Address, or defined by ISP |

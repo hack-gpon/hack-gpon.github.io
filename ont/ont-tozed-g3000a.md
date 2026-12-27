@@ -22,6 +22,7 @@ The Tozed Kangwei G3000A is a dual-band AX3000 Wi-Fi 6 xPON Optical Network Term
 | Ethernet Switch | EcoNet EN7529CT SoC                                                                            |
 | Bootloader      | U-Boot 2014.04-rc1                                                                             |
 | System          | Linux version 4.4.115                                                                          |
+| Ethernet ports  | 4x1G                                                                                           |
 | Optics          | SC/APC                                                                                         |
 | IP address      | 192.168.254.254/24                                                                             |
 | Web Gui         | ✅ user `admin`, password `Globe@{LAST_4_MAC}` / user `gztzadmin`, password `YmML@Hnx52ynHyYb` |

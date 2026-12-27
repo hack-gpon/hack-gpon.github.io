@@ -22,6 +22,7 @@ The FiberHome HG6145F1 is a dual-band Wi-Fi 6 (802.11ax) GPON optical network te
 | Ethernet Switch | Broadcom XRDP / UNIMAC                                |
 | Bootloader      | U-Boot 2019.07-svn14605                               |
 | System          | Linux 4.19.183                                        |
+| Ethernet ports  | 4x1G                                                  |
 | Optics          | SC/UPC                                                |
 | IP address      | 192.168.1.1/24                                        |
 | Web Gui         | ✅ user `adminpldt` / pass `Mj5UI3OPr9vYq8bCxl1rV50E` |

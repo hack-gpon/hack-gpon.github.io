@@ -20,6 +20,7 @@ This device is designed to be used with the Ubiquiti Fiber OLT. Third-party OLTs
 | Flash        | 128 MB SLC NAND (`Macronix MX30LF1G18AC-TI`) + 1 MB SPI NOR (`Macronix MX25L8008E`)           |
 | RAM          | 128 MB DDR3L (`Winbond W631GU6NB-12`)                                                         |
 | System       | Linux 3.4.11-rt19 (Broadcom SDK / BusyBox v1.17.2), CFE `1.0.38-200.302`                      |
+| 2.5GBaseT    | No                                                                                            |
 | Optics       | SC/APC (BOSA driver `02100G`)                                                                 |
 | IP address   | 192.168.1.1                                                                                   |
 | Web Gui      | ✅ user `ubnt`, password `ubnt`                                                               |

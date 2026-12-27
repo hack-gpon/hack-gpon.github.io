@@ -22,6 +22,7 @@ The Tozed Kangwei ZLT G202 is a dual-band Wi-Fi 5 (AC1200) GPON Optical Network 
 | Ethernet Switch | ZTE ZX279128S SoC                                                                              |
 | Bootloader      | U-Boot 2013.04                                                                                 |
 | System          | Linux 4.1.25+                                                                                  |
+| Ethernet ports  | 4x1G                                                                                           |
 | Optics          | SC/APC                                                                                         |
 | IP address      | 192.168.254.254/24                                                                             |
 | Web Gui         | ✅ user `admin`, password `Globe@{LAST_4_MAC}` / user `superadmin`, password `Super@{XOR_MAC}` |
