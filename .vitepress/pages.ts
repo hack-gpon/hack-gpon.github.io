@@ -18,7 +18,7 @@ import {
   sdks,
   seriesInfo
 } from './theme/lib/kernel.js'
-import { isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/sfpModules.js'
+import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
 
 export const root = path.resolve(__dirname, '..')
 
@@ -306,6 +306,7 @@ function cellText(cell: string) {
   return cell
     .replace(/\[\^[^\]]*\]/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<[^>]+>/g, '')
     .replace(/`/g, '')
     .replace(/\s+/g, ' ')
@@ -331,10 +332,11 @@ function specRows(src: string): Map<string, string[]> {
 const chipsetPages = pages.filter((p) => p.collection === 'chipset' && !p.frontmatter.redirect_to)
 const chipsetDevices = new Map<string, ChipsetDevice[]>(chipsetPages.map((p) => [p.url, []]))
 /**
- * SFP modules: the ONT pages with "SFP" in the `Form Factor` row of their "Hardware
- * Specifications" table. The statistics page lists them with the `<SfpModules />` component.
+ * SFP and ONT modules: the ONT pages with a "Hardware Specifications" table, with or without "SFP" in
+ * its `Form Factor` row. The statistics page lists them with `<ModuleList kind="sfp | ont" />`.
  */
-export interface SfpModule {
+export interface OntModule {
+  kind: 'sfp' | 'ont'
   url: string
   title: string
   type: string
@@ -344,11 +346,12 @@ export interface SfpModule {
   chips: DeviceChip[]
   flash: string
   ram: string
+  /** SFP interfaces, or speed of the fastest Ethernet port of an ONT */
   interfaces: string
   optics: string
 }
 
-const sfpModuleList: SfpModule[] = []
+const moduleList: OntModule[] = []
 
 /** Chips of every device page, by page URL, for the system statistics. */
 const deviceChips = new Map<string, DeviceChip[]>()
@@ -383,19 +386,25 @@ for (const page of pages) {
       })
     }
   })
-  const cell = (...labels: string[]) => labels.map((l) => cellText(rows.get(l)?.[0] ?? '')).find(Boolean) ?? ''
-  // the routers have an SFP cage or a removable module, they are not modules themselves
-  if (page.collection !== 'router' && isSfpModule(cell('Form Factor'))) {
-    sfpModuleList.push({
+  // tables with more columns (hardware revisions): the values of all of them
+  const cell = (...labels: string[]) =>
+    labels.map((l) => [...new Set((rows.get(l) ?? []).map(cellText).filter(Boolean))].join('; ')).find(Boolean) ?? ''
+  if (rows.size && page.collection !== 'router') {
+    const kind = isSfpModule(cell('Form Factor')) ? 'sfp' : 'ont'
+    moduleList.push({
+      kind,
       url: page.url,
       title: String(page.frontmatter.title).trim(),
       type,
-      manufacturer: manufacturer(cell('ODM'), cell('Vendor/Brand')),
+      manufacturer: manufacturer(cell('ODM'), cell('Vendor/Brand', 'Vendor')),
       code: knownText(cell('ODM Product Code')),
       chips,
       flash: memorySize(cell('Flash', 'Flash Size')),
       ram: memorySize(cell('RAM', 'DRAM')),
-      interfaces: knownText(cell('SFP interfaces')),
+      interfaces:
+        kind === 'sfp'
+          ? knownText(cell('SFP interfaces'))
+          : ethernetSpeed(cell('2.5GBaseT', '2.5GbaseT'), cell('10GBaseT'), cell('Ethernet ports', 'Ethernet', 'LAN')),
       optics: opticalConnector(cell('Optics'))
     })
   }
@@ -403,7 +412,7 @@ for (const page of pages) {
 
 const typeOrder = Object.values(deviceCollections)
 
-export const sfpModules: SfpModule[] = sfpModuleList.sort(
+export const modules: OntModule[] = moduleList.sort(
   (a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type) || a.title.localeCompare(b.title)
 )
 

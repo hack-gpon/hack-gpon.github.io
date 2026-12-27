@@ -62,6 +62,12 @@ Only one `key: value` per line is read for the navigation: YAML lists and multi-
 
 Links to a redirect page are replaced at build time by links to its destination.
 
+### Variants of a device
+
+A "Hardware Specifications" table with two columns is shown on the right of the page, above the outline. To document
+more variants of a device (e.g. hardware revisions), add a column for each one, with its name in the header row: a
+table with more than two columns stays in the page, at full width.
+
 ### System of the devices
 
 The device pages (the ones with a "Hardware Specifications" table) can document their software in the front
@@ -90,10 +96,11 @@ The build stops with an error on a malformed version, on a kernel branch that is
 with its release and end-of-life dates from https://cdn.kernel.org/pub/linux/kernel/) or on an unknown SDK. Keep
 the `System` row of the table as well: it is the human-readable version of the same information.
 
-### List of the SFP modules
+### Lists of the SFP and ONT modules
 
-The Statistics page also lists the SFP and SFP+ ONTs: every page with `SFP` in the `Form Factor` row of its "Hardware
-Specifications" table, e.g. `miniONT SFP`. The columns come from the rows of that table; the empty ones show a `?`.
+The Statistics page also lists every ONT page with a "Hardware Specifications" table: under "SFP modules" when its
+`Form Factor` row contains `SFP`, e.g. `miniONT SFP`, otherwise under "ONT modules". The columns come from the rows of
+that table; the empty ones show a `?`.
 
 ## Syntax
 

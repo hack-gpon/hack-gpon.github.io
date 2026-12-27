@@ -197,6 +197,30 @@
   }
 }
 
+/* Hardware specifications with a column for each variant: always in the page, the labels stay visible on scroll */
+.vp-doc table.hardware-specs-variants {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.vp-doc table.hardware-specs-variants :is(th, td) {
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.vp-doc table.hardware-specs-variants :is(th, td):not(:first-child) {
+  min-width: 130px;
+}
+
+.vp-doc table.hardware-specs-variants :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  font-weight: 500;
+  white-space: nowrap;
+  background-color: var(--vp-c-bg-soft);
+}
+
 /* Sidebar: expand arrow on the left of the items (as in Just the Docs) */
 .VPSidebarItem .item > .caret {
   order: -1;

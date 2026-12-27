@@ -16,7 +16,7 @@ sdk: Lantiq FALC ON SDK
 | Chipset          | [Lantiq FALC ON-S PEB 38035 ET (PEB98035)](/chipset-lantiq-falc-on) |
 | CPU              | MIPS 34Kc interAptiv                     |
 | CPU Clock        | 400MHz                                   |
-| Flash            | 16 MB (Macronix MX25L25635FZ2R-10G)      |
+| Flash            | 32 MB (Macronix MX25L25635FZ2R-10G)      |
 | RAM              | 64 MB (Winbond W9751G6KB-25I)            |
 | System           | OpenWRT                                  |
 | SFP interfaces   | HSGMII                                   |

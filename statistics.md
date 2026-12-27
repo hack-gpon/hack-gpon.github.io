@@ -24,4 +24,11 @@ To add a device, see [how to document the system of a device](https://github.com
 The documented SFP and SFP+ ONTs, built from the "Hardware Specifications" table of the device pages. A `?` marks
 what the page does not document.
 
-<SfpModules />
+<ModuleList kind="sfp" />
+
+## ONT modules
+
+The other documented ONTs, built from the same table. `Ethernet` is the speed of the fastest port; `≤ 1G` means that
+the page only excludes 2.5GBaseT.
+
+<ModuleList kind="ont" />

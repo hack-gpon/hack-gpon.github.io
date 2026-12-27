@@ -15,8 +15,8 @@ sdk: Realtek Luna SDK 1.9
 | ODM              | HiSense                                         |
 | ODM Product Code | LTE3415-SCA+                                    |
 | Chipset          | [Realtek RTL9601B](/chipset-realtek-rtl960x)    |
-| Flash            | 32MB                                            |
-| RAM              | 16MB                                            |
+| Flash            | 16MB                                            |
+| RAM              | 32MB                                            |
 | System           | Linux (Luna SDK 1.9)                            |
 | SFP interfaces   | 1 Gbps only, no HSGMII                          |
 | Optics           | SC/APC                                          |

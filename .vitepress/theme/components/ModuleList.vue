@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
-import type { SfpModule } from '../../pages'
+import type { OntModule } from '../../pages'
 
-/** SFP and SFP+ modules, from the "Hardware Specifications" tables of the device pages. */
+const props = defineProps<{ kind: OntModule['kind'] }>()
+
+/** SFP modules or ONTs, from the "Hardware Specifications" tables of the device pages. */
 const { theme } = useData()
-const modules = computed(() => (theme.value.sfpModules ?? []) as SfpModule[])
+const modules = computed(() => ((theme.value.modules ?? []) as OntModule[]).filter((m) => m.kind === props.kind))
 </script>
 
 <template>
-  <div class="sfp-modules">
+  <div class="module-list">
     <table>
       <thead>
         <tr>
@@ -19,7 +21,7 @@ const modules = computed(() => (theme.value.sfpModules ?? []) as SfpModule[])
           <th>Chipset</th>
           <th>Flash</th>
           <th>RAM</th>
-          <th>SFP interfaces</th>
+          <th>{{ kind === 'sfp' ? 'SFP interfaces' : 'Ethernet' }}</th>
           <th>Optics</th>
         </tr>
       </thead>
@@ -50,11 +52,11 @@ const modules = computed(() => (theme.value.sfpModules ?? []) as SfpModule[])
 </template>
 
 <style scoped>
-.sfp-modules {
+.module-list {
   overflow-x: auto;
 }
 
-.sfp-modules table {
+.module-list table {
   display: table;
   width: 100%;
   margin: 0;
@@ -62,8 +64,8 @@ const modules = computed(() => (theme.value.sfpModules ?? []) as SfpModule[])
   line-height: 1.4;
 }
 
-.sfp-modules th,
-.sfp-modules td {
+.module-list th,
+.module-list td {
   padding: 5px 7px;
 }
 

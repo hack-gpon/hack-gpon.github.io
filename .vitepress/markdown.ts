@@ -57,7 +57,10 @@ function canonicalLinks(md: MarkdownIt) {
 
 const hardwareSpecsHeading = /^#{1,6}[ \t]+Hardware Specifications[ \t]*$/m
 
-/** Markdown of the table under the "Hardware Specifications" heading, shown in the aside. */
+/**
+ * Markdown of the table under the "Hardware Specifications" heading, shown in the aside. A table with a
+ * column for each variant of the device is too wide for the aside: it stays in the page.
+ */
 export function extractHardwareSpecs(src: string): string | undefined {
   const heading = hardwareSpecsHeading.exec(src)
   if (!heading) return
@@ -66,10 +69,11 @@ export function extractHardwareSpecs(src: string): string | undefined {
   while (i < lines.length && lines[i].trim() === '') i++
   const table: string[] = []
   while (i < lines.length && lines[i].trim().startsWith('|')) table.push(lines[i++])
-  return table.length > 2 ? table.join('\n') : undefined
+  const columns = (table[1]?.match(/-+/g) ?? []).length
+  return table.length > 2 && columns <= 2 ? table.join('\n') : undefined
 }
 
-/** Marks the "Hardware Specifications" table, hidden in the page when it is shown in the aside. */
+/** Marks the "Hardware Specifications" table: only the one with a single variant is hidden, when it is in the aside. */
 function hardwareSpecs(md: MarkdownIt) {
   md.core.ruler.push('hardware_specs', (state) => {
     const tokens = state.tokens
@@ -79,7 +83,10 @@ function hardwareSpecs(md: MarkdownIt) {
     if (heading === -1) return
     // the table must follow the heading directly
     const table = tokens[heading + 3]
-    if (table?.type === 'table_open') table.attrJoin('class', 'hardware-specs')
+    if (table?.type !== 'table_open') return
+    const headerEnd = tokens.findIndex((t, i) => i > heading && t.type === 'thead_close')
+    const columns = tokens.slice(heading, headerEnd).filter((t) => t.type === 'th_open').length
+    table.attrJoin('class', columns > 2 ? 'hardware-specs-variants' : 'hardware-specs')
   })
   // the VitePress renderer of the tables drops the attributes
   const tableOpen = md.renderer.rules.table_open!
