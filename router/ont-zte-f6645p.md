@@ -7,26 +7,26 @@ pon: GPON
 
 # Hardware Specifications
 
-|              |                               |
-| ------------ | ----------------------------- |
-| Vendor/Brand | ZTE                           |
-| Model        | F6645P                        |
-| ODM          | ✅                            |
-| CPU          | ZTE                           |
-| CPU Clock    | 266 MHz                       |
-| Chipset      | ZTE                           |
-| Flash        | 130 MB Kioxia TC58BVG0S3HTAI0 |
-| RAM          | 315 MB                        |
-| System       |                               |
-| 2.5GBaseT    | Yes                           |
-| Ethernet     | 3 1GbE, 1 2.5GbE LAN          |
-| Optics       | SC/APC or SC/UPC              |
-| IP address   | 192.168.1.1                   |
-| Web Gui      | Random password               |
-| SSH          |                               |
-| Telnet       | ✅ [^1]                       |
-| Serial       | Only RX                       |
-| Form Factor  | ONT                           |
+|              |                                 |
+| ------------ | ------------------------------- |
+| Vendor/Brand | ZTE                             |
+| Model        | F6645P                          |
+| ODM          | ✅                               |
+| CPU          | ZTE                             |
+| CPU Clock    | 266 MHz                         |
+| Chipset      | ZTE                             |
+| Flash        | 128 MB (Kioxia TC58BVG0S3HTAI0) |
+| RAM          | 315 MB                          |
+| System       |                                 |
+| 2.5GBaseT    | Yes                             |
+| Ethernet     | 3 1GbE, 1 2.5GbE LAN            |
+| Optics       | SC/APC or SC/UPC                |
+| IP address   | 192.168.1.1                     |
+| Web Gui      | Random password                 |
+| SSH          |                                 |
+| Telnet       | ✅ [^1]                          |
+| Serial       | Only RX                         |
+| Form Factor  | ONT                             |
 
 # Wi-Fi
 

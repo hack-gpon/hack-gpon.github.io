@@ -11,20 +11,20 @@ pon: GPON, XGS-PON
 | --------------- | ------------------------------------------------------------------------ |
 | Vendor/Brand    | AVM                                                                      |
 | Model           | FRITZ!Box 5590                                                           |
-| ODM             | ✅                                                                       |
+| ODM             | ✅                                                                        |
 | Chipset         | [MaxLinear PRX321B1BI-S-LNEV](/chipset-maxlinear-prx)                    |
-| Flash           | 4 GB                                                                     |
-| RAM             | 2048 MB                                                                  |
-| CPU             | MIPS32                                                                   |
-| CPU Clock       | 800 MHz                                                                  |
+| Flash           | 4 GB eMMC (Toshiba THGBMNG5D1LBAIL)                                      |
+| RAM             | 1536 MB DDR4 (3x Nanya NT5AD256M16D4-HR)                                 |
+| CPU             | Qualcomm IPQ8074A (4x Cortex-A53), MIPS32 interAptiv in the PRX321       |
+| CPU Clock       | 2.2 GHz (IPQ8074A), 800 MHz (PRX321)                                     |
 | Bootloader      |                                                                          |
-| System          |                                                                          |
+| System          | FRITZ!OS                                                                 |
 | Load addr       |                                                                          |
 | SFP             | 1GBASE-BX10 (only FRITZ!SFP AON), PON equivalent symbol GPON and XGS-PON |
 | Ethernet        | 4 1GbE, 1 2.5GbE LAN/WAN                                                 |
 | Optics          | SC/UPC                                                                   |
-| IP address      | 192.168.1.254                                                            |
-| Web Gui         | ✅                                                                       |
+| IP address      | 192.168.178.1                                                            |
+| Web Gui         | ✅                                                                        |
 | SSH             |                                                                          |
 | Telnet          |                                                                          |
 | Serial          |                                                                          |
@@ -34,11 +34,11 @@ pon: GPON, XGS-PON
 
 # Wi-Fi
 
-| Band    | Standard           | MIMO | Max PHY rate | Chipset |
-| ------- | ------------------ | ---- | ------------ | ------- |
-| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    |         |
-| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 2402 Mbps    |         |
+| Band    | Standard           | MIMO | Max PHY rate | Chipset          |
+| ------- | ------------------ | ---- | ------------ | ---------------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    | Qualcomm QCN5024 |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 2402 Mbps    | Qualcomm QCN5054 |
 
-Source: [FRITZ!](https://fritz.com/en/products/fritzbox/fritzbox-5590-fiber/technical-specifications).
+Sources: [FRITZ!](https://fritz.com/en/products/fritzbox/fritzbox-5590-fiber/technical-specifications), [BoxMatrix](https://boxmatrix.info/wiki/FRITZ!Box_5590_Fiber), [WikiDevi](https://wikidevi.wi-cat.ru/AVM_FRITZ!Box_5590_Fiber).
 
 <!--@partial: ./_partials/avm_fritzbox.md-->

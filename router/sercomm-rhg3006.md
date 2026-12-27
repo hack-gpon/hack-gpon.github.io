@@ -8,25 +8,25 @@ pon: GPON
 
 # Hardware Specifications
 
-|                 |                            |
-| --------------- | -------------------------- |
-| Vendor/Brand    | Sercomm                    |
-| Model           | RHG3006                    |
+|                 |                                        |
+| --------------- | -------------------------------------- |
+| Vendor/Brand    | Sercomm                                |
+| Model           | RHG3006                                |
 | Chipset         | [Broadcom BCM68380](/chipset-broadcom) |
-| Flash           | 4 Gbit (MXIC MX30LF4G28AD) |
-| RAM             | 256 Mb                     |
-| Bootloader      | Broadcom CFE               |
-| Ethernet        | 1×1Gb WAN/LAN + 3×1Gb LAN  |
-| Optics          | SC/APC                     |
-| IP address      | 192.168.1.1/24             |
-| POTS            | 2x RJ11                    |
-| Web Gui         | ✅                         |
-| SSH             |                            |
-| Telnet          |                            |
-| Serial          | ✅, only TX                |
-| Serial baud     | 115200                     |
-| Serial encoding | 8-N-1                      |
-| Form Factor     | ONT HGU                    |
+| Flash           | 512 MB NAND (MXIC MX30LF4G28AD)        |
+| RAM             | 512 MB DDR3                            |
+| Bootloader      | Broadcom CFE                           |
+| Ethernet        | 1×1Gb WAN/LAN + 3×1Gb LAN              |
+| Optics          | SC/APC                                 |
+| IP address      | 192.168.1.1/24                         |
+| POTS            | 2x RJ11                                |
+| Web Gui         | ✅                                      |
+| SSH             |                                        |
+| Telnet          |                                        |
+| Serial          | ✅, only TX                             |
+| Serial baud     | 115200                                 |
+| Serial encoding | 8-N-1                                  |
+| Form Factor     | ONT HGU                                |
 
 # Wi-Fi
 

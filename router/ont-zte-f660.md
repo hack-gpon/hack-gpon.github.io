@@ -8,26 +8,29 @@ pon: GPON
 
 # Hardware Specifications
 
-|              |                                                                   |
-| ------------ | ----------------------------------------------------------------- |
-| Vendor/Brand | ZTE                                                               |
-| Model        | F660                                                              |
-| ODM          | Unknown                                                           |
-| CPU          | ZTE ZX279127@A9                                                   |
-| CPU Clock    | 800MHz                                                            |
-| Chipset      | [ZTE ZX279127EVB](/chipset-zte-zx279)                             |
-| Flash        | 128 MB (SPI NAND Unknown Model)                                   |
-| RAM          | 128 MB                                                            |
-| System       | Customized Linux by ZTE                                           |
-| 2.5GBaseT    | No                                                                |
-| Ethernet     | 4x1G                                                              |
-| Optics       | Unknown                                                           |
-| IP address   | 192.168.1.1                                                       |
-| Web Gui      | ✅ user `admin`, password is device MAC Address, or defined by ISP |
-| SSH          | N/A                                                               |
-| Telnet       | ✅ [^1]                                                            |
-| Serial       | ✅ [^2]                                                            |
-| Form Factor  | ONT                                                               |
+|                 |                                                                   |
+| --------------- | ----------------------------------------------------------------- |
+| Vendor/Brand    | ZTE                                                               |
+| Model           | F660                                                              |
+| ODM             | Unknown                                                           |
+| CPU             | ZTE ZX279127@A9                                                   |
+| CPU Clock       | 800MHz                                                            |
+| Chipset         | [ZTE ZX279127EVB](/chipset-zte-zx279)                             |
+| Flash           | 128 MB SPI-NAND (GigaDevice GD5F1GQ4UBYIG)                        |
+| RAM             | 128 MB                                                            |
+| System          | Linux 3.4.110, customized by ZTE                                  |
+| 2.5GBaseT       | No                                                                |
+| Ethernet        | 4x1G                                                              |
+| Optics          | Unknown                                                           |
+| IP address      | 192.168.1.1                                                       |
+| Web Gui         | ✅ user `admin`, password is device MAC Address, or defined by ISP |
+| SSH             | N/A                                                               |
+| Telnet          | ✅ [^1]                                                            |
+| Serial          | ✅ [^2]                                                            |
+| Bootloader      | U-Boot 2013.04                                                    |
+| Serial baud     | 115200                                                            |
+| Serial encoding | 8-N-1                                                             |
+| Form Factor     | ONT                                                               |
 
 # Wi-Fi
 

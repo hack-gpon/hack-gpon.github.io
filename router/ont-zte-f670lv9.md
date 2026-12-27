@@ -10,21 +10,33 @@ The ZTE ZXHN F670L is an AC1200 dual-band Wi-Fi 5 (802.11ac) GPON optical networ
 
 # Hardware Specifications
 
-|              |                                                  |
-| ------------ | ------------------------------------------------ |
-| Vendor/Brand | ZTE                                              |
-| Model        | F670L v9                                         |
-| Ethernet     | 4x1G or 1x1G + 3x100M (depends on the revision)  |
-| POTS ports   | 1xRJ11                                           |
-| Optics       | SC/APC                                           |
-| Form Factor  | ONT HGU                                          |
+|                 |                                                 |
+| --------------- | ----------------------------------------------- |
+| Vendor/Brand    | ZTE                                             |
+| Model           | F670L v9                                        |
+| Chipset         | [ZTE ZX279128S](/chipset-zte-zx279)             |
+| CPU             | 2x Cortex-A9                                    |
+| CPU Clock       | 1 GHz                                           |
+| Flash           | 256 MB SPI-NAND (Micron MT29F2G01ABAGDWB)       |
+| RAM             | 256 MB                                          |
+| Bootloader      | U-Boot 2013.04                                  |
+| System          | Linux 4.1.25                                    |
+| Serial          | ✅                                               |
+| Serial baud     | 115200                                          |
+| Serial encoding | 8-N-1                                           |
+| Ethernet        | 4x1G or 1x1G + 3x100M (depends on the revision) |
+| POTS ports      | 1xRJ11                                          |
+| Optics          | SC/APC                                          |
+| Form Factor     | ONT HGU                                         |
 
 # Wi-Fi
 
-| Band    | Standard           | MIMO | Max PHY rate | Chipset |
-| ------- | ------------------ | ---- | ------------ | ------- |
-| 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     |         |
-| 5 GHz   | Wi-Fi 5 (802.11ac) | 2x2  | 867 Mbps     |         |
+| Band    | Standard           | MIMO | Max PHY rate | Chipset          |
+| ------- | ------------------ | ---- | ------------ | ---------------- |
+| 2.4 GHz | Wi-Fi 4 (802.11n)  | 2x2  | 300 Mbps     | MediaTek MT7603E |
+| 5 GHz   | Wi-Fi 5 (802.11ac) | 2x2  | 867 Mbps     | MediaTek MT7613E |
+
+The SoC, the memories and the radios are those of units with firmware V9.0.10, other revisions may differ. Sources: [firmware teardown](https://github.com/varun935/Zte-f670l-firmware-teardown), [boot log](https://pastebin.com/raw/H3p3USPS).
 
 # Advanced Configuration
 
