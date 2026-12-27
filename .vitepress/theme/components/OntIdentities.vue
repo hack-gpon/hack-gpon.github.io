@@ -66,7 +66,7 @@ onMounted(load)
       <p v-else>No ONT in the list matches.</p>
     </template>
     <p class="credits">
-      Credits: <a :href="listPage" target="_blank" rel="noreferrer">list</a> of <a :href="repository" target="_blank" rel="noreferrer">Peter-Pon</a> and its contributors, licence GPL-2.0-only. Some entries come from <a href="https://github.com/Anime4000/RTL960x" target="_blank" rel="noreferrer">RTL960x</a>. Your browser reads it from GitHub, hack-gpon.org has no copy.
+      Credits: <a :href="listPage" target="_blank" rel="noreferrer">list</a> of <a :href="repository" target="_blank" rel="noreferrer">Peter-Pon</a> and its contributors, licence GPL-2.0-only. Some entries come from <a href="https://github.com/Anime4000/RTL960x" target="_blank" rel="noreferrer">RTL960x</a>.
     </p>
   </div>
 </template>
