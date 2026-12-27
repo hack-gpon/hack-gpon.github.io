@@ -1,12 +1,19 @@
 <script setup lang="ts">
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
-import type { WifiDevice } from '../../pages'
+import type { WifiDevice, WifiRadio } from '../../pages'
 import { wifiGeneration } from '../lib/wifi.js'
+import { findLink, toQuery } from '../lib/wifiSpeed.js'
 import FirmwareLinks from './FirmwareLinks.vue'
 
 /** Radios of the devices with a "Wi-Fi" table, grouped by device and variant. */
 const { theme } = useData()
+
+/** Page of the Wi-Fi speeds, with the values of a radio. */
+function calculator(r: WifiRadio) {
+  const link = findLink(wifiGeneration(r.standard), r.band.replace(' GHz', ''), parseInt(r.mimo), parseInt(r.rate))
+  return link && withBase(`/wifi-speed/?${toQuery(link)}`)
+}
 
 const groups = computed(() =>
   ((theme.value.wifiDevices ?? []) as WifiDevice[]).flatMap((d) =>
@@ -43,7 +50,7 @@ const groups = computed(() =>
           <td><span v-if="r.band" class="wifi-band" :data-band="r.band">{{ r.band }}</span></td>
           <td><span v-if="r.standard" class="wifi-standard" :data-generation="wifiGeneration(r.standard)">{{ r.standard }}</span></td>
           <td>{{ r.mimo }}</td>
-          <td class="wifi-rate">{{ r.rate }}</td>
+          <td class="wifi-rate"><a v-if="calculator(r)" :href="calculator(r)">{{ r.rate }}</a><template v-else>{{ r.rate }}</template></td>
           <td>{{ r.chipset }}</td>
         </tr>
       </tbody>

@@ -38,6 +38,7 @@ import SfpSerial from './components/SfpSerial.vue'
 import SpeedCalculator from './components/SpeedCalculator.vue'
 import SystemStats from './components/SystemStats.vue'
 import WifiList from './components/WifiList.vue'
+import WifiSpeed from './components/WifiSpeed.vue'
 import YmodemLantiq from './components/YmodemLantiq.vue'
 import './custom.css'
 
@@ -82,6 +83,7 @@ export default {
     app.component('SpeedCalculator', SpeedCalculator)
     app.component('SystemStats', SystemStats)
     app.component('WifiList', WifiList)
+    app.component('WifiSpeed', WifiSpeed)
     app.component('YmodemLantiq', YmodemLantiq)
 
     // Every page URL ends with a slash (as with Jekyll): fix links written without it
