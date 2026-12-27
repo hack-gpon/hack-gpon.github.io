@@ -28,7 +28,6 @@ cell means that the page does not document the value.
 
 ## ONT modules
 
-The other documented ONTs, built from the same table. `Ethernet` is the speed of the fastest port; `≤ 1G` means that
-the page only excludes 2.5GBaseT.
+The other documented ONTs, built from the same table. `Ethernet` is the speed of the fastest port.
 
 <ModuleList kind="ont" />

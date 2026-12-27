@@ -50,7 +50,7 @@ test('ethernetSpeed finds the fastest port', () => {
     assert.equal(ethernetSpeed('No (1x GE)'), '1G');
     assert.equal(ethernetSpeed('No', '', '1 × RJ45, 10/100/1000BASE-T'), '1G');
     assert.equal(ethernetSpeed('', '', '4x1G'), '1G');
-    assert.equal(ethernetSpeed('No'), '≤ 1G');
+    assert.equal(ethernetSpeed('No'), '1G');
     assert.equal(ethernetSpeed('Unknown'), '');
     assert.equal(ethernetSpeed(), '');
 });
