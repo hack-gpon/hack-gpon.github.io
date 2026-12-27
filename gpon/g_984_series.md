@@ -33,7 +33,7 @@ GPON is the second generation of the ITU-T PONs. The following generations reuse
 
 Since the wavelengths are different, GPON and XGS-PON can share the same ODN: the OLT uses either two ports combined with an external WDM filter (the *coexistence element*, WDM1r, defined in G.984.5), or a single *combo PON* port with both transceivers and the WDM filter integrated in the same optic. Each ONU only sees its own wavelengths, so a GPON ONU keeps working when XGS-PON is added to the same fiber.
 
-The IEEE alternative to the ITU-T PONs is EPON, see [EPON IEEE 802.3ah/av Series](/epon-standard).
+The IEEE alternative to the ITU-T PONs is EPON, see [EPON IEEE 802.3ah/av Series](/epon-standard). For the fibre inside the house there is a standard similar to GPON, see [FTTR](/fttr-standard).
 
 # General Concepts[^zyxel]
 

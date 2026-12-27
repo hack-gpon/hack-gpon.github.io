@@ -2,7 +2,7 @@
 /** The path from the operator to the computer: columns with the same width, with a link between each one and the next. */
 withDefaults(
   defineProps<{
-    nodes?: ('operator' | 'ont' | 'router' | 'computer')[]
+    nodes?: ('operator' | 'ont' | 'router' | 'computer' | 'room')[]
     /** Texts over and under each link. */
     links?: string[][]
   }>(),
@@ -13,6 +13,7 @@ const ends = {
   operator: { name: 'Operator', icon: 'M3 21h18M6 21V4h12v17M10 8h1M13 8h1M10 12h1M13 12h1M10 21v-5h4v5' },
   ont: { name: 'ONT', icon: 'M2 8h14v8H2zM16 10h6v4h-6M5 11h5M19 10v4' },
   router: { name: 'Router', icon: 'M3 13h18v7H3zM7 13V5M17 13V5M7 16.5h.01M11 16.5h6' },
+  room: { name: 'Room', icon: 'M4 20V10l8-6 8 6v10zM8.5 13.5a5 5 0 0 1 7 0M12 16.5h.01' },
   computer: { name: 'Computer', icon: 'M3 4h18v12H3zM8 20h8M12 16v4' }
 }
 </script>
@@ -20,7 +21,7 @@ const ends = {
 <template>
   <div class="pon-path" :style="{ gridTemplateColumns: `repeat(${nodes.length}, minmax(0, 1fr))` }">
     <div v-for="(node, i) in nodes" :key="node" class="end">
-      <div v-if="i" :class="['link', { fibre: nodes[i - 1] === 'operator' }]">
+      <div v-if="i" :class="['link', { fibre: nodes[i - 1] === 'operator' || node === 'room' }]">
         <span v-for="text in links[i - 1]" :key="text">{{ text }}</span>
       </div>
       <i><svg viewBox="0 0 24 24"><path :d="ends[node].icon" /></svg></i>

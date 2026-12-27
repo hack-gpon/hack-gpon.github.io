@@ -14,6 +14,7 @@ The speed of a line is never the one written on the box: a part is used by the h
 - It is the speed of a TCP download or upload with full frames, when nobody else uses the line. The small packets that go in the other direction, to confirm the data, are not counted.
 - **Ethernet**: each frame also has 8 bytes of preamble and 12 of pause. The speed is the same in the two directions.
 - **LAN**: PPPoE, MAP and the VLAN of the operator end at the router, so on the LAN there is only IPv4 or IPv6. The packets are still the ones that fit in the MTU of the line: with PPPoE they have 1452 bytes of data also on the LAN.
+- **FTTR**: the fibre inside the house, see [FTTR](/fttr-standard). It works like GPON, but with 2.488 Gbps in both directions and 24 bytes before each turn. It is counted without FEC, that is optional, up to the unit in the room: its Wi-Fi or its Ethernet port can be slower.
 - **Profile**: the speed that you buy, when it is less than the one of the line. It is counted on the Ethernet frames, without preamble and pause. Some operators count it in another way, or give a little more.
 - The **MTU** is the one of the Ethernet link, before PPPoE and MAP: with PPPoE and 1500 the MTU of the connection is 1492.
 - Many systems use the **TCP timestamps**, that take 12 more bytes: a 1 Gbps link goes from 949 to 941 Mbps.

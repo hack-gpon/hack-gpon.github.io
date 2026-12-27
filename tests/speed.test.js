@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ethernetSpeed, formatMbps, formatShort, frameParts, lanSpeed, ponSpeed, pons, profileSpeed } from '../.vitepress/theme/lib/speed.js';
+import { ethernetSpeed, formatMbps, formatShort, frameParts, fttrSpeed, lanSpeed, ponSpeed, pons, profileSpeed } from '../.vitepress/theme/lib/speed.js';
 
 const near = (value, expected) => assert.ok(Math.abs(value - expected) < 0.01, `${value} instead of ${expected}`);
 const data = (options) => frameParts(options).find((p) => p.id === 'data').bytes;
@@ -47,6 +47,12 @@ test('lanSpeed: only IP, with the data of the line', () => {
     near(lanSpeed(1000, { ip: 6, protocol: 'pppoe', timestamps: true }).speed, (1000 * 1420) / 1530);
     assert.deepEqual(lanSpeed(1000, {}), ethernetSpeed(1000, {}));
     assert.deepEqual(lanSpeed(1000, { protocol: 'map-t', vlan: true }).parts.map((p) => p.name), ['Preamble', 'Ethernet', 'IPv4', 'TCP', 'Data', 'FCS', 'Gap']);
+});
+
+test('fttrSpeed: like GPON, with the same speed in the two directions', () => {
+    near(fttrSpeed(4, { protocol: 'pppoe', vlan: true }).speed, (2488.32 * ((38880 - 30 - 32) / 38880) * 1452) / 1515);
+    near(fttrSpeed(4, { protocol: 'pppoe', vlan: true }, 'up').speed, (2488.32 * ((38880 - 4 * 29) / 38880) * 1452) / 1515);
+    assert.equal(fttrSpeed(1, {}).parts[0].name, 'FEM');
 });
 
 test('profileSpeed', () => near(profileSpeed(1000, {}).speed, (1000 * 1460) / 1518));

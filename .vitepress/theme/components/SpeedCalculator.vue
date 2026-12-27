@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, reactive, watch } from 'vue'
-import { ethernetSpeed, formatMbps, formatShort, lanSpeed, ponSpeed, pons, profileSpeed, protocols } from '../lib/speed.js'
+import { ethernetSpeed, formatMbps, formatShort, fttrSpeed, lanSpeed, ponSpeed, pons, profileSpeed, protocols } from '../lib/speed.js'
 import PonPath from './PonPath.vue'
 
 const none = 'none'
 const custom = 'custom'
+const fttr = 'fttr'
 const ethernetLinks = [1000, 2500, 5000, 10000]
 const profiles = [100, 200, 300, 500, 1000, 2500, 5000, 10000]
 const groups = { data: 'Data', ip: 'IP and TCP', eth: 'Ethernet', line: 'Line' }
@@ -17,6 +18,7 @@ const form = reactive({
   linkCustom: 1000,
   lan: 2500 as number | string,
   lanCustom: 1000,
+  units: 4,
   down: none as number | string,
   downCustom: 1000,
   up: none as number | string,
@@ -45,6 +47,7 @@ const between = (value: unknown, min: number, max: number) => typeof value === '
 const error = computed(() => {
   if (!between(form.mtu, 1000, 10000)) return 'The MTU goes from 1000 to 10000.'
   if (isItu.value && !(between(form.onts, 1, 128) && Number.isInteger(form.onts))) return 'The ONTs go from 1 to 128.'
+  if (form.lan === fttr && !(between(form.units, 1, 32) && Number.isInteger(form.units))) return 'The FTTR units go from 1 to 32.'
   const speeds = (['link', 'lan', ...(form.pon === none ? [] : ['down', 'up'])] as Choice[]).filter((c) => form[c] === custom).map((c) => form[`${c}Custom`])
   if (speeds.some((v) => !between(v, 1, 100000))) return 'The custom speeds go from 1 to 100000 Mbps.'
   if (form.pon === none && form.link === none && form.lan === none) return 'Choose at least the fibre, the interface of the ONT or the LAN.'
@@ -64,9 +67,13 @@ const links = computed(() => {
     list.push({ id: 'link', name: `${linkName(chosen('link'))} Ethernet`, where: 'between the ONT and the router', down: both, up: both })
   }
   if (form.lan !== none) {
-    const both = lanSpeed(chosen('lan'), form)
-    const where = `between the ${form.link === none ? 'ONT' : 'router'} and the computer`
-    list.push({ id: 'lan', name: `${linkName(chosen('lan'))} LAN`, where, down: both, up: both })
+    const from = form.pon !== none && form.link === none ? 'ONT' : 'router'
+    if (form.lan === fttr) {
+      list.push({ id: 'lan', name: 'FTTR', where: `between the ${from} and the room`, down: fttrSpeed(form.units, form), up: fttrSpeed(form.units, form, 'up') })
+    } else {
+      const both = lanSpeed(chosen('lan'), form)
+      list.push({ id: 'lan', name: `${linkName(chosen('lan'))} LAN`, where: `between the ${from} and the computer`, down: both, up: both })
+    }
   }
   return list
 })
@@ -85,11 +92,11 @@ const totals = computed(() =>
 )
 /** Ends of the links to draw: without the interface of the ONT the computer is connected to the ONT, that is also a router. */
 const path = computed(() => {
-  const nodes = [form.pon !== none && 'operator', (form.pon !== none || form.link !== none) && 'ont', form.link !== none && 'router', form.lan !== none && 'computer']
+  const nodes = [form.pon !== none && 'operator', (form.pon !== none || form.link !== none) && 'ont', form.link !== none && 'router', form.lan !== none && (form.lan === fttr ? 'room' : 'computer')]
   const speed = (link: { id: string; down: Result; up: Result }, direction: 'down' | 'up') =>
     Math.min(link[direction].speed, (link.id === 'fibre' && profile.value[direction]?.speed) || Infinity)
   return {
-    nodes: nodes.filter(Boolean) as ('operator' | 'ont' | 'router' | 'computer')[],
+    nodes: nodes.filter(Boolean) as ('operator' | 'ont' | 'router' | 'computer' | 'room')[],
     links: links.value.map((l) => [`↓ ${formatShort(speed(l, 'down'))}`, `↑ ${formatShort(speed(l, 'up'))}`])
   }
 })
@@ -139,10 +146,13 @@ const percent = (share: number) => `${(share * 100).toFixed(1)}%`
     </div>
     <fieldset class="hg-choice">
       <legend>LAN, from the router to the computer</legend>
-      <label v-for="mbps in [none, ...ethernetLinks, custom]" :key="mbps" :class="{ active: form.lan === mbps }">
-        <input v-model="form.lan" type="radio" name="lan" :value="mbps" />{{ mbps === none ? 'None' : mbps === custom ? 'Custom' : linkName(Number(mbps)) }}
+      <label v-for="mbps in [none, ...ethernetLinks, fttr, custom]" :key="mbps" :class="{ active: form.lan === mbps }">
+        <input v-model="form.lan" type="radio" name="lan" :value="mbps" />{{ mbps === none ? 'None' : mbps === fttr ? 'FTTR 2.5 Gbps' : mbps === custom ? 'Custom' : linkName(Number(mbps)) }}
       </label>
     </fieldset>
+    <div v-if="form.lan === fttr" class="options">
+      <label>Units in the rooms <input v-model.number="form.units" type="number" min="1" max="32" /></label>
+    </div>
     <div v-if="form.lan === custom" class="options">
       <label>LAN speed <input v-model.number="form.lanCustom" type="number" min="1" max="100000" /> Mbps</label>
     </div>

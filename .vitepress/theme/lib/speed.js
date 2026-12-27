@@ -52,11 +52,16 @@ export function ethernetSpeed(mbps, options, line = 1, preamble = 'Preamble and 
  * Speed on the LAN: the router removes PPPoE, MAP and the VLAN, so there is only IP. The packets carry the same data as
  * on the line, that has the smallest MTU.
  */
-export function lanSpeed(mbps, options) {
+export const lanSpeed = (mbps, options) => ethernetSpeed(mbps, lanOptions(options))
+
+function lanOptions(options) {
   const { ip = 4, timestamps = false } = options
   const data = frameParts(options).find((p) => p.id === 'data').bytes
-  return ethernetSpeed(mbps, { ip, timestamps, mtu: data + (Number(ip) === 6 ? 40 : 20) + (timestamps ? 32 : 20) })
+  return { ip, timestamps, mtu: data + (Number(ip) === 6 ? 40 : 20) + (timestamps ? 32 : 20) }
 }
+
+/** Speed of the fibre inside the house (G.fin, G.994x), with `units` in the rooms and without FEC. */
+export const fttrSpeed = (units, options, direction = 'down') => ponSpeed('gfin', { ...lanOptions(options), onts: units }, direction)
 
 /** Speed sold by the operator, counted on the Ethernet frames: FCS and VLAN included, without preamble and gap. */
 export const profileSpeed = (mbps, options) => result(mbps, frameParts(options), 1)
@@ -71,7 +76,7 @@ export const pons = {
 }
 
 /**
- * ITU PONs. `total` is the size of the 125 us frame. In upstream `burst` is the guard time, preamble and delimiter
+ * ITU PONs, with G.fin (G.9941 and G.9942) that has the frames of GPON. `total` is the size of the 125 us frame. In upstream `burst` is the guard time, preamble and delimiter
  * before the transmission of each ONT, as recommended by G.984.2, G.987.3 and G.9807.1; `header` is what each ONT
  * sends with the data, with the report of its queue. FEC: `code` is the size of a codeword and `data` its useful part.
  */
@@ -79,6 +84,10 @@ const itu = {
   gpon: {
     down: { mbps: 2488.32, total: 38880, code: 255, data: 239 },
     up: { mbps: 1244.16, total: 19440, burst: 12, header: 3 + 2, code: 255, data: 239 }
+  },
+  gfin: {
+    down: { mbps: 2488.32, total: 38880, code: 255, data: 239 },
+    up: { mbps: 2488.32, total: 38880, burst: 24, header: 3 + 2, code: 255, data: 239 }
   },
   xgpon: {
     down: { mbps: 9953.28, total: 155520, sync: 24, trailer: 0, code: 248, data: 216 },
@@ -90,13 +99,18 @@ const itu = {
   }
 }
 
+const isGpon = (type) => type === 'gpon' || type === 'gfin'
+
 /** GEM or XGEM frames with an Ethernet frame inside. */
 function gemParts(type, options) {
   const frame = frameParts(options)
   const size = sum(frame)
   const text = 'header: it tells which service the frame belongs to'
   // a GEM frame carries up to 4095 bytes
-  if (type === 'gpon') return [part('gem', 'line', 'GEM', 5 * Math.ceil(size / 4095), `GEM ${text}`), ...frame]
+  if (isGpon(type)) {
+    const name = type === 'gfin' ? 'FEM' : 'GEM'
+    return [part('gem', 'line', name, 5 * Math.ceil(size / 4095), `${name} ${text}`), ...frame]
+  }
   const padding = (4 - (size % 4)) % 4
   return [
     part('gem', 'line', 'XGEM', 8, `XGEM ${text}`),
@@ -116,10 +130,10 @@ export function ponSpeed(type, { onts = 32, fec = false, ...options }, direction
     return ethernetSpeed(fast ? 10000 : 1000, options, fast ? 27 / 31 : 1, 'Preamble, with the LLID that tells which ONT the frame belongs to')
   }
   const { mbps, total, code, data, sync = 0, trailer = 0, burst, header } = itu[type][direction]
-  const parity = (bytes) => (type !== 'gpon' || fec ? Math.ceil(bytes / code) * (code - data) : 0)
+  const parity = (bytes) => (!isGpon(type) || fec ? Math.ceil(bytes / code) * (code - data) : 0)
   let left
   if (direction === 'down') {
-    left = total - sync - parity(total - sync) - (type === 'gpon' ? 30 : 4 + trailer) - 8 * onts
+    left = total - sync - parity(total - sync) - (isGpon(type) ? 30 : 4 + trailer) - 8 * onts
   } else {
     const others = (onts - 1) * (burst + header + parity(header))
     const mine = total - others - burst
