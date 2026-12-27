@@ -11,20 +11,29 @@ alias: EX5601-T0
 | Vendor   | Zyxel                                    |
 | Model    | EX5601-T0                                |
 | SoC      | MT7986a (filogic 830)                    |
-| Ram      | 1G                                       |
+| CPU      | 4x Cortex-A53 @ 2 GHz                    |
+| Ram      | 1G DDR4                                  |
+| Flash    | 512 MB SPI-NAND                          |
+| Switch   | MediaTek MT7531AE                        |
+| 2.5G PHY | 2x MaxLinear GPY211B (LAN, WAN)          |
 | SFP      | 1 2.5 GbE [^xor]                         |
 | Ethernet | 3 1GbE, 1 2.5GbE LAN, 1 2.5GbE WAN[^xor] |
 | XGMII    | No                                       |
-| HSGMII   | ✅                                       |
-| SGMII    | ✅                                       |
+| HSGMII   | ✅                                        |
+| SGMII    | ✅                                        |
+| USB      | 1 USB 3.0                                |
+| FXS      | 2                                        |
+| Power    | 12 V, 3 A                                |
 | Type     | Router                                   |
 
 # Wi-Fi
 
-| Band    | Standard           | MIMO | Max PHY rate | Chipset          |
-| ------- | ------------------ | ---- | ------------ | ---------------- |
-| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    | MediaTek MT7986a |
-| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 4804 Mbps    | MediaTek MT7986a |
+| Band    | Standard           | MIMO | Max PHY rate | Chipset                     |
+| ------- | ------------------ | ---- | ------------ | --------------------------- |
+| 2.4 GHz | Wi-Fi 6 (802.11ax) | 4x4  | 1148 Mbps    | MediaTek MT7986a + MT7976GN |
+| 5 GHz   | Wi-Fi 6 (802.11ax) | 4x4  | 4804 Mbps    | MediaTek MT7986a + MT7976AN |
+
+Sources: [TechInfoDepot](https://techinfodepot.shoutwiki.com/wiki/ZyXEL_EX5601-T0), [OpenWrt commit](https://github.com/openwrt/openwrt/commit/1c05388ab04c934ec240e8362321908f91381a90).
 
 # Zyxel EX5601-T0
 ## List of partitions
