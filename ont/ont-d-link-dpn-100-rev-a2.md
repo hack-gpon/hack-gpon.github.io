@@ -26,7 +26,7 @@ redirect_from: /ont-d-link-dpn-100-rev-a
 | Serial           |                 |
 | Form Factor      | miniONT SFP     |
 
-<ImageFigure file="dpn-100-rev-a2.jpg" alt="DPN-100 Rev A2" caption="DPN-100 Rev A2" />
+<SfpDrawing name="d-link-dpn-100-a2" />
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
 

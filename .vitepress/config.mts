@@ -3,6 +3,7 @@ import path from 'node:path'
 import { createMarkdownRenderer, defineConfig, type MarkdownRenderer } from 'vitepress'
 import { configureMarkdown, extractHardwareSpecs } from './markdown'
 import { deviceSummary, firstImage } from './theme/lib/preview.js'
+import { pageDrawing } from './theme/lib/sfpDrawings.js'
 import { chipsets, firmwares, isExternal, modules, nav, pages, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
 
 const hostname = 'https://hack-gpon.org'
@@ -52,9 +53,11 @@ export default defineConfig({
       head.push(['link', { rel: 'canonical', href: isExternal(target) ? target : hostname + target }])
     } else if (page) {
       head.push(['link', { rel: 'canonical', href: hostname + page.url }])
-      // preview of the links on Telegram, on the forums and on the social networks. The JPEG copies of the photos are made
-      // by scripts/optimize-images.mjs, that reads their names from these tags
-      const image = firstImage(fs.readFileSync(path.join(siteConfig.srcDir, page.file), 'utf8'))
+      // preview of the links on Telegram, on the forums and on the social networks. The JPEG copies of the photos and the
+      // cards with the drawings are made by scripts/optimize-images.mjs, that reads their names from these tags
+      const source = fs.readFileSync(path.join(siteConfig.srcDir, page.file), 'utf8')
+      const drawing = pageDrawing(source)
+      const image = drawing ? `sfp/${drawing}.svg` : firstImage(source)
       const tags = {
         'og:site_name': 'Hack GPON',
         'og:type': page.url === '/' ? 'website' : 'article',

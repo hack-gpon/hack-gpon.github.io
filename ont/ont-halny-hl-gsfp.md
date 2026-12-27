@@ -30,9 +30,7 @@ sdk: Lantiq FALC ON SDK
 | Serial encoding  | 8-N-1                |
 | Form Factor      | miniONT SFP          |
 
-<ImageFigure file="hl-gsfp-1.png" alt="HALNy HL-GSFP top" caption="HALNy HL-GSFP top" />
-<ImageFigure file="hl-gsfp-2.png" alt="HALNy HL-GSFP bottom" caption="HALNy HL-GSFP bottom" />
-
+<SfpDrawing name="halny-hl-gsfp" />
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
 
 ## Firmware

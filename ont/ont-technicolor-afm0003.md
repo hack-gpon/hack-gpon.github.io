@@ -30,7 +30,7 @@ sdk: Realtek Luna SDK 1.9
 | Serial encoding  | 8-N-1                                           |
 | Multicast        | ✅                                              |
 
-<ImageFigure file="afm0003tim.jpg" alt="AFM0003TIM" caption="AFM0003TIM" />
+<SfpDrawing name="technicolor-afm0003" />
 
 ## Serial
 

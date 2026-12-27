@@ -30,7 +30,7 @@ parent: CONBIC
 | Serial encoding  |                                                            |
 | Form Factor      | miniONT SFP                                                |
 
-<ImageFigure file="pmg3000-d20b-c.png" alt="PMG3000-D20B-C" caption="PMG3000-D20B-C" />
+<SfpDrawing name="conbic-pmg3000-d20b-c" />
 
 # GPON settings
 

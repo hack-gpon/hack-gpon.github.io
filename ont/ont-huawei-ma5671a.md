@@ -33,6 +33,7 @@ redirect_from: /ont-huawei-ma5671a-china, /ont-huawei-cm5671a
 | Serial encoding | 8-N-1                               |
 | Form Factor     | miniONT SFP                         |
 
+<SfpDrawing name="huawei-ma5671a" />
 <ImageFigure file="g-010s-p-and-ma5671a.jpg" alt="G-010S-P and MA5671A Teardown" caption="G-010S-P and MA5671A Teardown" />
 
 

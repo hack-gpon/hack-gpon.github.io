@@ -26,6 +26,8 @@ parent: CIG
 | Serial           |                                                          |
 | Form Factor      | miniONT SFP                                              |
 
+<SfpDrawing name="cig-g-95sp" />
+
 The G-95SP is the older CIG GPON SFP stick, based on a Lantiq board (the newer [CIG G-97SP](/ont-cig-g-97sp) uses a Realtek board).
 
 It is also sold by AVM with a custom firmware, see [AVM GmbH (G-95SP)](/ont-avm-g-95sp).

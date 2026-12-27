@@ -32,7 +32,7 @@ redirect_from: /ont-ziza-op151s
 | Serial encoding  | 8-N-1                                                      |
 | Form Factor      | miniONT SFP                                                |
 
-<ImageFigure file="op151s.png" alt="Zisa OP151S" caption="Zisa OP151S" />
+<SfpDrawing name="zisa-op151s" />
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
 

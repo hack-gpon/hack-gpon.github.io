@@ -27,7 +27,7 @@ sdk: Lantiq FALC ON SDK
 | Serial       |                      |
 | Form Factor  | miniONT SFP          |
 
-<ImageFigure file="hl23446.png" alt="Hilink HL23446" caption="Hilink HL23446" />
+<SfpDrawing name="hilink-hl23446" />
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
 

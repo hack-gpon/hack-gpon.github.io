@@ -30,7 +30,7 @@ sdk: MaxLinear PRX SDK
 | Serial encoding  | 8-N-1                                                              |
 | Form Factor      | miniONT SFP+                                                       |
 
-<ImageFigure file="ont-xgs-potron-x-onu-sfpp.webp" alt="Potron Technology X-ONU-SFPP" caption="Potron Technology X-ONU-SFPP (photo: pon.wiki, CC BY-NC-SA 4.0)" />
+<SfpDrawing name="potron-x-onu-sfpp" />
 
 All the information on this page, unless otherwise stated, comes from [pon.wiki: X-ONU-SFPP](https://pon.wiki/xgs-pon/ont/potron-technology/x-onu-sfpp/)[^ponwiki-potron].
 

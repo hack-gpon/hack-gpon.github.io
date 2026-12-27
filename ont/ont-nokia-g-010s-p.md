@@ -35,7 +35,7 @@ redirect_from: /ont-nokia-g-s010s-p
 
 <NokiaName name="G-010S-P" />
 
-<ImageFigure file="g-010s-p.jpg" alt="G-010S-P" caption="G-010S-P" />
+<SfpDrawing name="nokia-g-010s-p" />
 <br/>
 <ImageFigure file="g-010s-p-and-ma5671a.jpg" alt="G-010S-P and MA5671A Teardown" caption="G-010S-P and MA5671A Teardown" />
 <br/>

@@ -33,7 +33,7 @@ epon: 10/10
 | Serial encoding  | 8-N-1                                                                      |
 | Form Factor      | miniONT SFP                                                                |
 
-<ImageFigure file="CIG_XE-99S/front.jpg" alt="CIG_XE-99S front plate" caption="CIG_XE-99S front plate" />
+<SfpDrawing name="cig-xe-99s" />
 
 ## Serial
 

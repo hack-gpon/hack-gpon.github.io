@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { devices, drawingCaption, pageDrawing, previewCard, sfpDrawing } from '../.vitepress/theme/lib/sfpDrawings.js';
+
+const pages = ['ont', 'ont-xgs', 'ont-epon'].flatMap((dir) => fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => fs.readFileSync(`${dir}/${f}`, 'utf8')));
+
+test('every drawing is used by one page, and every page uses a drawing that exists', () => {
+    const used = pages.map(pageDrawing).filter(Boolean).sort();
+    assert.deepEqual(used, Object.keys(devices).sort());
+});
+
+test('the drawings are complete', () => {
+    for (const name of Object.keys(devices)) {
+        for (const svg of [sfpDrawing(name), previewCard(name, 'Title', 'GPON &amp; more')]) {
+            assert.doesNotMatch(svg, /undefined|NaN|\[object/, name);
+            assert.equal(svg.match(/<g[ >]/g).length, svg.match(/<\/g>/g).length, name);
+        }
+    }
+    assert.throws(() => sfpDrawing('none'), /no drawing of none/);
+});
+
+test('the caption names only the sides that are drawn', () => {
+    assert.equal(drawingCaption('huawei-ma5671a'), 'Huawei MA5671A: top, side and bottom');
+    assert.equal(drawingCaption('halny-hl-gsfp'), 'HALNy HL-GSFP: top and bottom');
+    assert.equal(drawingCaption('avm-g-95sp'), 'AVM GmbH G-95SP: top');
+});
