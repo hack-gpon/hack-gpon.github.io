@@ -51,6 +51,7 @@ const pins = N(60, (i) => {
 })
 
 const labels = {
+  vsol: () => t(350, 50, 17, 'V-SOL') + t(406, 50, 14, 'V2801F') + lines(350, 66, [76, 88, 70, 80]) + matrix(456, 60, 9, 5.6),
   alcatel: () =>
     r(424, 22, 286, 96, 'label', 3) +
     t(438, 46, 19, 'Alcatel-Lucent') +
@@ -251,10 +252,16 @@ const draw = {
     p('M240 46h28v48h-28', 'thin') +
     p('M258 62L268 70L258 78z', 'ink') +
     r(336, 18, 184, 104, 'label', 3) +
-    t(356, 44, 16, 'GPON ONU SFP') +
-    lines(356, 56, [130]) +
-    bars(356, 66, 140, 24) +
-    lines(366, 106, [104]),
+    (d.label
+      ? labels[d.label]()
+      : t(356, 44, 16, 'GPON ONU SFP') + lines(356, 56, [130]) + bars(356, 66, 140, 24) + lines(366, 106, [104])),
+  zteTop: () =>
+    r(236, 3, 484, 134, 'body') +
+    r(0, 0, 244, 140, 'head', 4) +
+    slot(62) +
+    r(-8, 14, 14, 112, 'latch', 4) +
+    N(10, (i) => r(248, 8 + i * 12.8, 26, 8, 'slot', 1)) +
+    p('M244 3H312V137H244M279 3V137M580 3V137', 'thin'),
   finTop: (d) =>
     bodyTop() +
     r(8, 0, 236, 140, 'head', 4) +
@@ -344,6 +351,22 @@ const draw = {
     matrix(294, 46, 13, 5.4) +
     lines(382, 56, [130, 150, 120, 90, 110]) +
     p('M562 78a16 16 0 1 0 0 28M600 78a16 16 0 1 0 0 28M586 92h12', 'ce'),
+  serBack: () =>
+    r(236, 3, 484, 134, 'body') +
+    r(0, 0, 184, 140, 'head', 4) +
+    p('M0 26H22V42H48M0 114H22V98H48') +
+    p('M4 50H38L54 62V78L38 90H4', 'metal') +
+    p('M0 56a14 14 0 0 1 0 28z', 'slot') +
+    r(184, 3, 82, 134, 'metal', 2) +
+    r(170, 2, 16, 136, 'hole', 3) +
+    r(134, 46, 12, 48, 'slot', 1) +
+    r(144, 46, 40, 48, 'metal', 2) +
+    p('M186 28h44M186 112h44', 'thin') +
+    p('M218 62L228 70L218 78z', 'ink') +
+    r(280, 14, 250, 112, 'recess', 3) +
+    r(560, 12, 142, 116, 'dkf', 2) +
+    r(566, 24, 98, 92, 'pcb', 2) +
+    N(9, (i) => r(616, 29 + i * 9.4, 44, 6, 'gold', 1)),
   hlTop: (d) =>
     plug(0, 140) +
     r(244, 3, 476, 134, 'body') +
@@ -557,7 +580,13 @@ const shells = {
       ['bottom', 'odiBack', 0, 140]
     ]
   },
-  zte: { left: -20, views: [['bottom', 'zteBack', 0, 140]] },
+  zte: {
+    left: -20,
+    views: [
+      ['top', 'zteTop', 0, 140],
+      ['bottom', 'zteBack', 0, 140]
+    ]
+  },
   technicolor: {
     left: -14,
     views: [
@@ -568,7 +597,13 @@ const shells = {
   },
   hisense: { left: -30, views: [['bottom', 'hiBack', 0, 140]] },
   conbic: { left: -30, views: [['bottom', 'conBack', 0, 140]] },
-  sercomm: { left: -88, views: [['top', 'serTop', 0, 140]] },
+  sercomm: {
+    left: -88,
+    views: [
+      ['top', 'serTop', 0, 140],
+      ['bottom', 'serBack', 0, 140]
+    ]
+  },
   hilink: {
     left: -80,
     views: [
@@ -643,6 +678,7 @@ export const devices = {
   'sercomm-fgs202': { shell: 'sercomm', brand: 'Sercomm', model: 'FGS202', latch: green },
   'technicolor-afm0002': { shell: 'technicolor', brand: 'Technicolor', model: 'AFM0002', latch: green },
   'technicolor-afm0003': { shell: 'technicolor', brand: 'Technicolor', model: 'AFM0003', latch: green },
+  'vsol-v2801f': { shell: 'zte', brand: 'V-SOL', model: 'V2801F', latch: blue, label: 'vsol' },
   'wintop-wt-onu-stick': { shell: 'wintop', brand: 'Wintop', model: 'WT-ONU-STICK', latch: green },
   'zisa-op151s': { shell: 'tw', brand: 'ZISA', model: 'OP151S', latch: blue },
   'zyxel-pmg3000-d20b': { shell: 'tw', brand: 'Zyxel', model: 'PMG3000-D20B', latch: green, label: 'zyxel' }

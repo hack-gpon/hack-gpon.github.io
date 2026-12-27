@@ -28,6 +28,8 @@ epon: 1/1
 | Serial       |                                       |
 | Form Factor  | miniONT SFP                           |
 
+<SfpDrawing name="vsol-v2801f" />
+
 ## Firmware is interchangeable with:
 
 - [T&W TWC GPON657](/ont-t-w-twcgpon657)
