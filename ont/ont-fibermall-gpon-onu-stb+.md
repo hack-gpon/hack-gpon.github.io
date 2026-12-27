@@ -28,6 +28,8 @@ This is an ONU Stick SFP with integrated GPON MAC. For the raw SFP transceiver w
 | Serial                |                                                                       |
 | Form Factor           | miniONT SFP                                                           |
 
+<SfpDrawing name="fibermall-stb" />
+
 ## Product Variants
 
 | Part Number      | Connector | Temperature  | Price  |

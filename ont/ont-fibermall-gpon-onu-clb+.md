@@ -19,6 +19,8 @@ This is a raw GPON ONU SFP transceiver <strong>without MAC function</strong>. It
 | Form Factor           | SFP                                                                   |
 | PON MAC               | ❌ None (raw transceiver, requires external PON MAC)                  |
 
+<SfpDrawing name="fibermall-clb" />
+
 ## Product Variants
 
 | Part Number      | TX Enable | Temperature  | Price  |

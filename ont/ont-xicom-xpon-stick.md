@@ -25,6 +25,8 @@ kernel: 3.16.0
 | Serial         | No pads found on the board                   |
 | Form Factor    | miniONT SFP                                  |
 
+<SfpDrawing name="xicom-xpon-stick" />
+
 The information on this page comes from the reports of the users in the issue about the GalaChip chipsets[^issue]. The stick calls itself `XC SFP-XPON-Stick`, revision `A-01`. It is not a C-Data device, even if it has the same chipset.
 
 ## List of software versions

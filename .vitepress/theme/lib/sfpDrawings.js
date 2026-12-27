@@ -493,6 +493,43 @@ const draw = {
     t(436, 44, 15, d.model) +
     matrix(352, 60, 10, 5) +
     lines(436, 60, [130, 110, 96, 140]),
+  fmTop: (d) =>
+    plug(0, 140) +
+    bodyTop() +
+    r(0, 0, 244, 140, 'head', 4) +
+    slot(66) +
+    p('M104 70L126 52V62H166V52L188 70L166 88V78H126V88z', 'latch') +
+    r(-2, 10, 17, 120, 'latch', 5) +
+    label(d, 424, 286),
+  fmSide: () =>
+    plug(-2, 112) +
+    p('M244 0H720V56L706 72H610V86H244z', 'body') +
+    r(0, -4, 244, 114, 'head', 4) +
+    p('M22 110V94H196L214 80H244') +
+    r(-2, -11, 16, 16, 'latch', 5) +
+    p('M4 5V104q0 9 12 9') +
+    r(318, 28, 40, 20, 'metal', 3) +
+    r(578, 18, 24, 24, 'slot', 2),
+  fmBack: () =>
+    plug(0, 140) +
+    r(236, 3, 484, 134, 'body') +
+    contacts(612) +
+    r(0, 0, 244, 140, 'head', 4) +
+    p('M0 38H62V102H0', 'hole') +
+    r(-4, 20, 14, 24, 'metal', 3) +
+    r(-4, 96, 14, 24, 'metal', 3) +
+    r(4, 54, 40, 32, 'metal', 8) +
+    p('M272 60L290 70L272 80z', 'metal'),
+  conTop: () =>
+    r(236, 3, 484, 134, 'body') +
+    r(-10, 0, 254, 140, 'head', 3) +
+    p('M0 58H40a12 12 0 0 1 0 24H0z', 'slot') +
+    r(-22, 10, 24, 120, 'metal', 3) +
+    r(-15, 22, 10, 96, 'latch', 2) +
+    [69, 161].map((x) => N(5, (i) => r(x, 3 + i * 28, 77, 20, 'metal', 2) + r(x + 28, 8 + i * 28, 21, 10, 'hole', 1))).join('') +
+    N(9, (i) => r(247, 7 + i * 14.4, 22, 9, 'slot', 2)) +
+    p('M343 3V14L370 22V118L343 126V137M650 3V137', 'thin') +
+    [31, 85].map((y) => r(290, y, 48, 24, 'hole', 2) + r(296, y + 4, 42, 16, 'metal', 1)).join(''),
   conBack: (d) =>
     open(634) +
     r(-6, 3, 250, 134, 'head', 3) +
@@ -829,7 +866,21 @@ const shells = {
     ]
   },
   hisense: { left: -30, views: [['bottom', 'hiBack', 0, 140]] },
-  conbic: { left: -30, views: [['bottom', 'conBack', 0, 140]] },
+  fibermall: {
+    left: -80,
+    views: [
+      ['top', 'fmTop', 0, 140],
+      ['side', 'fmSide', 12, 114],
+      ['bottom', 'fmBack', 0, 140]
+    ]
+  },
+  conbic: {
+    left: -30,
+    views: [
+      ['top', 'conTop', 0, 140],
+      ['bottom', 'conBack', 0, 140]
+    ]
+  },
   sercomm: {
     left: -88,
     views: [
@@ -899,6 +950,8 @@ export const devices = {
   'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green, sides: ['top'] },
   'allnet-bm410': { shell: 'fins', brand: 'ALLNET', model: 'ALL-BM410-XGSPON-GBIC', latch: green },
   'ecin-en-xgsfpp-omac-v2': { shell: 'was110', brand: 'E.C.I. Networks', model: 'EN-XGSFPP-OMAC-V2', latch: green },
+  'fibermall-clb': { shell: 'fibermall', brand: 'FiberMall', model: 'GPON-ONU-CLB+', latch: blue },
+  'fibermall-stb': { shell: 'zte', brand: 'FiberMall', model: 'GPON-ONU-STB+', latch: blue, label: 'small' },
   'fs-gpon-onu-34-20bi': { shell: 'sourcephotonics', brand: 'FS.com', model: 'GPON-ONU-34-20BI', latch: green },
   'fs-xgs-onu-25-20ni': { shell: 'fins', brand: 'FS.com', model: 'XGS-ONU-25-20NI', latch: green },
   'halny-hl-gsfp': { shell: 'halny', brand: 'HALNy', model: 'HL-GSFP', latch: green },
@@ -926,6 +979,7 @@ export const devices = {
   'ufiber-uf-instant': { shell: 'ubiquiti', brand: 'UFiber', model: 'UF-Instant', latch: green },
   'vsol-v2801f': { shell: 'zte', brand: 'V-SOL', model: 'V2801F', latch: blue, label: 'small' },
   'wintop-wt-onu-stick': { shell: 'wintop', brand: 'Wintop', model: 'WT-ONU-STICK', latch: green },
+  'xicom-xpon-stick': { shell: 'conbic', brand: 'Xicom', model: 'XPON Stick', latch: blue },
   'zaram-zxos11npi': { shell: 'zaram', brand: 'Zaram', model: 'ZXOS11NPI', latch: green },
   'zisa-op151s': { shell: 'tw', brand: 'ZISA', model: 'OP151S', latch: blue },
   'zyxel-pmg3000-d20b': { shell: 'tw', brand: 'Zyxel', model: 'PMG3000-D20B', latch: green, label: 'zyxel' }
