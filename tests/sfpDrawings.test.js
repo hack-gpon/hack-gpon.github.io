@@ -14,6 +14,7 @@ test('the drawings are complete', () => {
     for (const name of Object.keys(devices)) {
         for (const svg of [sfpDrawing(name), previewCard(name, 'Title', 'GPON &amp; more')]) {
             assert.doesNotMatch(svg, /undefined|NaN|\[object/, name);
+            assert.doesNotMatch(svg, /&(?!amp;)/, name);
             assert.equal(svg.match(/<g[ >]/g).length, svg.match(/<\/g>/g).length, name);
         }
     }

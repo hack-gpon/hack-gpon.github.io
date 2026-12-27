@@ -6,7 +6,8 @@
 
 const r = (x, y, w, h, c = '', rx = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`
 const p = (d, c = '') => `<path d="${d}" class="${c}"/>`
-const t = (x, y, size, text) => `<text x="${x}" y="${y}" font-size="${size}">${text}</text>`
+const escape = (text) => text.replace(/&/g, '&amp;')
+const t = (x, y, size, text) => `<text x="${x}" y="${y}" font-size="${size}">${escape(text)}</text>`
 /** Repeats a drawing n times. */
 const N = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('')
 
@@ -901,6 +902,7 @@ export const devices = {
   'potron-x-onu-sfpp': { shell: 'potron', brand: 'Potron', model: 'X-ONU-SFPP', latch: blue },
   'sercomm-fgs202': { shell: 'sercomm', brand: 'Sercomm', model: 'FGS202', latch: green },
   'sourcephotonics-tdfm': { shell: 'sourcephotonics', brand: 'SourcePhotonics', model: 'SPS-34-24T-HP-TDFM', latch: green },
+  't-w-twcgpon657': { shell: 'zte', brand: 'T&W', model: 'TWC GPON657', latch: green, label: 'small' },
   'technicolor-afm0002': { shell: 'technicolor', brand: 'Technicolor', model: 'AFM0002', latch: green },
   'technicolor-afm0003': { shell: 'technicolor', brand: 'Technicolor', model: 'AFM0003', latch: green },
   'ufiber-uf-instant': { shell: 'ubiquiti', brand: 'UFiber', model: 'UF-Instant', latch: green },
@@ -971,7 +973,7 @@ export const drawingCaption = (name) => `${deviceName(name)}: ${list(known(devic
 export function sfpDrawing(name) {
   const { content, left, width, height } = stack(name)
   // the colour of the latch is on the drawing, because a page can have more than one
-  return `<svg class="sfp-drawing" viewBox="${left} 0 ${width} ${height}" role="img" aria-label="${drawingCaption(name)}" style="--sfp-latch:${devices[name].latch}"><style>${paint(cssColors, 'var(--sfp-latch)')}</style>${content}</svg>`
+  return `<svg class="sfp-drawing" viewBox="${left} 0 ${width} ${height}" role="img" aria-label="${escape(drawingCaption(name))}" style="--sfp-latch:${devices[name].latch}"><style>${paint(cssColors, 'var(--sfp-latch)')}</style>${content}</svg>`
 }
 
 /** Drawing used by a page, if there is one. */
@@ -980,7 +982,7 @@ export const pageDrawing = (source) => /<SfpDrawing\b[^>]*?\sname="([^"]+)"/.exe
 /** Image of 1200x630 for the previews of the links. `pageTitle` and `text` are already escaped. */
 export function previewCard(name, pageTitle, text = '') {
   // a long title would be too small to read
-  const title = pageTitle.length > 44 ? deviceName(name) : pageTitle
+  const title = pageTitle.length > 44 ? escape(deviceName(name)) : pageTitle
   const { content, left, width, height } = stack(name, 2)
   const area = { x: 60, y: 200, w: 1080, h: 370 }
   const scale = Math.min(area.w / width, area.h / height)
