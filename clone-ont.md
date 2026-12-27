@@ -29,6 +29,8 @@ Write them all down **before** you disconnect it. The first two are often enough
 
 The label can write the serial number in letters or in hexadecimal: the [ASCII and Hex converter](/ascii-hex) goes from one to the other.
 
+If you cannot read them, the RTL960x project has a [list of original ONTs](https://github.com/Anime4000/RTL960x/blob/main/Docs/Stock_ONU.md) with vendor ID, equipment ID and versions, and the [settings that worked with some ISPs](https://github.com/Anime4000/RTL960x/blob/main/Docs/ISP_specific_configuration.md). The serial number and the passwords must always be yours.
+
 To see exactly what the ONT tells the OLT, read its MEs from the shell, if its page explains how, or capture the OMCI messages and open them with [Wireshark](/omci-wireshark) or with the [OMCI PCAP Analyzer](/omcipcap).
 
 ::: warning
@@ -48,7 +50,7 @@ If the original ONT is inside the router of the ISP, also write down what your r
 - The connector must be right: green is SC/APC, blue is SC/UPC.
 - It must let you change the values above: [Find an ONT](/find-ont) has a filter for each one.
 - With a stick, check that your router supports its [interface](/sfp-interfaces).
-- If the original device is a router (HGU), the OLT may configure a [VEIP and not a PPTP](/pptp_veip): the new ONT must be able to use it.
+- If the original device is a router (HGU), the OLT may configure a [VEIP and not a PPTP](/pptp_veip): the new ONT must be able to use it, see [what happens if it is wrong](/faq#the-profile-is-for-a-veip-and-the-ont-has-a-pptp-or-the-other-way-round).
 
 # 3. Write the values
 

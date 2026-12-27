@@ -66,19 +66,53 @@ The OLT disabled this serial number: the ONT must not transmit until the OLT all
 
 `O5` means that the ONT is registered, not that the line is configured. In this order:
 
-1. **Look at what the OLT configured.** If there are no GEM ports or no VLANs, the OLT does not like the identity of the ONT: it is the [Fake O5](/gpon-auth#fake-o5-status). Clone also vendor ID, equipment ID and versions.
+1. **Look at what the OLT configured.** On the Realtek ONTs `omcicli mib get 84` and `omcicli mib get 171` show the VLANs[^rtl960x_vlan]. If there are no GEM ports or no VLANs, the OLT does not like the identity of the ONT: it is the [Fake O5](/gpon-auth#fake-o5-status). Clone also vendor ID, equipment ID and versions.
 2. **Check the VLAN on the router.** Most ISPs want one, and the ONT usually does not add it.
 3. **Check the connection.** PPPoE or DHCP, user and password. Some ISPs check the MAC address of the router, or keep the old one for some time: leave it disconnected for a few minutes.
-4. **Check if the OLT wants an HGU.** If the original device was a router, the service can be on the [VEIP](/pptp_veip), which an ONT with only the PPTP does not have.
-5. **Capture the traffic on the router.** If the PPPoE requests go out and nothing comes back, the problem is before the router. If the answers come with another VLAN, see the next section.
+4. **Check the profile and the MEs.** The OLT can configure a port that your ONT does not have, see [VEIP or PPTP](#the-profile-is-for-a-veip-and-the-ont-has-a-pptp-or-the-other-way-round), or use [proprietary MEs](#the-olt-uses-proprietary-mes).
+5. **Capture the traffic on the router.** If the PPPoE requests go out and nothing comes back, the problem is before the router. If they come with another VLAN, see [below](#the-answers-come-with-another-vlan).
 
-Adtran and Calix OLTs often use proprietary MEs and do not support the ONTs of other vendors: `O5` arrives, but the GEM ports are not created. It depends on the OLT and not on the stick.
+## The profile is for a VEIP and the ONT has a PPTP, or the other way round
+
+The profile on the OLT is made for the original device, and it connects the service to one of two kinds of port:
+
+- **PPTP Ethernet UNI** (ME 11), the physical port of an ONT that works as a bridge (SFU);
+- **VEIP** (ME 329), the virtual port of an ONT with the router inside (HGU).
+
+If your ONT does not have the one that the profile uses, the OLT cannot complete the configuration: the ONT is in `O5`, serial number and password are right, but no traffic passes. It is common when a stick replaces the router of the ISP. The differences are in [GPON PPTP and VEIP](/pptp_veip).
+
+1. **See what the original ONT has**, from its shell or from an OMCI capture: ME 329 or ME 11. If it was a router, try first with the VEIP.
+2. **See what the new one has.** On the Realtek ONTs `omcicli mib get 329` and `omcicli mib get 11` list the two MEs.
+3. **Use a stick or a firmware with the right port**, see the table below.
+4. **Check also the number of the port.** Some OLTs want the same Entity ID as the original: for the VEIP it is often `0x0e01`, see [VEIP slot ID](/ont-odi-realtek-dfp-34x-2c2#getting-setting-the-veip-slot-id). With the PPTP the service can be on a port that a stick does not have, for example the LAN 4: it needs the *4-port emulation*.
+
+| Stick | Port | 4-port emulation |
+| ----- | ---- | ---------------- |
+| [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2) | VEIP and PPTP[^rtl960x] | Yes, on the ports you choose[^rtl960x] |
+| [V-SOL V2801F](/ont-vsol-v2801f) | VEIP and PPTP | Yes, always on all the ports |
+| [T&W TWC GPON657](/ont-t-w-twcgpon657) | VEIP and PPTP | Yes, from the firmware `V1.9.0-240204`[^rtl960x] |
+| [LEOX LXT-010S-H](/ont-leox-lxt-010s-h#list-firmware-version) | PPTP, or VEIP with a separate firmware | |
+| [UFiber UF-Instant](/ont-ufiber-uf-instant#know-bugs) | PPTP | No, only the LAN 1 |
+| [Nokia G-010S-Q](/ont-nokia-g-010s-q) | PPTP[^rtl960x] | No[^rtl960x] |
+| [E.C.I. EN-XGSFPP-OMAC v2](/xgs/ont-ECIN-EN-XGSFPP-OMAC-v2#veip-support) | VEIP with the 8311 community firmware | |
+
+## The OLT uses proprietary MEs
+
+The OMCI standard leaves some MEs to the vendors, for example the ones from 350 to 399. An OLT can use them to configure the service, or to check that the ONT is of its own brand. An ONT of another vendor does not know them: it answers with an error, or ignores them, and the OLT may stop before it creates the GEM ports and the VLANs.
+
+- To recognise it, look in the log of the OMCI, or in a capture opened with the [OMCI PCAP Analyzer](/omcipcap), for unknown MEs or for commands that end with an error.
+- The known ones of Huawei are in [Vendor-Specific MIBs](/vendor-mib).
+- On the Realtek ONTs try [`OMCI_OLT_MODE` and `OMCI_FAKE_OK`](/ont-odi-realtek-dfp-34x-2c2#getting-setting-omci-olt-mode-and-fake-omci). The second one answers OK to everything: the OLT goes on, but what the ONT does not support still does not work.
+- An ONT of the same brand as the OLT, with the values of the original one, has more chances.
+
+It is common with the Adtran and Calix OLTs: `O5` arrives, but the GEM ports are not created. It depends on the OLT, so to change only the stick may not solve it.
 
 ## The answers come with another VLAN
 
 The requests go out with the right VLAN, but the answers come back with a different one, for example 1421 or 684 in place of 6: the ONT does not apply the rule of the OLT in the downstream direction.
 
 - On the FS.com sticks and their clones there is a [setting for it](/ont-fs-com-gpon-onu-stick-with-mac#frames-with-the-wrong-vlan).
+- On the Realtek sticks with an SFU firmware it happens when the VLAN on the fibre is not the one on the Ethernet port, for example 100 and 10: the solution found by the users is in the [issue 229 of RTL960x](https://github.com/Anime4000/RTL960x/issues/229#issuecomment-1885908940).
 - To understand the rules sent by the OLT paste them in the [VLAN table parser](/gpon-omci-vlan-parser).
 
 ## Some sites do not open
@@ -154,3 +188,5 @@ Hide the serial number, the passwords and the MAC addresses, also in the images.
 <hr>
 
 [^g9842]: *G.984.2 Amendment 1: Industry best practice for 2.488 Gbit/s downstream, 1.244 Gbit/s upstream G-PON* https://www.itu.int/rec/T-REC-G.984.2
+[^rtl960x]: *Hacking RTL960x*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x
+[^rtl960x_vlan]: *OMCI VLAN*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/blob/main/Docs/OMCI_VLAN.md
