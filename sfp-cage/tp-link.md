@@ -14,7 +14,7 @@ has_children: false
 | SFP      | 1 SFP 2.5        | 2 SFP+     | 1 SFP 2.5 [^xor]                              | 1 SFP 2.5                    | 1 SFP 2.5                              |
 | Ethernet | 4 2.5GbE         | 4 GbE      | 1 2.5GbE WAN [^xor], 1 2.5GbE LAN, 2 1GbE LAN | 1 2.5GbE WAN/LAN, 2 1GbE LAN | 1 2.5GbE WAN, 1 2.5GbE LAN, 2 1GbE LAN |
 | DSL      |                  |            | xDSL                                          | VDSL2, G.fast                | VDSL2                                  |
-| XGMII    | No               | ✅          | No                                            |                              |                                        |
+| XGMII    | No               | ✅          | No                                            | No                           | No                                     |
 | HSGMII   | ✅                | ✅          | ✅                                             | ✅                            | ✅                                      |
 | SGMII    | ✅                | ✅          |                                               |                              |                                        |
 | Type     | Router           | VPN Router | Router                                        | Router                       | Router                                 |
