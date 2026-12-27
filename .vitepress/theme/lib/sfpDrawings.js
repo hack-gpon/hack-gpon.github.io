@@ -203,6 +203,69 @@ const draw = {
     bars(344, 36, 224, 18) +
     r(598, 16, 14, 7, 'slot', 2) +
     p('M622 0V86'),
+  hwTop: () =>
+    r(236, 3, 484, 134, 'body') +
+    r(60, 0, 186, 140, 'head', 3) +
+    N(6, (i) =>
+      i === 1 || i === 2
+        ? r(80 + i * 29, 0, 12, 30, 'metal', 2) + r(80 + i * 29, 48, 12, 92, 'metal', 2)
+        : r(80 + i * 29, 0, 12, 140, 'metal', 2)
+    ) +
+    r(52, -2, 18, 144, 'metal', 5) +
+    [14, 114].map((y) => r(300, y, 12, 12, 'hole', 2) + r(676, y, 9, 9, 'hole', 2) + r(698, y, 9, 9, 'hole', 2)).join('') +
+    p('M326 3V137'),
+  hwSide: () =>
+    p('M236 0H720V50L664 86H236z', 'body') +
+    N(6, (i) => r(80 + i * 29, -20, 12, 22, 'metal', 2)) +
+    r(60, -6, 186, 116, 'head', 3) +
+    p('M52 -8H70V104q8 0 8 8H60q-8 0 -8 -8z', 'metal') +
+    [100, 133, 166].map((x) => r(x, 14, 11, 64, 'slot', 5)).join('') +
+    screw(218, 16) +
+    p('M212 66h14', 'thin') +
+    N(4, (i) => r(252, 6 + i * 20, 32, 14, 'metal', 4) + p(`M272 ${13 + i * 20}h20`, 'thin')) +
+    p('M326 0V86') +
+    r(334, 14, 5, 58, 'slot', 1),
+  hwShortTop: () =>
+    r(236, 3, 484, 134, 'body') +
+    r(146, 0, 98, 140, 'head', 3) +
+    r(172, 0, 14, 50, 'metal', 2) +
+    r(172, 90, 14, 50, 'metal', 2) +
+    r(226, 0, 14, 140, 'metal', 2) +
+    r(138, -2, 18, 144, 'metal', 5) +
+    N(6, (i) => r(270, 18 + i * 20, 4, 4, 'ink', 1)) +
+    p('M326 3V137') +
+    r(338, 12, 12, 12, 'hole', 6) +
+    [14, 117].map((y) => r(676, y, 9, 9, 'hole', 2) + r(698, y, 9, 9, 'hole', 2)).join(''),
+  hwShortSide: () =>
+    p('M236 0H720V70L658 86H236z', 'body') +
+    p('M176 -6V-24H190V-6H226V-24H244V110H138V98H142V-6z', 'head') +
+    p('M144 -17H160V72Q160 80 168 82Q174 84 172 92Q170 98 164 98H152Q142 98 142 88V-14z', 'metal') +
+    p('M184 14H216L231 30V69H169V30z', 'metal') +
+    `<path d="M200 24L221 61H179z" style="fill:#e7af06"/>` +
+    p('M193 53q-4 -5 0 -9t0 -8M200 53q-4 -5 0 -9t0 -8M207 53q-4 -5 0 -9t0 -8', 'thin') +
+    N(4, (i) => r(246, 3 + i * 21.5, 14, 17, 'slot', 1)) +
+    N(3, (i) => p(`M260 ${22 + i * 21.5}h28`, 'thin')) +
+    r(303, 34, 12, 12, 'hole', 1) +
+    p('M326 0V86'),
+  hwBack: (d) =>
+    r(236, 3, 484, 134, 'body') +
+    r(620, 10, 94, 120, 'dkh', 2) +
+    r(627, 20, 66, 100, 'pcb', 2) +
+    N(10, (i) => r(657, 26 + i * 9, 32, 5, 'gold', 1)) +
+    r(60, 0, 186, 140, 'head', 3) +
+    r(52, 0, 12, 140, 'metal', 3) +
+    p('M60 42H104L122 56V84L104 98H60z', 'metal') +
+    r(60, 40, 16, 60, 'hole', 2) +
+    [16, 124].map((y) => screw(98, y) + screw(216, y) + r(124, y - 7, 64, 14, 'hole', 7)).join('') +
+    p('M279 3V22q0 6 6 6H320q6 0 6 -6V3M279 137V118q0 -6 6 -6H320q6 0 6 6V137', 'thin') +
+    r(298, 10, 10, 9, 'hole', 1) +
+    r(298, 121, 10, 9, 'hole', 1) +
+    p('M276 60L292 64V76L276 80z', 'metal') +
+    r(340, 12, 274, 116, 'label', 7) +
+    t(356, 42, 20, d.brand) +
+    t(356, 62, 14, d.model) +
+    lines(356, 78, [120, 150, 136, 90]) +
+    matrix(552, 72, 9, 5),
   avmSide: () =>
     p('M210 0H720V64Q718 86 696 86H210z', 'body') +
     p('M10 -4H244V8Q244 18 234 18H222Q212 18 212 28V78H244V110H10z', 'head') +
@@ -683,6 +746,21 @@ const shells = {
       ['side', 'zaSide', 6, 112]
     ]
   },
+  optixstar: {
+    left: 44,
+    views: [
+      ['top', 'hwTop', 0, 142],
+      ['side', 'hwSide', 22, 114],
+      ['bottom', 'hwBack', 0, 140]
+    ]
+  },
+  optixstarShort: {
+    left: 130,
+    views: [
+      ['top', 'hwShortTop', 0, 142],
+      ['side', 'hwShortSide', 26, 112]
+    ]
+  },
   tw: {
     left: -8,
     views: [
@@ -797,6 +875,8 @@ export const devices = {
   'hisense-ltf7263': { shell: 'hisense', brand: 'HiSense', model: 'LTF7263-BH+', latch: blue },
   'hisense-ltf7267': { shell: 'hisense', brand: 'HiSense', model: 'LTF7267-BHA+', latch: green },
   'huawei-ma5671a': { shell: 'sourcephotonics', brand: 'Huawei', model: 'MA5671A', latch: green, label: 'huawei' },
+  'huawei-s600e': { shell: 'optixstarShort', brand: 'Huawei', model: 'OptiXstar S600E', latch: green },
+  'huawei-s800e': { shell: 'optixstar', brand: 'Huawei', model: 'OptiXstar S800E', latch: green },
   'leox-lxt-010s-h': { shell: 'technicolor', brand: 'LEOX', model: 'LXT-010S-H', latch: green },
   'nokia-g-010s-a': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-A', latch: green, label: 'nokia' },
   'nokia-g-010s-b': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-B', latch: blue, label: 'nokia' },
