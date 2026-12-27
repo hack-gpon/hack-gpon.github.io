@@ -307,3 +307,59 @@ export function eepromMarkdown(area, fields, { hidePersonal = true, revision = '
   ]
   return lines.join('\n')
 }
+
+/** Checksums of each area, `[first byte, address of the checksum]`. */
+const checksums = { A0: [[0, 63], [64, 95]], A2: [[0, 95]] }
+
+/** Copy of an area, in hexadecimal, with a new value at `address`: the checksum of the changed bytes is computed again. */
+export function writeField(areaHex, area, address, value) {
+  const bytes = fromHex(areaHex)
+  const written = fromHex(value)
+  if (address + written.length > bytes.length) throw new Error('The value is outside the EEPROM.')
+  bytes.splice(address, written.length, ...written)
+  for (const [from, checksum] of checksums[area]) {
+    if (address > checksum || address + written.length <= from) continue
+    bytes[checksum] = bytes.slice(from, checksum).reduce((sum, b) => sum + b, 0) & 0xff
+  }
+  return bytes.map(hex).join('')
+}
+
+/** Hexadecimal value of what is written in a field: `kind` is `hex`, `text`, `serial` (GPON S/N) or `mac`. */
+export function parseField(input, kind, size, padding = 0) {
+  const toHex = (text) => [...text].map((c) => hex(c.charCodeAt(0))).join('')
+  if (kind === 'text') {
+    if (!/^[\x20-\x7e]*$/.test(input)) throw new Error('Only ASCII characters can be used.')
+    if (input.length > size) throw new Error(`At most ${size} characters.`)
+    return toHex(input) + hex(padding).repeat(size - input.length)
+  }
+  let value = input.replace(/0x/gi, '').replace(/[\s:.-]/g, '')
+  if (kind === 'serial' && /^[\x21-\x7e]{4}[0-9a-f]{8}$/i.test(value)) value = toHex(value.slice(0, 4)) + value.slice(4)
+  if (!/^[0-9a-f]*$/i.test(value) || value.length !== size * 2) {
+    if (kind === 'serial') throw new Error('Write 4 letters and 8 hexadecimal digits, e.g. HWTC12345678.')
+    throw new Error(`Write ${size} hexadecimal ${size === 1 ? 'byte' : 'bytes'}.`)
+  }
+  return value.toUpperCase()
+}
+
+/** Lines of the U-Boot variable of an area, in the format of the stick: 45 bytes on each one. */
+function lantiqLines(area, areaHex) {
+  const lines = areaHex.match(/.{1,90}/g).map((l) => btoa(String.fromCharCode(...fromHex(l))))
+  return [`begin-base64 644 ${lantiqVariables[area]} `, ...lines, '====']
+}
+
+export const lantiqVariables = { A0: 'sfp_a0_low_128', A2: 'sfp_a2_info' }
+
+/** Value of the U-Boot variable of an area. */
+export const formatLantiq = (area, areaHex) => lantiqLines(area, areaHex).join('@') + '@'
+
+/** Commands to save an area on the stick. The value is written on short lines: the shell of the stick may cut the long ones. */
+export function lantiqCommands(area, areaHex) {
+  const name = lantiqVariables[area]
+  return [
+    `cat > /tmp/${name}.txt << 'EOF'`,
+    ...lantiqLines(area, areaHex),
+    'EOF',
+    `fw_setenv ${name} "$(tr '\\n' '@' < /tmp/${name}.txt)"`,
+    `fw_printenv ${name}`
+  ].join('\n')
+}

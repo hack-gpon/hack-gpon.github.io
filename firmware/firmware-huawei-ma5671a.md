@@ -39,7 +39,7 @@ For general use, minishell does not allow any modifications and [Web root proced
 # GPON/OMCI settings
 
 ::: info Info
-In this firmware, unlike the other ones, all data must be modified in a base64-encoded file. To simplify this, you can use the following web application.
+In this firmware, unlike the other ones, all data must be modified in a base64-encoded file. To simplify this, you can use the following web application. To change the other fields too, and to save them without `vim`, use the [Lantiq EEPROM decoder and editor](/ont-lantiq-print-eeprom).
 :::
 
 ## Web procedure

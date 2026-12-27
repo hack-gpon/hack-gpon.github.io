@@ -20,6 +20,11 @@
                     <input v-model="eeprom_switch" type="radio" name="eeprom-area" :value="id">{{ name }}
                 </label>
             </fieldset>
+            <div v-if="type === 'eeprom-lantiq' && eeprom_decode?.length" class="actions">
+                <button type="button" class="btn" @click="editing = !editing">{{ editing ? 'Stop editing' : 'Edit the values' }}</button>
+                <button v-for="speed in editing && eeprom_switch === 'A0' ? speeds : []" :key="speed.id" type="button" class="btn" @click="setSpeed(speed)">Declare {{ speed.id }}</button>
+                <button v-if="changed_areas.length" type="button" class="btn" @click="loadLantiq">Undo the changes</button>
+            </div>
             <div class="table-wrapper">
                 <table>
                     <thead>
@@ -31,19 +36,36 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <tr v-for="(value, key, index) in eeprom_json" :key="index">
+                    <tr v-for="(value, key, index) in eeprom_json" :key="index" :class="{ changed: isChanged(value) }">
                         <th v-if="!value.address" colspan="4">
                             {{ [value.name, value.description].filter(Boolean).join(': ').replaceAll('**', '') }}
                         </th>
                         <template v-else>
                             <td>{{ value.address }}</td>
                             <td>{{ value.name }}<small v-if="value.description && value.description !== value.name">{{ value.description }}</small></td>
-                            <td>{{ value.human }}</td>
-                            <td><code v-if="value.value">{{ shortHex(value.value) }}</code></td>
+                            <td>
+                                <input v-if="editing && fieldKind(value) !== 'hex'" class="form-control" type="text" spellcheck="false" :aria-label="value.name"
+                                    :value="value.human" @change="edit(value, $event.target.value, fieldKind(value))">
+                                <template v-else>{{ value.human }}</template>
+                                <small v-if="field_errors[value.address]" class="invalid" role="alert">{{ field_errors[value.address] }}</small>
+                            </td>
+                            <td>
+                                <input v-if="editing && value.value && !value.name.startsWith('CC_')" class="form-control" type="text" spellcheck="false" :aria-label="`${value.name}, hexadecimal`"
+                                    :value="chunk(value.value).join(' ')" @change="edit(value, $event.target.value, 'hex')">
+                                <code v-else-if="value.value">{{ shortHex(value.value) }}</code>
+                            </td>
                         </template>
                     </tr>
                     </tbody>
                 </table>
+            </div>
+            <div v-if="changed_areas.length" class="result">
+                <p>Save a copy of the original value, then run these commands on the stick and reboot it. The checksum is already right.</p>
+                <div v-for="area in changed_areas" :key="area" class="language-sh">
+                    <button title="Copy Code" class="copy"></button>
+                    <span class="lang">sh</span>
+                    <pre><code>{{ lantiqCommands(area, edited[area]) }}</code></pre>
+                </div>
             </div>
             <div v-if="eeprom_decode?.length" class="export">
                 <button type="button" class="btn btn-primary" @click="copyMarkdown">{{ copied ? 'Copied!' : 'Copy as Markdown for the wiki' }}</button>
@@ -96,7 +118,7 @@
 <script>
 import {
     checksumOk, decodeBias, decodeDate, decodeOptions, decodePower, decodeTemperature, decodeText, decodeTransceiver, decodeVoltage,
-    eepromMarkdown, parseLantiq, shortHex
+    eepromMarkdown, lantiqCommands, parseField, parseLantiq, sfpFields, sfpSpeeds, shortHex, writeField
 } from '../lib/sfpEeprom.js';
 
 export default {
@@ -819,14 +841,22 @@ export default {
             copied: false,
             hide_personal: true,
             lantiq_areas: {},
+            edited: {},
+            editing: false,
+            field_errors: {},
+            speeds: sfpSpeeds.filter(s => ['1000BASE-X (LX)', '2500BASE-X'].includes(s.id)),
             error: ''
         }
     },
     props: ['type', 'bytes', 'area'],
     created() {
         if(this.type === 'eeprom-lantiq') {
-            this.$watch('eeprom_switch', this.loadLantiq);
-            this.$watch(() => this.lantiq_areas[this.eeprom_switch], hex => this.eeprom_decode = hex ? [...hex] : null);
+            // a value without the name of the variable is read as the chosen area
+            this.$watch('eeprom_switch', () => {
+                this.field_errors = {};
+                if(!/sfp_a(0_low_128|2_info)/.test(this.raw ?? '')) this.loadLantiq();
+            });
+            this.$watch(() => this.edited[this.eeprom_switch], hex => this.eeprom_decode = hex ? [...hex] : null);
         }
         if(this.type !== 'eeprom-decoded') return;
         this.$watch(() => [this.bytes, this.area], () => {
@@ -835,6 +865,9 @@ export default {
         }, { immediate: true });
     },
     computed: {
+        changed_areas: function() {
+            return Object.keys(this.edited).filter(area => this.edited[area] !== this.lantiq_areas[area]);
+        },
         revision: {
             get() {
                 if (this.eeprom_switch === "A0") {
@@ -1051,6 +1084,7 @@ export default {
     },
     methods: {
         loadLantiq: function() {
+            this.field_errors = {};
             try {
                 this.lantiq_areas = parseLantiq(this.raw ?? '', this.eeprom_switch);
                 this.error = this.raw?.trim() && !Object.keys(this.lantiq_areas).length ? 'This is not the value of sfp_a0_low_128 or sfp_a2_info.' : '';
@@ -1058,8 +1092,35 @@ export default {
                 this.lantiq_areas = {};
                 this.error = e.message;
             }
+            this.edited = { ...this.lantiq_areas };
         },
-        shortHex, decodeText, decodeTemperature, decodeVoltage, decodeBias, decodePower, decodeTransceiver, decodeOptions, decodeDate,
+        fieldKind: function(field) {
+            const kinds = { decodeText: 'text', hexToSerial: 'serial', hexToMac: 'mac' };
+            return field.value && kinds[field.parse] || 'hex';
+        },
+        isChanged: function(field) {
+            if(this.type !== 'eeprom-lantiq' || !field.value) return false;
+            const start = parseInt(field.address) * 2;
+            return this.lantiq_areas[this.eeprom_switch]?.slice(start, start + field.value.length) !== field.value;
+        },
+        edit: function(field, input, kind) {
+            const area = this.eeprom_switch;
+            try {
+                // the text is padded with spaces in the serial ID and with zeros in the GPON fields
+                const value = parseField(input, kind, parseInt(field.size), area === 'A0' ? 0x20 : 0);
+                this.edited[area] = writeField(this.edited[area], area, parseInt(field.address), value);
+                delete this.field_errors[field.address];
+            } catch(e) {
+                this.field_errors[field.address] = e.message;
+            }
+        },
+        setSpeed: function(speed) {
+            this.field_errors = {};
+            sfpFields.forEach(({ address }, i) => {
+                this.edited.A0 = writeField(this.edited.A0, 'A0', address, speed.values[i].toString(16).padStart(2, '0'));
+            });
+        },
+        lantiqCommands, shortHex, decodeText, decodeTemperature, decodeVoltage, decodeBias, decodePower, decodeTransceiver, decodeOptions, decodeDate,
         checksum: function(from, address) {
             const bytes = this.chunk(this.getPart(0, address) ?? '')?.map(b => parseInt(b, 16)) ?? [];
             return bytes.length ? (checksumOk(bytes, from, address) ? '✅ Correct' : '❌ Wrong') : '';
@@ -1385,6 +1446,25 @@ export default {
 
 .table-wrapper td:last-child {
     min-width: 210px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+tr.changed td {
+    background: var(--vp-c-green-soft);
+}
+
+td input {
+    width: 100%;
+    font-size: 13px;
+}
+
+small.invalid {
+    color: var(--vp-c-danger-1);
 }
 
 .error {

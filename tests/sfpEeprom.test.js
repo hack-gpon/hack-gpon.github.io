@@ -1,8 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
     applySpeed, baseChecksum, checksumOk, decodeBias, decodeDate, decodeOptions, decodePower, decodeTemperature, decodeText, decodeTransceiver,
-    decodeVoltage, describeModule, eepromMarkdown, i2cCommands, isDiagnosticsDump, linuxModes, parseDump, parseLantiq, sfpFields, sfpSpeeds, shortHex
+    decodeVoltage, describeModule, eepromMarkdown, formatLantiq, i2cCommands, isDiagnosticsDump, lantiqCommands, linuxModes, parseDump, parseField, parseLantiq, sfpFields, sfpSpeeds, shortHex, writeField
 } from '../.vitepress/theme/lib/sfpEeprom.js';
 
 const speed = (id) => sfpSpeeds.find((s) => s.id === id);
@@ -166,4 +170,51 @@ test('parseLantiq reads one or both the variables', () => {
     assert.deepEqual(parseLantiq(variable('other', a0), 'A2'), { A2: toHex(a0) });
     assert.deepEqual(parseLantiq('nothing'), {});
     assert.throws(() => parseLantiq('begin-base64 644 sfp_a0_low_128 @AwQBA@====@'), /not complete/);
+});
+
+const lantiqArea = () => Buffer.from([...stick(), ...Array(512).fill(0)]).toString('hex').toUpperCase();
+
+test('formatLantiq is the opposite of parseLantiq', () => {
+    const value = formatLantiq('A0', lantiqArea());
+    assert.match(value, /^begin-base64 644 sfp_a0_low_128 @AwQB.*==@====@$/);
+    assert.equal(value.split('@').length, 18);
+    assert.deepEqual(parseLantiq(value), { A0: lantiqArea() });
+});
+
+test('writeField computes again only the checksum of the changed bytes', () => {
+    const before = lantiqArea();
+    const bytes = (h) => [...Buffer.from(h, 'hex')];
+    const base = bytes(writeField(before, 'A0', 6, '00'));
+    assert.equal(base[6], 0);
+    assert.ok(checksumOk(base, 0, 63));
+    assert.deepEqual(base.flatMap((b, i) => (b === bytes(before)[i] ? [] : [i])), [6, 63]);
+    const serial = bytes(writeField(before, 'A0', 68, '41'));
+    assert.deepEqual(serial.flatMap((b, i) => (b === bytes(before)[i] ? [] : [i])), [68, 95]);
+    assert.deepEqual(bytes(writeField(before, 'A0', 96, '41')).flatMap((b, i) => (b === bytes(before)[i] ? [] : [i])), [96]);
+    assert.ok(checksumOk(bytes(writeField(before, 'A2', 0, '5F00')), 0, 95));
+    assert.throws(() => writeField(before, 'A0', 639, '0000'), /outside/);
+});
+
+test('parseField', () => {
+    assert.equal(parseField('0x00 1a', 'hex', 2), '001A');
+    assert.equal(parseField('AB', 'text', 4, 0x20), '41422020');
+    assert.equal(parseField('', 'text', 2), '0000');
+    assert.equal(parseField('HWTC12ab34CD', 'serial', 8), '4857544312AB34CD');
+    assert.equal(parseField('4857544312AB34CD', 'serial', 8), '4857544312AB34CD');
+    assert.equal(parseField('02:11:22-33-44:ff', 'mac', 6), '0211223344FF');
+    assert.throws(() => parseField('1', 'hex', 1), /1 hexadecimal byte\./);
+    assert.throws(() => parseField('abc', 'text', 2), /At most 2/);
+    assert.throws(() => parseField('è', 'text', 2), /ASCII/);
+    assert.throws(() => parseField('HWTC123', 'serial', 8), /HWTC12345678/);
+});
+
+test('lantiqCommands rebuild the value in a shell', () => {
+    const area = lantiqArea();
+    const dir = mkdtempSync(join(tmpdir(), 'eeprom-'));
+    const script = `fw_setenv() { [ $# = 2 ] && printf %s "$2" > '${dir}/saved'; }\nfw_printenv() { :; }\n` +
+        lantiqCommands('A0', area).replaceAll('/tmp/', `${dir}/`);
+    execFileSync('sh', ['-c', script]);
+    assert.equal(readFileSync(join(dir, 'saved'), 'utf8'), formatLantiq('A0', area));
+    assert.ok(Math.max(...lantiqCommands('A0', area).split('\n').map((l) => l.length)) < 80);
+    rmSync(dir, { recursive: true });
 });

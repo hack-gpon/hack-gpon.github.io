@@ -270,7 +270,9 @@ The Huawei MA5671A stores the content of the emulated EEPROM in U-Boot env varia
 
 ## EEPROM Editing Tool for MA5671A
 
-A simple tool to help edit the EEPROM of the **Huawei MA5671A**, created by **MrFreeZZ**: https://github.com/hack-gpon/MA5671A-Eeprom/releases
+The [Lantiq EEPROM decoder and editor](/ont-lantiq-print-eeprom) changes both the EEPROMs in the browser.
+
+There is also a desktop application for the **Huawei MA5671A**, created by **MrFreeZZ**: https://github.com/hack-gpon/MA5671A-Eeprom/releases
 
 ✅ Automatically calculates the checksum, making the process easier and safer.
 
