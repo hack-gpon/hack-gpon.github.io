@@ -4,7 +4,6 @@ has_children: false
 parent: HiSense
 sdk: Cortina Saturn SDK
 kernel: 4.4
-uni: PPTP
 ---
 
 # Hardware Specifications

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { documentedSettings, headingAnchor, matches, moduleAccess, moduleSpeed, parseUni } from '../.vitepress/theme/lib/ontFinder.js';
+import { documentedSettings, headingAnchor, matches, moduleAccess, moduleSpeed, defaultUni, parseUni } from '../.vitepress/theme/lib/ontFinder.js';
 
 test('headingAnchor gives the anchors of VitePress', () => {
     for (const [heading, anchor] of [['Getting/Setting OMCI hardware version (ME 256)', 'getting-setting-omci-hardware-version-me-256'], ['Getting and Setting S/N', 'getting-and-setting-s-n'], ['2.5G ports', '_2-5g-ports']])
@@ -38,6 +38,8 @@ test('matches applies all the filters', () => {
     assert.ok(matches(m, { uni: 'PPTP' }));
     assert.ok(!matches(m, { uni: 'VEIP' }));
     assert.ok(!matches({ ...m, uni: [] }, { uni: 'PPTP' }));
+    assert.ok(matches({ ...m, type: 'GPON, XGS-PON' }, { type: 'XGS-PON' }));
+    assert.ok(!matches(m, { type: 'XGS-PON' }));
     assert.ok(!matches(m, { speed: '10G' }));
     assert.ok(!matches({ ...m, speed: '' }, { speed: '1G' }));
     assert.ok(!matches(m, { settings: ['serial', 'ploam'] }));
@@ -49,4 +51,11 @@ test('parseUni reads the front matter and refuses other names', () => {
     assert.deepEqual(parseUni('PPTP, VEIP'), ['PPTP', 'VEIP']);
     assert.deepEqual(parseUni(undefined), []);
     assert.throws(() => parseUni('SFU'), /unknown "uni" SFU/);
+});
+
+test('defaultUni is the PPTP for the ONTs and the VEIP for the routers, nothing for EPON', () => {
+    assert.deepEqual(defaultUni('sfp', 'XGS-PON'), ['PPTP']);
+    assert.deepEqual(defaultUni('ont', 'GPON'), ['PPTP']);
+    assert.deepEqual(defaultUni('hgu', 'GPON, EPON'), ['VEIP']);
+    for (const type of ['EPON', '']) assert.deepEqual(defaultUni('hgu', type), []);
 });

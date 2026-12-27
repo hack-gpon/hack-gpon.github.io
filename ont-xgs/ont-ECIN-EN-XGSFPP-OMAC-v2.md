@@ -3,7 +3,7 @@ title: E.C.I. Networks EN-XGSPP-OMAC V2
 has_children: false
 parent: E.C.I. Networks
 sdk: MaxLinear PRX SDK
-uni: VEIP
+uni: PPTP, VEIP
 ---
 
 # Hardware Specifications

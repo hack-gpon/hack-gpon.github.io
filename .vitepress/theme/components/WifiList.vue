@@ -3,6 +3,7 @@ import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
 import type { WifiDevice } from '../../pages'
 import { wifiGeneration } from '../lib/wifi.js'
+import FirmwareLinks from './FirmwareLinks.vue'
 
 /** Radios of the devices with a "Wi-Fi" table, grouped by device and variant. */
 const { theme } = useData()
@@ -24,6 +25,7 @@ const groups = computed(() =>
       <thead>
         <tr>
           <th>Device</th>
+          <th>Open source firmware</th>
           <th>Band</th>
           <th>Standard</th>
           <th>MIMO</th>
@@ -37,6 +39,7 @@ const groups = computed(() =>
             <a :href="withBase(g.url)">{{ g.title }}</a>
             <span v-if="g.variant" class="variant">{{ g.variant }}</span>
           </td>
+          <td v-if="i === 0" :rowspan="g.radios.length"><FirmwareLinks :links="r.openFirmwares" /></td>
           <td><span v-if="r.band" class="wifi-band" :data-band="r.band">{{ r.band }}</span></td>
           <td><span v-if="r.standard" class="wifi-standard" :data-generation="wifiGeneration(r.standard)">{{ r.standard }}</span></td>
           <td>{{ r.mimo }}</td>

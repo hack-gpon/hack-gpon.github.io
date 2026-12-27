@@ -2,7 +2,6 @@
 title: Zyxel PMG1005-T20C
 has_children: false
 parent: Zyxel
-uni: PPTP
 ---
 
 # Hardware Specifications

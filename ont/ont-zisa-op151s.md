@@ -5,7 +5,6 @@ alias: T&W TW2362H-CDEL
 parent: Zisa
 os: ecos
 redirect_from: /ont-ziza-op151s
-uni: PPTP
 ---
 
 # Hardware Specifications

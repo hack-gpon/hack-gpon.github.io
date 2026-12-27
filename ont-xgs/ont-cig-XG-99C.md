@@ -3,7 +3,6 @@ title: CIG XG-99C
 has_children: false
 alias: Actiontec XG-99C
 parent: CIG
-uni: PPTP
 ---
 
 # Hardware Specifications

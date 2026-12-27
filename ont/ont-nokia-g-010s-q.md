@@ -3,7 +3,6 @@ title: Nokia G-010S-Q
 has_children: false
 parent: Nokia
 alias: CIG G-97S
-uni: PPTP
 ---
 
 # Hardware Specifications

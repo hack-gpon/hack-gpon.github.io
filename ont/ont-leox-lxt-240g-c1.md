@@ -4,7 +4,7 @@ has_children: false
 parent: LEOX
 sdk: Realtek MSDK 4.8
 kernel: 4.4.140
-uni: VEIP
+uni: PPTP, VEIP
 ---
 
 # Hardware Specifications

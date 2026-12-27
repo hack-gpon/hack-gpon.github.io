@@ -128,7 +128,8 @@ settings: serial, ploam, loid, vendor, equipment, mac   # also: hardware, softwa
 settings_page: /ont-lantiq-print-eeprom
 ```
 
-The port that the ONT shows to the OLT is in the front matter too. Leave it out when it is not documented:
+The port that the ONT shows to the OLT is `PPTP` for the ONTs and `VEIP` for the routers and HGUs. The other cases are in
+the front matter:
 
 ```yaml
 uni: PPTP, VEIP   # or only one of them
@@ -139,6 +140,17 @@ uni: PPTP, VEIP   # or only one of them
 `npm run check-links` checks the external links, and a workflow does it every week: it opens an issue with the
 broken ones, or adds the new ones to the issue already open. Replace them with a copy of the [Web Archive](https://web.archive.org/) or, if there is none, mark them as dead:
 `~~[Name](https://...)~~`.
+
+### Open source firmware
+
+The routers and the SFP cages with an open source firmware (OpenWrt, RTLPlayground) have it in the "Hardware
+Specifications" table, with a link. The statistics page shows it for the routers and in the Wi-Fi table, where the variants
+take it from the column whose `Model` is at the start of their name:
+
+```markdown
+| Model                | Omnia                  | Mox                    |
+| Open source firmware | [OpenWrt](https://...) | [OpenWrt](https://...) |
+```
 
 ### Wi-Fi of the devices
 

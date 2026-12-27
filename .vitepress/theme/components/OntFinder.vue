@@ -3,14 +3,16 @@ import { useData, withBase } from 'vitepress'
 import { computed, reactive, useId } from 'vue'
 import type { Firmware, OntModule } from '../../pages'
 import { matches, settings } from '../lib/ontFinder.js'
+import FirmwareLinks from './FirmwareLinks.vue'
 
 /** Search of the documented ONTs by what they are and by what can be changed. */
 const { theme } = useData()
 const id = useId()
 const firmwares = (theme.value.firmwares ?? []) as Firmware[]
 const devices = ((theme.value.modules ?? []) as OntModule[])
-  .filter((m) => m.kind !== 'hgu')
-  .map((m) => ({ ...m, firmwares: firmwares.filter((f) => f.badge !== 'stock' && f.devices.some((d) => d.url === m.url && ['works', 'procedure', 'reported'].includes(d.status))) }))
+  // the routers without a PON have nothing to search for here
+  .filter((m) => m.kind !== 'hgu' || m.type)
+  .map((m) => ({ ...m, firmwares: [...m.openFirmwares, ...firmwares.filter((f) => f.badge !== 'stock' && f.devices.some((d) => d.url === m.url && ['works', 'procedure', 'reported'].includes(d.status)))] }))
 
 const empty = () => ({ type: '', kind: '', speed: '', uni: '', settings: [] as string[], firmware: false, access: false, text: '' })
 const filters = reactive(empty())
@@ -35,6 +37,7 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
             <option value="">All</option>
             <option value="sfp">SFP or SFP+</option>
             <option value="ont">Ethernet port</option>
+            <option value="hgu">Router or HGU</option>
           </select>
         </label>
         <label :for="`${id}-speed`">Ethernet side
@@ -86,7 +89,7 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
         <tbody>
           <tr v-for="d in found" :key="d.url">
             <td><a :href="withBase(d.url)">{{ d.title }}</a></td>
-            <td class="nowrap">{{ d.type }}</td>
+            <td>{{ d.type }}</td>
             <td class="nowrap">{{ d.speed && `${parseFloat(d.speed)} Gbps` }}</td>
             <td>{{ d.uni.join(', ') }}</td>
             <td>{{ d.chips.map((c) => c.model).join(', ') }}</td>
@@ -96,7 +99,7 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
               </template>
             </td>
             <td>{{ d.access.join(', ') }}</td>
-            <td class="links"><a v-for="f in d.firmwares" :key="f.url" :href="withBase(f.url)">{{ f.title }}</a></td>
+            <td class="links"><FirmwareLinks :links="d.firmwares" /></td>
           </tr>
         </tbody>
       </table>

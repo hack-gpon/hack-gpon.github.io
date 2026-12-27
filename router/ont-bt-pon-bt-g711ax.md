@@ -34,6 +34,7 @@ pon: GPON, EPON
 | Serial baud     | 115200                                                                     |
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT HGU                                                                    |
+| Open source firmware | [OpenWrt, without PON](/router/ont-bt-pon-bt-g711ax#openwrt) |
 
 # Wi-Fi
 
@@ -43,6 +44,14 @@ pon: GPON, EPON
 | 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 1201 Mbps    | Realtek RTL8832BR  |
 
 Source: [TechInfoDepot](https://techinfodepot.shoutwiki.com/wiki/BT-PON_BT-G711AX).
+
+# OpenWrt
+
+The development version of OpenWrt has a [definition for the BT-G711AX](https://github.com/openwrt/openwrt/blob/main/target/linux/realtek/image/rtl960x.mk), in the target `realtek/rtl960x`. Before you try it:
+
+- there are no ready images, it must be compiled, and it is not in OpenWrt 25.12;
+- it has no driver for the PON: it cannot replace the original firmware as an ONT;
+- the image does not include the drivers of the Wi-Fi.
 
 ## Serial
 <ImageFigure file="bt-g711ax-serial.jpg" alt="BT-G711AX" caption="BT-G711AX: serial pinout" />

@@ -4,7 +4,6 @@ has_children: false
 parent: UFiber
 sdk: Realtek Luna SDK 3.3
 kernel: 3.18.24
-uni: PPTP
 ---
 
 ::: danger Warning

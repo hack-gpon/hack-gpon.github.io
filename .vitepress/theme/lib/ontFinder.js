@@ -18,6 +18,14 @@ export const settings = [
 /** Kinds of port that an ONT shows to the OLT: front matter `uni` of its page. */
 export const uniTypes = ['PPTP', 'VEIP']
 
+/**
+ * Without `uni`, an ONT has the PPTP and a router or HGU the VEIP. They are MEs of the OMCI: a device that is only
+ * EPON has none.
+ */
+export function defaultUni(kind, type) {
+  return !/PON/.test(type.replace(/\bEPON\b/g, '')) ? [] : [kind === 'hgu' ? 'VEIP' : 'PPTP']
+}
+
 export function parseUni(text = '') {
   const found = String(text ?? '').split(',').map((t) => t.trim()).filter(Boolean)
   const unknown = found.find((t) => !uniTypes.includes(t))
@@ -71,7 +79,7 @@ export function matches(module, { type = '', kind = '', speed = '', uni = '', se
   const words = text.toLowerCase().split(/\s+/).filter(Boolean)
   const name = [module.title, module.manufacturer, module.code, ...module.chips.map((c) => c.model)].join(' ').toLowerCase()
   return (
-    (!type || module.type === type) &&
+    (!type || module.type.split(', ').includes(type)) &&
     (!kind || module.kind === kind) &&
     (!speed || parseFloat(module.speed || 0) >= parseFloat(speed)) &&
     (!uni || module.uni.includes(uni)) &&

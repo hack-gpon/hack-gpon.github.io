@@ -15,6 +15,7 @@ has_children: false
 | HSGMII   | ✅            | ✅                                  |
 | SGMII    | ✅            | ✅                                  |
 | Type     | Router        | Router                              |
+| Open source firmware | [OpenWrt](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mvebu%2Fcortexa9&id=cznic_turris-omnia) | [OpenWrt](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mvebu%2Fcortexa53&id=cznic_turris-mox) |
 
 # Wi-Fi
 
