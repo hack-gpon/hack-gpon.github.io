@@ -42,11 +42,11 @@ pon: EPON
 | Wi-Fi 6          | 2.4 GHz | Wi-Fi 6 (802.11ax) | 2x2  | 574 Mbps     |         |
 | Wi-Fi 6          | 5 GHz   | Wi-Fi 6 (802.11ax) | 2x2  | 2402 Mbps    |         |
 | Wi-Fi 7          | 2.4 GHz | Wi-Fi 7 (802.11be) | 2x2  | 688 Mbps     |         |
-| Wi-Fi 7          | 5 GHz   | Wi-Fi 7 (802.11be) | 2x2  |              |         |
+| Wi-Fi 7          | 5 GHz   | Wi-Fi 7 (802.11be) | 2x2  | 2882 Mbps    |         |
 
 The PHY rates are calculated from the standard, the MIMO and the channel width (40 MHz at 2.4 GHz, 160 MHz at 5 GHz).
 
-Sources: [Free](https://www.free.fr/freebox/freebox-pop), [Wi-Fi 5 and 6](https://www.universfreebox.com/article/534495/free-lance-le-wifi-6-sur-la-freebox-pop-sans-surcout/amp), [Wi-Fi 7](https://www.macg.co/ailleurs/2024/03/free-lance-une-nouvelle-freebox-pop-compatible-wi-fi-7-142933).
+Sources: [Free](https://www.free.fr/freebox/freebox-pop), [Wi-Fi 5 and 6](https://www.universfreebox.com/article/534495/free-lance-le-wifi-6-sur-la-freebox-pop-sans-surcout/amp), [Wi-Fi 7](https://www.macg.co/ailleurs/2024/03/free-lance-une-nouvelle-freebox-pop-compatible-wi-fi-7-142933), [speed of the Wi-Fi 7 Iliadbox](https://forum.fibra.click/d/52393-iliad-lancia-la-iliadbox-con-wifi-7/94).
 
 
 
