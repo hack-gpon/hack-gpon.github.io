@@ -4,6 +4,7 @@ has_children: true
 parent: HiSense
 sdk: Cortina Saturn SDK
 kernel: 4.4
+epon: 10/10
 ---
 
 # Hardware Specifications

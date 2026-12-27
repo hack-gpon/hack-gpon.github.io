@@ -29,6 +29,12 @@ export function opticalConnector(text = '') {
   return [...new Set([...text.matchAll(/\b[SL]C(?:\/[AU]PC)?(?![\w/])/g)].map((m) => m[0]))].join(', ') || knownText(text)
 }
 
+/** Class of a connector: APC is green and UPC is blue, a small plug of that colour is drawn before the name. */
+export function connectorClass(name) {
+  const [, polish] = /^[SL]C\/([AU]PC)$/.exec(name) ?? []
+  return polish ? `fibre-plug ${polish.toLowerCase()}` : undefined
+}
+
 /**
  * Speed of the fastest Ethernet port of an ONT, from its `2.5GBaseT` and `10GBaseT` rows (yes or no) and
  * from the text of its other Ethernet rows. An ONT without 2.5GBaseT has a 1G port.

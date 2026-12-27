@@ -30,6 +30,8 @@ redirect_from: /ont-alcatel-g-010s-a
 | Serial encoding | 8-N-1                                                               |
 | Form Factor     | miniONT SFP                                                         |
 
+<NokiaName name="G-010S-A" />
+
 <ImageFigure file="g-010s-a.png" alt="G-010S-A" caption="G-010S-A" />
 <ImageFigure file="g-010s-a-teardown.jpg" alt="G-010S-A Teardown" caption="G-010S-A Teardown" />
 
@@ -429,7 +431,7 @@ omciMgr
 
 <hr>
 
-[^oem]: The last model letter in a Nokia/Alcatel ONT indicates the variant: A-M ALu ONT Manufacturer, P-Z external Manufacturer https://hack-gpon.org/assets/img/ont-nokia-naming.jpg
+[^oem]: The last letter of the name, from A to M, is for the ONTs made by Nokia / Alcatel-Lucent, see [How the names work](/ont-nokia#naming)
 
 [^telus]: Not on TELUS firmware (HJJ.I05p01), which generates the password at boot. See [Telus firmware](#telus-firmware-generated-ssh-password).
 

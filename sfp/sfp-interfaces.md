@@ -1,7 +1,9 @@
 ---
 title: SFP interfaces
-has_children: false
+section: SFP
+nav_title: Interfaces and speeds
 nav_order: 2
+has_children: false
 pageClass: sfp-interfaces
 ---
 

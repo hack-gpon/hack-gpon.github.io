@@ -1,7 +1,8 @@
 ---
 title: FAQs & Troubleshooting
+section: Guides
+nav_order: 6
 has_children: false
-nav_order: 5
 description: The most common problems with an ONT, from the symptom to the page that explains how to solve it
 ---
 
@@ -39,7 +40,7 @@ The states are explained in [GPON Auth](/gpon-auth).
 - Check that the PON is the right one: a GPON ONT does not see an XGS-PON line, and the other way round.
 - Check the connector: green (APC) and blue (UPC) must not be mixed.
 - Clean the connectors and check that the fibre is not bent too much.
-- Read the received power. A GPON class B+ ONT works from -8 to -27 dBm[^g9842]: near the limits it is not reliable. Compare it with the original ONT, on the same cable.
+- Read the received power. A GPON class B+ ONT works from -8 to -27 dBm[^g9842]: near the limits it is not reliable. The other classes are in [Laser classes and optical power](/optical-power). Compare it with the original ONT, on the same cable.
 
 ## It stays between O2 and O4
 

@@ -1,7 +1,9 @@
 ---
 title: SFP standard and ONT
-has_children: false
+section: SFP
+nav_title: SFP and ONT
 nav_order: 1
+has_children: false
 ---
 
 

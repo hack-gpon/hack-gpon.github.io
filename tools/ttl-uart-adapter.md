@@ -1,7 +1,9 @@
 ---
 title: TTL UART Adapter and Molex ONT
-has_children: false
+section: Guides
+nav_title: Serial console
 nav_order: 2
+has_children: false
 redirect_from: /molex-ont
 description: How to connect to the serial console of a SFP stick with a USB to TTL adapter
 ---

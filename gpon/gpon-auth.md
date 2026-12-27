@@ -1,7 +1,9 @@
 ---
 title: GPON Auth (ONU Online Status)
-has_children: false
+section: Guides
+nav_title: Registration states, O1 to O7
 nav_order: 3
+has_children: false
 ---
 
 The information on this page is taken from the GPON standard and information from the major vendors of GPON equipment, each individual item containing a verifiable citation in the standard. Feel free to cite this page as: <CiteAs />.

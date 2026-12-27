@@ -29,6 +29,8 @@ sdk: Realtek Luna SDK 1.9
 | Serial encoding  | 8-N-1                                                               |
 | Form Factor      | ONT                                                                 |
 
+<NokiaName name="G-010G-P" />
+
 <ImageFigure file="g-010g-p.jpg" alt="G-010G-P" caption="Nokia G-010G-P" />
 
 ## List of software versions

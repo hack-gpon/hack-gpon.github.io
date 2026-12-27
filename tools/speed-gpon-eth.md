@@ -1,7 +1,9 @@
 ---
 title: Theoretical maximum speed calculator
+section: Calculators
+nav_title: Maximum speed
+nav_order: 1
 has_children: false
-nav_order: 4
 description: Tool for calculating the maximum download and upload speeds
 ---
 

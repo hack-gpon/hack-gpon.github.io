@@ -3,6 +3,7 @@ title: FreeBox Pop/IliadBox
 has_children: false
 parent: Free/Iliad
 pon: EPON
+epon: 10/1
 ---
 
 # Hardware Specifications

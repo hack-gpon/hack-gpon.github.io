@@ -59,14 +59,21 @@ title: Huawei MA5671A   # title of the page and of the sidebar item
 parent: Huawei          # title of the parent page
 has_children: true      # the page has child pages
 nav_order: 1            # optional, position in the sidebar (otherwise sorted by title)
+nav_title: MA5671A      # optional, shorter name for the menu
+section: Calculators    # required in `tools`, `sfp` and `gpon`: group of the menu, see below
 nav_exclude: true       # optional, hide the page from the sidebar
 alias: Some other name  # optional, "Also sold as"
 redirect_to: /other-page # optional, the page redirects to another one
 redirect_from: /old-page, /xgs/old-page # optional, old URLs of the page, comma separated
-pon: GPON, XGS-PON      # optional, only in `router`: GPON, XGS-PON and EPON, comma separated
+pon: GPON, XGS-PON      # in `router`, and for the ONTs that work on more PONs (its folder first): GPON, XGS-PON, EPON
+epon: 10/1              # speed of EPON, download/upload in Gbps: 1/1, 10/1 or 10/10. Leave it out when it is not known
 search: false           # optional, exclude the page from the search (was `search_exclude`)
 ---
 ```
+
+The pages in `tools`, `sfp` and `gpon` are in the menu by topic and not by folder. Their `section` is one of `Guides`, `Calculators`,
+`Decoders and converters`, `PON`, `OMCI` and `SFP`: the list is `menu` in `.vitepress/pages.ts`. The same groups are in the sidebar, in the
+menu at the top and in the home page.
 
 Only one `key: value` per line is read for the navigation: YAML lists and multi-line values are not supported (the build prints a warning).
 

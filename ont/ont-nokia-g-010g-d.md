@@ -11,6 +11,7 @@ sdk: Realtek Unified SDK 2.2
 | ---------------- | ---------------------------------------------------------------------------- |
 | Vendor/Brand     | Nokia                                                                        |
 | Model            | G-010G-D                                                                     |
+| ODM              | ✅                                                                            |
 | Chipset          | [Realtek RTL9607FS](/chipset-realtek-rtl960x)                                |
 | Flash            | 256MB (SPI-NAND, Winbond 25N02KVZEIE)                                        |
 | RAM              | 512MB                                                                        |
@@ -25,6 +26,8 @@ sdk: Realtek Unified SDK 2.2
 | Serial baud      | 115200                                                                       |
 | Serial encoding  | 8-N-1                                                                        |
 | Form Factor      | ONT                                                                          |
+
+<NokiaName name="G-010G-D" />
 
 ## List of software versions
 - 3TN00816JJLJ25 

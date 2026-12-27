@@ -11,8 +11,6 @@ sdk: Lantiq FALC ON SDK
 | ---------------- | ---------------------------------------- |
 | Vendor/Brand     | Nokia                                    |
 | Model            | G-010S-B                                 |
-| ODM              | SourcePhotonics                          |
-| ODM Product Code |                                          |
 | Chipset          | [Lantiq FALC ON-S PEB 38035 ET (PEB98035)](/chipset-lantiq-falc-on) |
 | CPU              | MIPS 34Kc interAptiv                     |
 | CPU Clock        | 400MHz                                   |
@@ -29,6 +27,8 @@ sdk: Lantiq FALC ON SDK
 | Serial baud      | 115200                                   |
 | Serial encoding  | 8-N-1                                    |
 | Form Factor      | miniONT SFP                              |
+
+<NokiaName name="G-010S-B" />
 
 <ImageFigure file="g-010s-b_teardown_1.jpg" alt="G-010S-B Teardown" caption="G-010S-B Teardown" />
 <ImageFigure file="g-010s-b_teardown_2.jpg" alt="G-010S-B Teardown" caption="G-010S-B Teardown" />

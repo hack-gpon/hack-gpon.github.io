@@ -29,6 +29,8 @@ kernel: 2.6.30.9
 | Serial encoding  | 8-N-1                                                                       |
 | Form Factor      | ONT                                                                         |
 
+<NokiaName name="G-010G-R" />
+
 ## Hardware variants
 
 Some G-010G-R models use a G-97CL PCB with a SEMTECH 25L95 laser driver. On these models, the `ONT>` console may only be accessible at 9600 baud rate instead of the standard 115200.

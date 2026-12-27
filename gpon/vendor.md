@@ -1,7 +1,9 @@
 ---
 title: ONU Vendor ID
-has_children: false
+section: OMCI
+nav_title: Vendor ID list
 nav_order: 4
+has_children: false
 ---
 
 > 4 ASCII characters

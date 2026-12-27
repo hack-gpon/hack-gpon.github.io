@@ -1,7 +1,9 @@
 ---
 title: Vendor-Specific MIBs
+section: OMCI
+nav_title: Vendor-specific MIB
+nav_order: 3
 has_children: false
-nav_order: 5
 ---
 
 Huawei uses vendor-specific OMCI Managed Entity (ME) class IDs in the 350–399 range (and 65280–65535 range) to implement proprietary extensions to the G.988 standard. These MEs are used for OLT–ONT communication on Huawei GPON/XGS-PON networks and are essential to understand for ONT bypass scenarios.

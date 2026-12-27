@@ -1,5 +1,8 @@
 ---
 title: Lantiq EEPROM decoder and editor
+section: Decoders and converters
+nav_title: Lantiq EEPROM
+nav_order: 5
 has_children: false
 description: Decode and edit the EEPROM of the Lantiq sticks from the variables sfp_a0_low_128 and sfp_a2_info
 pageClass: sfp-interfaces

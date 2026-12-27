@@ -1,7 +1,9 @@
 ---
 title: EPON IEEE 802.3ah/av Series
+section: PON
+nav_title: EPON
+nav_order: 2
 has_children: false
-nav_order: 5
 ---
 
 The information on this page is taken from the IEEE 802.3 EPON standard and from the presentations of the IEEE P802.3av and NG-EPON task forces, each individual item containing a verifiable citation. Feel free to cite this page as: <CiteAs />.
@@ -19,9 +21,25 @@ EPON (Ethernet Passive Optical Network) is the IEEE alternative to the ITU-T GPO
 | IEEE 802.3ca                | 2020 | 25G/50G-EPON (NG-EPON)    | 141-144                                                       | 25 or 50 / 10, 25 or 50 Gb/s |
 | IEEE 1904.1 (SIEPON)        | 2013 | Service Interoperability  | system level management, see [SIEPON](#siepon-and-the-management-of-the-onu) |   |
 
+## 1/1, 10/1 and 10/10 {#speeds}
+
+The two numbers are the download and the upload in Gbps. In this site they are in the tag under the title of the ONT, and in [Find an ONT](/find-ont).
+
+| Tag | Name | Download | Upload |
+| --- | ---- | -------- | ------ |
+| EPON 1/1 | 1G-EPON | 1 Gbps, 1490 nm | 1 Gbps, 1310 nm |
+| EPON 10/1 | 10G-EPON, asymmetric | 10 Gbps, 1577 nm | 1 Gbps, 1310 nm |
+| EPON 10/10 | 10G-EPON, symmetric | 10 Gbps, 1577 nm | 10 Gbps, 1270 nm |
+
+The upload of 10/1 and of 10/10 needs a different laser: a stick for one does not work as the other, even with another firmware. When the speed of an ONT is not known, the tag is only "EPON".
+
 IEEE 802.3 only defines the physical layer, the multipoint MAC control and the basic OAM: it does not define how an ONU is provisioned (VLANs, services, VoIP, etc.). This part, which in GPON is covered by OMCI, is defined by the operators and by IEEE 1904.1 (SIEPON).
 
 # Protocol stack
+
+The services go straight into Ethernet frames: there is no layer like the GEM and the GTC of [GPON](/g_984_series#protocol-stacks).
+
+<GponDiagram kind="epon-layers" caption="EPON Layering" />
 
 EPON reuses the Ethernet layers and adds a Multipoint MAC Control (MPMC) sublayer and an extension of the Reconciliation Sublayer (RS), in order to emulate a point-to-point link for each ONU over the point-to-multipoint plant[^hajduczenia-av].
 

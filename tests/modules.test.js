@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from '../.vitepress/theme/lib/modules.js';
+import { connectorClass, ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from '../.vitepress/theme/lib/modules.js';
 
 test('isSfpModule recognizes only the SFP modules', () => {
     for (const s of ['miniONT SFP', 'miniONT SFP+', 'SFP+']) assert.equal(isSfpModule(s), true, s);
@@ -22,6 +22,12 @@ test('memorySize keeps the capacity and drops the part numbers', () => {
     assert.equal(memorySize('2x 512MB DDR3L-1866 NT5CC128M16JR-EK'), '2x 512 MB');
     assert.equal(memorySize('?'), '');
     assert.equal(memorySize(), '');
+});
+
+test('connectorClass gives the colour of the polish', () => {
+    assert.equal(connectorClass('SC/APC'), 'fibre-plug apc');
+    assert.equal(connectorClass('LC/UPC'), 'fibre-plug upc');
+    for (const s of ['SC', '', 'SC/APC or SC/UPC']) assert.equal(connectorClass(s), undefined, s);
 });
 
 test('opticalConnector keeps only the connectors', () => {

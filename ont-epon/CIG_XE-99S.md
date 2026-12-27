@@ -4,6 +4,7 @@ has_children: true
 parent: CIG
 sdk: Cortina Saturn SDK
 kernel: 4.4
+epon: 10/10
 ---
 
 # Hardware Specifications

@@ -1,7 +1,9 @@
 ---
 title: GPON MIB
+section: OMCI
+nav_title: MIB
+nav_order: 2
 has_children: false
-nav_order: 3
 ---
 
 The OMCI standard is defined in a way such that suppliers can offer modular and incremental functionality to meet different levels of customer needs.

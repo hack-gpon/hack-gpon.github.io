@@ -6,6 +6,7 @@ sdk: Realtek MSDK 4.8
 kernel: 4.4.140
 redirect_from: /ont-yotc-m2-2050-g40, /xgs/ont-yotc-m2-2050-g40
 pon: GPON, EPON
+epon: 1/1
 ---
 
 # Hardware Specifications

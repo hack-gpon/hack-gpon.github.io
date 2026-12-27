@@ -4,6 +4,7 @@ import footnote from 'markdown-it-footnote'
 import { resolveLink } from './pages'
 import { expandPartials } from './partials'
 import { renderConsole } from './theme/lib/console.js'
+import { connectorClass } from './theme/lib/modules.js'
 import { sfpInterfacesPage, splitSfpInterfaces } from './theme/lib/sfpInterfaces.js'
 import { wifiBands, wifiGeneration } from './theme/lib/wifi.js'
 
@@ -160,6 +161,24 @@ function consoleBlocks(md: MarkdownIt) {
   }
 }
 
+/** Draws a green or blue plug before SC/APC and SC/UPC, not in the headings: their text is also in the outline. */
+function fibreConnectors(md: MarkdownIt) {
+  md.core.ruler.push('fibre_connectors', (state) => {
+    state.tokens.forEach((token, i) => {
+      if (token.type !== 'inline' || state.tokens[i - 1]?.type === 'heading_open' || !/PC\b/.test(token.content)) return
+      token.children = token.children!.flatMap((child) => {
+        if (child.type !== 'text') return [child]
+        return child.content.split(/(?<![\w/])([SL]C\/[AU]PC)(?![\w/])/).filter(Boolean).map((text) => {
+          const style = connectorClass(text)
+          const part = new state.Token(style ? 'html_inline' : 'text', '', 0)
+          part.content = style ? `<span class="${style}">${text}</span>` : text
+          return part
+        })
+      })
+    })
+  })
+}
+
 export function configureMarkdown(md: MarkdownIt) {
   const parse = md.parse.bind(md)
   md.parse = (src, env) => {
@@ -171,6 +190,7 @@ export function configureMarkdown(md: MarkdownIt) {
   md.use(hardwareSpecs)
   md.use(wifiSpecs)
   md.use(sfpInterfaceTooltips)
+  md.use(fibreConnectors)
   md.use(mermaid)
   md.use(consoleBlocks)
 }

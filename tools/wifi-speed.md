@@ -1,7 +1,8 @@
 ---
 title: Wi-Fi speeds
+section: Calculators
+nav_order: 3
 has_children: false
-nav_order: 5
 description: Where the speed of a Wi-Fi link comes from, with channel, MIMO, modulation, encoding and MLO from Wi-Fi 4 to Wi-Fi 7
 ---
 

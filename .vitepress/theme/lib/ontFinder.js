@@ -62,8 +62,12 @@ export function documentedSettings(markdown) {
   return [...found].map(([id, anchor]) => ({ id, anchor }))
 }
 
-/** Fastest documented speed of the SFP interfaces of a stick. */
+/** Fastest documented speed of the SFP interfaces of a stick. `1 Gbps only, no HSGMII` is 1G. */
 export function moduleSpeed(interfaces = '') {
+  if (/^1 ?Gbps only/i.test(interfaces)) return '1G'
+  // only the speed is known, not the name of the interface
+  const plain = /^(\d+(?:\.\d+)?) ?Gbps$/i.exec(interfaces.trim())
+  if (plain) return `${plain[1]}G`
   const speeds = splitSfpInterfaces(interfaces).map((p) => parseFloat(p.sfpInterface?.tooltip ?? 0))
   const best = Math.max(0, ...speeds)
   return best ? `${best}G` : ''
@@ -74,12 +78,20 @@ export function moduleAccess(rows) {
   return Object.keys(rows).filter((name) => /^(✅|yes\b)/i.test(rows[name].trim()))
 }
 
+/** Download and upload of EPON in Gbps, the values of the `epon` key of the front matter. */
+export const eponSpeeds = ['1/1', '10/1', '10/10']
+
+/** PONs of a device, with the speed of EPON when it is known: `GPON, EPON 1/1`. */
+export function ponNames(type = '', epon = '') {
+  return type.split(', ').filter(Boolean).map((pon) => (pon === 'EPON' && epon ? `EPON ${epon}` : pon))
+}
+
 /** Whether a device passes the filters. An empty filter accepts everything. */
 export function matches(module, { type = '', kind = '', speed = '', uni = '', settings: wanted = [], firmware = false, access = false, text = '' } = {}) {
   const words = text.toLowerCase().split(/\s+/).filter(Boolean)
   const name = [module.title, module.manufacturer, module.code, ...module.chips.map((c) => c.model)].join(' ').toLowerCase()
   return (
-    (!type || module.type.split(', ').includes(type)) &&
+    (!type || module.type.split(', ').includes(type) || ponNames(module.type, module.epon).includes(type)) &&
     (!kind || module.kind === kind) &&
     (!speed || parseFloat(module.speed || 0) >= parseFloat(speed)) &&
     (!uni || module.uni.includes(uni)) &&

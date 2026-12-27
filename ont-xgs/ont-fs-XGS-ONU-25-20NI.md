@@ -1,10 +1,13 @@
 ---
 title: FS.com Generic Compatible XGSPON Stick ONU with MAC SFP+ (XGS-ONU-25-20NI)
+nav_title: FS.com XGS-ONU-25-20NI
 has_children: true
 alias: E.C.I. Networks EN-XGSFPP-OMAC v1
 parent: FS.com
 sdk: Cortina Saturn SDK
 kernel: 4.4
+pon: XGS-PON, EPON
+epon: 10/10
 ---
 
 # Hardware Specifications

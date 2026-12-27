@@ -2,162 +2,125 @@
 title: Quick Start
 has_children: false
 nav_order: 2
-description:  
+description: "Where to start: which PON you have, the connector, the optical power and the ONT that fits your line"
 ---
 ::: danger Warning
 Playing with ONTs can cause your serial number/PLOAM password to be banned and faults to the optics, ONTs and OLTs. Always pay close attention to the calibration of the laser, under no circumstances should the calibration be changed.
 :::
 
-The information on this page is taken from the GPON/EPON standard and information from the major vendors of GPON/EPON equipment, each individual item containing a verifiable citation in the standard. Feel free to cite this page as: <CiteAs />.
+# What do you want to do? {#where-to-go}
 
-# Fiber Optic Connectors
+| I want to... | Start from |
+| ------------ | ---------- |
+| replace the ONT or the router of my ISP | [Replace the ONT of your ISP](/clone-ont), step by step |
+| choose an ONT | [Find an ONT](/find-ont), with filters for the PON, the form and the values that can be changed |
+| open the ONT that I already have | its page, with login, commands and firmware: look for the brand in the [home page](/) or for the model in the search bar |
+| understand why it does not work | [FAQs & Troubleshooting](/faq), from the symptom to the solution |
+| know how fast my line can be | [Maximum speed calculator](/speed-gpon-eth) |
+| connect to the serial console | [TTL UART adapter](/ttl-uart-adapter) |
 
-Numerous connectors, both standard and proprietary, are used in the field of telecommunications equipment, data lines, television and cable, and other industrial fields. 
+If you are new to the fibre, read on: there are four things to know before you buy or change anything.
 
-<ImageFigure file="quick-start/optic-fiber-connectors.jpg" alt="Some of the most common connectors" caption="Some of the most common connectors" />
+# How a PON works {#pon-networks}
 
-The main connectors are:
-- Bionic Connector
-- Standard Connector (SC)
-- Ferrule Core Connector (FC)
-- ST Connector (ST)
-- SMA Connector
-- Lucent Connector (LC)
-- Enterprise Systems Connection Connector (ESCON)
-- Fiber Distributed Data Interface Connector (FDDI)
-- Opti-Jack Connector
-- LX-5 Connector
-- Volition Connector
-- MT-RJ Connector
-- MU Connector
-- MT Connector
-- E2000 Connector
+PON means *Passive Optical Network*: one fibre of the operator reaches many houses, and it is divided by **splitters**, that have no power supply.
 
-## Polishing of Fiber Optic Connectors
+```mermaid
+graph LR
+    OLT[OLT, at the operator] --- S{{Splitter}}
+    S --- A[Your ONT] --- R[Router]
+    S --- B[ONT of a neighbour]
+    S --- C[ONT of a neighbour]
+```
 
-APC and UPC use different polishing methodologies of fiber optic ferrules, and they define types of fiber patch cable connectors. These determine the quality of the fiber optic lightwave transmission, mostly calculated in optical return loss and insertion loss[^wolon].
+- The **OLT** is the device of the operator. It decides which ONTs can enter and how they are configured.
+- The **ONT**, or ONU, is the one in your house. It can be a box, a SFP stick or a part of the router (HGU).
+- In **download** the OLT sends everything to everybody, and each ONT keeps only its own data.
+- In **upload** the ONTs send one at a time, when the OLT tells them to.
 
-<ImageFigure file="quick-start/apc-upc.jpg" alt="Picture of APC and UPC connections" caption="Picture of APC and UPC" />
+# 1. Which PON do you have? {#which-pon}
 
-Angled physical connectors are used on the ONT's side to reduce back-reflections. In case RF signals (1550nm) are introduced, there will be two signals traveling in the downstream direction (1490nm + 1550nm); as RF systems are highly sensitive to reflections the APC connectors reduce the return loss value[^zyxel] and are preferred over UPC.
+An ONT works only with its own type of PON. This is the first thing to check.
 
-Next generation systems are planned to operate in wavelengths over 1500nm, making APC connectors on the ONT's side something that will be more commonplace in the future[^zyxel].
+| PON      | Speed of the fibre, download / upload | Standard | The ONT is recognised by |
+| -------- | ------------------------------------- | -------- | ------------------------ |
+| GPON     | 2.488 / 1.244 Gbps                    | [ITU-T G.984](/g_984_series) | serial number, sometimes PLOAM password or LOID |
+| XG-PON   | 9.953 / 2.488 Gbps                    | ITU-T G.987   | serial number, sometimes registration ID or LOID |
+| XGS-PON  | 9.953 / 9.953 Gbps                    | ITU-T G.9807.1 | serial number, sometimes registration ID or LOID |
+| EPON     | 1 / 1 Gbps                            | [IEEE 802.3ah](/epon-standard) | MAC address, sometimes LOID |
+| 10G-EPON | 10 / 1 or 10 / 10 Gbps                | [IEEE 802.3av](/epon-standard) | MAC address, sometimes LOID |
 
-# PON Networks[^huawei]
+To find yours:
 
-- PON is a kind of passive optical network featuring point-to-multiple-point architecture;
-- PON is short for Passive Optical Network;
-- PON consists of Optical Line Terminal (OLT), Optical Network Unit (ONU) and Passive Optical Splitter.
+- read the label or the page of the original ONT, or look for its model on this site;
+- look at your contract: over 2.5 Gbps it cannot be GPON. Below that it can be any of them;
+- some operators use EPON, for example [Free and Iliad](/epon/free_iliad) on a part of their lines.
 
-- APON: ATM Passive Optical Networks;
-- EPON: Ethernet Passive Optical Networks;
-- GPON: Gigabit-capable Passive Optical Networks;
-- XG(S)-GPON: 10 Gigabit-capable Passive Optical Networks[^standardxgpon];
+The real speed is always lower, because a part is used by the headers and by the FEC: see the [calculator](/speed-gpon-eth).
 
-EPON and GPON are complementary and compete against each other under some aspects. So in the following contents, we'd like to render the EPON and GPON comparison more clear[^fs].
+## Wavelength
 
-## Why GPON?
+Download and upload travel on the same fibre with two different colours of light. They are infrared, so you cannot see them: **never look into a fibre or into the port of an ONT**.
 
-- GPON is defined by ITU, International Telecomunication Union[^standardgpon].
-- GPON supports Triple-play services, providing a competitive full-service solution[^huawei].
-- GPON supports high-bandwidth transmission to break down the bandwidth bottleneck of the access over twisted pair cables, so as to satisfy the requirements of high-bandwidth services, such as IPTV and live TV broadcasts[^huawei].
-- GPON supports long-reach (up to 20 km) service coverage to overcome the obstacle of the access technology over twisted pair cables and reduce the network nodes[^huawei].
-- With complete standards and high technical requirements, GPON supports integrated services in a good way[^huawei].
-- GPON is the choice of large carriers in the international market[^huawei].
-- GPON is high broadband efficiency, around 92%[^huawei].
-- GPON has integrated QoS handling that makes it better than EPON, because QoS on EPON is higher cost relative to GPON[^fs].
-- GPON supports splitting up to 1:128, XG(S)-PON up to 1:256[^fs],[^standardxgpon].
-- Security: the data transmitted to ONUs/ONTs is encrypted using the AES mechanism[^telecom].
+<PonWavelengths caption="Wavelengths of each PON" />
 
+- GPON and XGS-PON can be on the **same fibre**, because their bands are in different places.
+- The dashed line is the wider band of the first ONTs, from 1260 to 1360 nm. It covers the 1270 nm of XGS-PON, so the GPON ONTs of today use only the part from 1290 to 1330 nm[^g9845].
+- GPON and EPON use the same bands but not the same language: an ONT works on both only if it is made for both, see [Find an ONT](/find-ont).
+- Some operators also send the TV between 1550 and 1560 nm, as a radio signal: it needs an ONT with the coaxial output.
 
-## Why EPON?
-- EPON is defined by IEEE 802.3 standard, ratified as 802.3ah-2004 for 1.25 Gbps (1.0 Gbps prior to 8B/10B coding) and IEEE 802.3av standard for 10Gbps (10G-EPON)[^standard1epon],[^standard10epon].
-- 1/1-EPON supports splitting up to 1:32, 10/*-EPON up to 1:128[^fs],[^standard10epon].
-- In EPON, both downstream and upstream line rates are 1.25 Gbps, but due to the 8B/10B line encoding, the bit rate for data transmission is 1 Gbps[^medium].
-- The use of EPON allows carriers to eliminate complex and expensive ATM and Sonet elements and to simplify their networks, thereby lowering costs to subscribers. Currently, GPON equipment costs are approximately 1.5 to 2 times higher than an EPON[^medium],[^fs].
+## GPON and EPON {#layering-model}
 
-## Layering model 
+EPON puts everything into normal Ethernet frames. GPON puts the Ethernet frames into its own GEM frames, and those into the GTC frames that travel on the fibre.
 
-Layering model and the associated management services are all mapped over Ethernet (directly or via IP). 
+<div class="layering">
+<GponDiagram kind="epon-layers" caption="EPON Layering" />
+<GponDiagram kind="layers" caption="GPON Layering" />
+</div>
 
-- GPON supports the encapsulation of other protocols besides Ethernet, such as ATM[^cisco],[^huawei],[^fs].
-- XG(S)-PON removes the support of ATM encapsulation[^telecom].
-- GPON uses two layers of encapsulation. First, TDM and Ethernet frames are wrapped into GTC Encapsulation Method (GEM) frames, which have a GFP-like format (derived from Generic Frame Procedure ITU G.7401). Secondly, ATM and GEM frames are both encapsulated into GTC frames that are finally transported over the PON[^medium],[^fs].
-- The main purpose of GEM frames is to provide a frame-oriented service, as an alternative to ATM, in order to efficiently accommodate Ethernet and TDM frames. With GEM, all traffic is mapped across the GPON network using a variant of SONET/SDH GFP. GEM supports a native transport of voice, video, and data without an added ATM or IP encapsulation layer. That's why GPON supports downstream rates as high as 2.5 Gbps and upstream rates from 155 Mbps to 2.5 Gbps. It is much faster than EPON[^medium]. 
-- However, EPON clearly offers a much simpler and more straightforward solution than GPON. The support of ATM and the double encapsulation of GPON serve no real benefit over a pure Ethernet transport scheme[^medium].
-- In EPON, Ethernet frames are carried in their native format over the PON, which greatly simplifies the layering model and the associated management. EPON employs a single layer that uses IP (Internet Protocol) to carry data, voice, and video[^medium],[^fs].
+The ATM cells of GPON are only in the first version of the standard: they were removed in 2008 and nobody uses them.
 
-<ImageFigure file="epon_gpon.jpg" alt="EPON vs GPON Layers" caption="EPON vs GPON Layer" />
+The operator also configures the ONT in a different way: with **OMCI** on GPON, XG-PON and XGS-PON, with **OAM** messages on EPON.
 
-## Comunication between ONTs and OLT[^fs]
+# 2. Look at the connector {#fiber-optic-connectors}
 
-- EPON utilizes IEEE 802.3ah OAM messages for provisioning, fault isolation and performance monitoring in conjunction with SNMP (Simple Network Management Protocol) sets and gets through IETF (Internet Engineering Task Force) and MIBs (Management Information Bases). Additional control messages are MPCP GATEs/REPORTs for bandwidth granting.
-- In GPON there are three different types of control messages: OMCI (ONT Management and Control Interface), OAM, and PLOAM (Physical Layer OAM). Their roles are shown in the table below.
+| Connector | Colour | Where |
+| --------- | ------ | ----- |
+| SC/APC | green | the most common on the wall and on the ONTs |
+| SC/UPC | blue  | some ONTs, many sticks and media converters |
+| LC/UPC | blue, smaller | the normal SFP modules, not for PON |
 
-| Control channel | Format          | Used for                                                                                                           |
-| --------------- | --------------- | ------------------------------------------------------------------------------------------------------------------ |
-| OMCI            | Ethernet or ATM | Provisioning of ONT service defining layers above the GTC                                                          |
-| Embedded OAM    | Header overhead | BW granting, encryption key switching, and DBA                                                                     |
-| PLOAM           | ATM             | Auto discovery and all other PMD and GTC management info. PLOAM messages are directed to ONTs or FF for broadcasts |
+APC and UPC have the same shape but a different tip: the one of APC is cut at 8 degrees, so the light that bounces back goes out of the fibre[^wolon].
 
+<ConnectorReflection caption="Reflections with UPC and with APC" />
 
-## Wavelength[^huaweimultiplexing]
+- **Never connect green with blue**: the tips do not touch well, much light is lost and they can be damaged.
+- If the ONT has the other colour, use a patch cord with a green end and a blue one.
+- The fibre must be single-mode, usually with a yellow cable.
+- Clean the tip before you connect it, and do not touch it with the fingers.
 
-PON adopts Wavelength Division Multiplexing (WDM) technology, facilitating bidirectional communication over a single fiber.
+# 3. Check the optical power {#power-budget}
 
-To separate upstream/downstream signals of multiple users over a single fiber, PON adopts two multiplexing mechanism:
-- In downstream direction, data packets are transmitted in a broadcast manner;
-- In upstream direction, data packets are transmitted using TDMA.
+Each splitter, kilometre and connector takes away some light. The optics are divided in classes, and each class supports a loss between a minimum and a maximum.
 
-<ImageFigure file="quick-start/optical-fiber-transmission-windows.svg" alt="Fiber Optic Operation Wavelength and Window" caption="Fiber Optic Operation Wavelength and Window" />
+The most common ones are B+ for GPON, from 13 to 28 dB, and N1 for XGS-PON, from 14 to 29 dB.
 
+- What counts is the **received power** in the page of the ONT. A GPON class B+ ONT works from -8 to -27 dBm[^g9842]: near the two limits it is not reliable.
+- [Laser classes and optical power](/optical-power) has the limits of each class, and tells if your value is good.
+- The [optical power budget](/optical-budget) calculates the loss of a line from its splitters, kilometres and connectors.
+- If the ONT receives nothing, see [It stays in O1](/faq#it-stays-in-o1).
 
-|            | GPON                      | 1/1-EPON                  | XG(S)-GPON                  | 10/1-EPON                   | 10/10-EPON                  |
-| ---------- | ------------------------- | ------------------------- | --------------------------- | --------------------------- | --------------------------- |
-| Upstream   | 1310 nm (1260 nm-1360 nm) | 1310 nm (1260 nm-1360 nm) | 1270 nm (1260 nm-1280 nm)   | 1310 nm (1260 nm-1360 nm)   | 1270 nm (1260 nm-1280 nm)   |
-| Downstream | 1490 nm (1480 nm-1500 nm) | 1490 nm (1480 nm-1500 nm) | 1577.5 nm (1575 nm-1580 nm) | 1577.5 nm (1575 nm-1580 nm) | 1577.5 nm (1575 nm-1580 nm) |
-| RF-Overlay | 1550 nm (1550 nm-1560 nm) | 1550 nm (1550 nm-1560 nm) | 1550 nm (1550 nm-1560 nm)   | 1550 nm (1550 nm-1560 nm)   | 1550 nm (1550 nm-1560 nm)   |
+# 4. Choose the ONT {#choose-the-ont}
 
-# Power Budget[^zyxel],[^cisco]
+- **Box or stick**: a box works with every router. A SFP stick needs a router with a cage that supports [its interface](/sfp-interfaces), and it gets hot.
+- **With the MAC inside**: a SFP for the OLT, or without the PON MAC, does not work as an ONT, see [the difference](/ont-wo-mac).
+- **The values that can be changed**: many OLTs accept only the serial number of the original ONT, some check also the vendor, the model and the versions.
+- **PPTP or VEIP**: an ONT normally has a PPTP, a router a VEIP. The OLT can want one or the other, see [PPTP and VEIP](/pptp_veip).
 
-- Splitter attenuation
-
-| Splitter Type | Attenuation |
-| ------------- | ----------- |
-| 1:2           | ≤ 3.5 dB    |
-| 1:4           | ≤ 7.0 dB    |
-| 1:8           | ≤ 10.5 dB   |
-| 1:16          | ≤ 14.0 dB   |
-| 1:32          | ≤ 17.5 dB   |
-| 1:64          | ≤ 20.5 dB   |
-| 1:128         | ≤ 24.0 dB   |
-
-- Loop attenuation: ≤ 0.5 dB (Per Km)
-
-- Connector attenuation: ≤ 0.3 dB (Per Connector)
-
-# Classes for laser[^cisco]
-
-|              | Class A | Class B | Class B+ | Class C |
-| ------------ | ------- | ------- | -------- | ------- |
-| Minimum loss | 5 dB    | 10 dB   | 13 dB    | 15 dB   |
-| Maximun loss | 20 dB   | 25 dB   | 28 dB    | 30 dB   |
-
-The requirements of a particular class may be more stringent for one system type than for another.
+Then go on with [Replace the ONT of your ISP](/clone-ont).
 
 <hr>
 
-[^standardgpon]: *G.984.1: Gigabit-capable passive optical networks (GPON): General characteristics* https://www.itu.int/rec/T-REC-G.984.1
-[^standardxgpon]: *G.987.1: 10-Gigabit-capable passive optical networks (XG-PON): General requirements* https://www.itu.int/rec/T-REC-G.987.1
-[^standard1epon]: *IEEE 802.3ah-2004: IEEE Standard for Information technology-- Local and metropolitan area networks-- Part 3: CSMA/CD Access Method and Physical Layer Specifications Amendment: Media Access Control Parameters, Physical Layers, and Management Parameters for Subscriber Access Networks* https://standards.ieee.org/ieee/802.3ah/3179/
-[^standard10epon]: *IEEE 802.3av-2009: IEEE Standard for Information technology-- Local and metropolitan area networks-- Specific requirements-- Part 3: CSMA/CD Access Method and Physical Layer Specifications Amendment 1: Physical Layer Specifications and Management Parameters for 10 Gb/s Passive Optical Networks* https://standards.ieee.org/ieee/802.3av/4060/
-[^fs]: *Comparison of EPON and GPON* https://community.fs.com/blog/comparison-of-epon-and-gpon.html
-[^zyxel]: *GPON E2E Fundamentals*, Zyxel 2018
-[^huawei]: *GPON Fundamentals*, Huawei 2010  http://jm.telecoms.free.fr/QCM_Fibre/GPON-Fundamentals_Huawei.pdf
-[^broadbandforum]: *GPON in FTTx Broadband Deployments*, Broadband Forum 2010 https://www.broadband-forum.org/download/MR-246.pdf
+[^g9842]: *G.984.2: Gigabit-capable Passive Optical Networks (GPON): Physical Media Dependent (PMD) layer specification* https://www.itu.int/rec/T-REC-G.984.2
+[^g9845]: *G.984.5: Gigabit-capable passive optical networks (GPON): Enhancement band* https://www.itu.int/rec/T-REC-G.984.5
 [^wolon]: *Fiber SFP Module Compatibility with APC, UPC, PC* https://web.archive.org/web/20230206164842/https://www.wolonte.com/news.asp?id=599
-[^cisco]: *Understand GPON Technology* https://www.cisco.com/c/en/us/support/docs/switches/catalyst-pon-series/216230-understand-gpon-technology.html
-[^medium]: *HTFuture: EPON vs GPON Standard* https://medium.com/@ivyhtfuture/epon-vs-gpon-standard-b8ec20c55bb3
-[^telecom]: *Fifty Years of Fixed Optical Networks Evolution: A Survey of Architectural and Technological Developments in a Layered Approach* https://doi.org/10.3390/telecom3040035
-[^huaweimultiplexing]: *GPON Principle---Data Multiplexing* https://forum.huawei.com/enterprise/en/gpon-principle-data-multiplexing/thread/458243-100181
-

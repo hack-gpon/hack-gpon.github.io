@@ -2,6 +2,8 @@
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
 import type { OntModule } from '../../pages'
+import { connectorClass } from '../lib/modules.js'
+import { ponNames } from '../lib/ontFinder.js'
 import FirmwareLinks from './FirmwareLinks.vue'
 
 const props = defineProps<{ kind: OntModule['kind'] }>()
@@ -32,7 +34,7 @@ const modules = computed(() => ((theme.value.modules ?? []) as OntModule[]).filt
         <tr v-for="m in modules" :key="m.url">
           <td><a :href="withBase(m.url)">{{ m.title }}</a></td>
           <td v-if="kind === 'hgu'"><FirmwareLinks :links="m.openFirmwares" /></td>
-          <td :class="{ nowrap: kind !== 'hgu' }">{{ m.type }}</td>
+          <td :class="{ nowrap: kind !== 'hgu' }">{{ ponNames(m.type, m.epon).join(', ') }}</td>
           <td>
             {{ m.manufacturer }}
             <span v-if="m.code" class="code">{{ m.code }}</span>
@@ -48,7 +50,7 @@ const modules = computed(() => ((theme.value.modules ?? []) as OntModule[]).filt
           <td>{{ m.ram }}</td>
           <td>{{ m.interfaces }}</td>
           <td v-if="kind === 'hgu'" class="nowrap">{{ m.wifi }}</td>
-          <td>{{ m.optics }}</td>
+          <td><template v-for="(o, i) in m.optics.split(', ')" :key="o">{{ i ? ', ' : '' }}<span :class="connectorClass(o)">{{ o }}</span></template></td>
         </tr>
       </tbody>
     </table>

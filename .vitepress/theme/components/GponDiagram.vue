@@ -3,7 +3,7 @@ import { useId } from 'vue'
 import PonFigure from './PonFigure.vue'
 
 /** Static drawings of the GPON page: the same content of the figures of the G.984.3. */
-defineProps<{ kind: 'upstream' | 'uplane' | 'layers' | 'ethernet' | 'veip'; caption?: string }>()
+defineProps<{ kind: 'upstream' | 'uplane' | 'layers' | 'epon-layers' | 'ethernet' | 'veip'; caption?: string }>()
 const arrow = `gpon-arrow-${useId()}`
 
 // upstream: number of ports of each T-CONT of each ONU
@@ -65,6 +65,21 @@ const flows = [
   'M213 56L258 76', 'M263 58L276 76', 'M306 58L294 76', // to TCP and UDP
   'M278 100V106', 'M278 130V136', 'M278 160V174', 'M278 198V206', 'M200 230V258'
 ]
+
+// the same for EPON: everything goes in Ethernet frames, without other layers below
+const eponServices = [
+  { x: 104, lines: ['T1/E1', 'TDM'] },
+  { x: 170, lines: ['POTS'] },
+  { x: 236, lines: ['Data'] },
+  { x: 302, lines: ['Video'] }
+]
+const eponProtocols = [
+  { name: 'TCP+UDP etc', x: 176, y: 78, w: 120 },
+  { name: 'IP', x: 176, y: 108, w: 120 },
+  { name: 'Ethernet frame', x: 78, y: 192, w: 246, mac: true },
+  { name: 'PON-PHY', x: 64, y: 260, w: 274 }
+]
+const eponFlows = ['M104 58V190', 'M160 57V190', 'M182 55L212 76', 'M236 58V76', 'M289 55L262 76', 'M236 100V106', 'M236 130V190', 'M201 214V258']
 
 // ethernet
 const packet = [
@@ -153,6 +168,26 @@ const columns = [
       <path v-for="d in flows" :key="d" class="flow" :d="d" :marker-end="`url(#${arrow})`" />
       <g v-for="p in protocols" :key="p.name" class="onu1">
         <rect :class="p.gtc ? 'plain' : 'box'" :x="p.x" :y="p.y" :width="p.w" height="22" rx="11" />
+        <text :x="p.x + p.w / 2" :y="p.y + 15" class="small">{{ p.name }}</text>
+      </g>
+    </svg>
+
+    <svg v-else-if="kind === 'epon-layers'" viewBox="0 0 340 286" role="img" aria-label="T1/E1 TDM and POTS go in Ethernet frames, directly or, as Data and Video, through TCP or UDP and IP. The Ethernet frames go in the PON-PHY">
+      <g v-for="l in layers" :key="l.name">
+        <rect class="device" x="2" :y="l.y" width="54" :height="l.h" rx="3" />
+        <text x="29" :y="l.y + l.h / 2 + 4" class="small">{{ l.name }}</text>
+      </g>
+      <g class="onu1">
+        <rect class="full" x="62" y="168" width="277" height="82" rx="4" />
+        <text x="328" y="245" class="end white small">MAC layer</text>
+      </g>
+      <g v-for="s in eponServices" :key="s.x" class="onu3">
+        <ellipse class="box" :cx="s.x" cy="31" rx="28" ry="27" />
+        <text v-for="(line, i) in s.lines" :key="line" :x="s.x" :y="35 + (i - (s.lines.length - 1) / 2) * 13" class="small">{{ line }}</text>
+      </g>
+      <path v-for="d in eponFlows" :key="d" class="flow" :d="d" :marker-end="`url(#${arrow})`" />
+      <g v-for="p in eponProtocols" :key="p.name" class="onu1">
+        <rect :class="p.mac ? 'plain' : 'box'" :x="p.x" :y="p.y" :width="p.w" height="22" rx="11" />
         <text :x="p.x + p.w / 2" :y="p.y + 15" class="small">{{ p.name }}</text>
       </g>
     </svg>

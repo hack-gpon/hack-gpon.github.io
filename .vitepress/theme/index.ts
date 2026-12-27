@@ -6,6 +6,7 @@ import ChipsetDevices from './components/ChipsetDevices.vue'
 import ChipsetFirmwares from './components/ChipsetFirmwares.vue'
 import ChipsetIndex from './components/ChipsetIndex.vue'
 import CigPassword from './components/CigPassword.vue'
+import CongestionTest from './components/CongestionTest.vue'
 import CrcVerifier from './components/CrcVerifier.vue'
 import CiteAs from './components/CiteAs.vue'
 import EthernetPins from './components/EthernetPins.vue'
@@ -18,11 +19,18 @@ import GponDiagram from './components/GponDiagram.vue'
 import UploadBuffer from './components/UploadBuffer.vue'
 import MolexWiring from './components/MolexWiring.vue'
 import GtcLayers from './components/GtcLayers.vue'
+import ConnectorReflection from './components/ConnectorReflection.vue'
+import NokiaName from './components/NokiaName.vue'
+import OpticalClasses from './components/OpticalClasses.vue'
+import OpticalStatus from './components/OpticalStatus.vue'
 import PonDba from './components/PonDba.vue'
 import PonDbaExample from './components/PonDbaExample.vue'
 import PonIdentifiers from './components/PonIdentifiers.vue'
 import PonMultiplexing from './components/PonMultiplexing.vue'
+import PonWavelengths from './components/PonWavelengths.vue'
+import PowerBudget from './components/PowerBudget.vue'
 import HisensePloam from './components/HisensePloam.vue'
+import HomePage from './components/HomePage.vue'
 import ImageFigure from './components/ImageFigure.vue'
 import LantiqEeprom from './components/LantiqEeprom.vue'
 import Mermaid from './components/Mermaid.vue'
@@ -54,6 +62,7 @@ export default {
     app.component('OntFinder', OntFinder)
     app.component('OntIdentities', OntIdentities)
     app.component('CigPassword', CigPassword)
+    app.component('CongestionTest', CongestionTest)
     app.component('CrcVerifier', CrcVerifier)
     app.component('CiteAs', CiteAs)
     app.component('EthernetPins', EthernetPins)
@@ -66,11 +75,18 @@ export default {
     app.component('UploadBuffer', UploadBuffer)
     app.component('MolexWiring', MolexWiring)
     app.component('GtcLayers', GtcLayers)
+    app.component('ConnectorReflection', ConnectorReflection)
+    app.component('NokiaName', NokiaName)
+    app.component('OpticalClasses', OpticalClasses)
+    app.component('OpticalStatus', OpticalStatus)
     app.component('PonDba', PonDba)
     app.component('PonDbaExample', PonDbaExample)
     app.component('PonIdentifiers', PonIdentifiers)
     app.component('PonMultiplexing', PonMultiplexing)
+    app.component('PonWavelengths', PonWavelengths)
+    app.component('PowerBudget', PowerBudget)
     app.component('HisensePloam', HisensePloam)
+    app.component('HomePage', HomePage)
     app.component('ImageFigure', ImageFigure)
     app.component('LantiqEeprom', LantiqEeprom)
     app.component('Mermaid', Mermaid)

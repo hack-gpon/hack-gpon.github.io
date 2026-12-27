@@ -1,7 +1,9 @@
 ---
 title: FTTR (Fibre to the room), G.fin (G.9940, G.9941, G.9942)
+section: PON
+nav_title: FTTR, fibre to the room
+nav_order: 3
 has_children: false
-nav_order: 5
 description: The ITU-T standard for the fibre inside the house
 ---
 

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createMarkdownRenderer, defineConfig, type MarkdownRenderer } from 'vitepress'
 import { configureMarkdown, extractHardwareSpecs } from './markdown'
-import { chipsets, firmwares, isExternal, modules, pages, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
+import { chipsets, firmwares, isExternal, modules, nav, pages, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
 
 const hostname = 'https://hack-gpon.org'
 const repository = 'https://github.com/hack-gpon/hack-gpon.github.io'
@@ -107,10 +107,7 @@ export default defineConfig({
   themeConfig: {
     logo: { src: '/favicon-32x32.png', alt: '' },
 
-    nav: [
-      { text: 'Quick Start', link: '/quick-start/' },
-      { text: 'FAQ', link: '/faq/' }
-    ],
+    nav: nav(),
 
     sidebar: sidebar(),
 
