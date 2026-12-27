@@ -86,7 +86,7 @@ For example a 1:32 splitter introduces about 17 dB of loss, plus about 0.35 dB/k
 
 # GPON Terminology
 
-<ImageFigure file="quick-start/gpon-terminology.png" alt="Overview of GPON Terminology" caption="Overview of GPON Terminology" />
+<PonIdentifiers caption="Overview of GPON Terminology" />
 
 ## ONU Identifier (ONU-ID)[^zyxel]
 * 8 bit identifier (0~255)
@@ -128,7 +128,7 @@ A Transmission Container (T-CONT) is an ONU object representing a group of logic
 
 ## Dynamic Bandwidth Allocation (DBA)
 
-<ImageFigure file="quick-start/pon_dba.jpg" alt="PON DBA Abstraction" caption="PON DBA Abstraction" />
+<PonDba caption="PON DBA Abstraction" />
 
 
 Dynamic Bandwidth Allocation (DBA) is a technique by which traffic bandwidth in a shared telecommunications medium can be allocated on demand and fairly between different users of that bandwidth. It is performed on the upstream traffic[^zyxel].
@@ -141,7 +141,7 @@ DBA basic model supports[^zyxel]:
 - Non-assured bandwidth
 - Best-effort bandwidth (lowest priority)
 
-<ImageFigure file="quick-start/bda-pratical.jpg" alt="Bandwidth Assignment practical example" caption="Bandwidth Assignment practical example" />
+<PonDbaExample caption="Bandwidth Assignment practical example" />
 
 ## GPON transmission basics[^cisco]
 
@@ -167,7 +167,7 @@ ITU-T G.984 defines GEM as the only data transport scheme for GPON. Bandwidth al
 
 As shown in the image, the difference between a downstream and upstream frame. 
 
-<ImageFigure file="quick-start/gtc-layer-framing.png" alt="Downstream and Upstream GTC frame" caption="Downstream and Upstream GTC frame" />
+<GtcLayers kind="timing" caption="Downstream and Upstream GTC frame" />
 
 ### Downstream[^zyxel],[^broadbandforum],[^cisco]
 
@@ -175,7 +175,7 @@ As shown in the image, the difference between a downstream and upstream frame.
 
 A downstream GPON frame has a fixed length of 125 μs and is 38880 bytes long which corresponds to the downstream data rate of 2.48832 Gbps, comprised of two components: physical control block downstream (PCBd) and payload.
 
-<ImageFigure file="quick-start/gtc-layer-frame.png" alt="GTC Layer framing" caption="GTC Layer framing" />
+<GtcLayers kind="sequence" caption="GTC Layer framing" />
 
 The PCBd length range depends on the number of allocation structures per frame. 
 
@@ -189,7 +189,7 @@ PCBd consists of the GTC header and BWmap:
 - GTC Header - Used for frame delimitation, synchronization, and forward error correction (FEC).
 - BWmap - Field notifies every ONU of upstream bandwidth allocation. Specifies the start and end upstream time slots for the T-CONTs of each ONU. This ensures that all ONUs send data based on the time slots specified by the OLT to prevent data conflict.
 
-<ImageFigure file="quick-start/downstream-multiplexing.png" alt="Downstream multiplexing (shaded GEM port indicates multicast)" caption="Downstream multiplexing (shaded GEM port indicates multicast)" />
+<PonMultiplexing caption="Downstream multiplexing (shaded GEM port indicates multicast)" />
 
 1. The OLT sends Ethernet frames from Uplink ports to the GPON service processing module based on configured rules to the PON ports.
 2. The GPON service processing module then encapsulates the Ethernet frames into GEM port data packets for downstream transmission. 

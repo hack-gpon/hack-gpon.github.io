@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useClock } from '../lib/clock'
 import { gtcFrames, gtcRows } from '../lib/gtcFrame.js'
+import { downstreamPackets, upstreamPackets, upstreamSender } from '../lib/ponAnimation.js'
+import PonFigure from './PonFigure.vue'
 
 /** How the ONUs share the fibre and what is inside the GTC frames: click a box to open it. */
 const props = defineProps<{ direction: 'down' | 'up' }>()
@@ -12,25 +15,30 @@ const select = (row: number, id: string) => (path.value = [...path.value.slice(0
 
 const directions = { down: 'Downstream', up: 'Upstream' }
 const onus = [1, 2, 3]
-const downOrder = [1, 2, 3, 1]
+const { el, time, playing, toggle } = useClock(6.2)
+const onuY = (onu: number) => 100 + (onu - 2) * 68
 /** Point between the splitter and the ONU, where `t` goes from 0 to 1. */
-const onLine = (onu: number, t: number) => ({ x: 152 + 138 * t, y: 100 + (onu - 2) * 68 * t })
+const onBranch = (onu: number, t: number) => ({ x: 124 + 108 * t, y: 100 + (onu - 2) * 68 * t })
 const packets = computed(() => {
   if (props.direction === 'down') {
-    return [
-      ...downOrder.map((onu, i) => ({ onu, x: 122 - i * 20, y: 100, mine: true })),
-      ...onus.flatMap((to) => downOrder.map((onu, i) => ({ onu, ...onLine(to, 0.89 - i * 0.15), mine: onu === to })))
-    ]
+    return downstreamPackets(time.value).map((p) => {
+      if (p.part === 'trunk') return { ...p, x: 48 + 76 * p.at, y: 100, opacity: 1 }
+      if (p.part === 'branch') return { ...p, ...onBranch(p.to!, p.at), opacity: 1 }
+      return { ...p, x: 284 + 44 * p.at, y: onuY(p.onu), opacity: Math.min(1, (1 - p.at) * 4) }
+    })
   }
-  return [
-    ...onus.map((onu, i) => ({ onu, x: 66 + i * 26, y: 100, mine: true })),
-    ...onus.map((onu, i) => ({ onu, ...onLine(onu, 0.3 + i * 0.25), mine: true }))
-  ]
+  return upstreamPackets(time.value).map((p) => {
+    if (p.part === 'queue') return { ...p, x: 298 + 20 * p.at, y: onuY(p.onu), mine: true, opacity: 1 }
+    if (p.part === 'branch') return { ...p, ...onBranch(p.onu, 1 - p.at), mine: true, opacity: 1 }
+    return { ...p, x: 124 - 76 * p.at, y: 100, mine: true, opacity: 1 }
+  })
 })
+const sender = computed(() => (props.direction === 'up' ? upstreamSender(time.value) : undefined))
 </script>
 
 <template>
-  <div class="gtc">
+  <PonFigure :caption="`GPON ${directions[direction]}`" animated :playing="playing" @toggle="toggle">
+    <div ref="el" class="gtc">
     <svg
       viewBox="0 0 340 200"
       role="img"
@@ -40,24 +48,27 @@ const packets = computed(() => {
           : 'Each ONU sends in its turn, the splitter joins the packets on the fibre of the OLT'
       "
     >
-      <path class="fibre" d="M48 100H152" />
-      <path v-for="onu in onus" :key="onu" class="fibre" :d="`M152 100L290 ${100 + (onu - 2) * 68}`" />
-      <path class="splitter" d="M140 100l18-16v32z" />
-      <text x="149" y="134">Splitter</text>
+      <path class="fibre" d="M44 100H124" />
+      <path v-for="onu in onus" :key="onu" :class="['fibre', `onu${onu}`, { on: sender === onu }]" :d="`M124 100L238 ${onuY(onu)}`" />
+      <template v-if="direction === 'down'">
+        <path v-for="onu in onus" :key="onu" class="fibre" :d="`M284 ${onuY(onu)}H338`" />
+      </template>
+      <g v-for="p in packets" :key="p.key" :class="['packet', `onu${p.onu}`, { other: !p.mine }]" :opacity="p.opacity">
+        <rect :x="p.x - 8" :y="p.y - 8" width="16" height="16" rx="3" />
+        <text :x="p.x" :y="p.y + 4">{{ p.onu }}</text>
+      </g>
+      <path class="splitter" d="M112 100l18-16v32z" />
+      <text x="121" y="134">Splitter</text>
       <rect class="device" x="2" y="82" width="46" height="36" rx="6" />
       <text x="25" y="105">OLT</text>
       <g v-for="onu in onus" :key="onu">
-        <rect :class="['device', `onu${onu}`]" x="286" :y="82 + (onu - 2) * 68" width="52" height="36" rx="6" />
-        <text x="312" :y="105 + (onu - 2) * 68">ONU {{ onu }}</text>
-      </g>
-      <g v-for="(p, i) in packets" :key="`${direction}${i}`" :class="['packet', `onu${p.onu}`, { other: !p.mine }]">
-        <rect :x="p.x - 8" :y="p.y - 8" width="16" height="16" rx="3" />
-        <text :x="p.x" :y="p.y + 4">{{ p.onu }}</text>
+        <rect :class="['device', `onu${onu}`, { on: sender === onu }]" x="234" :y="onuY(onu) - 18" width="52" height="36" rx="6" />
+        <text x="260" :y="onuY(onu) + 5">ONU {{ onu }}</text>
       </g>
     </svg>
     <p>
       <template v-if="direction === 'down'">
-        The splitter sends everything to all the ONUs: each one keeps the GEM ports that belong to it and discards the rest.
+        The splitter sends everything to all the ONUs: each one keeps the GEM ports that belong to it and discards the rest (dashed).
       </template>
       <template v-else>
         The ONUs send one at a time, when the OLT tells them, otherwise their light would mix on the common fibre.
@@ -80,55 +91,20 @@ const packets = computed(() => {
     </div>
     <p v-if="selected" class="text" aria-live="polite"><b>{{ selected.name }}</b>: {{ selected.text }}</p>
   </div>
+  </PonFigure>
 </template>
 
 <style scoped>
-.gtc {
-  margin: 16px 0;
-  padding: 16px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
+.fibre.on {
+  stroke: var(--onu);
 }
 
-.onu1 {
-  --onu: #257de0;
-}
-
-.onu2 {
-  --onu: #d95a17;
-}
-
-.onu3 {
-  --onu: #008a6e;
-}
-
-svg {
-  display: block;
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto;
-}
-
-svg text {
-  font-size: 12px;
-  text-anchor: middle;
-  fill: var(--vp-c-text-1);
-}
-
-.fibre {
-  fill: none;
-  stroke: var(--vp-c-text-3);
-  stroke-width: 2;
+.device.on {
+  stroke-width: 3;
 }
 
 .splitter {
   fill: var(--vp-c-text-2);
-}
-
-.device {
-  fill: var(--vp-c-bg-soft);
-  stroke: var(--onu, var(--vp-c-text-3));
-  stroke-width: 1.5;
 }
 
 .packet rect {
@@ -137,7 +113,7 @@ svg text {
   stroke-width: 1.5;
 }
 
-.packet text {
+.pon-figure .packet text {
   font-size: 11px;
   font-weight: 600;
   fill: #fff;
@@ -149,11 +125,11 @@ svg text {
   stroke-dasharray: 3 2;
 }
 
-.other text {
+.pon-figure .other text {
   fill: var(--vp-c-text-2);
 }
 
-p {
+.pon-figure p {
   margin: 12px 0;
   font-size: 14px;
   line-height: 22px;
