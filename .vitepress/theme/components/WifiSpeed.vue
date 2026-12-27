@@ -48,11 +48,11 @@ const format = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, 
 const factors = (l: Link) => {
   const x = mcsTable[l.mcs]
   return [
-    { name: 'subcarriers', value: String(subcarriers(l)) },
-    { name: 'modulation', value: `${x.bits} ${x.bits === 1 ? 'bit' : 'bits'}` },
-    { name: 'encoding', value: `${x.useful}/${x.total}` },
-    { name: 'streams', value: String(l.streams) },
-    { name: 'time of a symbol', value: `${standards[l.std].symbol} µs` }
+    { name: 'subcarriers', part: 'channel', value: String(subcarriers(l)) },
+    { name: 'modulation', part: 'modulation', value: `${x.bits} ${x.bits === 1 ? 'bit' : 'bits'}` },
+    { name: 'encoding', part: 'encoding', value: `${x.useful}/${x.total}` },
+    { name: 'streams', part: 'mimo', value: String(l.streams) },
+    { name: 'time of a symbol', part: 'symbol', value: `${standards[l.std].symbol} µs` }
   ]
 }
 const parts = computed(() => {
@@ -134,13 +134,13 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
         <button v-for="(x, std) in standards" :key="std" type="button" :aria-pressed="now.link.std === +std" @click="setStandard(+std as Std)">{{ x.name }}</button>
       </div>
       <div class="seg" role="group" aria-label="Band">
-        <button v-for="b in bands" :key="b" type="button" :aria-pressed="now.link.band === b" :disabled="!s.bands[b]" @click="setBand(b)">{{ b }} GHz</button>
+        <button v-for="b in bands" :key="b" type="button" :aria-pressed="now.link.band === b" :disabled="!s.bands[b]" @click="setBand(b)"><i class="dot" :data-band="b" />{{ b }} GHz</button>
       </div>
     </div>
     <p class="note">{{ s.name }} ({{ s.code }}) at {{ now.link.band }} GHz: channels up to <b>{{ columns.at(-1) }} MHz</b>, up to <b>{{ s.streams }} streams</b> and <b>{{ modulationName(mcsTable[s.mcs - 1].bits) }}</b>.</p>
 
     <div class="cards">
-      <section class="card" aria-label="Channel">
+      <section class="card part channel" aria-label="Channel">
         <div class="head"><span>Channel</span><b>{{ subcarriers(now.link) }} subcarriers</b></div>
         <svg viewBox="0 0 340 150" role="img" :aria-label="`${now.link.width} MHz used, ${columns.at(-1)} MHz allowed`">
           <rect v-for="i in 16" :key="i" :x="i * 20 - 10" :y="i <= now.link.width / 20 ? 24 : 90" width="18" :height="i <= now.link.width / 20 ? 80 : 14" rx="3" :class="i <= now.link.width / 20 ? 'on' : i <= columns.at(-1)! / 20 ? 'free' : 'out'" />
@@ -153,7 +153,7 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
         <p>A wider channel carries more at the same time, but leaves less room to the other networks.</p>
       </section>
 
-      <section class="card" aria-label="MIMO">
+      <section class="card part mimo" aria-label="MIMO">
         <div class="head"><span>MIMO</span><b>× {{ now.link.streams }}</b></div>
         <svg viewBox="0 0 340 150" role="img" :aria-label="`${now.link.streams} streams`">
           <template v-for="y in waves" :key="y">
@@ -168,7 +168,7 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
         <p>Each stream sends other data on the same channel. The smaller side counts: a 4x4 router with a 2x2 phone uses 2.</p>
       </section>
 
-      <section class="card" aria-label="Modulation">
+      <section class="card part modulation" aria-label="Modulation">
         <div class="head"><span>Modulation</span><b>{{ m.bits }} {{ m.bits === 1 ? 'bit' : 'bits' }}</b></div>
         <svg viewBox="0 0 340 150" role="img" :aria-label="`${modulationName(m.bits)}, ${2 ** m.bits} points`">
           <rect :x="constellation.x - 62" y="4" width="124" height="124" rx="4" class="frame" />
@@ -189,7 +189,7 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
         <p>Each signal is one of these points. More points carry more bits, but they are closer and the noise mixes them up.</p>
       </section>
 
-      <section class="card" aria-label="Encoding">
+      <section class="card part encoding" aria-label="Encoding">
         <div class="head"><span>Encoding</span><b>{{ m.useful }}/{{ m.total }}</b></div>
         <svg viewBox="0 0 340 150" role="img" :aria-label="`${m.useful} useful bits of ${m.total}`">
           <rect v-for="i in m.total" :key="i" :x="20 + ((i - 1) * 300) / m.total" y="40" :width="300 / m.total - 4" height="50" rx="5" :class="i <= m.useful ? 'on' : 'repair'" />
@@ -210,7 +210,7 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
       <p v-if="now.link.std !== 7">Only from Wi-Fi 7. Before, a device uses one band at a time.</p>
       <template v-else>
         <div v-for="e in others" :key="e.band" class="link">
-          <label><input v-model="e.on" type="checkbox" /> {{ e.band }} GHz</label>
+          <label><input v-model="e.on" type="checkbox" /> <i class="dot" :data-band="e.band" />{{ e.band }} GHz</label>
           <div class="seg small" role="group" :aria-label="`Channel width at ${e.band} GHz`">
             <button v-for="w in bandWidths(7, e.band)" :key="w" type="button" :aria-pressed="e.width === w" :disabled="!e.on" @click="e.width = w">{{ w }}</button>
             <span class="unit">MHz</span>
@@ -228,7 +228,7 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
     <div class="formula">
       <template v-for="(p, i) in parts" :key="p.name">
         <span v-if="i" class="sign">{{ i === 4 ? '÷' : '×' }}</span>
-        <div :class="{ changed: p.changed }">{{ p.value }}<small>{{ p.name }}</small></div>
+        <div :class="[p.part, { changed: p.changed }]">{{ p.value }}<small>{{ p.name }}</small></div>
       </template>
     </div>
     <p v-if="links.length > 1" class="sum">{{ links.map((l) => `${l.band} GHz: ${format(linkRate(l))}`).join(now.together ? ' + ' : ' or ') }}</p>
@@ -247,10 +247,10 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
     <p class="note">All the speeds of {{ s.name }} at {{ now.link.band }} GHz with {{ now.link.streams }}x{{ now.link.streams }}, in Mbps. Go up when you come near the router, go right with a wider channel. Click on a speed to see it above.</p>
     <div class="grid">
       <table>
-        <thead><tr><th scope="col">Modulation</th><th v-for="w in columns" :key="w" scope="col">{{ w }} MHz</th></tr></thead>
+        <thead><tr><th scope="col">Modulation</th><th v-for="w in columns" :key="w" scope="col" class="channel"><span>{{ w }} MHz</span></th></tr></thead>
         <tbody>
           <tr v-for="row in grid" :key="row.mcs">
-            <th scope="row">{{ row.name }}</th>
+            <th scope="row" class="modulation"><span>{{ row.name }}</span></th>
             <td v-for="c in row.cells" :key="c.width">
               <button v-if="c.rate" type="button" :aria-pressed="c.width === now.link.width && row.mcs === now.link.mcs" :style="{ '--tint': c.tint }" @click="change({ width: c.width, mcs: row.mcs })">{{ format(c.rate) }}</button>
             </td>
@@ -264,6 +264,18 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
 <style scoped>
 .wifi-speed { margin: 20px 0 32px; font-size: 14px; }
 .wifi-speed p { margin: 0; line-height: 1.5; }
+/* one colour for each part of the multiplication: drawing, buttons, formula and headers of the table */
+.wifi-speed { --blue: #257de0; --orange: #f47230; --aqua: #00b894; --yellow: #f2a600; }
+.dark .wifi-speed { --blue: #338ced; --orange: #e76624; --aqua: #00a888; --yellow: #d28e05; }
+.channel { --part: var(--blue); }
+.mimo { --part: var(--orange); }
+.modulation { --part: var(--aqua); }
+.encoding { --part: var(--yellow); }
+.symbol { --part: var(--vp-c-text-3); }
+.dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--vp-c-yellow-1); }
+.dot[data-band='5'] { background: var(--vp-c-green-1); }
+.dot[data-band='6'] { background: var(--vp-c-indigo-1); }
+.top [aria-pressed='true'] .dot { box-shadow: 0 0 0 2px var(--vp-c-bg); }
 .top { display: flex; flex-wrap: wrap; gap: 10px 20px; }
 .wifi-speed .note { margin: 12px 0; font-size: 13px; color: var(--vp-c-text-2); }
 .seg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
@@ -277,20 +289,23 @@ watch(() => now.link.std, (std) => { if (std !== 7) now.extra.forEach((e) => (e.
 .card { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg-soft); }
 .card p { font-size: 13px; color: var(--vp-c-text-2); }
 .card svg { width: 100%; height: 150px; }
+.part { border-color: color-mix(in srgb, var(--part) 45%, var(--vp-c-bg)); border-top: 4px solid var(--part); background: color-mix(in srgb, var(--part) 9%, var(--vp-c-bg)); }
+.part .seg button[aria-pressed='true'] { border-color: var(--part); box-shadow: inset 0 0 0 1px var(--part); background: color-mix(in srgb, var(--part) 28%, var(--vp-c-bg)); color: var(--vp-c-text-1); }
 .head { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
 .head b { color: var(--vp-c-brand-1); }
+.part .head b { padding: 0 9px; border-radius: 10px; background: color-mix(in srgb, var(--part) 28%, var(--vp-c-bg)); color: var(--vp-c-text-1); }
 svg text { font-size: 12px; fill: var(--vp-c-text-2); }
-.on { fill: var(--vp-c-brand-1); }
+.on { fill: var(--part); }
 .dense { opacity: 0.45; }
 .free { fill: var(--vp-c-text-3); }
 .out { fill: none; stroke: var(--vp-c-divider); stroke-dasharray: 3 2; }
-.wave { fill: none; stroke: var(--vp-c-brand-1); stroke-width: 3; }
+.wave { fill: none; stroke: var(--part); stroke-width: 3; }
 .antenna { fill: var(--vp-c-text-1); }
 .frame { fill: var(--vp-c-bg); stroke: var(--vp-c-divider); }
 .lens, .lens-frame { stroke: var(--vp-c-text-1); stroke-width: 2; }
 .lens { fill: none; }
 .ray { fill: none; stroke: var(--vp-c-text-2); stroke-dasharray: 3 3; }
-.repair { fill: none; stroke: var(--vp-c-text-3); stroke-width: 2; stroke-dasharray: 5 4; }
+.repair { fill: none; stroke: var(--part); stroke-width: 2; stroke-dasharray: 5 4; }
 .distance, .mlo { margin-top: 12px; }
 .distance input { width: 100%; accent-color: var(--vp-c-brand-1); }
 .ends { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--vp-c-text-2); }
@@ -298,9 +313,9 @@ svg text { font-size: 12px; fill: var(--vp-c-text-2); }
 .link label { min-width: 80px; cursor: pointer; }
 .link input { accent-color: var(--vp-c-brand-1); }
 .add { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
-.formula { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 20px; }
-.formula div { padding: 5px 11px; border: 1px solid var(--vp-c-divider); border-radius: 9px; font-weight: 600; text-align: center; }
-.formula .changed { border-color: var(--vp-c-brand-1); box-shadow: inset 0 0 0 1px var(--vp-c-brand-1); }
+.formula { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 20px; }
+.formula div { padding: 5px 11px; border: 1px solid color-mix(in srgb, var(--part) 45%, var(--vp-c-bg)); background: color-mix(in srgb, var(--part) 18%, var(--vp-c-bg)); border-radius: 9px; font-weight: 600; text-align: center; }
+.formula .changed { border-color: var(--part); box-shadow: 0 0 0 2px var(--part); }
 .formula small { display: block; font-size: 11px; font-weight: 400; color: var(--vp-c-text-2); }
 .sign { align-self: center; font-size: 17px; color: var(--vp-c-text-2); }
 .wifi-speed .sum { margin-top: 10px; text-align: center; color: var(--vp-c-text-2); }
@@ -318,6 +333,7 @@ svg text { font-size: 12px; fill: var(--vp-c-text-2); }
 .grid table { display: table; width: 100%; margin: 0; border-collapse: separate; border-spacing: 2px; font-size: 13px; }
 .grid :is(tr, th, td) { border: 0; background: none; }
 .grid th { padding: 3px 6px; font-weight: 500; text-align: left; white-space: nowrap; color: var(--vp-c-text-2); }
+.grid th span { display: block; padding-left: 7px; border-left: 3px solid var(--part); }
 .grid td { padding: 0; }
 .grid button { width: 100%; min-width: 64px; padding: 5px; border-radius: 5px; background: color-mix(in srgb, var(--vp-c-brand-1) var(--tint), var(--vp-c-bg)); font-variant-numeric: tabular-nums; color: var(--vp-c-text-1); }
 .grid button[aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--vp-c-text-1); font-weight: 700; }
