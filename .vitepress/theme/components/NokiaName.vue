@@ -12,6 +12,8 @@ type Model = { name: string; maker?: string; link?: string }
 const pages = (theme.value.modules as OntModule[])
   .filter((m) => nokiaModel(m.title))
   .map((m) => ({ name: nokiaModel(m.title)!, maker: m.manufacturer, link: m.url, type: m.type }))
+  // the old names, `I` and `O`, after the others
+  .sort((a, b) => Number(/^[IO]/.test(a.name)) - Number(/^[IO]/.test(b.name)) || a.name.localeCompare(b.name))
 const choices: Model[] = props.pon ? [...pages.filter((m) => m.type === props.pon), ...(nokiaOthers[props.pon] as Model[])] : pages
 const chosen = ref(props.name ?? choices[0]?.name ?? '')
 const parts = computed(() => nokiaName(chosen.value))

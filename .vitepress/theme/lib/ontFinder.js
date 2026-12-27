@@ -65,6 +65,9 @@ export function documentedSettings(markdown) {
 /** Fastest documented speed of the SFP interfaces of a stick. `1 Gbps only, no HSGMII` is 1G. */
 export function moduleSpeed(interfaces = '') {
   if (/^1 ?Gbps only/i.test(interfaces)) return '1G'
+  // only the speed is known, not the name of the interface
+  const plain = /^(\d+(?:\.\d+)?) ?Gbps$/i.exec(interfaces.trim())
+  if (plain) return `${plain[1]}G`
   const speeds = splitSfpInterfaces(interfaces).map((p) => parseFloat(p.sfpInterface?.tooltip ?? 0))
   const best = Math.max(0, ...speeds)
   return best ? `${best}G` : ''

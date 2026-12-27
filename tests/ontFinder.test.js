@@ -21,6 +21,7 @@ test('documentedSettings reads only the sections that change a value', () => {
 });
 
 test('moduleSpeed takes the fastest interface', () => {
+    assert.equal(moduleSpeed('2.5 Gbps'), '2.5G');
     assert.equal(moduleSpeed('SGMII, HSGMII'), '2.5G');
     assert.equal(moduleSpeed('10GBASE-R'), '10G');
     assert.equal(moduleSpeed('SGMII'), '1G');

@@ -36,10 +36,11 @@ redirect_from: /ont-nokia-g-s010s-p
 <NokiaName name="G-010S-P" />
 
 <ImageFigure file="g-010s-p.jpg" alt="G-010S-P" caption="G-010S-P" />
-<ImageFigure file="o-010s-p.jpg" alt="Two G-010S-P from above" caption="Two G-010S-P from above" />
 <br/>
 <ImageFigure file="g-010s-p-and-ma5671a.jpg" alt="G-010S-P and MA5671A Teardown" caption="G-010S-P and MA5671A Teardown" />
 <br/>
+
+The [Alcatel-Lucent O-010S-P](/ont-alcatel-lucent-o-010s-p) is another device, with a Broadcom chipset.
 
 ::: warning Warning
 G-010S-P and other models will not expose an ethernet interface unless the fiber cable is connected ([source](https://forum.mikrotik.com/viewtopic.php?t=116364&start=300))

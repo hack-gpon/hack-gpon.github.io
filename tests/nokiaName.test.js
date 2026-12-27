@@ -28,5 +28,6 @@ test('all the models without a page can be read, and the key follows the order o
 
 test('nokiaModel finds the model in the title', () => {
     assert.equal(nokiaModel('Nokia / Alcatel-Lucent G-010S-P'), 'G-010S-P');
+    assert.equal(nokiaModel('Alcatel-Lucent O-010S-P'), 'O-010S-P');
     assert.equal(nokiaModel('CIG G-97CP'), undefined);
 });

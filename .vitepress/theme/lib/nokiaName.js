@@ -19,7 +19,7 @@ export const nokiaKey = [
 
 /** Models of the two PONs that have no page, but show the other letters. */
 export const nokiaOthers = {
-  GPON: [{ name: 'G-240W-A' }, { name: 'G-241W-A' }, { name: 'G-140W-C' }, { name: 'I-240W-A' }, { name: 'I-010G-V' }, { name: 'O-010S-P' }, { name: 'E-240W-A' }, { name: 'E-140W-P', maker: 'T&W' }],
+  GPON: [{ name: 'G-240W-A' }, { name: 'G-241W-A' }, { name: 'G-140W-C' }, { name: 'I-240W-A' }, { name: 'E-240W-A' }, { name: 'E-140W-P', maker: 'T&W' }],
   'XGS-PON': [{ name: 'XS-010S-Z', maker: 'Zaram', link: '/xgs/ont-zaram-zxos11npi/' }, { name: 'XS-250WX-A' }]
 }
 
@@ -48,4 +48,4 @@ export function nokiaName(name) {
 }
 
 /** Name of the model in the title of a page. */
-export const nokiaModel = (title) => /\b(?:G|XS)-\d{3}[A-Z]-[A-Z]\b/.exec(title)?.[0]
+export const nokiaModel = (title) => /\b(?:G|XS|I|O)-\d{3}[A-Z]-[A-Z]\b/.exec(title)?.[0]
