@@ -18,6 +18,7 @@ import {
   sdks,
   seriesInfo
 } from './theme/lib/kernel.js'
+import { isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/sfpModules.js'
 
 export const root = path.resolve(__dirname, '..')
 
@@ -329,6 +330,26 @@ function specRows(src: string): Map<string, string[]> {
 
 const chipsetPages = pages.filter((p) => p.collection === 'chipset' && !p.frontmatter.redirect_to)
 const chipsetDevices = new Map<string, ChipsetDevice[]>(chipsetPages.map((p) => [p.url, []]))
+/**
+ * SFP modules: the ONT pages with "SFP" in the `Form Factor` row of their "Hardware
+ * Specifications" table. The statistics page lists them with the `<SfpModules />` component.
+ */
+export interface SfpModule {
+  url: string
+  title: string
+  type: string
+  /** original manufacturer (`ODM` row) and its product code */
+  manufacturer: string
+  code: string
+  chips: DeviceChip[]
+  flash: string
+  ram: string
+  interfaces: string
+  optics: string
+}
+
+const sfpModuleList: SfpModule[] = []
+
 /** Chips of every device page, by page URL, for the system statistics. */
 const deviceChips = new Map<string, DeviceChip[]>()
 
@@ -362,9 +383,29 @@ for (const page of pages) {
       })
     }
   })
+  const cell = (...labels: string[]) => labels.map((l) => cellText(rows.get(l)?.[0] ?? '')).find(Boolean) ?? ''
+  // the routers have an SFP cage or a removable module, they are not modules themselves
+  if (page.collection !== 'router' && isSfpModule(cell('Form Factor'))) {
+    sfpModuleList.push({
+      url: page.url,
+      title: String(page.frontmatter.title).trim(),
+      type,
+      manufacturer: manufacturer(cell('ODM'), cell('Vendor/Brand')),
+      code: knownText(cell('ODM Product Code')),
+      chips,
+      flash: memorySize(cell('Flash', 'Flash Size')),
+      ram: memorySize(cell('RAM', 'DRAM')),
+      interfaces: knownText(cell('SFP interfaces')),
+      optics: opticalConnector(cell('Optics'))
+    })
+  }
 }
 
 const typeOrder = Object.values(deviceCollections)
+
+export const sfpModules: SfpModule[] = sfpModuleList.sort(
+  (a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type) || a.title.localeCompare(b.title)
+)
 
 export const chipsets: Chipset[] = chipsetPages
   .filter((p) => p.file !== 'chipset/chipset.md')

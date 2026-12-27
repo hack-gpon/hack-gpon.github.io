@@ -18,3 +18,10 @@ of the last version of each branch on [kernel.org](https://www.kernel.org/catego
 To add a device, see [how to document the system of a device](https://github.com/hack-gpon/hack-gpon.github.io/blob/main/README.md#system-of-the-devices).
 
 <SystemStats />
+
+## SFP modules
+
+The documented SFP and SFP+ ONTs, built from the "Hardware Specifications" table of the device pages. A `?` marks
+what the page does not document.
+
+<SfpModules />

@@ -20,6 +20,7 @@ import NokiaFirmware from './components/NokiaFirmware.vue'
 import NokiaSerial from './components/NokiaSerial.vue'
 import OmciVlanParser from './components/OmciVlanParser.vue'
 import RootLantiq from './components/RootLantiq.vue'
+import SfpModules from './components/SfpModules.vue'
 import SpeedCalculator from './components/SpeedCalculator.vue'
 import SystemStats from './components/SystemStats.vue'
 import YmodemLantiq from './components/YmodemLantiq.vue'
@@ -33,6 +34,7 @@ export default {
     app.component('ChipsetDevices', ChipsetDevices)
     app.component('ChipsetFirmwares', ChipsetFirmwares)
     app.component('ChipsetIndex', ChipsetIndex)
+    app.component('SfpModules', SfpModules)
     app.component('CigPassword', CigPassword)
     app.component('CrcVerifier', CrcVerifier)
     app.component('CiteAs', CiteAs)

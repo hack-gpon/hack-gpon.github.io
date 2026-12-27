@@ -90,6 +90,11 @@ The build stops with an error on a malformed version, on a kernel branch that is
 with its release and end-of-life dates from https://cdn.kernel.org/pub/linux/kernel/) or on an unknown SDK. Keep
 the `System` row of the table as well: it is the human-readable version of the same information.
 
+### List of the SFP modules
+
+The Statistics page also lists the SFP and SFP+ ONTs: every page with `SFP` in the `Form Factor` row of its "Hardware
+Specifications" table, e.g. `miniONT SFP`. The columns come from the rows of that table; the empty ones show a `?`.
+
 ## Syntax
 
 Alerts:
