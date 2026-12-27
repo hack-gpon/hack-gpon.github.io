@@ -418,49 +418,26 @@
   -webkit-user-select: none;
 }
 
-.console-waiting {
-  padding-left: 32px;
-}
-
+/* like a read-only field */
 .vp-doc .language-console .console-output {
-  margin: 4px 0 12px 32px;
-  padding-left: 12px;
-  border-left: 3px solid var(--vp-c-divider);
+  margin: 4px 0 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 4px;
+  background-color: var(--vp-c-default-soft);
   color: var(--vp-c-text-2);
+  cursor: default;
 }
 
 .vp-doc .language-console .console-output:last-child {
   margin-bottom: 0;
 }
 
-/* the empty alternative text: the group already has the "Output" label */
-.console-output::before {
-  content: 'Output';
-  content: 'Output' / '';
-  display: block;
-  font-family: var(--vp-font-family-base);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 20px;
+/* always visible, also on the touch screens, and not over the end of the long commands */
+.vp-doc .language-console > button.copy {
+  opacity: 1;
 }
 
-.copy-command {
-  display: inline-block;
-  width: 24px;
-  height: 24px;
-  margin-right: 8px;
-  border-radius: 4px;
-  vertical-align: middle;
-  background: var(--vp-icon-copy) center / 16px no-repeat;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.copy-command:hover,
-.copy-command:focus-visible {
-  background-color: var(--vp-c-default-soft);
-}
-
-.copy-command.copied {
-  background-image: var(--vp-icon-copied);
+.vp-doc .language-console code {
+  padding-right: 64px;
 }

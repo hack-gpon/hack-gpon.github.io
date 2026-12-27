@@ -27,14 +27,12 @@ import SpeedCalculator from './components/SpeedCalculator.vue'
 import SystemStats from './components/SystemStats.vue'
 import WifiList from './components/WifiList.vue'
 import YmodemLantiq from './components/YmodemLantiq.vue'
-import { setupCopyCommand } from './lib/console.js'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app, router }) {
-    if (!import.meta.env.SSR) setupCopyCommand()
     app.component('AsciiHex', AsciiHex)
     app.component('ChipsetDevices', ChipsetDevices)
     app.component('ChipsetFirmwares', ChipsetFirmwares)

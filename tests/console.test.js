@@ -8,7 +8,7 @@ const commands = (src) => parseConsole(src).filter((l) => l.type === 'command').
 const copied = (html) =>
   /<code>(.*)<\/code>/s
     .exec(html)[1]
-    .replace(/<(span|button) class="[^"]*vp-copy-ignore[^"]*"[^>]*>[^<]*<\/\1>/g, '')
+    .replace(/<(span) class="[^"]*vp-copy-ignore[^"]*"[^>]*>[^<]*<\/\1>/g, '')
     .replace(/<[^>]+>/g, '')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
 
@@ -59,11 +59,10 @@ test('a prompt without a command and a command on more lines', () => {
 test('only the commands are copied, without the final new line', () => {
   const html = renderConsole('#ONT>system\n#ONT/system>get "<x>"\nx: 1\n\ny & z\n#ONT/system>exit\ndone\n#ONT>\n')
   assert.equal(copied(html), 'system\nget "<x>"\nexit')
-  assert.equal(html.match(/<button class="copy-command/g).length, 3)
+  assert.equal(html.match(/<button/g).length, 1)
 })
 
 test('a block with only output is copied as it is', () => {
   const html = renderConsole('# not a prompt\na <b>\n', true)
   assert.equal(copied(html), '# not a prompt\na <b>')
-  assert.doesNotMatch(html, /copy-command/)
 })

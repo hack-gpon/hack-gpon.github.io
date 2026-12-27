@@ -53,10 +53,8 @@ export function renderConsole(src, onlyOutput = false) {
   for (let i = 0; i < lines.length; i++) {
     const { type, prompt, text } = lines[i]
     if (type === 'command') {
-      const label = escapeHtml(`Copy command: ${text}`)
       code +=
-        `<span class="console-command"><button class="copy-command vp-copy-ignore" type="button" title="Copy command" aria-label="${label}"></button>` +
-        `<span class="console-prompt vp-copy-ignore">${escapeHtml(prompt)}</span><kbd>${escapeHtml(text)}</kbd>` +
+        `<span class="console-command"><span class="console-prompt vp-copy-ignore">${escapeHtml(prompt)}</span><kbd>${escapeHtml(text)}</kbd>` +
         (i === last ? '<span class="vp-copy-ignore">\n</span>' : '\n') +
         '</span>'
     } else if (type === 'prompt') {
@@ -73,31 +71,10 @@ export function renderConsole(src, onlyOutput = false) {
 
   const copyable = last !== -1 || lines.some((l) => l.type === 'output')
   const button = copyable
-    ? `<button title="${last === -1 ? 'Copy output' : 'Copy only the commands'}" class="copy"></button>`
+    ? `<button title="${last === -1 ? 'Copy output' : 'Copy the commands'}" class="copy"></button>`
     : ''
   return (
     `<div class="language-console vp-adaptive-theme">${button}<span class="lang"></span>` +
     `<pre class="vp-code" tabindex="0" v-pre><code>${code}</code></pre></div>\n`
   )
-}
-
-/** Copy button of each command. */
-export function setupCopyCommand() {
-  document.addEventListener('click', async (e) => {
-    const button = e.target instanceof Element && e.target.closest('.copy-command')
-    if (!button) return
-    try {
-      await navigator.clipboard.writeText(button.parentElement.querySelector('kbd').textContent)
-    } catch {
-      return
-    }
-    const label = button.dataset.label ?? button.getAttribute('aria-label')
-    button.dataset.label = label
-    button.setAttribute('aria-label', 'Copied')
-    button.classList.add('copied')
-    setTimeout(() => {
-      button.setAttribute('aria-label', label)
-      button.classList.remove('copied')
-    }, 2000)
-  })
 }
