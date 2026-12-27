@@ -11,7 +11,7 @@ kernel: 2.6.30.9
 | --------------- | -------------------------------- |
 | Vendor/Brand    | Calix                            |
 | Model           | GigaPoint 801Gv2                 |
-| Chipset         | [5VT2511B](/chipset-realtek-rtl960x) (U3414), Realtek based, RTL model unconfirmed |
+| Chipset         | [5VT2511B](/chipset-realtek-rtl960x) (U3414), probably a Realtek RTL9601C1 or RTL9601D |
 | CPU             | MIPS, 400 MHz                    |
 | Flash           | 32 MiB SPI NOR, Winbond JEDEC ID `EF4019` |
 | RAM             | DDR2, 325 MHz (`mem=63M`, fitted capacity unconfirmed) |
@@ -36,7 +36,7 @@ One 801Gv2 running `1.0.5.3.100` with fibre disconnected (O1). Both saved boot e
 
 ## PCB layout
 
-U3414 carries the same `5VT2511B` marking that U-Boot reports as the board ID. The Ethernet driver reports `RTL-8686` and the Realtek SDK contains `rtl9601b_*` symbols. The equivalent RTL part number remains unconfirmed.
+U3414 carries the same `5VT2511B` marking that U-Boot reports as the board ID. The Ethernet driver reports `RTL-8686` and the Realtek SDK contains `rtl9601b_*` symbols. The equivalent RTL part number is probably RTL9601C1 or RTL9601D, not RTL9601B: the symbol names alone do not identify the chip, and the CPU revision `0000dc02` is the same as on the [Nokia G-010G-R](/ont-nokia-g-010g-r#boot-log), whose boot log prints `RTL9602C PLL`, the [die shared by those variants](/chipset-realtek-rtl960x#chip-names-and-dies). The exact model remains unconfirmed.
 
 Select a drawing to enlarge it. Traces are illustrative. The drawings omit obscured markings and the unit-specific barcode value.
 
