@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { documentedSettings, headingAnchor, matches, moduleAccess, moduleSpeed, defaultUni, parseUni } from '../.vitepress/theme/lib/ontFinder.js';
+import { ponNames, documentedSettings, headingAnchor, matches, moduleAccess, moduleSpeed, defaultUni, parseUni } from '../.vitepress/theme/lib/ontFinder.js';
 
 test('headingAnchor gives the anchors of VitePress', () => {
     for (const [heading, anchor] of [['Getting/Setting OMCI hardware version (ME 256)', 'getting-setting-omci-hardware-version-me-256'], ['Getting and Setting S/N', 'getting-and-setting-s-n'], ['2.5G ports', '_2-5g-ports']])
@@ -24,6 +24,7 @@ test('moduleSpeed takes the fastest interface', () => {
     assert.equal(moduleSpeed('SGMII, HSGMII'), '2.5G');
     assert.equal(moduleSpeed('10GBASE-R'), '10G');
     assert.equal(moduleSpeed('SGMII'), '1G');
+    assert.equal(moduleSpeed('1 Gbps only, no HSGMII'), '1G');
     assert.equal(moduleSpeed(''), '');
 });
 
@@ -45,6 +46,17 @@ test('matches applies all the filters', () => {
     assert.ok(!matches(m, { settings: ['serial', 'ploam'] }));
     assert.ok(!matches(m, { firmware: true }));
     assert.ok(!matches(m, { access: true }));
+});
+
+test('the speed of EPON is in the name and in the filter', () => {
+    assert.deepEqual(ponNames('GPON, EPON', '1/1'), ['GPON', 'EPON 1/1']);
+    assert.deepEqual(ponNames('EPON'), ['EPON']);
+    assert.deepEqual(ponNames('GPON', ''), ['GPON']);
+    assert.deepEqual(ponNames(), []);
+    const m = { title: 'x', type: 'XGS-PON, EPON', epon: '10/10', kind: 'sfp', speed: '10G', uni: [], chips: [], settings: {}, firmwares: [], access: [] };
+    for (const type of ['EPON', 'EPON 10/10', 'XGS-PON']) assert.ok(matches(m, { type }), type);
+    for (const type of ['EPON 10/1', 'EPON 1/1', 'GPON']) assert.ok(!matches(m, { type }), type);
+    assert.ok(!matches({ ...m, epon: '' }, { type: 'EPON 10/10' }));
 });
 
 test('parseUni reads the front matter and refuses other names', () => {

@@ -3,6 +3,7 @@ title: Free/Iliad F-MDCONU3A (v1)
 has_children: false
 parent: Free/Iliad
 os: bare-metal
+epon: 10/1
 ---
 
 # Hardware Specifications

@@ -19,7 +19,7 @@ import {
   seriesInfo
 } from './theme/lib/kernel.js'
 import { expandPartials } from './partials'
-import { documentedSettings, moduleAccess, moduleSpeed, defaultUni, parseUni, settingIds } from './theme/lib/ontFinder.js'
+import { eponSpeeds, documentedSettings, moduleAccess, moduleSpeed, defaultUni, parseUni, settingIds } from './theme/lib/ontFinder.js'
 import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
 import { firmwareLinks, variantFirmwares } from './theme/lib/openFirmware.js'
 import { parseWifi, wifiSummary } from './theme/lib/wifi.js'
@@ -414,6 +414,8 @@ export interface OntModule {
   url: string
   title: string
   type: string
+  /** speed of EPON, download/upload in Gbps, empty when it is not known */
+  epon: string
   /** original manufacturer (`ODM` row) and its product code */
   manufacturer: string
   code: string
@@ -522,6 +524,10 @@ for (const page of pages) {
   if (pon.length && page.collection !== 'router' && pon[0] !== type) throw new Error(`[pon] ${page.file}: "pon" must start with ${type}`)
   const unknownPon = pon.find((p) => !ponStandards.includes(p))
   if (unknownPon) throw new Error(`[pon] ${page.file}: unknown "pon" ${unknownPon}, it must be one of ${ponStandards.join(', ')}`)
+  const epon = String(page.frontmatter.epon ?? '')
+  if (epon && (!eponSpeeds.includes(epon) || !(type === 'EPON' || pon.includes('EPON')))) {
+    throw new Error(`[epon] ${page.file}: "epon" is only for the devices with EPON, and must be one of ${eponSpeeds.join(', ')}`)
+  }
   if (rows.size) {
     const kind = page.collection === 'router' ? 'hgu' : isSfpModule(cell('Form Factor')) ? 'sfp' : 'ont'
     const speed = ethernetSpeed(cell('2.5GBaseT', '2.5GbaseT'), cell('10GBaseT'), cell('Ethernet ports', 'Ethernet', 'LAN'))
@@ -546,6 +552,7 @@ for (const page of pages) {
       url: page.url,
       title: String(page.frontmatter.title).trim(),
       type: pon.join(', ') || (kind === 'hgu' ? '' : type),
+      epon,
       manufacturer: manufacturer(cell('ODM'), cell('Vendor/Brand', 'Vendor')),
       code: knownText(cell('ODM Product Code')),
       chips,

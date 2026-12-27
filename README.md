@@ -66,6 +66,7 @@ alias: Some other name  # optional, "Also sold as"
 redirect_to: /other-page # optional, the page redirects to another one
 redirect_from: /old-page, /xgs/old-page # optional, old URLs of the page, comma separated
 pon: GPON, XGS-PON      # in `router`, and for the ONTs that work on more PONs (its folder first): GPON, XGS-PON, EPON
+epon: 10/1              # speed of EPON, download/upload in Gbps: 1/1, 10/1 or 10/10. Leave it out when it is not known
 search: false           # optional, exclude the page from the search (was `search_exclude`)
 ---
 ```

@@ -2,6 +2,7 @@
 title: Free/Iliad F-MDCONU5A (v2)
 has_children: false
 parent: Free/Iliad
+epon: 10/1
 ---
 
 # Hardware Specifications

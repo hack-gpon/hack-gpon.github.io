@@ -6,6 +6,7 @@ sdk: Realtek MSDK 4.8
 kernel: 4.4.140
 redirect_from: /ont-prolink-pgn6401v
 pon: GPON, EPON
+epon: 1/1
 ---
 
 # Hardware Specifications

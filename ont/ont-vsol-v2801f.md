@@ -5,6 +5,7 @@ parent: V-SOL
 sdk: Realtek Luna SDK 1.9
 uni: PPTP, VEIP
 pon: GPON, EPON
+epon: 1/1
 ---
 
 # Hardware Specifications
@@ -18,7 +19,7 @@ pon: GPON, EPON
 | Flash        | 8 MB                                  |
 | RAM          | 64 MB                                 |
 | System       | Linux (Luna SDK 1.9)                   |
-| SFP interfaces | 1 Gbps only, no HSGMII                |
+| SFP interfaces | 1000BASE-X, HSGMII only with the firmware `V1.9.0-240614` |
 | Optics       | SC/APC                                |
 | IP address   |                                       |
 | Web Gui      | ✅ user `admin`, password `stdONU101` |

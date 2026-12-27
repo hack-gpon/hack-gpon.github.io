@@ -1,11 +1,21 @@
 <script setup lang="ts">
 import { useData, withBase } from 'vitepress'
 import { computed, onMounted, ref, watch } from 'vue'
+import type { OntModule } from '../../pages'
+import { ponNames } from '../lib/ontFinder.js'
 import FirmwareBadge from './FirmwareBadge.vue'
 
 const { frontmatter, page, theme } = useData()
 
 const editUrl = computed(() => theme.value.editLink?.pattern.replace(':path', page.value.filePath))
+
+/** Tags of the device pages: the PONs, and the Ethernet side of the GPON ones that go over 1 Gbps. */
+const device = computed(() => {
+  const url = '/' + page.value.relativePath.replace(/(^|\/)index\.md$/, '$1')
+  return (theme.value.modules as OntModule[]).find((m) => m.url === url)
+})
+const pons = computed(() => ponNames(device.value?.type, device.value?.epon))
+const fast = computed(() => pons.value.includes('GPON') && device.value?.speed === '2.5G')
 
 const redirect = computed<string | undefined>(() => {
   const target: string | undefined = frontmatter.value.redirect_to
@@ -133,6 +143,13 @@ watch(() => page.value.filePath, load)
       <FirmwareBadge :type="frontmatter.badge" />
       <span v-if="frontmatter.maintained === false" class="unmaintained">No longer maintained</span>
     </p>
+    <p v-if="pons.length && !redirect" class="pons">
+      <template v-for="p in pons" :key="p">
+        <a v-if="p.startsWith('EPON ')" class="pon epon" :href="withBase('/epon-standard/#speeds')" title="Download and upload in Gbps">{{ p }}</a>
+        <span v-else :class="['pon', p.toLowerCase()]">{{ p }}</span>
+      </template>
+      <a v-if="fast" class="pon fast" :href="withBase('/find-ont/?pon=GPON&speed=2.5G')" title="The Ethernet side goes over 1 Gbps: see the others">2.5G Ethernet</a>
+    </p>
     <p v-if="redirect">
       This page has moved to <a :href="withBase(redirect)">{{ redirect }}</a>.
     </p>
@@ -227,6 +244,41 @@ h1:hover .edit-link,
   gap: 8px 12px;
   margin-top: 8px;
   font-size: 14px;
+}
+
+.pons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.pon {
+  --pon: #257de0;
+  padding: 1px 10px;
+  border: 1px solid var(--pon);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--pon) 14%, var(--vp-c-bg));
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--vp-c-text-1);
+}
+
+.pon.xgs-pon {
+  --pon: #7253ed;
+}
+
+.pon.fast {
+  --pon: #11b584;
+}
+
+.pon.epon {
+  --pon: #f47230;
+}
+
+a.pon:hover {
+  background: color-mix(in srgb, var(--pon) 28%, var(--vp-c-bg));
 }
 
 .unmaintained {

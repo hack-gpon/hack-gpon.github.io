@@ -2,7 +2,7 @@
 import { useData, withBase } from 'vitepress'
 import { computed, onMounted, reactive, useId } from 'vue'
 import type { Firmware, OntModule } from '../../pages'
-import { matches, settings } from '../lib/ontFinder.js'
+import { eponSpeeds, ponNames, matches, settings } from '../lib/ontFinder.js'
 import FirmwareLinks from './FirmwareLinks.vue'
 
 /** Search of the documented ONTs by what they are and by what can be changed. */
@@ -16,9 +16,12 @@ const devices = ((theme.value.modules ?? []) as OntModule[])
 
 const empty = () => ({ type: '', kind: '', speed: '', uni: '', settings: [] as string[], firmware: false, access: false, text: '' })
 const filters = reactive(empty())
-// the home page opens the search with a PON already chosen
+// the home page and the tags open the search with a PON or a speed already chosen
 onMounted(() => {
-  const pon = new URLSearchParams(location.search).get('pon')
+  const query = new URLSearchParams(location.search)
+  const pon = query.get('pon')
+  const speed = query.get('speed')
+  if (speed && ['1G', '2.5G', '10G'].includes(speed)) filters.speed = speed
   if (pon && ['GPON', 'XGS-PON', 'EPON'].includes(pon)) filters.type = pon
 })
 const found = computed(() => devices.filter((d) => matches(d, filters)))
@@ -34,7 +37,7 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
         <label :for="`${id}-type`">PON
           <select :id="`${id}-type`" v-model="filters.type" class="form-control">
             <option value="">All</option>
-            <option v-for="t in ['GPON', 'XGS-PON', 'EPON']" :key="t">{{ t }}</option>
+            <option v-for="t in ['GPON', 'XGS-PON', 'EPON', ...eponSpeeds.map((s) => `EPON ${s}`)]" :key="t">{{ t }}</option>
           </select>
         </label>
         <label :for="`${id}-kind`">Form
@@ -94,7 +97,7 @@ const found = computed(() => devices.filter((d) => matches(d, filters)))
         <tbody>
           <tr v-for="d in found" :key="d.url">
             <td><a :href="withBase(d.url)">{{ d.title }}</a></td>
-            <td>{{ d.type }}</td>
+            <td>{{ ponNames(d.type, d.epon).join(', ') }}</td>
             <td class="nowrap">{{ d.speed && `${parseFloat(d.speed)} Gbps` }}</td>
             <td>{{ d.uni.join(', ') }}</td>
             <td>{{ d.chips.map((c) => c.model).join(', ') }}</td>

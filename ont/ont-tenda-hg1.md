@@ -4,6 +4,7 @@ has_children: true
 parent: Tenda
 kernel: 2.6
 pon: GPON, EPON
+epon: 1/1
 ---
 
 # Hardware Specifications

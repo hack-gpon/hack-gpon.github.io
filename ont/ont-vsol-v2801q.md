@@ -4,6 +4,7 @@ has_children: false
 parent: V-SOL
 sdk: Realtek Luna SDK 1.9
 pon: GPON, EPON
+epon: 1/1
 ---
 
 # Hardware Specifications

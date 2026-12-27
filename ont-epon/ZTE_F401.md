@@ -2,6 +2,7 @@
 title: ZTE F401
 has_children: false
 parent: ZTE
+epon: 1/1
 ---
 
 # Hardware Specifications

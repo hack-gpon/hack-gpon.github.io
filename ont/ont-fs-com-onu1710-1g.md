@@ -6,6 +6,7 @@ sdk: Realtek Luna SDK 1.9
 kernel: 2.6.30.9
 redirect_from: /router/fs-com-onu1710-1g
 pon: GPON, EPON
+epon: 1/1
 ---
 
 # Hardware Specifications
