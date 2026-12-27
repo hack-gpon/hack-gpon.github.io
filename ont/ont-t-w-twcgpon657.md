@@ -31,6 +31,8 @@ epon: 1/1
 
 <SfpDrawing name="t-w-twcgpon657" />
 
+This stick is sold with many other brands, like the [V-SOL V2801F](/ont-vsol-v2801f) and the OPTON GP801R.
+
 ## Firmware is interchangeable with:
 
 - [VSOL V2801F](/ont-vsol-v2801f)
