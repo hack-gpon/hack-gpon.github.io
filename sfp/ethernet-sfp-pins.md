@@ -7,7 +7,7 @@ description: What goes through each pin of an Ethernet port, of a single pair ca
 
 The same 1, 2.5 or 10 Gbps travel in a very different way on an Ethernet cable and on the pins of a SFP: the cable has four slow pairs with many levels, the SFP has one very fast pair for each direction with only two levels.
 
-In the drawings the **volume is the speed**: the lanes per direction, multiplied by the bits sent for each hertz, multiplied by the bandwidth. Choose a speed, or click on its volume.
+In the drawings the **volume is the speed**: the lanes per direction, multiplied by the bits sent for each hertz, multiplied by the bandwidth. Choose a speed, or click on its volume. Only the drawing of the single pair is not to scale, because its speeds are too far from each other.
 
 # Ethernet cable (RJ45) {#rj45}
 

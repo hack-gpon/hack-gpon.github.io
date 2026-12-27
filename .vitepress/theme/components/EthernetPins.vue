@@ -42,7 +42,7 @@ const directions = copper
       </label>
     </fieldset>
 
-    <SpeedVolume :all="speeds" :selected="selected" :limits="copper ? cableCategories : undefined" :zoom="type === 't1' ? 15 : undefined" @select="selected = $event" />
+    <SpeedVolume :speeds="speeds" :selected="selected" :limits="copper ? cableCategories : undefined" :steps="type === 't1'" @select="selected = $event" />
 
     <p class="formula">
       <span>{{ speed.lanes }} {{ speed.lanes > 1 ? 'lanes' : 'lane' }}</span> × <span>{{ +speed.bits.toFixed(2) }} bits per hertz</span> ×

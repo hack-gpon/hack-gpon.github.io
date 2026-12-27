@@ -5,29 +5,27 @@ import { formatSpeed, project } from '../lib/ethernetPins.js'
 type Speed = { id: string; mbps: number; lanes: number; bits: number; mhz: number; color: string }
 
 /** Volumes of the speeds: lanes per direction x bits per hertz x bandwidth. */
-const props = defineProps<{ all: Speed[]; selected: string; limits?: { name: string; mhz: number }[]; zoom?: number }>()
+const props = defineProps<{ speeds: Speed[]; selected: string; limits?: { name: string; mhz: number }[]; steps?: boolean }>()
 const emit = defineEmits<{ select: [id: string] }>()
 
-// with `zoom` the speeds with more than `zoom` times the bandwidth of the selected one are left out, to see the small ones
-const speeds = computed(() => {
-  const mhz = props.all.find((s) => s.id === props.selected)!.mhz
-  return props.zoom ? props.all.filter((s) => s.mhz <= mhz * props.zoom!) : props.all
-})
 const width = 760
 const height = 430
 const margin = { left: 70, right: 70, top: 40, bottom: 50 }
 
 const max = computed(() => ({
-  bits: Math.max(...speeds.value.map((s) => s.bits)),
-  lanes: Math.max(...speeds.value.map((s) => s.lanes)),
-  mhz: Math.max(...speeds.value.map((s) => s.mhz))
+  bits: Math.max(...props.speeds.map((s) => s.bits)),
+  lanes: Math.max(...props.speeds.map((s) => s.lanes)),
+  mhz: Math.max(...props.speeds.map((s) => s.mhz))
 }))
-const size = computed(() => ({ bits: 1.5, lanes: max.value.lanes > 1 ? 1.1 : 0.45, mhz: 9 }))
+const size = computed(() => ({ bits: 1.5, lanes: max.value.lanes > 1 ? 1.1 : 0.45, mhz: props.steps ? 4 : 9 }))
 // the last limit can be over the fastest speed
 const end = computed(() => Math.max(1, ...(props.limits ?? []).map((l) => l.mhz / max.value.mhz)))
 
+// with `steps` each speed has the same depth, for bandwidths too far from each other to be drawn to scale
+const axis = computed(() => [0, ...props.speeds.map((s) => s.mhz).sort((a, b) => a - b)])
+const along = (mhz: number) => (props.steps ? axis.value.indexOf(mhz) / (axis.value.length - 1) : mhz / max.value.mhz)
 const raw = (bits: number, lanes: number, mhz: number) =>
-  project(size.value, bits / max.value.bits, lanes / max.value.lanes, mhz / max.value.mhz)
+  project(size.value, bits / max.value.bits, lanes / max.value.lanes, along(mhz))
 const fit = computed(() => {
   const m = max.value
   const points = [0, m.bits].flatMap((b) => [0, m.lanes].flatMap((l) => [0, m.mhz * end.value].map((z) => raw(b, l, z))))
@@ -47,7 +45,7 @@ function point(bits: number, lanes: number, mhz: number) {
 const path = (...points: [number, number, number][]) => points.map((p) => point(...p)).map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')
 
 const volumes = computed(() =>
-  [...speeds.value]
+  [...props.speeds]
     .sort((a, b) => b.mhz - a.mhz)
     // the selected one is the last, to be seen whole
     .sort((a, b) => Number(a.id === props.selected) - Number(b.id === props.selected))
@@ -70,21 +68,23 @@ const near = (p: { x: number; y: number }, dx: number, dy: number, text: string 
 const ticks = computed(() => {
   const { bits, lanes } = max.value
   // the labels too close to each other are left out, but not the one of the selected speed
-  const current = speeds.value.find((s) => s.id === props.selected)!.mhz
-  const bandwidths = unique([current, ...speeds.value.map((s) => s.mhz).sort((a, b) => b - a)]).reduce<number[]>((kept, v) => {
-    const free = kept.every((k) => Math.hypot(point(0, lanes, k).x - point(0, lanes, v).x, point(0, lanes, k).y - point(0, lanes, v).y) > 26)
+  const current = props.speeds.find((s) => s.id === props.selected)!.mhz
+  const bandwidths = unique([current, ...props.speeds.map((s) => s.mhz).sort((a, b) => b - a)]).reduce<number[]>((kept, v) => {
+    const free = kept.every((k) => Math.hypot(point(0, lanes, k).x - point(0, lanes, v).x, point(0, lanes, k).y - point(0, lanes, v).y) > (props.steps ? 14 : 26))
     return free ? [...kept, v] : kept
   }, [])
   return [
     ...bandwidths.map((v) => near(point(0, lanes, v), 6, 18, +v.toFixed(2))),
-    ...unique(speeds.value.map((s) => s.bits)).map((v) => near(point(v, lanes, 0), -14, 16, +v.toFixed(2))),
+    ...unique(props.speeds.map((s) => s.bits)).map((v) => near(point(v, lanes, 0), -14, 16, +v.toFixed(2))),
     ...Array.from({ length: lanes }, (_, i) => near(point(bits, i + 0.5, 0), -14, 5, i + 1))
   ]
 })
 const titles = computed(() => {
   const { bits, lanes, mhz } = max.value
-  const edge = point(0, lanes, mhz * 0.3)
-  const next = point(0, lanes, mhz * 0.5)
+  // positions on the axis of the bandwidth
+  const at = (part: number) => (props.steps ? axis.value[Math.round(part * 10)] : mhz * part)
+  const edge = point(0, lanes, at(0.3))
+  const next = point(0, lanes, at(0.5))
   const a = point(bits, lanes, 0)
   const b = point(0, lanes, 0)
   const angle = (p: { x: number; y: number }, q: { x: number; y: number }) => (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI
@@ -121,7 +121,7 @@ const titles = computed(() => {
         {{ t.text }}
       </text>
     </svg>
-    <p v-if="speeds.length < all.length">The faster speeds are too big for this drawing: choose one to see it.</p>
+    <p v-if="steps">The bandwidth is not to scale: here the volume is not proportional to the speed.</p>
   </div>
 </template>
 
