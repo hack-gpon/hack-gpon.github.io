@@ -36,6 +36,7 @@ epon: 10/10
 | Serial encoding  | 8-N-1                                                                      |
 | Form Factor      | miniONT SFP                                                                |
 
+<SfpDrawing name="fs-xgs-onu-25-20ni" />
 <ImageFigure file="XGS-ONU-25-20NI/front.jpg" alt="XGS-ONU-25-20NI front plate" caption="XGS-ONU-25-20NI front plate" />
 <ImageFigure file="XGS-ONU-25-20NI/internal.jpg" alt="XGS-ONU-25-20NI internal" caption="XGS-ONU-25-20NI internal layout" />
 

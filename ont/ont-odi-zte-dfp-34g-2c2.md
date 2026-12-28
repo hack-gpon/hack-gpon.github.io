@@ -28,6 +28,7 @@ kernel: 2.6.32
 | Form Factor  | miniONT SFP                                     |
 
 
+<SfpDrawing name="odi-dfp-34g-2c2-zte" />
 <ImageFigure file="zte-dfp-34x-2c2.jpg" alt="ODI ZTE DFP-34X-C2C" caption="ODI ZTE DFP-34X-C2C" />
 <ImageFigure file="zte-dfp-34x-2c2_teardown_1.jpg" alt="ODI ZTE DFP-34X-C2C Teardown" caption="ODI DFP-34X-C2C Teardown" />
 <ImageFigure file="zte-dfp-34x-2c2_teardown_2.jpg" alt="ODI ZTE DFP-34X-C2C Teardown" caption="ODI DFP-34X-C2C Teardown" />

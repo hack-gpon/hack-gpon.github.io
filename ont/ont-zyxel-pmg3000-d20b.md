@@ -34,6 +34,7 @@ kernel: 3.10.12, 3.10.49
 | Serial encoding  | 8-N-1                                                      |
 | Form Factor      | miniONT SFP                                                |
 
+<SfpDrawing name="zyxel-pmg3000-d20b" />
 <ImageFigure file="pmg3000-d20b.png" alt="PMG3000-D20B" caption="PMG3000-D20B" />
 <ImageFigure file="tw236h-cdel-th.jpg" alt="PMG3000-D20B Teardown" caption="PMG3000-D20B Teardown" />
 <ImageFigure file="tw236h-cdel-th-back.jpg" alt="PMG3000-D20B Teardown" caption="PMG3000-D20B Teardown" />

@@ -14,8 +14,8 @@ sdk: Realtek Luna SDK 1.9
 | ODM              | CIG                                                      |
 | ODM Product Code | [G-97S](/ont-cig-g-97s)                                  |
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x)            |
-| Flash            | 16MB                                                     |
-| RAM              | 32MB                                                     |
+| Flash            | 16 MB (Macronix MX25L12835F)                             |
+| RAM              | 32 MB                                                    |
 | System           | Linux (Luna SDK 1.9.0)                                   |
 | SFP interfaces   | HSGMII                                                   |
 | Optics           | SC/APC                                                   |
@@ -26,24 +26,14 @@ sdk: Realtek Luna SDK 1.9
 | Serial           |                                                          |
 | Form Factor      | miniONT SFP                                              |
 
+::: info Note
+This stick and the [Nokia G-010S-Q](/ont-nokia-g-010s-q) are both a CIG G-97S. The hardware is the same, so the firmware should be interchangeable. Save a full dump of the flash first, and compare the laser drivers on the two boards: the [Nokia G-010G-T](/ont-nokia-g-010g-t) and the [ZTE F6005](/ont-zte-f6005) are also the same hardware, but with the firmware of the first one the optical part of the second one does not work, because the laser driver is different[^cig-swap].
+:::
+
+<SfpDrawing name="d-link-dpn-100-c1" />
 <ImageFigure file="dpn-100-rev-c1.png" alt="DPN-100 Rev C1" caption="DPN-100 Rev C1" />
-
-## List of software versions
-- R4.2.104.033e (Wind - has telnet enabled)
-- R4.2.104.039 (Wind - no telnet access)
-
-## List of partitions
-
-| dev  | size     | erasesize | name     |
-| ---- | -------- | --------- | -------- |
-| mtd0 | 00080000 | 00010000  | "Boot"   |
-| mtd1 | 00180000 | 00010000  | "Config" |
-| mtd2 | 00700000 | 00010000  | "ImageA" |
-| mtd3 | 00700000 | 00010000  | "ImageB" |
-
+<!--@partial: ./_partials/ont-cig-g-97s.md-->
 
 <!--@partial: ./_partials/ont-nokia-useful-command.md-->
 
-# Miscellaneous Links
-
-- [DLINK DPN-100 Ver:C1 uses RTL9601CI](https://github.com/Anime4000/RTL960x/issues/2)
+<!--@partial: ./_partials/ont-cig-g-97s-links.md-->

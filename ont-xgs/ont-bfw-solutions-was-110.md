@@ -32,6 +32,7 @@ kernel: 4.9
 | Serial encoding  | 8-N-1                                                              |
 | Form Factor      | miniONT SFP+                                                       |
 
+<SfpDrawing name="bfw-was-110" />
 <ImageFigure file="ont-xgs-bfw-was-110.webp" alt="BFW Solutions WAS-110" caption="BFW Solutions WAS-110 (photo: pon.wiki, CC BY-NC-SA 4.0)" />
 
 All the information on this page, unless otherwise stated, comes from [pon.wiki: WAS-110](https://pon.wiki/xgs-pon/ont/bfw-solutions/was-110/)[^ponwiki-was110].

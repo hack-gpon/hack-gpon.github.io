@@ -22,7 +22,7 @@ redirect_from: /ont-ziza-op151s
 | RAM              | 64 MB (Nanya NT5TU32M16FG-AC1)                             |
 | System           | eCoS                                                       |
 | SFP interfaces   | HSGMII                                                     |
-| Optics           | SC/APC                                                     |
+| Optics           | SC/UPC or SC/APC                                           |
 | IP address       | 10.10.1.1                                                  |
 | Web Gui          | ✅ username `admin` or `guest`, password `1234` or `guest` |
 | SSH              | ✅ username `admin`, password `admin`                      |
@@ -32,6 +32,7 @@ redirect_from: /ont-ziza-op151s
 | Serial encoding  | 8-N-1                                                      |
 | Form Factor      | miniONT SFP                                                |
 
+<SfpDrawing name="zisa-op151s" />
 <ImageFigure file="op151s.png" alt="Zisa OP151S" caption="Zisa OP151S" />
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->

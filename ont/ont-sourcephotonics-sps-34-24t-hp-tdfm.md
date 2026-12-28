@@ -29,6 +29,8 @@ parent: SourcePhotonics
 | Serial             | ✅ on SFP          |
 | Form Factor        | miniONT SFP        |
 
+<SfpDrawing name="sourcephotonics-tdfm" />
+
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->
 
 ## Serial

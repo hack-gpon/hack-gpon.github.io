@@ -27,6 +27,7 @@ os: ecos
 | Form Factor     | miniONT SFP                       |
 
 
+<SfpDrawing name="sercomm-fgs202" />
 <ImageFigure file="fgs202.jpg" alt="Sercomm FGS202" caption="Sercomm FGS202" />
 <ImageFigure file="fgs202_teardown.jpg" alt="Sercomm FGS202 teardown" caption="Sercomm FGS202 teardown" />
 

@@ -30,6 +30,8 @@ uni: PPTP, VEIP
 | Serial encoding  | 8-N-1                                   |
 | Form Factor      | miniONT SFP                             |
 
+<SfpDrawing name="leox-lxt-010s-h" />
+
 
 ## List of partitions
 

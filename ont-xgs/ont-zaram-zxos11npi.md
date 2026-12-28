@@ -27,6 +27,8 @@ os: rtems
 | Serial           | ✅ UART console                                                                   |
 | Form Factor      | miniONT SFP+                                                                      |
 
+<SfpDrawing name="zaram-zxos11npi" />
+
 The Zaram ZXOS11NPI is an XGS-PON SFP+ ONU stick built around the Zaram ZX300
 SoC. It runs RTEMS 5.0.0 with a main SMP image and separate `pon` and `ethc`
 sub-CPU images.

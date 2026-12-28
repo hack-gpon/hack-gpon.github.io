@@ -20,13 +20,15 @@ epon: 1/1
 | RAM          | 64 MB                                 |
 | System       | Linux (Luna SDK 1.9)                   |
 | SFP interfaces | 1000BASE-X, HSGMII only with the firmware `V1.9.0-240614` |
-| Optics       | SC/APC                                |
+| Optics       | SC/UPC                                |
 | IP address   |                                       |
 | Web Gui      | ✅ user `admin`, password `stdONU101` |
 | SSH          | ✅ user `admin`, password `stdONU101` |
 | Telnet       |                                       |
 | Serial       |                                       |
 | Form Factor  | miniONT SFP                           |
+
+<SfpDrawing name="vsol-v2801f" />
 
 ## Firmware is interchangeable with:
 

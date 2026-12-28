@@ -20,7 +20,7 @@ parent: CONBIC
 | Linux shell      |                                                            |
 | SDK              |                                                            |
 | SFP interfaces   |                                                            |
-| Optics           | SC/APC                                                     |
+| Optics           | SC/UPC or SC/APC                                           |
 | IP address       | 192.168.1.1                                                |
 | Web Gui          | ✅ username `admin`, password `admin`                      |
 | SSH              | ✅ username `root`, password `root`                        |
@@ -30,6 +30,7 @@ parent: CONBIC
 | Serial encoding  |                                                            |
 | Form Factor      | miniONT SFP                                                |
 
+<SfpDrawing name="conbic-pmg3000-d20b-c" />
 <ImageFigure file="pmg3000-d20b-c.png" alt="PMG3000-D20B-C" caption="PMG3000-D20B-C" />
 
 # GPON settings

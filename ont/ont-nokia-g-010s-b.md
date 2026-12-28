@@ -30,6 +30,7 @@ sdk: Lantiq FALC ON SDK
 
 <NokiaName name="G-010S-B" />
 
+<SfpDrawing name="nokia-g-010s-b" />
 <ImageFigure file="g-010s-b_teardown_1.jpg" alt="G-010S-B Teardown" caption="G-010S-B Teardown" />
 <ImageFigure file="g-010s-b_teardown_2.jpg" alt="G-010S-B Teardown" caption="G-010S-B Teardown" />
 

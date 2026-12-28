@@ -30,9 +30,10 @@ sdk: Realtek Luna SDK 1.9
 | Form Factor      | miniONT SFP                                     |
 | Multicast        | ✅                                              |
 
+<SfpDrawing name="technicolor-afm0002" />
 <ImageFigure file="afm0002tim.jpg" alt="AFM0002TIM" caption="AFM0002TIM" />
 <ImageFigure file="afm0002fwb.jpg" alt="AFM0002FWB" caption="AFM0002FWB" />
-
+<ImageFigure file="afm0002fwb-side.jpg" alt="AFM0002FWB side" caption="AFM0002FWB side" />
 ## Serial
 
 The stick has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the top surface. To accept TX line commands, the GND of the TTL adapter should be attached to the stick's shield:

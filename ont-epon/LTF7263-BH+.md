@@ -33,6 +33,7 @@ epon: 10/10
 | Serial encoding  | 8-N-1                                                                      |
 | Form Factor      | miniONT SFP                                                                |
 
+<SfpDrawing name="hisense-ltf7263" />
 <ImageFigure file="LTF-7263-BH/front.jpg" alt="LTF-7263-BH front plate" caption="LTF-7263-BH front plate" />
 
 ## Serial

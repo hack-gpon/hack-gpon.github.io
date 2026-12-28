@@ -25,7 +25,10 @@ parent: Huawei
 | Serial          |                                         |
 | Form Factor     | miniONT SFP+                            |
 
-The OptiXstar S800E is an XGS-PON SFP+ ONU designed by Huawei to be plugged into the SFP+ port of cameras, access points or routers. The GPON version is the [OptiXstar S600E / MA5671B](/ont-huawei-optixstar-s600e): the two sticks share the same SoC (HiSilicon SD5182S) and differ only in the BOSA.
+<SfpDrawing name="huawei-s800e" />
+<ImageFigure file="huawei-optixstar-s800e.jpg" alt="Huawei OptiXstar S800E" caption="Huawei OptiXstar S800E (image: Huawei)" />
+
+The OptiXstar S800E is an XGS-PON SFP+ ONU designed by Huawei to be plugged into the SFP+ port of cameras, access points or routers. The GPON version is the [OptiXstar S600E / MA5671B](/ont-huawei-optixstar-s600e): the two sticks share the same SoC (HiSilicon SD5182S) but have a different BOSA and a different case, longer on the S800E.
 
 ## Board configuration
 

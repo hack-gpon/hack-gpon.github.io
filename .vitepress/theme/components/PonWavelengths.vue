@@ -19,8 +19,8 @@ const ticks = [1300, 1400, 1500, 1600]
 <template>
   <PonFigure :caption="caption">
     <svg class="wavelengths" viewBox="0 0 500 316" role="img" aria-label="GPON and EPON: upload at 1310 nm, download at 1490 nm. XG-PON, XGS-PON and 10G-EPON 10/10: upload at 1270 nm, download at 1577 nm. 10G-EPON 10/1: upload at 1310 nm, download at 1577 nm. TV at 1555 nm">
-      <text :x="x(1310)" y="18" class="up-text">▲ Upload, from the ONT</text>
-      <text :x="x(1530)" y="18" class="down-text">▼ Download, to the ONT</text>
+      <text :x="x(1310)" y="18" class="up-text">Upload, from the ONT</text>
+      <text :x="x(1530)" y="18" class="down-text">Download, to the ONT</text>
       <g v-for="r in rows" :key="r.name">
         <text x="12" :y="r.y - 8" class="name">{{ r.name }}</text>
         <rect x="12" :y="r.y" width="476" height="24" rx="4" class="lane" />

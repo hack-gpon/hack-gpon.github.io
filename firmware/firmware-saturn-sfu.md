@@ -36,7 +36,7 @@ Tested on a live 10G-EPON line of Free over several days. Only 10G/1G-EPON is su
 
 The two image partitions of the original firmware become `ubi`, `kernel` and `recovery`. The content of every partition is replaced.
 
-<svg viewBox="0 0 740 206" width="100%" role="img" aria-label="Flash layout before and after. Original firmware: ssb 4 MiB, uboot-env 1 MiB, image0 47 MiB, image1 47 MiB, userdata 20 MiB, fbxserial 1 MiB. saturn-sfu: ssb 4 MiB, u-boot-env 1 MiB, ubi 47 MiB, kernel 24 MiB, recovery 23 MiB, userdata 28.5 MiB" style="font-family:var(--vp-font-family-mono);font-size:13px">
+<svg viewBox="0 0 740 206" width="100%" role="img" aria-label="Flash layout before and after. Original firmware: ssb 4 MiB, uboot-env 1 MiB, image0 47 MiB, image1 47 MiB, userdata 20 MiB, fbxserial 1 MiB. saturn-sfu: ssb 4 MiB, u-boot-env 1 MiB, ubi 47 MiB, kernel 24 MiB, recovery 23 MiB, userdata 28.5 MiB" style="font-size:13px">
   <text x="10" y="16" style="fill:var(--vp-c-text-1);font-weight:600">Original firmware</text>
   <rect x="10.00" y="28" width="22.50" height="50" style="fill:var(--vp-c-warning-soft);stroke:var(--vp-c-warning-1)" />
   <rect x="32.50" y="28" width="5.62" height="50" style="fill:var(--vp-c-default-soft);stroke:var(--vp-c-text-2)" />

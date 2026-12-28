@@ -26,9 +26,13 @@ parent: Huawei
 | Serial           |                                         |
 | Form Factor      | miniONT SFP                             |
 
+<SfpDrawing name="huawei-s600e" />
+<ImageFigure file="huawei-optixstar-s600e.jpg" alt="Huawei OptiXstar S600E" caption="Huawei OptiXstar S600E (image: Huawei)" />
+<ImageFigure file="huawei-optixstar-s600e-side.jpg" alt="Huawei OptiXstar S600E side" caption="Huawei OptiXstar S600E side (image: Huawei)" />
+
 The OptiXstar S600E is a GPON SFP ONU designed by Huawei to be plugged into the SFP port of cameras and access points for video or wireless backhaul.
 
-It is also sold as MA5671B, the successor of the [Huawei MA5671A](/ont-huawei-ma5671a). The XGS-PON version is the [OptiXstar S800E](/xgs/ont-huawei-optixstar-s800e): the two sticks share the same SoC (HiSilicon SD5182S) and differ only in the BOSA.
+It is also sold as MA5671B, the successor of the [Huawei MA5671A](/ont-huawei-ma5671a). The XGS-PON version is the [OptiXstar S800E](/xgs/ont-huawei-optixstar-s800e): the two sticks share the same SoC (HiSilicon SD5182S) but have a different BOSA and a different case, shorter on the S600E.
 
 ## Board configuration
 

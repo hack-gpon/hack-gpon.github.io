@@ -18,7 +18,7 @@ redirect_from: /ont-d-link-dpn-100-rev-a
 | RAM              | 64 MB           |
 | System           |                 |
 | SFP interfaces   |                 |
-| Optics           |                 |
+| Optics           | SC/UPC or SC/APC |
 | IP address       |                 |
 | Web Gui          |                 |
 | SSH              |                 |
@@ -26,6 +26,7 @@ redirect_from: /ont-d-link-dpn-100-rev-a
 | Serial           |                 |
 | Form Factor      | miniONT SFP     |
 
+<SfpDrawing name="d-link-dpn-100-a2" />
 <ImageFigure file="dpn-100-rev-a2.jpg" alt="DPN-100 Rev A2" caption="DPN-100 Rev A2" />
 
 <!--@partial: ./_partials/ont-lantiq-falcon-architecture.md-->

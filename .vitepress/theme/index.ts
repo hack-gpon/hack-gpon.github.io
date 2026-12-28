@@ -42,6 +42,7 @@ import NokiaFirmware from './components/NokiaFirmware.vue'
 import NokiaSerial from './components/NokiaSerial.vue'
 import OmciVlanParser from './components/OmciVlanParser.vue'
 import RootLantiq from './components/RootLantiq.vue'
+import SfpDrawing from './components/SfpDrawing.vue'
 import SfpEeprom from './components/SfpEeprom.vue'
 import SfpSerial from './components/SfpSerial.vue'
 import SpeedCalculator from './components/SpeedCalculator.vue'
@@ -96,6 +97,7 @@ export default {
     app.component('NokiaSerial', NokiaSerial)
     app.component('OmciVlanParser', OmciVlanParser)
     app.component('RootLantiq', RootLantiq)
+    app.component('SfpDrawing', SfpDrawing)
     app.component('SfpEeprom', SfpEeprom)
     app.component('SfpSerial', SfpSerial)
     app.component('SpeedCalculator', SpeedCalculator)

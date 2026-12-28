@@ -60,7 +60,7 @@ The [Sercomm FGS202](/ont-sercomm-fgs202) cannot run it: it has 1 MiB of RAM.
 
 Peter-Pon keeps the layout of the Huawei MA5671A: the boot loader, its environment (which also holds the serial number, the PLOAM password and the optical calibration) and two firmware slots. The image of `r709` is 6.5 MiB (6,816,558 bytes), so it does not fit in the 6 MiB slots of the original Nokia G-010S-A layout nor in the 3.56 MiB slots of the Zyxel: this is why these sticks need their layout changed. The Zyxel, with 8 MiB of flash, ends up with a single slot.
 
-<svg viewBox="0 0 740 148" width="100%" role="img" aria-label="Flash layout of Peter-Pon on the Huawei MA5671A: uboot 256 KiB at 0x000000, uboot_env 512 KiB at 0x040000, image0 7424 KiB at 0x0C0000, image1 8192 KiB at 0x800000" style="font-family:var(--vp-font-family-mono);font-size:13px">
+<svg viewBox="0 0 740 148" width="100%" role="img" aria-label="Flash layout of Peter-Pon on the Huawei MA5671A: uboot 256 KiB at 0x000000, uboot_env 512 KiB at 0x040000, image0 7424 KiB at 0x0C0000, image1 8192 KiB at 0x800000" style="font-size:13px">
   <text x="10" y="16" style="fill:var(--vp-c-text-1);font-weight:600">Huawei MA5671A / Nokia G-010S-P / FS.com: 16 MiB</text>
   <rect x="10" y="30" width="11.25" height="50" style="fill:var(--vp-c-default-soft);stroke:var(--vp-c-text-2)" />
   <rect x="21.25" y="30" width="22.5" height="50" style="fill:var(--vp-c-warning-soft);stroke:var(--vp-c-warning-1)" />

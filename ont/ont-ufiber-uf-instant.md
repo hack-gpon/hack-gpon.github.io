@@ -24,6 +24,10 @@ sdk: Realtek Luna SDK 1.9
 | Serial       | ✅                |
 | Form Factor  | miniONT SFP       |
 
+<SfpDrawing name="ufiber-uf-instant" />
+<ImageFigure file="ufiber-uf-instant.jpg" alt="UFiber UF-Instant" caption="UFiber UF-Instant (image: Ubiquiti)" />
+<ImageFigure file="ufiber-uf-instant-bottom.jpg" alt="UFiber UF-Instant bottom" caption="UFiber UF-Instant bottom (image: Ubiquiti)" />
+
 ## Firmware is interchangeable with:
 
 ::: info Info

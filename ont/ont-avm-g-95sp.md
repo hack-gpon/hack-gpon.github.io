@@ -29,6 +29,7 @@ kernel: 3.10.4
 | Serial           |                                                  |
 | Form Factor      | miniONT SFP                                      |
 
+<SfpDrawing name="avm-g-95sp" />
 <ImageFigure file="AVM_G-95SP/module.png" alt="AVM GmbH (G-95SP)" caption="AVM GmbH (G-95SP) label (from the tomazzaman video)" />
 
 The AVM GmbH (G-95SP) is the [CIG G-95SP](/ont-cig-g-95sp) with an AVM firmware, shipped together with some FRITZ!Box models with an SFP cage (e.g. FRITZ!Box 5491). For the optical and electrical specifications and the pinout see the [CIG G-95SP](/ont-cig-g-95sp) page.

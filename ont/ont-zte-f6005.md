@@ -110,6 +110,8 @@ Note that this proceedure needs to be done each time you power-cycle the ONT
 Now with the U-Boot prompt a custom firmware that enables TELNET can be flashed. 
 Please note that if a **TIM** or **OpenFiber** base firmware is used, the TTL will be silent after kernel loading because it is disabled at kernel level.
 
+The firmware must be a cramfs with the CRC at the end, see [Firmware image format](/ont-cig-g-97cp#firmware-image-format).
+
 Here is the procedure to flash a custom firmware on the ONT via the U-Boot console:
 
 - Attach the ONT via ethernet cable to your PC and configure it to have IP **192.168.1.2**

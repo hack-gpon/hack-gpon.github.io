@@ -2,6 +2,8 @@
 title: Nokia XS-010S-Q
 has_children: false
 parent: Nokia
+sdk: Cortina Saturn SDK
+kernel: 4.4.140
 ---
 
 # Hardware Specifications
@@ -16,10 +18,9 @@ parent: Nokia
 | CPU              | Dual core CPU (four virtual CPUs) running at 800 MHz               |
 | L1 Cache         | 64KB (32KB instruction, 32KB data)                                 |
 | L2 Cache         | 256KB with I/O coherency                                           |
-| Manufacter       | ?                                                                  |
 | Flash            | Macronix MX35LF1GE4AB 1 Gbit (128 MB) SPI NAND                     |
-| RAM              | ?                                                                  |
-| System           | ?                                                                  |
+| RAM              | 128 MB[^dump]                                                      |
+| System           | Linux 4.4.140 (Cortina Saturn SDK R1.0.2.6)[^dump]                 |
 | SFP interfaces   | 10GBASE-R                                                          |
 | Optics           | SC/APC                                                             |
 | IP address       | 192.168.100.1                                                      |
@@ -30,8 +31,11 @@ parent: Nokia
 
 <NokiaName name="XS-010S-Q" />
 
+<SfpDrawing name="nokia-xs-010s-q" />
+
 This stick is an OEM of the CIG XG-99S, the same hardware of the [FS.com XGS-ONU-25-20NI](/xgs/ont-fs-XGS-ONU-25-20NI), and it supports only the PPTP[^ca8271x]. A NAND dump is available in the [CA8271x repository](https://github.com/YuukiJapanTech/CA8271x/tree/main/NAND_dump/NOKIA_XS-010S-Q): in that dump the kernel partition had been erased and the uboot is password protected, with an unknown password.
 
+[^dump]: Read from the `mtd2` and `mtd4` dumps in the CA8271x repository https://github.com/YuukiJapanTech/CA8271x/tree/main/mtd/NOKIA_XS-010S-Q
 [^ca8271x]: *Hacking CA8271x / CA8289x XGS-PON & 10G-EPON ONTs*, YuukiJapanTech/CA8271x https://github.com/YuukiJapanTech/CA8271x
 
 # Module Pinout
