@@ -4,6 +4,7 @@ has_children: false
 parent: CIG
 alias: Frontier FOG421
 kernel: 2.6.30.9
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -19,7 +20,7 @@ kernel: 2.6.30.9
 | CPU Arch        | MIPSBE Realtek Lexra                                |
 | CPU Clock       | 700MHz                                              |
 | Bootloader      | U-Boot CIG custom RSDK 2011                         |
-| System          | Linux 2.6.30.9-cig-sfu-1 (Realtek RSDK-1.5.6p2)     |
+| System          | Linux 2.6.30.9-cig-sfu-1 (Luna SDK 1.9.0, RSDK-1.5.6p2) |
 | Ethernet ports  | 4x 1000Base-T                                       |
 | Voice           | 2x POTS                                             |
 | Optics          | SEMTECH 25L95 SC/APC                                |

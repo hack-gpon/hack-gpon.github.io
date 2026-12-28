@@ -2,6 +2,7 @@
 title: CIG G-97SP
 has_children: false
 parent: CIG
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -16,6 +17,7 @@ parent: CIG
 | CPU Clock        |                 |
 | Flash            |                 |
 | RAM              |                 |
+| System           | Linux (Luna SDK 1.9.0) |
 | SFP interfaces   |                 |
 | Optics           | SC              |
 | IP address       |                 |

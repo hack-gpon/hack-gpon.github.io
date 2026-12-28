@@ -2,6 +2,7 @@
 title: Alcatel-Lucent I-010G-V
 has_children: false
 parent: Nokia
+kernel: 2.6.32.42
 ---
 
 # Hardware Specifications

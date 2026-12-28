@@ -3,6 +3,7 @@ title: Nokia G-010S-Q
 has_children: false
 parent: Nokia
 alias: CIG G-97S
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -16,7 +17,7 @@ alias: CIG G-97S
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x)                                                                     |
 | Flash            | 16 MB (Macronix MX25L12835F)                                                                                      |
 | RAM              | 32 MB                                                                                                             |
-| System           |                                                                                                                   |
+| System           | Linux (Luna SDK 1.9.0)                                                                                            |
 | SFP interfaces   |                                                                                                                   |
 | Optics           | SC/APC                                                                                                            |
 | IP address       | 192.168.100.1                                                                                                     |
