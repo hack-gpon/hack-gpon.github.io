@@ -18,7 +18,7 @@ redirect_from: /ont-d-link-dpn-100-rev-a
 | RAM              | 64 MB           |
 | System           |                 |
 | SFP interfaces   |                 |
-| Optics           |                 |
+| Optics           | SC/UPC or SC/APC |
 | IP address       |                 |
 | Web Gui          |                 |
 | SSH              |                 |

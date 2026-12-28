@@ -475,6 +475,16 @@ const draw = {
     screw(66, 20) +
     screw(196, 122) +
     p('M236 54h16v32h-16', 'thin'),
+  hiSide: () =>
+    N(6, (i) => r(124 + i * 20, -16, 7, 20, 'metal', 1)) +
+    p('M236 0H650L720 6V72L655 86H236z', 'body') +
+    r(4, -2, 236, 114, 'head', 3) +
+    p('M22 -2V112M4 90H22', 'thin') +
+    N(12, (i) => r(58 + i * 14.6, 14, 6, 76, 'hole', 1)) +
+    p('M100 14V8H146V2H240', 'thin') +
+    r(-22, -4, 24, 108, 'latch', 2) +
+    N(4, (i) => p(`M250 ${16 + i * 17}q12 -8 24 0t24 0`)) +
+    p('M312 0V86'),
   hiBack: (d) =>
     open(628) +
     r(4, 0, 236, 140, 'head', 3) +
@@ -865,7 +875,13 @@ const shells = {
       ['bottom', 'afmBack', 0, 140]
     ]
   },
-  hisense: { left: -30, views: [['bottom', 'hiBack', 0, 140]] },
+  hisense: {
+    left: -30,
+    views: [
+      ['side', 'hiSide', 18, 114],
+      ['bottom', 'hiBack', 0, 140]
+    ]
+  },
   fibermall: {
     left: -80,
     views: [

@@ -22,7 +22,7 @@ redirect_from: /ont-ziza-op151s
 | RAM              | 64 MB (Nanya NT5TU32M16FG-AC1)                             |
 | System           | eCoS                                                       |
 | SFP interfaces   | HSGMII                                                     |
-| Optics           | SC/APC                                                     |
+| Optics           | SC/UPC or SC/APC                                           |
 | IP address       | 10.10.1.1                                                  |
 | Web Gui          | ✅ username `admin` or `guest`, password `1234` or `guest` |
 | SSH              | ✅ username `admin`, password `admin`                      |
