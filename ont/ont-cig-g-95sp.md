@@ -23,7 +23,7 @@ parent: CIG
 | Web Gui          |                                                          |
 | SSH              |                                                          |
 | Telnet           |                                                          |
-| Serial           | `ASC_TX` on pin 2 (from the datasheet)                   |
+| Serial           | TX on pin 2                                              |
 | Form Factor      | miniONT SFP                                              |
 
 <SfpDrawing name="cig-g-95sp" />
@@ -81,7 +81,7 @@ From the CIG platform briefing (version 2, Jan 2018):
 | 19  | TD-                  |
 | 20  | VEET                 |
 
-`ASC_TX` on pin 2 is the output of the serial port of the Lantiq chip. The datasheet does not say where the input is.
+`ASC_TX` on pin 2 is the TX of the serial port of the Lantiq chip.
 
 # Miscellaneous Links
 
