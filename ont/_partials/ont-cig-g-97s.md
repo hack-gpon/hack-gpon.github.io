@@ -63,12 +63,12 @@ Two accounts are available, both running GponCLI as `uid=0(root)`:
 | User       | Password                                                                 |
 | ---------- | ------------------------------------------------------------------------ |
 | `ATE`      | `CATS2388`                                                               |
-| `ONTUSER`  | SHA-256 of the serial in **lowercase** (e.g. `ALCLxxxxxxxx`, not uppercase) |
+| `ONTUSER`  | SHA-256 of the serial, with the last 8 digits in **lowercase**, e.g. `ALCLa1b2c3d4` |
 
-The telnet login prompt prints the exact serial string used, e.g. `sn [ALCLxxxxxxxx]`. Hash it to get the `ONTUSER` password:
+The telnet login prompt prints the exact serial string used, e.g. `sn [ALCLa1b2c3d4]`. Hash it to get the `ONTUSER` password:
 
 ```sh
-printf '%s' 'ALCLxxxxxxxx' | sha256sum
+printf '%s' 'ALCLa1b2c3d4' | sha256sum
 ```
 
 ### Step 4: Drop to root shell
