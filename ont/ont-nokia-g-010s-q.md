@@ -2,7 +2,7 @@
 title: Nokia G-010S-Q
 has_children: false
 parent: Nokia
-alias: CIG G-97S
+alias: CIG G-97S, CIG G-97SP
 kernel: 2.6.30.9
 sdk: Realtek Luna SDK 1.9
 ---
@@ -14,7 +14,7 @@ sdk: Realtek Luna SDK 1.9
 | Vendor/Brand     | Nokia                                                                                                             |
 | Model            | G-010S-Q                                                                                                          |
 | ODM              | CIG                                                                                                               |
-| ODM Product Code | G-97S                                                                                                             |
+| ODM Product Code | G-97S / G-97SP                                                                                                    |
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x)                                                                     |
 | Flash            | 16 MB (Macronix MX25L12835F)                                                                                      |
 | RAM              | 32 MB (DDR2)                                                                                                      |

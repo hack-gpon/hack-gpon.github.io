@@ -30,7 +30,7 @@ parent: CIG
 <ImageFigure file="cig-g-95sp-top.jpg" alt="CIG G-95SP from above" caption="CIG G-95SP from above (image: CIG)" />
 <ImageFigure file="cig-g-95sp-bottom.jpg" alt="CIG G-95SP from below" caption="CIG G-95SP from below (image: CIG)" />
 
-The G-95SP is the older CIG GPON SFP stick, based on a Lantiq board (the newer [CIG G-97SP](/ont-cig-g-97sp) uses a Realtek board).
+The G-95SP is the older CIG GPON SFP stick, based on a Lantiq board (the newer [CIG G-97S / G-97SP](/ont-nokia-g-010s-q) uses a Realtek board).
 
 It is also sold by AVM with a custom firmware, see [AVM GmbH (G-95SP)](/ont-avm-g-95sp).
 

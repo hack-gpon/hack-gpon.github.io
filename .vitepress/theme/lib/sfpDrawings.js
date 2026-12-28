@@ -540,6 +540,19 @@ const draw = {
     N(9, (i) => r(247, 7 + i * 14.4, 22, 9, 'slot', 2)) +
     p('M343 3V14L370 22V118L343 126V137M650 3V137', 'thin') +
     [31, 85].map((y) => r(290, y, 48, 24, 'hole', 2) + r(296, y + 4, 42, 16, 'metal', 1)).join(''),
+  conSide: (d) =>
+    [69, 161].map((x) => r(x, -14, 77, 18, 'metal', 2)).join('') +
+    p('M236 6H664L720 16V84L700 94H236z', 'body') +
+    r(-6, 0, 250, 82, 'head', 3) +
+    r(28, 80, 216, 34, 'head', 3) +
+    r(-22, -4, 18, 92, 'plug', 2) +
+    p('M-10 -4H8V34L30 84V108H-6V88H-10z', 'metal') +
+    r(-6, 2, 9, 9, 'latch', 1) +
+    `<circle cx="12" cy="97" r="7" class="hole"/>` +
+    N(5, (i) => r(247, 12 + i * 16, 22, 9, 'slot', 2)) +
+    r(286, 26, 7, 10, 'thin', 2) +
+    p('M332 6V94M332 78H572a7 7 0 0 1 0 14', 'thin') +
+    (d.sideLabel ? r(354, 18, 200, 48, 'label', 4) + bars(364, 26, 180, 20) + p('M390 56h128', 'thin') : ''),
   conBack: (d) =>
     open(634) +
     r(-6, 3, 250, 134, 'head', 3) +
@@ -894,6 +907,7 @@ const shells = {
     left: -30,
     views: [
       ['top', 'conTop', 0, 140],
+      ['side', 'conSide', 16, 114],
       ['bottom', 'conBack', 0, 140]
     ]
   },
@@ -959,9 +973,8 @@ export const devices = {
   'bfw-was-110': { shell: 'was110', brand: 'BFW Solutions', model: 'WAS-110', latch: green },
   'carlitoxxpro-cpgos03-0490-v2': { shell: 'zte', brand: 'CarlitoxxPro', model: 'CPGOS03-0490 v2', latch: blue, label: 'small' },
   'cig-g-95sp': { shell: 'cig', brand: 'CIG', model: 'G-95SP', latch: green },
-  'cig-g-97sp': { shell: 'cig', brand: 'CIG', model: 'G-97SP', latch: green },
   'cig-xe-99s': { shell: 'fins', brand: 'CIG', model: 'XE-99S', latch: blue },
-  'conbic-pmg3000-d20b-c': { shell: 'conbic', brand: 'CONBIC', model: 'PMG3000-D20B-C', latch: green },
+  'conbic-pmg3000-d20b-c': { shell: 'conbic', brand: 'CONBIC', model: 'PMG3000-D20B-C', latch: blue, sideLabel: true },
   'd-link-dpn-100-a2': { shell: 'tw', brand: 'D-Link', model: 'DPN-100 Rev A2', latch: blue },
   'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green },
   'allnet-bm410': { shell: 'fins', brand: 'ALLNET', model: 'ALL-BM410-XGSPON-GBIC', latch: green },

@@ -20,7 +20,7 @@ parent: CONBIC
 | Linux shell      |                                                            |
 | SDK              |                                                            |
 | SFP interfaces   |                                                            |
-| Optics           | SC/APC                                                     |
+| Optics           | SC/UPC or SC/APC                                           |
 | IP address       | 192.168.1.1                                                |
 | Web Gui          | ✅ username `admin`, password `admin`                      |
 | SSH              | ✅ username `root`, password `root`                        |
