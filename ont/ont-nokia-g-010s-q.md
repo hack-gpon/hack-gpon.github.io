@@ -31,7 +31,7 @@ sdk: Realtek Luna SDK 1.9
 <NokiaName name="G-010S-Q" />
 
 ::: info Note
-This stick and the [D-Link DPN-100 Rev C1](/ont-d-link-dpn-100-rev-c1) are both a CIG G-97S. The hardware is the same, so the firmware should be interchangeable.
+This stick and the [D-Link DPN-100 Rev C1](/ont-d-link-dpn-100-rev-c1) are both a CIG G-97S. The hardware is the same, so the firmware should be interchangeable. Save a full dump of the flash first, and compare the laser drivers on the two boards: the [Nokia G-010G-T](/ont-nokia-g-010g-t) and the [ZTE F6005](/ont-zte-f6005) are also the same hardware, but with the firmware of the first one the optical part of the second one does not work, because the laser driver is different[^cig-swap].
 :::
 
 <SfpDrawing name="nokia-g-010s-q" />
