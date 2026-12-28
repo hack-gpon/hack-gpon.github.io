@@ -947,7 +947,7 @@ export const devices = {
   'cig-xe-99s': { shell: 'fins', brand: 'CIG', model: 'XE-99S', latch: blue },
   'conbic-pmg3000-d20b-c': { shell: 'conbic', brand: 'CONBIC', model: 'PMG3000-D20B-C', latch: green },
   'd-link-dpn-100-a2': { shell: 'tw', brand: 'D-Link', model: 'DPN-100 Rev A2', latch: blue },
-  'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green, sides: ['top'] },
+  'd-link-dpn-100-c1': { shell: 'arrows', brand: 'D-Link', model: 'DPN-100 Rev C1', latch: green },
   'allnet-bm410': { shell: 'fins', brand: 'ALLNET', model: 'ALL-BM410-XGSPON-GBIC', latch: green },
   'ecin-en-xgsfpp-omac-v2': { shell: 'was110', brand: 'E.C.I. Networks', model: 'EN-XGSFPP-OMAC-V2', latch: green },
   'fibermall-clb': { shell: 'fibermall', brand: 'FiberMall', model: 'GPON-ONU-CLB+', latch: blue },

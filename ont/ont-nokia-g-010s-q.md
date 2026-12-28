@@ -18,7 +18,7 @@ alias: CIG G-97S
 | RAM              | 32 MB                                                                                                             |
 | System           |                                                                                                                   |
 | SFP interfaces   |                                                                                                                   |
-| Optics           |                                                                                                                   |
+| Optics           | SC/APC                                                                                                            |
 | IP address       | 192.168.100.1                                                                                                     |
 | Web Gui          | ✅ Port 80 (⚠️ *only available when the PON connection **IS NOT** estabilished*), user `admin`, password `1234`    |
 | Telnet           | ✅ user `admin`, password `1234`, but has access to limited GponSLID, full shell can be unlocked.                 |
@@ -28,6 +28,10 @@ alias: CIG G-97S
 | Form Factor      | miniONT SFP                                                                                                       |
 
 <NokiaName name="G-010S-Q" />
+
+::: info Note
+This stick and the [D-Link DPN-100 Rev C1](/ont-d-link-dpn-100-rev-c1) are both a CIG G-97S. The hardware is the same, so the firmware should be interchangeable.
+:::
 
 <SfpDrawing name="nokia-g-010s-q" />
 <ImageFigure file="g-010s-q-teardown-1.jpg" alt="Nokia G-010S-Q Teardown Up" caption="Nokia G-010S-Q Teardown Up" />
