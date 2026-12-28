@@ -13,7 +13,6 @@ kernel: 2.6
 | Vendor/Brand    | CIG                                                 |
 | Model           | G-25E                                               |
 | ODM             | ✅ (distributed by Orange.sk)                       |
-| Chipset         | BroadLight BL2338R                                  |
 | DRAM            | 32 MB                                               |
 | Flash Size      | 16 MB                                               |
 | CPU Arch        | MIPS 4KEc V6.8                                      |
