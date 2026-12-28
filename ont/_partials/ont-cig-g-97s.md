@@ -7,10 +7,11 @@
 | ------------- | --------------------- | ------------------------ |
 | R4.2.104.033e | D-Link DPN-100 Rev C1 | Wind, has telnet enabled |
 | R4.2.104.039  | D-Link DPN-100 Rev C1 | Wind, no telnet access   |
+| R4.2.104.046  | Nokia G-010S-Q        | From its boot log        |
 
 ## List of partitions
 
-Read on the D-Link DPN-100 Rev C1:
+Read on the D-Link DPN-100 Rev C1. The boot log of the Nokia G-010S-Q shows the same ones:
 
 | dev  | size     | erasesize | name     |
 | ---- | -------- | --------- | -------- |

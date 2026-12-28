@@ -3,6 +3,7 @@ title: Nokia G-010S-Q
 has_children: false
 parent: Nokia
 alias: CIG G-97S
+kernel: 2.6.30.9
 sdk: Realtek Luna SDK 1.9
 ---
 
@@ -17,14 +18,14 @@ sdk: Realtek Luna SDK 1.9
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x)                                                                     |
 | Flash            | 16 MB (Macronix MX25L12835F)                                                                                      |
 | RAM              | 32 MB                                                                                                             |
-| System           | Linux (Luna SDK 1.9.0)                                                                                            |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                                                                                   |
 | SFP interfaces   |                                                                                                                   |
 | Optics           | SC/APC                                                                                                            |
 | IP address       | 192.168.100.1                                                                                                     |
 | Web Gui          | ✅ Port 80 (⚠️ *only available when the PON connection **IS NOT** estabilished*), user `admin`, password `1234`    |
 | Telnet           | ✅ user `admin`, password `1234`, but has access to limited GponSLID, full shell can be unlocked.                 |
 | SSH              |                                                                                                                   |
-| Serial           |                                                                                                                   |
+| Serial           | ✅ 115200 baud, position of the pins not documented                                                                |
 | Form Factor      | miniONT SFP                                                                                                       |
 
 <NokiaName name="G-010S-Q" />
