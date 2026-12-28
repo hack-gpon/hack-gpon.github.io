@@ -41,6 +41,30 @@ kernel: 2.6.30.9
 ## List of software versions
 - R4.2.114.054 (Frontier FOG421)
 
+## List of partitions
+
+```console
+#ONT/system/fs>show flash
+dev:    size   erasesize  name
+mtd0: 000c0000 00020000 "Boot1"
+mtd1: 00200000 00020000 "Config1"
+mtd2: 01c00000 00020000 "ImageA"
+mtd3: 01c00000 00020000 "ImageB"
+mtd4: 00300000 00020000 "KernelA"
+mtd5: 000c0000 00020000 "Boot2"
+mtd6: 00200000 00020000 "Config2"
+mtd7: 00e00000 00020000 "Imagec1"
+mtd8: 00e00000 00020000 "Imagec2"
+mtd9: 00100000 00020000 "eeprom1"
+mtd10: 00100000 00020000 "eeprom2"
+mtd11: 00300000 00020000 "KernelB"
+mtd12: 01600000 00020000 "rsv"
+mtd13: 00800000 00020000 "MidWare"
+```
+
+`ImageA`/`ImageB` are the two root filesystems (dual boot), selected from U-Boot with
+`eeprom set activeimage`.
+
 ## Enable telnet (not persistent)
 The login password can be generated using the following form:
 
@@ -94,6 +118,44 @@ echo -en "\x1B\x1D\x0F\x0B" > /dev/ttyUSB0
 # Or with Tera Term
 send $1B $1D $0F $0B
 ```
+
+## Enable LAN access
+
+The GE1 management port is enabled with `admin_en`:
+
+```console
+#ONT/system/misc>admin_en set 1
+# or, from U-Boot:
+[ONT Loader] eeprom set adminen 1
+# Reboot afterwards.
+```
+
+## Modify the firmware
+
+The root filesystems are big-endian CramFS images with a 4-byte CRC32 appended.
+
+```sh
+# Byte-swap BE -> LE
+cramfsswap ImageB ImageB.le
+# Extract as root
+pycramfs extract -d ImageB_out ImageB.le
+# Repack as root (big-endian)
+mkfs.cramfs -N big ImageB_out ImageB.mod
+# Append the 4-byte CRC32 expected by U-Boot (see CIG_CramFS_CRC.py in the CTN_GPON repo)
+```
+
+Load the modified image over TFTP and swap the active bank:
+
+```console
+[ONT Loader] upgdimage imageb <filename>
+[ONT Loader] eeprom set activeimage imageb
+```
+
+Use `imagea` for testing and `imageb` for running.
+
+# Miscellaneous Links
+
+- [Frontier FOG421 dump, filesystem and telnet-enable tooling](https://github.com/Troll338cz/CTN_GPON/tree/main/Frontier_FOG421)
 
 
 

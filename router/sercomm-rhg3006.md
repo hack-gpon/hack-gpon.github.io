@@ -58,3 +58,19 @@ Source: [BandaAncha](https://bandaancha.eu/articulos/router-wifi-6-vodafone-serc
 | LOID Password            | Unknown       |
 | Equipment ID             | RHG3006       |
 | OMCC Version             | 161 (0xA1)    |
+
+Reported OMCI capabilities: security mode AES, product code 21317, 88 priority queues,
+10 traffic schedulers, 128 GEM ports.
+
+# Advanced Configuration
+
+::: warning Secure boot
+The RHG3006 (Vodafone Fiber Station) has secure boot enabled on its Broadcom SoC. Over UART
+the CFE bootloader ignores input and Linux does not spawn a shell, so there is currently no
+way in without first dumping the flash — which needs the right hardware. Only a dump and the
+OMCI identities above are available for now.
+:::
+
+# Miscellaneous Links
+
+- [RHG3006 OMCI dump and teardown photos](https://github.com/Troll338cz/CTN_GPON/tree/main/Sercomm/RHG3006)

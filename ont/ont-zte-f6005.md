@@ -215,6 +215,23 @@ This has been tested on the following firmware versions:
 - V6.0.10P4N03 (Fiberhost)
 - V6.0.10P2N19 (OpenFiber)
 
+## CIG raw-ethernet backdoor (limited)
+
+The device carries the standard CIG manufacturing backdoor (an EtherType `0x99C1` frame
+consumed by `apollo_enet_rx_hook` and passed to `NetMgr`), but unlike other CIG devices its
+`telnetd` is gated by `GOOGLE_ENGINEERING_BUILD == "yes"`. As a result the backdoor can only
+push the LOID / LOID password and trigger a factory reset — it cannot start telnet. The frame
+carries three TLV fields:
+
+| Type | Field        | Max length | sysfs path               |
+| ---- | ------------ | ---------- | ------------------------ |
+| 0x01 | IPv4 address | 4 bytes    | `/sys/ont/l2d/bgm/tip`     |
+| 0x02 | Username     | 16 bytes   | `/sys/ont/l2d/bgm/tuser`   |
+| 0x03 | Password     | 32 bytes   | `/sys/ont/l2d/bgm/tpasswd` |
+
+CIG stores its environment (the `Eep*` keys) in `mtd0` at offsets `0x60000` and `0x70000`,
+with offsets and CRC hardcoded in `MecMgr` and `libvos`.
+
 # Known Bugs
 
 The buffer size of the hardware is suboptimal: because of this the ONT is unable to work at full speed during uploads if the server is geographically and/or latency-wise far. There are no known problems if there is only one subscriber on the GPON tree. 
