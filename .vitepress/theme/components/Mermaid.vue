@@ -10,7 +10,15 @@ let counter = 0
 
 async function render() {
   const { default: mermaid } = await import('mermaid')
-  mermaid.initialize({ startOnLoad: false, theme: isDark.value ? 'dark' : 'default' })
+  const { fontFamily } = getComputedStyle(document.body)
+  // the boxes are measured on the text: the font of the site has to be there before
+  await Promise.all(['400', '700'].map((weight) => document.fonts.load(`${weight} 16px ${fontFamily}`))).catch(() => {})
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: isDark.value ? 'dark' : 'default',
+    fontFamily,
+    themeVariables: { fontFamily }
+  })
   const id = `mermaid-${Math.random().toString(36).slice(2)}-${counter++}`
   svg.value = (await mermaid.render(id, decodeURIComponent(props.code))).svg
 }
