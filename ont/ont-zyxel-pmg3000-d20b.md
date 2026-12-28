@@ -400,4 +400,6 @@ For more information, see the SFF-8472 Rev 11.0 specification.
 - [Rollback SFP Zyxel con il W3 HUB per risolvere il problema dell'upload cappato](https://forum.fibra.click/d/36541-rollback-sfp-zyxel-con-il-w3-hub-per-risolvere-il-problema-dellupload-cappato)
 - [Zyxel PMG3000-D20B firmware image files](https://gist.github.com/maurice-w/faeb60bf8201ce70391873bcb9059bc2)
 
+[^subunit]: The subunit are 10000 times smaller than the specified unit
+
 [^ponwiki-sps]: Chipset information sourced from [pon.wiki](https://pon.wiki/), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

@@ -1,0 +1,245 @@
+RTL9601C
+PRELOADER Bismarck 3.5
+II: SVN:4392c, Build_date:20120116, Toolkit:rsdk-4.8.5-5281-EB-2.6.30-u0.9.33-m32utb-150924
+II: Disable OCP Timeout Monitor
+II: Disable LX Timeout Monitor
+II: Enable Triple Synchronizer
+II:cg_cpu_clk_init doneII:cg_spif_clk_init doneGet prestate = 1 in the init stage...
+II: CPU 112MHz (450/4/0), MEM 400MHz, LX 200MHz, SPIF 25MHz
+II: NOR SPI-F... C22018/MMIO16-1/ModeC done
+AK: DRAM AUTO CALIBRATION
+AK: ZQ Calibration PassedAK: ZQ Calibration PassedAK: ZQ Calibration PassedAK: ZQ Calibration PassedAK: MR0: 0x00100b62
+AK: MR1: 0x00110040
+AK: MR2: 0x00120000
+AK: MR3: 0x00130000
+AK: clear dwdqor
+AK: bit:00, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001510)=0x61e0f00
+AK: bit:01, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001514)=0x61e0f00
+AK: bit:02, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(31):  (0xb8001518)=0x51e0f00
+AK: bit:03, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(31):  (0xb800151c)=0x51e0f00
+AK: bit:04, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001520)=0x61e0f00
+AK: bit:05, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(31):  (0xb8001524)=0x51e0f00
+AK: bit:06, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001528)=0x61e0f00
+AK: bit:07, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(31):  (0xb800152c)=0x51e0f00
+AK: bit:08, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001530)=0x61e0f00
+AK: bit:09, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001534)=0x61e0f00
+AK: bit:10, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(31):  (0xb8001538)=0x51e0f00
+AK: bit:11, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb800153c)=0x61e0f00
+AK: bit:12, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001540)=0x61e0f00
+AK: bit:13, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(31):  (0xb8001544)=0x51e0f00
+AK: bit:14, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001548)=0x61e0f00
+AK: bit:15, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(31):  (0xb800154c)=0x51e0f00
+AK: bit:16, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(29):  (0xb8001550)=0x1c0e00
+AK: bit:17, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(29):  (0xb8001554)=0x1c0e00
+AK: bit:18, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(29):  (0xb8001558)=0x1c0e00
+AK: bit:19, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(27):  (0xb800155c)=0x1a0d00
+AK: bit:20, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(29):  (0xb8001560)=0x1c0e00
+AK: bit:21, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(29):  (0xb8001564)=0x1c0e00
+AK: bit:22, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(29):  (0xb8001568)=0x1c0e00
+AK: bit:23, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(29):  (0xb800156c)=0x1c0e00
+AK: bit:24, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(29):  (0xb8001570)=0x1c0e00
+AK: bit:25, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001574)=0x1e0f00
+AK: bit:26, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(29):  (0xb8001578)=0x1c0e00
+AK: bit:27, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(29):  (0xb800157c)=0x1c0e00
+AK: bit:28, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(31):  (0xb8001580)=0x1e0f00
+AK: bit:29, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(31):  (0xb8001584)=0x1e0f00
+AK: bit:30, max_w_s(00), max_w_len(19), max_r_s(00), max_r_len(29):  (0xb8001588)=0x1c0e00
+AK: bit:31, max_w_s(00), max_w_len(17), max_r_s(00), max_r_len(29):  (0xb800158c)=0x1c0e00
+AK: DQ enable delay sync with DQ delay tap.
+    0xb80015D0=0x05050606, 0xb80015D4=0x05060506, 0xb80015D8=0x06050606, 0xb80015DC=0x05060506
+AK: Disable read after write function
+AK: dram auto calibrtaion is done
+II: MEM_PROBE_OK
+II: MEM_XLAT_OK
+II: MEM_TO_REG_OK
+II: MEM_CAL_OK
+II: Change Stack from 0x9f007ff8 to 0x80efffe0
+II: Enable FLASH_MAP1
+II: Decompressing U-Boot (0x81d00000 <- 0x9fc18080)... (235 KB <- 87 KB) OK
+II: Starting U-boot... 
+
+CIG Version: 3.04.11
+
+U-Boot 2011.12.NA-svn141204 (Dec 01 2020 - 16:14:23)
+
+Board: RTL9601C / CPU:112MHz / LX:200MHx / MEM:400MHz / Type:DDR2
+
+DRAM: 32 MB
+SPI-F: C22018/MMIO16-1/ModeX 1x16 MB (plr_flash_info @ 81d39ca4)
+*** Warning - bad CRC, using default environment
+
+--major = d0, minor = 2
+--major = d0, minor = 2
+*** !!! Check Result: EEPA and EEPB are all valid
+Net:   LUNA GMAC 
+Warning: eth device name has a space!
+
+swcore_init
+**************************************
+*                                    *
+*  KEY -- Enter console terminal     *
+*                                    *
+**************************************
+waiting for your select ...
+do_jffs2_fsload offset 0x80400000 loadaddr=0xb4088000..
+get loadbit 0,bootbit 0
+Get current Image = ImageB..
+
+Loading 'uImage' from  CRAMFS Partition 'imageb' to 0x80400000.
+
+Root Filesystem crc check successfully!
+
+### CRAMFS load complete: 730708 bytes loaded to 0x80400000
+
+PRODUCT:  sfu
+SS  :  noss
+DSP :  nodsp
+WIFI:  nowifi
+XDSL:  nodsl
+Software version:  R4.2.104.046
+bootargs:console=ttyS0,115200  root=/dev/mtdblock3 mtdparts=sflash:512K@0x0(Boot),0x180000@0x80000(Config),7M@0x200000(ImageA),7M@0x900000(ImageB) rootfstype=cramfs hasEeprom=0 5srst=0
+## Booting kernel from Legacy Image at 80400000 ...
+   Image Name:   Linux Kernel Image
+   Created:      2019-11-27   8:05:53 UTC
+   Image Type:   MIPS Linux Kernel Image (lzma compressed)
+   Data Size:    730644 Bytes = 713.5 KB
+   Load Address: 80000000
+   Entry Point:  80000000
+   Verifying Checksum ... OK
+   Uncompressing Kernel Image ... OK
+
+Starting kernel ...
+
+Linux version 2.6.30.9 (root@sh) (gcc version 4.4.6 (Realtek RSDK-1.5.6p2) ) #1 Wed Nov 27 16:05:49 CST 2019 [luna SDK V1.9.0]
+RTL9602C PLL
+CPU revision is: 0000dc02
+Determined physical RAM map:
+ memory: 01700000 @ 00000000 (usable)
+ memory: 00700000 @ 01800000 (usable)
+Zone PFN ranges:
+  Normal   0x00000000 -> 0x00001f00
+Movable zone start PFN for each node
+early_node_map[2] active PFN ranges
+    0: 0x00000000 -> 0x00001700
+    0: 0x00001800 -> 0x00001f00
+Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 7618
+Kernel command line: console=ttyS0,115200  root=/dev/mtdblock3 mtdparts=sflash:512K@0x0(Boot),0x180000@0x80000(Config),7M@0x200000(ImageA),7M@0x900000(ImageB) rootfstype=cramfs hasEeprom=0 5srst=0 uboot_version=V3.4.11 major=d0 minor=2
+root_dev_setup line 180 root: /dev/mtdblock3
+board major is 0xd0
+board minor is 0x2
+icache: 64kB/32B, dcache: 32kB/32B, scache: 0kB/0B
+NR_IRQS:128
+PID hash table entries: 128 (order: 7, 512 bytes)
+console [ttyS0] enabled
+Dentry cache hash table entries: 4096 (order: 2, 16384 bytes)
+Inode-cache hash table entries: 2048 (order: 1, 8192 bytes)
+Memory: 28164k/30720k available (1616k kernel code, 2556k reserved, 409k data, 88k init, 0k highmem)
+Calibrating delay loop... 112.23 BogoMIPS (lpj=561152)
+Mount-cache hash table entries: 512
+IMEM section size = 0x998
+net_namespace: 500 bytes
+NET: Registered protocol family 16
+bio: create slab <bio-0> at 0
+NET: Registered protocol family 2
+IP route cache hash table entries: 1024 (order: 0, 4096 bytes)
+TCP established hash table entries: 1024 (order: 1, 8192 bytes)
+TCP bind hash table entries: 1024 (order: 0, 4096 bytes)
+TCP: Hash tables configured (established 1024 bind 1024)
+TCP reno registered
+NET: Registered protocol family 1
+=================================
+CONFIG_LUNA_SOC_GPIO: gpio_init()
+=================================
+=================================
+luna_capabilities_init
+=================================
+=================================
+luna_wdt_init
+=================================
+JFFS2 version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+fuse init (API version 7.11)
+msgmni has been set to 55
+io scheduler noop registered
+io scheduler deadline registered
+io scheduler cfq registered (default)
+Serial: 8250/16550 driver, 1 ports, IRQ sharing disabled
+serial8250: ttyS0 at MMIO 0x0 (irq = 49) is a 16550A
+loop: module loaded
+PPP generic driver version 2.4.2
+NET: Registered protocol family 24
+nf_conntrack version 0.5.0 (480 buckets, 1920 max)
+ip_tables: (C) 2000-2006 Netfilter Core Team
+TCP cubic registered
+NET: Registered protocol family 17
+Realtek GPIO Driver for Flash Reload Default
+physmap platform flash device: 0b000000 at 14000000
+Luna SPI NOR FLASH G3 driver-MXIC/C22018/MMIO16-1 <5>master->name sflash
+cmd: cmdlinepart
+4 cmdlinepart partitions found on MTD device sflash
+Creating 4 MTD partitions on "sflash":
+0x000000000000-0x000000080000 : "Boot"
+0x000000080000-0x000000200000 : "Config"
+0x000000200000-0x000000900000 : "ImageA"
+0x000000900000-0x000001000000 : "ImageB"
+VFS: Mounted root (cramfs filesystem) readonly on device 31:3.
+Freeing unused kernel memory: 88k freed
+
+# num is 10,nothing need to do
+ONT>ssp attached memory at 2AC93000
+SSP read eqvid :GFLT210
+timer attached memory at 2AC93000
+Starting Application: 0x00002000, /bin/TimerMgr................Done.
+log attached memory at 2AC93000
+Starting Application: 0x00001000, /bin/LogMgr................Done.
+mmr attached memory at 2AC93000
+gMmrProductMajor=d0,gMmrProductMinor=2
+gMmrMainOpTbl[i].major=d0,gMmrMainOpTbl[i].minor=1
+gMmrProductMajor=d0,gMmrProductMinor=2
+gMmrMainOpTbl[i].major=d0,gMmrMainOpTbl[i].minor=2
+mmr_MainBrdInit, 745,  
+mmr_MainG97SInit, 671 , init gpio 
+insmod /lib/modules/2.6.30/kernel/drivers/mdr_dbg_mod.ko
+insmod success
+Starting Application: 0x00007000, /bin/MiscMgr................Done.
+ssp_UpgradeBoot
+starting to upgrade boot
+file[/lib/bu.en] length=188672
+Flash bootload versin is 3.04.11 
+Upgrading bootload versin is 3.04.11 
+Flash min version 0x[30343131] , boot upgrade 0x[30343131] is old
+Check base image file CRC ... cal_crc (536678a7) ori_crc (536678a7) Success.
+Mount Backup[/dev/mtdblock2] as cramfs...Success.
+major ID[0xd0] minor ID[0x2]
+mec attached memory at 2AC93000
+receive MMR_MSG_SET_ACTIVE_IMAGE_ID 
+receive MMR_MSG_SET_COMMIT_IMAGE_ID 
+Starting Application: 0x00003000, /bin/MecMgr................Done.
+pmr attached memory at 2AC93000
+Starting Application: 0x00004000, /bin/PonMgr................Done.
+net attached memory at 2AC93000
+VOS_RegisterEventListener:2559, Init event socket 8
+vos_OnKernelEvent:2491, Start receving event on socket 8
+Starting Application: 0x00009000, /bin/NetMgr................Done.
+emr attached memory at 2AC93000
+Starting Application: 0x00005000, /bin/EthMgr................Done.
+insmod /lib/modules/2.6.30/kernel/drivers/eth_drv.ko
+insmod success
+insmod /lib/modules/2.6.30/kernel/drivers/rtcore.ko
+insmod success
+insmod /lib/modules/2.6.30/kernel/drivers/rtk.ko
+insmod success
+insmod /lib/modules/2.6.30/kernel/drivers/gpon.ko
+Laser TX OFF
+insmod /lib/modules/2.6.30/kernel/drivers/rtdrv.ko
+insmod success
+insmod /lib/modules/2.6.30/kernel/drivers/enet_drv.ko
+insmod success
+insmod /lib/modules/2.6.30/kernel/drivers/l2_drv.ko
+Laser TX ON
+
+INFO: ALL APPs are ready.
+init all param done
+Preparing stress ...
+
+ONT>system
+ONT>[?1l>[26;1H

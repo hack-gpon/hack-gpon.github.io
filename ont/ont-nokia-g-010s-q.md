@@ -17,8 +17,10 @@ sdk: Realtek Luna SDK 1.9
 | ODM Product Code | G-97S                                                                                                             |
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x)                                                                     |
 | Flash            | 16 MB (Macronix MX25L12835F)                                                                                      |
-| RAM              | 32 MB                                                                                                             |
-| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                                                                                   |
+| RAM              | 32 MB (DDR2)                                                                                                      |
+| CPU Clock        | 112 MHz                                                                                                           |
+| Bootloader       | U-Boot 2011.12.NA-svn141204 (CIG 3.04.11)                                                                         |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0, cramfs)                                                                           |
 | SFP interfaces   | HSGMII                                                                                                            |
 | Optics           | SC/APC                                                                                                            |
 | IP address       | 192.168.100.1                                                                                                     |
@@ -39,5 +41,11 @@ This stick and the [D-Link DPN-100 Rev C1](/ont-d-link-dpn-100-rev-c1) are both 
 <!--@partial: ./_partials/ont-cig-g-97s.md-->
 
 <!--@partial: ./_partials/ont-nokia-useful-command.md-->
+
+## Boot log
+
+::: details Boot log (stock firmware, ImageB, R4.2.104.046)
+<<< ./serial_dump/nokia-g-010s-q-bootlog.txt
+:::
 
 <!--@partial: ./_partials/ont-cig-g-97s-links.md-->

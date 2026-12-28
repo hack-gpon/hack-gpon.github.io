@@ -24,11 +24,57 @@ Read on the D-Link DPN-100 Rev C1. The boot log of the Nokia G-010S-Q shows the 
 | mtd2 | 00700000 | 00010000  | "ImageA" |
 | mtd3 | 00700000 | 00010000  | "ImageB" |
 
-## Enable full telnet shell
+## Root shell via LAN telnet (factory mode unlock)
 
-With the firmware of the Nokia G-010S-Q, the full telnet and a second factory IP can be enabled by sending the [Nokia magic packet](https://github.com/YuukiJapanTech/CA8271x/blob/main/doc/rootShell.md#nokia-xs-010x-r).
+With the firmware of the Nokia G-010S-Q, full telnet and a root shell can be enabled over LAN by sending a [Nokia magic packet](https://github.com/YuukiJapanTech/CA8271x/blob/main/doc/rootShell.md#nokia-xs-010x-r) — no UART or SPI clip is needed.
 
-If the factory mode is enabled successfully, the second IP `192.168.188.1/24` is assigned to the SFP LAN interface: use this IP to log in to the privileged accounts.
+The `0xC199` Ethernet frame is caught by the `l2_drv.ko` kernel driver, which installs an ACL rule at boot to trap it. When the first 4 payload bytes are `00 00 00 01`, the driver raises a kernel event that `MecMgr` listens for. `MecMgr` then starts `telnetd`, adds a secondary IP `192.168.188.1/24` to the LAN interface, and writes `/tmp/.factory_test_en` to unlock factory-mode logins.
 
-The new login credentials are `ATE` / `CATS2388` and `ONTUSER` / `sha256 of SN formated as GPONa1b2c3d4` with GponCLI shell.
+::: warning
+Factory mode is volatile — a reboot clears it. Re-send the magic packet to get back in.
+:::
 
+### Step 1: Send the magic packet
+
+From a PC wired to the stick:
+
+```sh
+sudo python3 -c '
+from scapy.all import *
+[sendp(Ether(dst="ff:ff:ff:ff:ff:ff", type=0xc199)/Raw(load=b"\x00\x00\x00\x01" + b"\x00"*42), iface=i, count=1, verbose=False) for i in get_if_list() if i != "lo"]
+'
+```
+
+### Step 2: Join the 188 subnet and telnet in
+
+```sh
+sudo ip addr add 192.168.188.2/24 dev eth0
+telnet 192.168.188.1
+```
+
+::: info
+You must connect from the `192.168.188.0/24` subnet — the stick rejects `ONTUSER` logins from `192.168.100.0/24`.
+:::
+
+### Step 3: Log in
+
+Two accounts are available, both running GponCLI as `uid=0(root)`:
+
+| User       | Password                                                                 |
+| ---------- | ------------------------------------------------------------------------ |
+| `ATE`      | `CATS2388`                                                               |
+| `ONTUSER`  | SHA-256 of the serial in **lowercase** (e.g. `ALCLxxxxxxxx`, not uppercase) |
+
+The telnet login prompt prints the exact serial string used, e.g. `sn [ALCLxxxxxxxx]`. Hash it to get the `ONTUSER` password:
+
+```sh
+printf '%s' 'ALCLxxxxxxxx' | sha256sum
+```
+
+### Step 4: Drop to root shell
+
+```
+#ONT> system/shell
+# id
+uid=0(root) gid=0
+```
