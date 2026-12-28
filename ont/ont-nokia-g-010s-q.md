@@ -27,7 +27,7 @@ sdk: Realtek Luna SDK 1.9
 | Web Gui          | ✅ Port 80 (⚠️ *only available when the PON connection **IS NOT** estabilished*), user `admin`, password `1234`    |
 | Telnet           | ✅ user `admin`, password `1234`, but has access to limited GponSLID, full shell can be unlocked.                 |
 | SSH              |                                                                                                                   |
-| Serial           | ✅ 115200 baud, position of the pins not documented                                                                |
+| Serial           | ✅ 115200 baud                                                                                                     |
 | Form Factor      | miniONT SFP                                                                                                       |
 
 <NokiaName name="G-010S-Q" />
