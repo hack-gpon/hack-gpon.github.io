@@ -19,7 +19,7 @@ sdk: Realtek Luna SDK 1.9
 | Flash            | 16 MB (Macronix MX25L12835F)                                                                                      |
 | RAM              | 32 MB                                                                                                             |
 | System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                                                                                   |
-| SFP interfaces   |                                                                                                                   |
+| SFP interfaces   | HSGMII                                                                                                            |
 | Optics           | SC/APC                                                                                                            |
 | IP address       | 192.168.100.1                                                                                                     |
 | Web Gui          | ✅ Port 80 (⚠️ *only available when the PON connection **IS NOT** estabilished*), user `admin`, password `1234`    |
