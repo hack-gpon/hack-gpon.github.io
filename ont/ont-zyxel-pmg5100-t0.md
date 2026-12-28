@@ -58,3 +58,18 @@ If network upgrade isn't disabled by ISP branding [zyeng](https://github.com/bmo
 
 When both methods fail only option is to desolder the SPI flash and locate passwords inside U-Boot ENV.
 
+## Useful commands
+
+Once a shell is available, the `moscli` tool exposes the OMCI/GPON state:
+
+```sh
+moscli mibdump <id>       # dump an OMCI ME (like omcicli mib get)
+moscli fakeok on|off      # OMCI_FAKE_OK equivalent
+moscli show counter omci  # received / sent / error counters
+moscli appconfigdump      # GPON feature info
+moscli voipinfodump
+moscli iphostinfodump
+```
+
+Changes made this way usually do not persist across a reboot.
+
