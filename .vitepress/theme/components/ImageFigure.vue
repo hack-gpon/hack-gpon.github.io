@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
-import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { computed, ref } from 'vue'
+import Lightbox from './Lightbox.vue'
 
 /** Image stored in `public/assets/img/`, with an optional caption and link. */
 const props = defineProps<{
@@ -18,52 +19,20 @@ const webp = computed(() =>
 )
 const style = computed(() => (props.maxWidth ? { maxWidth: `${props.maxWidth}px` } : undefined))
 
-// Lightbox with the original image: click to zoom to 100% and scroll around, Esc to close
+// Lightbox with the original image: click to zoom to 100% and scroll around
 const open = ref(false)
-const zoomed = ref(false)
 // The WebP is shown while the original, which can weigh several MB, is loading
 const original = ref<string>()
-const scroller = ref<HTMLElement>()
 
 function show() {
   open.value = true
-  zoomed.value = false
   original.value = undefined
   const img = new Image()
   img.onload = () => {
     if (open.value) original.value = img.src
   }
   img.src = src.value
-  document.documentElement.style.overflow = 'hidden'
-  window.addEventListener('keydown', onKeydown)
 }
-
-function close() {
-  open.value = false
-  document.documentElement.style.overflow = ''
-  window.removeEventListener('keydown', onKeydown)
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'Escape') close()
-}
-
-// Zooms in keeping the clicked point in the middle of the screen
-async function toggleZoom(event: MouseEvent) {
-  const rect = (event.target as HTMLElement).getBoundingClientRect()
-  const x = (event.clientX - rect.left) / rect.width
-  const y = (event.clientY - rect.top) / rect.height
-  zoomed.value = !zoomed.value
-  if (!zoomed.value || !scroller.value) return
-  await nextTick()
-  const el = scroller.value
-  el.scrollLeft = x * el.scrollWidth - el.clientWidth / 2
-  el.scrollTop = y * el.scrollHeight - el.clientHeight / 2
-}
-
-onBeforeUnmount(() => {
-  if (open.value) close()
-})
 </script>
 
 <template>
@@ -83,14 +52,9 @@ onBeforeUnmount(() => {
     <figcaption v-if="caption" v-html="caption" />
   </figure>
 
-  <Teleport to="body">
-    <div v-if="open" class="lightbox" role="dialog" aria-modal="true" :aria-label="alt" @click.self="close">
-      <div ref="scroller" class="lightbox-scroller" :class="{ zoomed }" @click.self="close">
-        <img :src="original ?? webp ?? src" :alt="alt" @click="toggleZoom" />
-      </div>
-      <button class="lightbox-close" type="button" aria-label="Close" @click="close">×</button>
-    </div>
-  </Teleport>
+  <Lightbox v-if="open" v-slot="{ zoomed, toggleZoom }" :label="alt" @close="open = false">
+    <img class="lightbox-image" :class="{ zoomed }" :src="original ?? webp ?? src" :alt="alt" @click="toggleZoom" />
+  </Lightbox>
 </template>
 
 <style scoped>
@@ -117,21 +81,7 @@ onBeforeUnmount(() => {
   background-color: var(--vp-c-bg-soft);
 }
 
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background-color: rgba(0, 0, 0, 0.9);
-}
-
-.lightbox-scroller {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  overflow: auto;
-}
-
-.lightbox-scroller img {
+.lightbox-image {
   margin: auto;
   max-width: 100%;
   max-height: 100%;
@@ -139,26 +89,9 @@ onBeforeUnmount(() => {
   cursor: zoom-in;
 }
 
-.lightbox-scroller.zoomed img {
+.lightbox-image.zoomed {
   max-width: none;
   max-height: none;
   cursor: zoom-out;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 28px;
-  line-height: 40px;
-  color: #fff;
-  background-color: rgba(0, 0, 0, 0.5);
-}
-
-.lightbox-close:hover {
-  background-color: rgba(255, 255, 255, 0.2);
 }
 </style>
