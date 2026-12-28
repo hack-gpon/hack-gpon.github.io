@@ -322,6 +322,18 @@ test('the overall deadline bounds retries even when each local deadline is longe
     assert.ok(packets.every(bytes => bytes[1] === 1));
 });
 
+test('the overall deadline reached while writing gives the same error', async () => {
+    const receiver = new Receiver();
+    const writeBytes = receiver.writeBytes.bind(receiver);
+    receiver.writeBytes = async (bytes, deadline, signal) => {
+        if (bytes[0] === STX) while (Date.now() < deadline);
+        return writeBytes(bytes, deadline, signal);
+    };
+    await assert.rejects(run(receiver, sample(2000), {
+        transferTimeoutMs: 25, writeTimeoutMs: 1000
+    }), { code: 'YMODEM_TIMEOUT' });
+});
+
 test('constant unexpected input is bounded instead of extending the wait', async () => {
     const receiver = new Receiver({ initial: Array(4200).fill(0x41) });
     await assert.rejects(run(receiver, sample(50)), { code: 'YMODEM_PROTOCOL' });

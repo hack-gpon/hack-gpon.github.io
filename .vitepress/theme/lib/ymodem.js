@@ -193,6 +193,8 @@ export async function sendYmodem(io, data, {
         await sendPacket(packet(0, new Uint8Array(0), 128), 'the final batch header');
         return { bytesSent: data.length, retries };
     } catch (error) {
+        // The transport can notice the end of the overall time before checkTime does.
+        const expired = isTimeout(error) && Date.now() >= expires;
         if (started) {
             // Cancellation has to reach loady even when the operation's signal
             // is already aborted. Do not let cleanup replace the original error.
@@ -201,6 +203,7 @@ export async function sendYmodem(io, data, {
                     Date.now() + Math.min(writeTimeoutMs, 1000), new AbortController().signal);
             } catch {}
         }
+        if (expired) throw failure('YMODEM_TIMEOUT', 'The firmware transfer timed out.');
         throw error;
     }
 }
