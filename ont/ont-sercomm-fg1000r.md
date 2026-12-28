@@ -52,15 +52,6 @@ The device has a dedicated JFFS2 partition mounted at `/var/protect/` and expose
 encrypted configuration download; the 128 MB flash mostly holds padding, as the MIPS
 firmware fits comfortably in 16 MB even with dual boot.
 
-## Possible root methods
-
-Both of the following require desoldering the flash and a fair amount of work:
-
-- Replace `/var/protect/scftmgr` with a shell script that runs your payload and then launches
-  the renamed original binary.
-- Append a payload to `/var/config/run_customized_sdk.sh`, a stock feature present on most
-  Realtek devices.
-
 # Miscellaneous Links
 
-- [FG1000R flash dump and root notes](https://github.com/Troll338cz/CTN_GPON/tree/main/Sercomm/FG1000R)
+- [FG1000R flash dump and notes](https://github.com/Troll338cz/CTN_GPON/tree/main/Sercomm/FG1000R)
