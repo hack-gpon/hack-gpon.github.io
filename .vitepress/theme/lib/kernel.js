@@ -11,6 +11,7 @@
 export const kernelBranches = {
   '2.6.30': { released: '2009-06-10', last: '2.6.30.10', eol: '2009-12-04' },
   '2.6.32': { released: '2009-12-03', last: '2.6.32.71', eol: '2016-03-12', lts: true },
+  '2.6.34': { released: '2010-05-16', last: '2.6.34.15', eol: '2014-02-11', lts: true },
   '2.6.36': { released: '2010-10-20', last: '2.6.36.4', eol: '2011-02-17' },
   '3.4': { released: '2012-05-21', last: '3.4.113', eol: '2016-10-26', lts: true },
   '3.10': { released: '2013-06-30', last: '3.10.108', eol: '2017-11-05', lts: true },
