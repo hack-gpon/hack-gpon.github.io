@@ -217,6 +217,7 @@ mib set WAN_PHY_PORT 1 && mib commit
 ```
 # for the third rj45 port (ge3)
 mib set WAN_PHY_PORT 2 && mib commit
+```
 
 ```
 # for the last rj45 port (ge4)
@@ -258,7 +259,7 @@ reboot
 ## Enable Ethernet Ports
 ```
 # enable lan 1
-mib set SW_PORT_TBL.0.Enable 1 &&
+mib set SW_PORT_TBL.0.Enable 1 && mib commit
 # disable lan 1 power down state
 diag port set phy-force-power-down port 0 state disable 
 ```
