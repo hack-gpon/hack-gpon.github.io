@@ -181,41 +181,47 @@ mib set LAN_IP_ADDR 192.168.8.1
 ```
 # RJ45 Ethernet Mode
 mib set PON_MODE 0
-mib set WAN_PHY_PORT 0
+mib set WAN_PHY_PORT 0 && mib commit
 ```
 
 ```
 # GPON mode
 mib set WAN_PHY_PORT 5
-mib set PON_MODE 1
+mib set PON_MODE 1 && mib commit
 ```
 
 ```
 # EPON mode
 mib set WAN_PHY_PORT 5
-mib set PON_MODE 2
+mib set PON_MODE 2 && mib commit
 ```
 
 ```
 # Fiber Ethernet mode
 mib set WAN_PHY_PORT 5
-mib set PON_MODE 3
+mib set PON_MODE 3 && mib commit
 ```
 
 
 ## RJ45 Ethernet PON_MODE mapping:
 ```
 # for the first rj45 port (ge1)
-mib set WAN_PHY_PORT 0
+mib set WAN_PHY_PORT 0 && mib commit
+```
 
+```
 # for the 2nd rj45 port (ge2)
-mib set WAN_PHY_PORT 1
+mib set WAN_PHY_PORT 1 && mib commit
+```
 
+```
 # for the third rj45 port (ge3)
-mib set WAN_PHY_PORT 2
+mib set WAN_PHY_PORT 2 && mib commit
+```
 
+```
 # for the last rj45 port (ge4)
-mib set WAN_PHY_PORT 3
+mib set WAN_PHY_PORT 3 && mib commit
 ```
 
 
@@ -253,35 +259,42 @@ reboot
 ## Enable Ethernet Ports
 ```
 # enable lan 1
-mib set SW_PORT_TBL.0.Enable 1
+mib set SW_PORT_TBL.0.Enable 1 && mib commit
 # disable lan 1 power down state
 diag port set phy-force-power-down port 0 state disable 
+```
 
+```
 #enable lan 2
-mib set SW_PORT_TBL.1.Enable 1
+mib set SW_PORT_TBL.1.Enable 1 && mib commit
 # disable lan 2 power down state
 diag port set phy-force-power-down port 1 state disable
+```
 
+```
 # enable lan 3
-mib set SW_PORT_TBL.2.Enable 1
+mib set SW_PORT_TBL.2.Enable 1 && mib commit
 # disable lan 3 power down state
 diag port set phy-force-power-down port 2 state disable 
+```
 
+```
 #enable lan 4
-mib set SW_PORT_TBL.3.Enable 1
+mib set SW_PORT_TBL.3.Enable 1 && mib commit
 # disable lan 4 power down state
 diag port set phy-force-power-down port 3 state disable
-
-mib commit
 ```
 
 ## Enable WiFi
+
 ```
 # 5GHz
-mib set WLAN_MBSSIB_TBL.0.wlanDisabled 0
+mib set WLAN_MBSSIB_TBL.0.wlanDisabled 0 && mib commit && sysconf multi_ap_wlan_reinit
+```
+
+```
 # 2.4GHz
-mib set WLAN1_MBSSIB_TBL.0.wlanDisabled 0
-sysconf multi_ap_wlan_reinit
+mib set WLAN1_MBSSIB_TBL.0.wlanDisabled 0 && mib commit && sysconf multi_ap_wlan_reinit
 ```
 
 # Teardown and other photos

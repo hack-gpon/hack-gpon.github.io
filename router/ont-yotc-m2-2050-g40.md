@@ -221,35 +221,37 @@ mib set LAN_IP_ADDR 192.168.8.1
 ```
 # RJ45 Ethernet Mode
 mib set PON_MODE 0
-mib set WAN_PHY_PORT 0
+mib set WAN_PHY_PORT 0 && mib commit
 ```
 
 ```
 # GPON mode
 mib set WAN_PHY_PORT 5
-mib set PON_MODE 1
+mib set PON_MODE 1 && mib commit
 ```
 
 ```
 # EPON mode
 mib set WAN_PHY_PORT 5
-mib set PON_MODE 2
+mib set PON_MODE 2 && mib commit
 ```
 
 ```
 # Fiber Ethernet mode
 mib set WAN_PHY_PORT 5
-mib set PON_MODE 3
+mib set PON_MODE 3 && mib commit
 ```
 
 
 ## RJ45 Ethernet PON_MODE mapping:
 ```
-#for the first rj45 port (ge1)
-mib set WAN_PHY_PORT 0
+# for the first rj45 port (ge1)
+mib set WAN_PHY_PORT 0 && mib commit
+```
 
-#for the 2nd rj45 port (ge2)
-mib set WAN_PHY_PORT 1
+```
+# for the 2nd rj45 port (ge2)
+mib set WAN_PHY_PORT 1 && mib commit
 ```
 
 ## Checking the currently active image
@@ -282,30 +284,33 @@ ubiupdatevol /dev/ubi0_4 /tmp/ubi0_2
 ```
 reboot
 ```
-
 ## Enable Ethernet Ports
 ```
-# enable lan1
-mib set SW_PORT_TBL.0.Enable 1
-# disable lan1 power down state
+# enable lan 1
+mib set SW_PORT_TBL.0.Enable 1 && mib commit
+# disable lan 1 power down state
 diag port set phy-force-power-down port 0 state disable 
+```
 
+```
 #enable lan 2
-mib set SW_PORT_TBL.1.Enable 1
+mib set SW_PORT_TBL.1.Enable 1 && mib commit
 # disable lan 2 power down state
 diag port set phy-force-power-down port 1 state disable
-
-mib commit
 ```
 
 ## Enable WiFi
+
 ```
 # 5GHz
-mib set WLAN_MBSSIB_TBL.0.wlanDisabled 0
-# 2.4GHz
-mib set WLAN1_MBSSIB_TBL.0.wlanDisabled 0
-wlan_apply restart
+mib set WLAN_MBSSIB_TBL.0.wlanDisabled 0 && mib commit && sysconf multi_ap_wlan_reinit
 ```
+
+```
+# 2.4GHz
+mib set WLAN1_MBSSIB_TBL.0.wlanDisabled 0 && mib commit && sysconf multi_ap_wlan_reinit
+```
+
 
 # Teardown and other photos
 <ImageFigure file="yotc-m2-2050-g40-pcb-top-b21.jpg" alt="YOTC M2-2050-G40 PCB Top (newer revision with RTL9607Cv2)" caption="YOTC M2-2050-G40 PCB Top (newer revision with RTL9607Cv2)" />
