@@ -1,0 +1,1345 @@
+
+QFP IC
+Xtal:1
+DDR3 init.
+DRAMC init done. 
+Calculate size.
+DRAM size=256MB
+Set new TRFC.
+ddr-900
+
+
+
+7528DRAMC V1.6 (0)
+
+
+Press 'x' or 'b' key in 1 secs to enter or skip bootloader upgrade.
+
+
+EN7528 at Thu 14 Mar 2024 03:05:41 PM CST version 1.1 free bootbase
+
+Set SPI Clock to 40 Mhz
+spi_nand_probe: mfr_id=0xc8, dev_id=0x1
+Using Flash ECC.
+Detected SPI NAND Flash : _SPI_NAND_DEVICE_ID_F50L1G41LB, Flash Size=0x8000000
+bmt pool size: 81 
+BMT & BBT Init Success 
+
+ GE Rext AnaCal ERROR!   
+
+
+Press any key in 3 secs to enter boot command mode.
+........................................................
+
+
+>>>> CTC: boot_flag_addr: 6fc0000; flag: -49
+
+>>>> CTC: boot_flag_addr: 6fc0000; flag: -49
+
+
+
+==> boot flag = 0
+Decompress to 80002000 free_mem_ptr=8134E0B0 free_mem_ptr_end=807B0000
+from main
+Uncompressing [LZMA] ...  done.
+Initializing cgroup subsys cpuset
+Initializing cgroup subsys cpu
+Initializing cgroup subsys cpuacct
+Linux version 3.18.21 (qijin@skyworth) (gcc version 4.6.3 (Buildroot 2015.08.1) ) #10 SMP Mon Mar 4 14:26:11 CST 2024
+__l2cmem:0x8075b0e0, _l2cmem_end:0x8075b0e0, l2cmem_size:0 Bytes
+memsize:240MB
+EcoNet EN7528 SOC prom init
+bootconsole [early0] enabled
+CPU0 revision is: 0001992f (MIPS 1004Kc)
+Determined physical RAM map:
+ memory: 0effe000 @ 00002000 (usable)
+Wasting 64 bytes for tracking 2 unused pages
+Zone ranges:
+  Normal   [mem 0x00002000-0x0effffff]
+Movable zone start for each node
+Early memory node ranges
+  node   0: [mem 0x00002000-0x0effffff]
+Initmem setup node 0 [mem 0x00002000-0x0effffff]
+Detected 3 available secondary CPU(s)
+Primary instruction cache 32kB, VIPT, 4-way, linesize 32 bytes.
+Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+PERCPU: Embedded 9 pages/cpu @811e3000 s5952 r8192 d22720 u36864
+Built 1 zonelists in Zone order, mobility grouping on.  Total pages: 60958
+Kernel command line: 
+PID hash table entries: 1024 (order: 0, 4096 bytes)
+Dentry cache hash table entries: 32768 (order: 5, 131072 bytes)
+Inode-cache hash table entries: 16384 (order: 4, 65536 bytes)
+Writing ErrCtl register=0002228e
+Readback ErrCtl register=0002228e
+nmi base is 81244200
+Memory: 231772K/245752K available (7524K kernel code, 1294K rwdata, 1620K rodata, 228K init, 871K bss, 13980K reserved)
+SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+Hierarchical RCU implementation.
+NR_IRQS:64
+
+
+
+tc3162_time_init: Init bus timeout and watchdog
+
+
+set rbus timeout as NMI then enable it
+CPU frequency 900.00 MHz
+plat_time_init: Entered, mips_timer_ack ptr is [80008024]
+
+
+ Using 200.000 MHz high precision timer.
+r4k_clockevent_init: setup_irq OK, irq is [52]
+
+
+console [ttyS0] enabled
+console [ttyS0] enabled
+bootconsole [early0] disabled
+bootconsole [early0] disabled
+Calibrating delay loop... 591.87 BogoMIPS (lpj=2959360)
+pid_max: default: 32768 minimum: 301
+Security Framework initialized
+Mount-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes)
+Initializing cgroup subsys devices
+Initializing cgroup subsys freezer
+Initializing cgroup subsys debug
+34K sync es set to 0.
+Config7: 0x80090500
+launch: starting cpu1
+launch: cpu1 gone!
+Primary instruction cache 32kB, VIPT, 4-way, linesize 32 bytes.
+Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+CPU1 revision is: 0001992f (MIPS 1004Kc)
+Synchronize counters for CPU 1: done.
+launch: starting cpu2
+launch: cpu2 gone!
+Primary instruction cache 32kB, VIPT, 4-way, linesize 32 bytes.
+Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+CPU2 revision is: 0001992f (MIPS 1004Kc)
+Synchronize counters for CPU 2: done.
+launch: starting cpu3
+launch: cpu3 gone!
+Primary instruction cache 32kB, VIPT, 4-way, linesize 32 bytes.
+Primary data cache 32kB, 4-way, PIPT, no aliases, linesize 32 bytes
+MIPS secondary cache 256kB, 8-way, linesize 32 bytes.
+CPU3 revision is: 0001992f (MIPS 1004Kc)
+Synchronize counters for CPU 3: done.
+Brought up 4 CPUs
+NET: Registered protocol family 16
+PCIe 7528 PHY init  
+PCIe driver version: 7528.1.20181122
+EN7528 pcie_init
+check pcie link up status: 
+isRC0_LINKUP=1 
+isRC1_LINKUP=1 
+registering PCI controller with io_map_base unset
+Initializing Ecnt Event Netlink Socket
+
+
+Initializing Econet Event Netlink Socket nl_sk = 8ed22c00
+
+
+usbcore: registered new interface driver usbfs
+usbcore: registered new interface driver hub
+usbcore: registered new device driver usb
+PCI host bridge to bus 0000:00
+pci_bus 0000:00: root bus resource [mem 0x20000000-0x2fffffff]
+pci_bus 0000:00: root bus resource [io  0x1f600000-0x1f61ffff]
+pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+pci 0000:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+pci 0000:00:01.0: bridge configuration invalid ([bus 00-00]), reconfiguring
+pci 0000:00:00.0: BAR 8: assigned [mem 0x20000000-0x200fffff]
+pci 0000:00:01.0: BAR 8: assigned [mem 0x20100000-0x202fffff]
+pci 0000:01:00.0: BAR 0: assigned [mem 0x20000000-0x200fffff]
+pci 0000:00:00.0: PCI bridge to [bus 01]
+pci 0000:00:00.0:   bridge window [mem 0x20000000-0x200fffff]
+pci 0000:02:00.0: BAR 0: assigned [mem 0x20100000-0x201fffff 64bit pref]
+pci 0000:02:00.0: BAR 2: assigned [mem 0x20200000-0x20203fff 64bit pref]
+pci 0000:02:00.0: BAR 4: assigned [mem 0x20204000-0x20204fff 64bit pref]
+pci 0000:00:01.0: PCI bridge to [bus 02]
+pci 0000:00:01.0:   bridge window [mem 0x20100000-0x202fffff]
+NET: Registered protocol family 8
+NET: Registered protocol family 20
+Switched to clocksource MIPS
+NET: Registered protocol family 2
+TCP established hash table entries: 2048 (order: 1, 8192 bytes)
+TCP bind hash table entries: 2048 (order: 2, 16384 bytes)
+TCP: Hash tables configured (established 2048 bind 2048)
+TCP: reno registered
+UDP hash table entries: 256 (order: 1, 8192 bytes)
+UDP-Lite hash table entries: 256 (order: 1, 8192 bytes)
+NET: Registered protocol family 1
+
+ mt7512_pcie_fixup: 0x1438 = 20000014 
+ mt7512_pcie_fixup: 0x3438 = 20100015 
+ mt7512_pcie_rc1_retrain: 80 = 0147dc12 80 = 01608c12
+RC1 Link Traing Result: 10120008
+TC3162 hardware watchdog module loaded.
+futex hash table entries: 1024 (order: 4, 65536 bytes)
+squashfs: version 4.0 (2009/01/31) Phillip Lougher
+jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+fuse init (API version 7.23)
+msgmni has been set to 452
+io scheduler noop registered (default)
+ttyS0 at I/O 0xbfbf0003 (irq = 5, base_baud = 7200) is a TC3162
+ECNT ring buffer init success
+brd: module loaded
+
+SPI Flash Init Start
+Found no SPI flash device
+IS_SPIFLASH=0x0, IS_NANDFLASH=0x1, (0xBFA10114)=0x6)
+Set SPI Clock to 40 Mhz
+spi_nand_probe: mfr_id=0xc8, dev_id=0x1
+Using Flash ECC.
+Detected SPI NAND Flash : _SPI_NAND_DEVICE_ID_F50L1G41LB, Flash Size=0x8000000
+spi nand flash
+tc3162: flash device 0x01000000 at 0x1c000000
+EN7512 mtd init: spi nand probe enter
+[spi_nand_setup] : Enter 
+nand: device found, Manufacturer ID: 0xc8, Chip ID: 0x01
+nand: Unknown _SPI_NAND_DEVICE_ID_F50L1G41LB
+nand: 128MiB, SLC, page size: 2048, OOB size: 64
+nand_scan_ident ok
+[spi_nand_setup]: chip size =  0x8000000, erase_shift=0x11
+bmt pool size: 81 
+BMT & BBT Init Success 
+
+parsing <0[bootloader],0[romfile],32m[tclinux],32m[tclinux_slave],8m[config],20m[ubifs]>
+partition 9: name <ubifs>, offset ffffffff, size 1400000, mask flags 0
+partition 8: name <config>, offset ffffffff, size 800000, mask flags 0
+partition 7: name <tclinux_slave>, offset ffffffff, size 2000000, mask flags 0
+partition 4: name <tclinux>, offset ffffffff, size 2000000, mask flags 0
+partition 1: name <romfile>, offset ffffffff, size fffffffe, mask flags 0
+partition 0: name <bootloader>, offset ffffffff, size fffffffe, mask flags 0
+Creating 11 MTD partitions on "EN7512-SPI_NAND":
+0x000000000000-0x000000040000 : "bootloader"
+0x000000040000-0x000000080000 : "romfile"
+0x000000080000-0x00000045b16c : "kernel"
+mtd: partition "kernel" doesn't end on an erase block -- force read-only
+0x00000045b16c-0x00000106b16c : "rootfs"
+mtd: partition "rootfs" doesn't start on an erase block boundary -- force read-only
+0x000000080000-0x000002080000 : "tclinux"
+0x000002080000-0x00000245b16c : "kernel_slave"
+mtd: partition "kernel_slave" doesn't end on an erase block -- force read-only
+0x00000245b16c-0x00000306b16c : "rootfs_slave"
+mtd: partition "rootfs_slave" doesn't start on an erase block boundary -- force read-only
+0x000002080000-0x000004080000 : "tclinux_slave"
+0x000004080000-0x000004880000 : "config"
+0x000004880000-0x000005c80000 : "ubifs"
+0x000006dc0000-0x000007000000 : "reservearea"
+
+
+
+rootfs
+PPP generic driver version 2.4.2
+PPP BSD Compression module registered
+PPP Deflate Compression module registered
+PPP MPPE Compression module registered
+NET: Registered protocol family 24
+register rtpci
+PCI: Enabling device 0000:00:01.0 (0000 -> 0002)
+PCI: Enabling device 0000:02:00.0 (0000 -> 0002)
+
+
+=== pAd = c0181000, size = 7341632 ===
+
+<-- RTMPAllocAdapterBlock, Status=0
+pAd->PciHif.CSRBaseAddress =0xc0080000, csr_addr=0xc0080000!
+RTMPInitPCIeDevice():device_id=0x7663
+mt_pci_chip_cfg(): HWVer=0x8b10, FWVer=0x8a01, pAd->ChipID=0x7663
+mt7663_init()-->
+<--mt7663_init()
+<-- RTMPAllocTxRxRingMemory, Status=0
+Cmm_wpa.c netlink_init !
+
+
+FailSta_net_link: create netlink socket ok.
+USB driver version: 7528.2.20181130
+7528 USB PHY config, enable port0 port1
+port 0 u2_slew_rate_cal_7528
+FM_OUT value = 135(0x00000087)
+SR calibration value = 4
+port 1 u2_slew_rate_cal_7528
+FM_OUT value = 134(0x00000086)
+SR calibration value = 4
+xhci-hcd xhci-hcd.0: xHCI Host Controller
+xhci-hcd xhci-hcd.0: new USB bus registered, assigned bus number 1
+xhci-hcd xhci-hcd.0: irq 10, io mem 0x1fb90000
+hub 1-0:1.0: USB hub found
+hub 1-0:1.0: 2 ports detected
+xhci-hcd xhci-hcd.0: xHCI Host Controller
+xhci-hcd xhci-hcd.0: new USB bus registered, assigned bus number 2
+hub 2-0:1.0: USB hub found
+hub 2-0:1.0: 1 port detected
+usbcore: registered new interface driver cdc_acm
+cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+usbcore: registered new interface driver usbserial
+usbcore: registered new interface driver usbserial_generic
+usbserial: USB Serial support registered for generic
+usbcore: registered new interface driver cypress_m8
+usbserial: USB Serial support registered for DeLorme Earthmate USB
+usbserial: USB Serial support registered for HID->COM RS232 Adapter
+usbserial: USB Serial support registered for Nokia CA-42 V2 Adapter
+usbcore: registered new interface driver ftdi_sio
+usbserial: USB Serial support registered for FTDI USB Serial Device
+hidraw: raw HID events driver (C) Jiri Kosina
+usbcore: registered new interface driver usbhid
+usbhid: USB HID core driver
+Netfilter messages via NETLINK v0.30.
+nf_conntrack version 0.5.0 (3621 buckets, 14484 max)
+ddos attack module init...
+ddos attack module init ok!
+ctnetlink v0.93: registering with nfnetlink.
+nf_conntrack_rtsp v0.7 loading
+nf_nat_rtsp v0.7 loading
+nf_tables: (c) 2007-2009 Patrick McHardy <kaber@trash.net>
+nf_tables_compat: (c) 2012 Pablo Neira Ayuso <pablo@netfilter.org>
+ip_tables: (C) 2000-2006 Netfilter Core Team
+ipt_CLUSTERIP: ClusterIP Version 0.8 loaded successfully
+TCP: cubic registered
+NET: Registered protocol family 10
+ip6_tables: (C) 2000-2006 Netfilter Core Team
+sit: IPv6 over IPv4 tunneling driver
+NET: Registered protocol family 17
+bridge: automatic filtering via arp/ip/ip6tables has been deprecated. Update your scripts to load br_netfilter if you need this.
+8021q: 802.1Q VLAN Support v1.8
+tc3162ser_startup 
+
+
+
+
+
+
+
+
+VFS: Mounted root (squashfs filesystem) readonly on device 31:3.
+Freeing unused kernel memory: 228K (80a57000 - 80a90000)
+open /proc/tc3162/dbg_msg fail
+open /proc/tc3162/dbg_msg fail
+busybox init and set aff=8=
+tc3162ser_startup 
+tc3162ser_startup 
+
+init started:  BusyBox v1.00 (2024.03.14-06:11+0000) multi-call binary
+tc3162ser_startup 
+chmod: /userfs/profile.cfg: Read-only file system
+Ebtables v2.0 registered
+insmod: cannot open module `/lib/modules/3.18.21/kernel/net/netfilter/xt_layer7.ko': No such file or directory
+insmod: cannot open module `/lib/modules/3.18.21/kernel/net/ipv4/netfilter/ipt_REDIRECT.ko': No such file or directory
+jffs2: Empty flash at 0x0024a078 ends at 0x0024a800
+jffs2: Empty flash at 0x002525fc ends at 0x00252800
+mount ubifs jffs2 success!
+chmod: /userfs/profile.cfg: Read-only file system
+mtd[readflash]:device=reservearea tclen=262144 tcoffset=1310720
+Unlocking reservearea ...
+Reading from reservearea to /tmp/prolinecwmppararead ... 
+
+00000000h: DC 05 A7 04 13 01 F4 04 FF FF FF FF AA 00 54 57
+00000010h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000020h: 18 00 27 00 FF FF FF FF FF FF FF FF 01 00 00 00
+00000030h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000040h: 3F 4F B7 00 FF FF FF FF FF FF FF FF FF FF FF FF
+00000050h: C0 0F 10 27 78 01 E8 03 27 00 64 00 FF FF FF FF
+00000060h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000070h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000080h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+00000090h: FF FF FF FF 01 07 05 07 FF FF FF FF FF FF FF FF
+000000a0h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+000000b0h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+000000c0h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+000000d0h: FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF
+000000e0h: 00MAXNET DPI interface Loaded
+jffs2: notice: (79) check_node_data: wrong data CRC in data node at 0x0025623c: read 0x8f37763c, calculated 0xc51c4991.
+jffs2: notice: (79) check_node_data: wrong data CRC in data node at 0x00251dd8: read 0x8f37763c, calculated 0xe7078429.
+insmod: cannot open module `/lib/modules/tcfullcone.ko': No such file or directory
+module_sel: module license 'unspecified' taints kernel.
+Disabling lock debugging due to kernel taint
+vtag_drv_init
+
+
+
+tc_multiwan version: tcsmux V1.1.0.0 (May  7 2020-18:00:34).
+
+
+
+tcportbind version: tcportbind V1.1.0.0 (May  7 2020-18:00:37).
+TCSUPPORT_IPV6
+
+url_filter_init
+TC3162 LED Manager 0.1 init
+
+
+
+tcledctrl version: tcledctrl V1.1.0.0 (Mar 14 2024-14:06:10).
+led path:/userfs/led.conf
+
+
+############################hardware_version=22
+tccicmd V1.1.0.0 (Mar 14 2024-14:06:12)
+
+
+
+SIFMaster 0.1 init
+
+
+===== Interface 0 is ON =====
+
+
+
+Register sifm cmd
+
+
+
+soft_ratelimit_init
+mtd[readflash]:device=romfile tclen=65536 tcoffset=0
+Unlocking random: nonblocking pool is initialized
+romfile ...
+Reading from romfile to /tmp/var/romfile.cfg~~ ... 
+Adapter_Interrupts_Init: Successfully hooked IRQ 8
+
+Adapter_Interrupts_Init: call back registeredAdapter_EIP93_Init: CmdRing_Handle=8dd50ffc
+Adapter_EIP93_Init: ResRing_Handle=8dd50ff8
+Adapter: Successfully initialized EIP93v2 in ARM mode
+PEC_Init: PRNG is initialized
+svchost_parse_print_conf: Path = /lib/libcfg_clisvc.so 
+svchost_parse_print_conf: Entry = svc_cfg_main 
+svchost_parse_print_conf: Param = 111 
+@@@@@svc_cfg_start: ........ 
+Load cfg from file [/var/romfile.cfg] ..... 
+svchost_parse_print_conf: Path = /lib/libpon_svc.so 
+svchost_parse_print_conf: Entry = svc_pon_main 
+svchost_parse_print_conf: Param = 111 
+ctromfile.cfg
+svchost_parse_print_conf: Path = /lib/libwan_svc.so 
+svchost_parse_print_conf: Entry = svc_wan_main 
+svchost_parse_print_conf: Param = 111 
+svc_pon_int: ...... reg event ok 
+svc_pon_int: ...... reg method ok 
+svchost_parse_print_conf: Path = /lib/libwlan_svc.so 
+svchost_parse_print_conf: Entry = svc_wlan_main 
+svchost_parse_print_conf: Param = 111 
+svc_wan_init: ...... reg event ok 
+@@@@@cfg svc load done, 100 ms
+svchost_parse_print_conf: Path = /lib/libwan_related_svc.so 
+svchost_parse_print_conf: Entry = svc_wan_related_main 
+svchost_parse_print_conf: Param = 111 
+insmod ETH_LAN driver
+svchost_parse_print_conf: Path = /lib/libother_svc.so 
+svchost_parse_print_conf: Entry = svc_other_main 
+svchost_parse_print_conf: Param = 111 
+svc_wlan_init: ...... reg event ok 
+svc_wan_related_init: ...... reg event ok 
+svc_other_init: ...... reg event ok 
+mtd[readflash]:device=reservearea tclen=1 tcoffset=2097152
+Unlocking reservearea ...
+error GPON_ONU Version:V2.0.0.1; bootflag:-49
+
+Reading from reservearea to /tmp/dual_image_boot_flag ... 
+svchost_parse_print_conf: Path = /lib/libcentral_ctrl_svc.so 
+svchost_parse_print_conf: Entry = svc_central_ctrl_main 
+svchost_parse_print_conf: Param = 111 
+mtd[readflash]:device=reservearea tclen=262144 tcoffset=1310720
+Unlocking reservearea ...
+Reading from reservearea to /tmp/prolinecwmppararead ... 
+svc_centrl_ctrl_init: ...... reg event ok 
+PID=233 event receive pthread_create OK, keep going......
+macType = 0
+netif_napi_add() called with weight 256 on device lan_int2_if
+svchost_parse_print_conf: Path = /lib/libmesh_svc.so 
+svchost_parse_print_conf: Entry = svc_mesh_main 
+svchost_parse_print_conf: Param = 111 
+Check romfile pass!
+
+
+cfg sync sn to xpon modules!
+svc_cfg_sync_sn_to_xpon: gponmgr_lib_set_sn is fail !!
+Unlocking reservearea ...
+Erase one sector from 0x80000 of reservearea ... 
+tcoffset:0x80000,mtdInfo.size:0x240000 size-1:1ffff
+enter real action ----- tcoffset:0x80000
+[e]svc_mesh reg event ok
+mtd[writeflash]:device=reservearea tclen=262144 tcoffset=524288 tcfilelen =0
+Unlocking reservearea ...
+Writing from /dev/mtdblock1 to reservearea ... 
+enter real action -----tclen:0x40000,tcoffset:0x80000
+writeflash: write 0 'st sector,start from 0x80000,0x20000 bytes
+ether.c:v1.00-NAPI 29.Mar.2015
+eth0: FE MAC Ethernet address: 08:4F:66:BA:5B:06
+Use Internal switch ,type 10
+[e][w]enter real action -----tclen:0x20000,tcoffset:0xa0000
+writeflash: write 1 'st sector,start from 0xa0000,0x20000 bytes
+[e][w]writeflash: total write 0x4checkprolinevalid is not in FactoryMode, return.
+0000 bytes
+
+@@@@@svc_cfg_start: ........ ok [20001030]! 
+tcPhyVerLookUp 2529 9491 
+ 7528 Ge, 
+ [tcPhyInit] in  [tcPhyInit] out , r31 = (9, 0x0) 
+
+
+ 7528 GbE eco_rev (0x1) &0xff(0x1)
+
+
+ GE Rxet cal (1)(1)(1)(0x1f)  
+
+
+  GE Rext AnaCal Done! (2)(0x1e)  
+
+
+  GE Rext AnaCal Done! (2)(0x1e)  
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+ GE Tx offset AnaCal Done! (1)(0x1)  
+
+
+ GE Tx offset AnaCal Done! (3)(0x3)  
+
+
+ GE Tx offset AnaCal Done! (1)(0x1)  
+
+
+ GE Tx offset AnaCal Done! (2)(0x2)  
+
+
+ GE Tx amp AnaCal Done! (14) (0x12)
+
+
+ GE Tx amp AnaCal Done! (12) (0x14)
+
+
+ GE Tx amp AnaCal Done! (10) (0x16)
+
+
+ GE Tx amp AnaCal Done! (17) (0xf)
+
+
+tcPhyVerLookUp 2529 9491 
+ 7528 Ge, 
+ [tcPhyInit] in  [tcPhyInit] out , r31 = (10, 0x0) 
+
+
+ 7528 GbE eco_rev (0x1) &0xff(0x1)
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (31) (0x1f) 
+
+
+  GE R45 AnaCal Done! (1) (0x2d)(0xad) 
+
+
+ GE Tx offset AnaCal Done! (2)(0x2)  
+
+
+ GE Tx offset AnaCal Done! (3)(0x3)  
+
+
+ GE Tx offset AnaCal Done! (5)(0x5)  
+
+
+ GE Tx offset AnaCal Done! (2)(0x2)  
+
+
+ GE Tx amp AnaCal Done! (10) (0x16)
+
+
+ GE Tx amp AnaCal Done! (8) (0x18)
+
+
+ GE Tx amp AnaCal Done! (9) (0x17)
+
+
+ GE Tx amp AnaCal Done! (8) (0x18)
+
+
+tcPhyVerLookUp 2529 9491 
+ 7528 Ge, 
+ [tcPhyInit] in  [tcPhyInit] out , r31 = (11, 0x0) 
+
+
+ 7528 GbE eco_rev (0x1) &0xff(0x1)
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (31) (0x1f) 
+
+
+  GE R45 AnaCal Done! (1) (0x2d)(0xad) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+ GE Tx offset AnaCal Done! (3)(0x3)  
+
+
+ GE Tx offset AnaCal Done! (5)(0x5)  
+
+
+ GE Tx offset AnaCal Done! (2)(0x22)  
+
+
+ GE Tx offset AnaCal Done! (4)(0x4)  
+
+
+ GE Tx amp AnaCal Done! (19) (0xd)
+
+
+ GE Tx amp AnaCal Done! (14) (0x12)
+
+
+ GE Tx amp AnaCal Done! (16) (0x10)
+
+
+ GE Tx amp AnaCal Done! (18) (0xe)
+
+
+tcPhyVerLookUp 2529 9491 
+ 7528 Ge, 
+ [tcPhyInit] in  [tcPhyInit] out , r31 = (12, 0x0) 
+
+
+ 7528 GbE eco_rev (0x1) &0xff(0x1)
+
+
+  GE R45 zcal_idx (31) (0x1f) 
+
+
+  GE R45 AnaCal Done! (1) (0x2d)(0xad) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+  GE R45 zcal_idx (30) (0x1e) 
+
+
+  GE R45 AnaCal Done! (2) (0x2e)(0xae) 
+
+
+ GE Tx offset AnaCal Done! (3)(0x3)  
+
+
+ GE Tx offset AnaCal Done! (2)(0x2)  
+
+
+ GE Tx offset AnaCal Done! (5)(0x5)  
+
+
+ GE Tx offset AnaCal Done! (4)(0x4)  
+
+
+ GE Tx amp AnaCal Done! (18) (0xe)
+
+
+ GE Tx amp AnaCal Done! (12) (0x14)
+
+
+ GE Tx amp AnaCal Done! (13) (0x13)
+
+
+ GE Tx amp AnaCal Done! (1) (0x21)
+
+
+eth0: starting interface.
+netif_start_queue
+macType = 0
+###############gpio 16 1, gpio 23 1######################
+E3 patched
+EN7571 found!
+FLASH matrix got
+PWRADC offset = 0x377c
+PWRADC ready
+BG 1.76V = 0x285
+BG 0.875V = 0x143
+RSSI_Vref = 0x211
+RSSI_V = 0x294
+eFuse value = 0xfd
+eFuse offset = 0.9'C
+Start GPON Tx Calibration
+RGS_T0C = 0x54
+RGS_T1C = 0x57
+APD initialization done
+Initial current loaded
+PWR/ER loaded
+TIASD = 0x30
+Rx LOS is set
+Internal DDMI Enabled
+KT Enabled
+EN7571 Initialization Done!
+PON PHY driver version is 190624.107.8
+xPON driver initialization
+Alloc data struct memory successful, 35456
+XPON Mapping Module init OK!
+device eth0 entered promiscuous mode
+@@@factory test@@@, disable igmp all
+pon_vlan_init
+
+
+
+Multi Lan port
+
+ initilize xpon igmp module....done!
+pon_mac_filter_init
+
+
+
+Multi Lan portinsmod: cannot open module `/lib/modules/brg_shortcut.ko': No such file or directory
+
+
+qos_discipline_initinsmod: cannot open module `/lib/modules/3.18.21/kernel/net/sched/act_mirred.ko': No such file or directory
+insmod: cannot open module `/lib/modules/3.18.21/kernel/net/sched/cls_fw.ko': No such file or directory
+insmod: cannot open module `/lib/modules/3.18.21/kernel/net/sched/sch_htb.ko': No such file or directory
+insmod: cannot open module `/lib/modules/3.18.21/kernel/net/sched/sch_prio.ko': No such file or directory
+y,ifconfig imq0 END
+SIOCGIFFLAGS: No such device
+insmod: cannot open module `/lib/modules/igmpsnoop.ko': No such file or directory
+insmod: cannot open module `/lib/modules/mldsnooping.ko': No such file or directory
+Ralink HW NAT Module Enabled
+HWNAT Module enabled with Type:L2B/IPv4/IPv6/DS-LITE/6RD, foeSize:80B, foeNum:16384
+IP check use Black List
+offset of skb->data:1D4 skb->mark:84 skb->dev:14 skb->ppe_magic:102 skb->users:1dc
+size of skb struct 1E0 
+offset of net_device->flags:128 
+size of net_device struct 440 
+four ports
+device eth0.1 is not a slave of br0
+device eth0.2 is not a slave of br0
+device eth0.3 is not a slave of br0
+device eth0.4 is not a slave of br0
+device eth0 is already a member of a bridge; can't enslave it to bridge br0.
+device eth0 left promiscuous mode
+br0: port 1(eth0) entered disabled state
+device eth0.1 entered promiscuous mode
+device eth0.2 entered promiscuous mode
+device eth0.3 entered promiscuous mode
+device eth0.4 entered promiscuous mode
+*reg=0000200c value:00000010
+
+
+*reg=0000210c value:00000010
+
+
+*reg=0000220c value:00000010
+
+
+*reg=0000230c value:00000010
+
+
+*reg=0000240c value:00000010
+
+
+*reg=0000260c value:00000010
+
+
+aging_en: 1, aging time: c8
+aging_unit: 0, aging_cnt: c7
+write reg: a0, value: c7000
+/bin/sh: cannot create /proc/sys/net/ipv4/conf/all/disable_ipv4: Directory nonexistent
+svchost_get_event_val: get param fail [0] 
+svc_other_evt_internal_deal: param get fail.svc_other_mgr_handle_event: event [324] [(null)]  
+svchost_get_event_val: get param fail [0] 
+svc_other_evt_internal_deal: param get fail.svc_other_mgr_handle_event: event [323] [(null)]  
+/bin/sh: cannot create /proc/tc3162/lan_ip_mask: Directory nonexistent
+svchost_get_event_val: get param fail [0] 
+read WLAN driver from rt_device failed,set with default value!
+/bin/sh: cannot create /proc/tc3162/lan_ip_mask: Directory nonexistent
+WPSActiveStatus = NULL
+WPSOOBActive = NULL
+ftp switch turn on
+
+
+ReCounterActive = NULL
+WPSGenPinCode = NULL
+sip switch turn off
+
+
+br0: port 4(eth0.4) entered forwarding state
+br0: port 4(eth0.4) entered forwarding state
+br0: port 3(eth0.3) entered forwarding state
+br0: port 3(eth0.3) entered forwarding state
+br0: port 2(eth0.2) entered forwarding state
+br0: port 2(eth0.2) entered forwarding state
+br0: port 1(eth0.1) entered forwarding state
+br0: port 1(eth0.1) entered forwarding state
+SIOCSIFADDR: File exists
+h323 switch turn on
+
+
+rtsp switch turn on
+
+
+xt_CT: netfilter: NOTRACK target is deprecated, use CT instead or upgrade iptables
+l2tp switch turn on,sw_state=
+
+
+iptables: Bad rule (does a matching rule exist in that chain?).
+ipsec switch turn on,sw_state=
+
+
+iptables: Bad rule (does a matching rule exist in that chain?).
+done
+pptp switch turn on
+
+
+mtd[readflash]:device=reservearea tclen=262144 tcoffset=1310720
+Unlocking reservearea ...
+Reading from reservearea to /tmp/prolinecwmppararead ... 
+svchost_get_event_val: get param fail [0] 
+svc_other_evt_internal_deal: param get fail.svc_other_mgr_handle_event: event [332] [(null)]  
+svchost_get_eventMode:Dhcp6s mode is not manual!
+_val: get param fail [0] 
+svc_other_evt_internal_deal: param get fail.svc_other_mgr_handle_event: event [334] [(null)]  
+svchost_get_event_val: get param fail [0] 
+svc_other_evt_internal_deal: param get fail.svc_other_mgr_handle_event: event [336] [(null)]  
+radvd starting
+killall: udhcpd: no process killed
+Using intrapositioned negation (`--option ! this`) is deprecated in favor of extrapositioned (`! --option this`).
+svchost_get_event_val: get param fail [0] 
+svc_other_evt_internal_deal: param get fail.svc_other_mgr_handle_event: event [338] [(null)]  
+svchost_get_event_val: get param fail [0] 
+svc_other_evt_internal_deal: param get fail.svc_other_mgr_handle_event: event [329] [(null)]  
+svchost_get_event_val: get param fail [0] 
+svc_other_evt_internal_deal: param get fail.svc_other_mgr_handle_event: event [331] [(null)]  
+/bin/sh: /userfs/bin/dproxy: not found
+udhcpd (v0.9.9-pre) started
+Jan  1 00:00:26 TCSysLog udhcpd[938]: udhcpd (v0.9.9-pre) started
+
+
+Unable to open /etc/udhcpd.leases for reading
+Jan  1 00:00:26 TCSysLog udhcpd[938]: Unable to open /etc/udhcpd.leases for reading
+
+
+udhcpc (v0.9.9-pre) started
+Jan  1 00:00:26 TCSysLog udhcpc[966]: udhcpc (v0.9.9-pre) started
+
+
+killall: upnpd: no process killed
+svc_other_mgr_handle_event: event [322] []  
+mtd[readflash]:device=reservearea tclen=512 tcoffset=1835008
+Unlocking reservearea ...
+Reading from reservearea to /tmp/RT30xxEEPROM.bin ... 
+chmod: /userfs/profile.cfg: Read-only file system
+svchost_get_evenread WLAN driver from rt_device failed,set with default value!
+t_val: get param fail [0] 
+WPSActiveStatus = NULL
+WPSOOBActive = NULL
+ReCounterActive = NULL
+WPSGenPinCode = NULL
+set DfsChannEnable fail.
+write_wlan11ac_config:write CountryRegion to data file fail.
+write_wlan11ac_config:write IgmpSnEnable to data file fail.
+debug 4.
+
+
+
+ ifname is :nas0_0!
+
+
+ ifname is :nas1_0!Sending discover...
+Jan  1 00:00:28 TCSysLog udhcpc[966]: Sending discover...
+
+
+udhcpc (v0.9.9-pre) started
+Jan  1 00:00:30 TCSysLog udhcpc[1348]: udhcpc (v0.9.9-pre) started
+
+
+iptables: No chain/target/match by that name.
+
+
+
+device registration webpage UNLOCKED!
+
+
+
+[svc_wan_related_ipmacfilter_write]1160: g_ip_mac_flag = 0
+method = HW_NAT_TAB_CLEAN
+chmod: /userfs/profile.cfg: Read-only file system
+done
+dms:get new Lan ipaddr 192.168.1.1
+
+==>syslog_write error, get WriteLevel value failed
+Sending discover...
+Jan  1 00:00:30 TCSysLog udhcpc[966]: Sending discover...
+
+
+killall: syslogd: no process killed
+killall: klogd: no process kiln syslog_set_write_level_do modules_type:3; write_level:0
+led
+ra0       no private iin syslog_set_write_level_do modules_type:4; write_level:0
+octls.
+
+Set_Debug_Proc(): (DebugLevel = 0)
+>> deviceaccount execute registerResult = [1]
+iptables: No chain/target/match by that name.
+Sending discover...
+Jan  1 00:00:32 TCSysLog udhcpc[1348]: Sending discover...
+
+
+Sorry, rule does not exist.
+webacl_boot
+porttrigger_boot
+ddns_boot
+iptables: Bad built-in chain name.
+Sending discover...
+Jan  1 00:00:32 TCSysLog udhcpc[966]: Sending discover...
+
+
+iptables: No chain/target/match by that name.
+mtd[readflash]:device=reservearea tclen=1536 tcoffset=303104
+Unlocking reservearea ...
+Reading from reservearea to /tmp/MT7610EEPROM.bin ... 
+mtd[readflash]:device=reservearea tclen=4096 tcoffset=1572864
+Unlocking reservearea ...
+Reading from reservearea to /tmp/ca_file_temp.chk ... 
+
+ Invalid CA/KEY file [/etc/ssl_client.crt] 
+mtd[readflash]:device=reservearea tclen=4096 tcoffset=1576960
+Unlocking reservearea ...
+Reading from reservearea to /tmp/ca_file_temp.chk ... 
+
+ Invalid CA/webacl_boot
+KEY file [/etc/ssl_client.pem] 
+svchost_get_event_val: get param fail [0] 
+mtd[readflash]:device=reservearea tclen=4096 tcoffset=1581056
+Unlocking reservearea ...
+Reading from reservearea to /tmp/ca_file_temp.chk ... 
+
+ Invalid CA/KEY file [/etc/ssl_server.crt] 
+@@@@@func=svc_cfg_boot_meshinfo,line=37,deviceName=Controller
+ddos_boot!
+cfg_type_ddos_execute:OpMode=0 szIp=192.168.1.1 szMask=255.255.255.0 enabled=0xFFFDFE synsynflood=100 sysfinflood=100 sysudpflood=1000
+cfg_type_ddos_execute:sysicmpflood=100 blockTime=5 ddos_debug=0 szIpBuf=1A8C0 szMaskBuf=FFFFFF
+ddos_write_proc ddos_flag=0 1A8C0 FFFFFF 0xFFFDFE 100 100 1000 100 100 100 1000 100 5 0
+ count=62 
+svchost_get_event_val: get param fail [0] 
+qos_boot: init app mode for boot [TR069,VOIP,IPTV,INTERNET]
+*reg=00000034 value:08160816
+
+
+Sending discover...
+Jan  1 00:00:34 TCSysLog udhcpc[1348]: Sending discover...
+
+
+insmod: cannot insert `/lib/modules/3.18.21/kernel/net/bridge/netfilter/ebt_ip.ko': File exists (-1): File exists
+insmod: cannot insert `/lib/modules/3.18.21/kernel/net/bridge/netfilter/ebt_ip6.ko': File exists (-1): File exists
+
+
+
+parameter_init(), conReqDelay = 
+
+
+parameter_init(), multiConReq = 
+
+
+parameter_init(), itmsRebootFlag = [TR069][getDbgLevelFromSyslogCfgNode:8839] DbgLevel = 0!
+set port 0 enable
+insmod: cannot mmap `/lib/modules/3.18.21/kernel/net/bridge/netfilter/': No such device
+portbind_lib_del_route: Get Lan interface failed, so set policy route failed. 
+portbind_lib_del_route: Get Lan interface failed, so set policy route failed. 
+insmod: cannot mmap `/lib/modules/3.18.21/kernel/net/bridge/netfilter/': No such device
+set port 1 enable
+set port 2 enable
+insmod: cannot mmap `/lib/modules/3.18.21/kernel/net/bridge/netfilter/': No such device
+set port 3 enable
+insmod: cannot mmap `/lib/modules/3.18.21/kernel/net/bridge/netfilter/': No such device
+@@@@@ cfg_type_lanhost_entry_func_get 1372.
+[cfg_type_lanhost_entry_set,578]begin update lanhost.
+Read file length size: 0
+TEST cfg_type_lanhost_entry_set,637. wired total:0
+TEST cfg_type_lanhost_entry_set,717. wireless total:8
+TEST cfg_type_lanhost_entry_set,796. LeaseNum:8
+set port 0 disable
+set port 1 disable
+sv
+Send OAM Update config!
+!csendEponOamCmdMsg open message queue fail!
+host_get_event_val: get param fail [0] 
+Sending discover...
+Jan  1 00:00:36 TCSysLog udhcpc[1348]: Sending discover...
+
+
+TC3162 hardware watchdog initialized
+ctromfile.cfg
+TCSUPPORT_CT_NETWORKMANAGESERVICE:no need to start utelnetd up in rcs!
+chmod: /userfs/profile.cfg: Read-only file system
+chmod: /userfs/profile.cfg: Read-only file system
+TCSUPPORT_CT_NETWORKMANAGESERVICE:no need to use inetd!
+Unlocking romfile ...
+Writing from /tmp/tc_store_romfile.conf to romfile ... 
+ [ ][e][w]not Error writing tclinux,mtd=romfile.
+
+TCSUPPORT_CT:no need to use tftpd!
+TCSUPPORT_WLAN
+/usr/etc/init.d/rcS: 711: /userfs/bin/usb_auto_mount: not found
+Unlocking reservearea ...
+Erase one sector from 0x80000 of reservearea ... 
+tcoffset:0x80000,mtdInfo.size:0x240000 size-1:1ffff
+enter real action ----- tcoffset:0x80000
+[e]mtd[writeflash]:device=reservearea tclen=262144 tcoffset=524288 tcfilelen =9726
+Unlocking reservearea ...
+Writing from /tmp/tc_store_romfile.conf to reservearea ... 
+enter real action -----tclen:0x40000,tcoffset:0x80000
+writeflash: write 0 'st sector,start from 0x80000,0x20000 bytes
+[e][w]enter real action -----tclen:0x20000,tcoffset:0xa0000
+writeflash: write 1 'st sector,start from 0xa0000,0x20000 bytes
+
+Enabling SSL security system
+SSL security system enabled[01/Jan/1970:00:00:38 +0000] boa: server version Boa/0.94.13
+[01/Jan/1970:00:00:38 +0000] boa: server built Mar 14 2024 at 14:13:00.
+[01/Jan/1970:00:00:38 +0000] boa: starting server pid=1884, port 80
+read:count <= 0
+writeflash: total write 0x25fe bytes
+
+TCSUPPORT_DUAL_WLAN_MT7613E
+insmod: cannot open module `/lib/modules/mt7663_ap.ko': No such file or directory
+TCSUPPORT_WLAN_MT7592
+chmod: /userfs/profile.cfg: Read-only file system
+
+register mt_drv
+PCI: Enabling device 0000:00:00.0 (0000 -> 0002)
+PCI: Enabling device 0000:01:00.0 (0000 -> 0002)
+
+
+=== pAd = c2b81000, size = 2133016 ===
+
+<-- RTMPAllocTxRxRingMemory, Status=0, ErrorValue=0x
+<-- RTMPAllocAdapterBlock, Status=0
+pAd->CSRBaseAddress =0xc2a80000, csr_addr=0xc2a80000!
+device_id =0x7603
+RtmpChipOpsHook(474): Not support for HIF_MT yet!
+mt7603_init()-->
+mt_bcn_buf_init(224): Not support for HIF_MT yet!
+<--mt7603_init()
+load l1profile failed!
+TCSUPPORT_MAP_FILTER
+TCSUPPORT_WLAN: ifconfig
+cfg_mode=9
+cfg_mode=9
+wmode_band_equal(): Band Equal!
+BandSteering=1
+QoEProtection=1
+@@@2G@@@, TRUE_ACSCheckTime = 900
+@@@@@@AutoChannelDisable = 0
+MapEnable=0
+MAP_Turnkey=0
+pAd->reg_domain = 1
+PS_RETRIEVE = 1
+FW Version:CEpaDcoc  
+FW Build Date:20210628170901 
+CmdAddressLenReq:(ret = 0)
+CmdFwStartReq: override = 1, address = 1048576
+CmdStartDLRsp: WiFI FW Download Success
+<=====ad->FwRunFlag = 0xF=====AndesMTLoadFwMethod1
+AsicDMASchedulerInit(): DMA Scheduler Mode=0(LMAC)
+efuse_probe: efuse = 10000002
+RtmpChipOpsEepromHook::e2p_type=4, inf_Type=5
+RtmpEepromGetDefault::e2p_dafault=1
+RtmpChipOpsEepromHook: E2P type(4), E2pAccessMode = 4, E2P default = 1
+NVM is BIN mode
+1. Phy Mode = 14
+TCSUPPORT_WLAN_SW_RPS
+Cal Free IC!!
+@@@  NICReadEEPROMParameters : pAd->FWLoad=0 
+MlmePeriodicExecTimer is Runing!
+@@@@@@@@@@@@@@@@@,sw_rps_for_wifi build in Modules
+
+ecnt_rps_napi_init===
+MlmePeriodicExecTimer is Runing!
+7613 sw rps
+Country Region from e2p = ffff
+tssi_1_target_pwr_g_band = 34
+2. Phy Mode = 14
+3. Phy Mode = 14
+RTMPSetPhyMode(): channel out of range, use first ch=0
+MCS Set = ff ff 00 00 00
+mtdblock8 for config
+mount config success!
+start UpdateLanList finish!
+[UpdateLanList] start  lanhistory_list thread.
+tc3162ser_startup 
+
+Please press Enter to activate this console. qos_wrr_info: 0 0 0 0 0
+QDMA QoS: HW SP
+
+qos gQueueMask is 0x7
+
+qos_queue_clear()
+@@@@@@@@,Rule 3 Channel Busy time value : Min Channel Busy  ==> Select Channel 4 
+@@@@@@@@@@@@@@,2G AP_AUTO_CH_SEL, rt28xx_init, 505
+<==== rt28xx_init, Status=0
+<==== 7592 sw_rps_init
+@@@ ed_monitor_exit : ===>
+@@@ ed_monitor_exit : <===
+mt7603_set_ed_cca: TURN OFF EDCCA  mac 0x10618 = 0x8564267c, EDCCA_Status=0
+jiffies=ffff9dd7, POLLING_MODE_DETECT_INTV=300
+
+
+WiFi Startup Cost (ra0): 6.360s
+wifi_up_handle ra0.
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,wifi_up_handle ra0, sleep 3s.
+RT28xxPciAsicRadioOff(): @@@2G@@@, Not support for HIF_MT yet!, reset pcie for wifi status
+cfg_mode=9
+cfg_mode=9
+wmode_band_equal(): Band Equal!
+BandSteering=1
+QoEProtection=1
+@@@2G@@@, TRUE_ACSCheckTime = 900
+@@@@@@AutoChannelDisable = 0
+MapEnable=0
+MAP_Turnkey=0
+pAd->reg_domain = 1
+PS_RETRIEVE = 1
+FW Version:CEpaDcoc  
+FW Build Date:20210628170901 
+<=====ad->FwRunFlag = 0xF=====AndesMTLoadFwMethod1
+AsicDMASchedulerInit(): DMA Scheduler Mode=0(LMAC)
+efuse_probe: efuse = 10000002
+RtmpChipOpsEepromHook::e2p_type=4, inf_Type=5
+RtmpEepromGetDefault::e2p_dafault=1
+RtmpChipOpsEepromHook: E2P type(4), E2pAccessMode = 4, E2P default = 1
+NVM is BIN mode
+1. Phy Mode = 14
+Cal Free IC!!
+@@@  NICReadEEPROMParameters : pAd->FWLoad=1 
+Country Region from e2p = ffff
+tssi_1_target_pwr_g_band = 34
+2. Phy Mode = 14
+3. Phy Mode = 14
+RTMPSetPhyMode(): channel out of range, use first ch=0
+MCS Set = ff ff 00 00 00
+[mesh_trigger:38], caller[wifi_up_handle:123] wait:20000
+webacl_boot
+@@@@@func=svc_wan_related_ddns_update,line=1658
+@@@@@@@@,Rule 3 Channel Busy time value : Min Channel Busy  ==> Select Channel 3 
+@@@@@@@@@@@@@@,2G AP_AUTO_CH_SEL, rt28xx_init, 505
+<==== rt28xx_init, Status=0
+<==== 7592 sw_rps_init
+@@@ ed_monitor_exit : ===>
+@@@ ed_monitor_exit : <===
+mt7603_set_ed_cca: TURN OFF EDCCA  mac 0x10618 = 0x8564267c, EDCCA_Status=0
+jiffies=ffffa02e, POLLING_MODE_DETECT_INTV=300
+
+
+WiFi Startup Cost (ra0): 5.010s
+##### mbss_cr_enable, BssId = 1
+wifi_up_handle ra1.
+[mesh_trigger:38], caller[wifi_up_handle:123] wait:20000
+device ra1 entered promiscuous mode
+br0: port 5(ra1) entered forwarding state
+br0: port 5(ra1) entered forwarding state
+rai0: ===> main_virtual_if_open
+BandSteering=0
+[TxPower] BAND0: 100
+[PowerUpenable] BAND0: 0
+[SKUenable] BAND0: 0
+@@@5G@@@,TRUE_ACSCheckTime = 960
+@@@5G@@@,AutoChannelDisable = 0
+DfsZeroWaitCacTime=255/255
+HT: WDEV[0] Ext Channel = BELOW
+pAd->reg_domain = 1
+Use dev_alloc_skb
+RX[0] DESC ae378000 size = 8192
+RX[1] DESC ae37a000 size = 8192
+RtmpChipOpsEepromHook::e2p_type=4, inf_Type=5
+RtmpEepromGetDefault::e2p_dafault=1
+RtmpChipOpsEepromHook: E2P type(4), E2pAccessMode = 4, E2P default = 1
+NVM is BIN mode
+Use the default /etc/Wireless/RT2860AP_AC/RT30xxEEPROM.bin bin image!
+rtmp_ee_load_from_bin::bin FileName=/etc/Wireless/RT2860AP_AC/RT30xxEEPROM.bin
+now bb MainSsid mac 08:4f:66:ba:5b:08
+Country Region from e2p = 0
+RcRadioInit(): pRadioCtrl=8ecaee38,Band=0,rfcap=3,channel=1,PhyMode=2 extCha=0xf
+EEPROM Init Done!
+BandSteering=0
+[TxPower] BAND0: 100
+[PowerUpenable] BAND0: 0
+[SKUenable] BAND0: 0
+@@@5G@@@,TRUE_ACSCheckTime = 960
+@@@5G@@@,AutoChannelDisable = 0
+DfsZeroWaitCacTime=255/255
+HT: WDEV[0] Ext Channel = BELOW
+pAd->reg_domain = 1
+Main bssid = 00:00:00:00:00:00
+INIT REDUCE TCP ACK, rai0
+<==== mt_wifi_init, Status=0
+MtCmdEDCCACtrl: BandIdx: 0, EDCCACtrl: 0
+MSTA_Init (1) ---> ApCli
+Register MSTA IF (apclii0) , pAd->MSTANum = 1
+
+==ecnt_wifi_rx_rps_hook===, pAd=c0181000
+RTMP_COM_IoctlHandle -> CMD_RTPRIV_IOCTL_VIRTUAL_INF_UP
+wifi_sys_open(), wdev idx = 0
+wdev_attr_update(): wdevId0 = 08:4f:66:ba:5b:08
+[1;33m [RadarStateCheck] RD_NORMAL_MODE [m 
+AP inf up for ra_0(func_idx) OmacIdx=0
+ApAutoChannelAtBootUp----------------->
+ApAutoChannelAtBootUp: AutoChannelBootup[0] = 1
+@@@5G@@@, Rule 3 Channel Busy time value : Select Primary Channel 149
+@@@5G@@@, Rule 3 Channel Busy time value : Min Channel Busy = 0
+@@@5G@@@, Rule 3 Channel Busy time value : BW = 80
+ApAutoChannelAtBootUp : Auto channel selection: Selected channel = 149, IsAband = 1
+[1;33m [RadarStateCheck] RD_NORMAL_MODE [m 
+ApAutoChannelAtBootUp<-----------------
+@@@5G@@@, ap_run_at_boot() : ACS is enable !!!!!!!!!!!!!!!!!
+Enable 20/40 BSSCoex Channel Scan(BssCoex=1)
+wifi_sys_linkup(), wdev idx = 0
+Generate UUID for apidx(0)
+wifi_up_handle rai0.
+@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@,wifi_up_handle rai0, sleep 3s.
+rai0: ===> main_virtual_if_close
+wifi_sys_linkdown(), wdev idx = 0
+ExtEventBeaconLostHandler::FW LOG, Beacon lost (08:4f:66:ba:5b:08), Reason 0x10
+  Beacon lost - AP disabled!!!
+APStop(), oper(0) bssid(0)=08:4f:66:ba:5b:08
+CmdReStartDLRsp: WiFI FW Download Success
+rai1: ===> mbss_virtual_if_open
+[mesh_trigger:38], caller[wifi_up_handle:123] wait:20000
+BandSteering=0
+[TxPower] BAND0: 100
+[PowerUpenable] BAND0: 0
+[SKUenable] BAND0: 0
+@@@5G@@@,TRUE_ACSCheckTime = 960
+@@@5G@@@,AutoChannelDisable = 0
+DfsZeroWaitCacTime=255/255
+HT: WDEV[0] Ext Channel = BELOW
+pAd->reg_domain = 1
+Use dev_alloc_skb
+RX[0] DESC ae378000 size = 8192
+RX[1] DESC ae37a000 size = 8192
+patch is ready, continue to ILM/DLM DL
+RtmpChipOpsEepromHook::e2p_type=4, inf_Type=5
+RtmpEepromGetDefault::e2p_dafault=1
+RtmpChipOpsEepromHook: E2P type(4), E2pAccessMode = 4, E2P default = 1
+NVM is BIN mode
+Use the default /etc/Wireless/RT2860AP_AC/RT30xxEEPROM.bin bin image!
+rtmp_ee_load_from_bin::bin FileName=/etc/Wireless/RT2860AP_AC/RT30xxEEPROM.bin
+now bb MainSsid mac 08:4f:66:ba:5b:08
+Country Region from e2p = 0
+RcRadioInit(): pRadioCtrl=8ecaee38,Band=0,rfcap=3,channel=1,PhyMode=2 extCha=0xf
+EEPROM Init Done!
+BandSteering=0
+[TxPower] BAND0: 100
+[PowerUpenable] BAND0: 0
+[SKUenable] BAND0: 0
+@@@5G@@@,TRUE_ACSCheckTime = 960
+@@@5G@@@,AutoChannelDisable = 0
+DfsZeroWaitCacTime=255/255
+HT: WDEV[0] Ext Channel = BELOW
+pAd->reg_domain = 1
+Main bssid = 08:4f:66:ba:5b:08
+INIT REDUCE TCP ACK, rai0
+<==== mt_wifi_init, Status=0
+MtCmdEDCCACtrl: BandIdx: 0, EDCCACtrl: 0
+
+==ecnt_wifi_rx_rps_hook===, pAd=c0181000
+RTMP_COM_IoctlHandle -> CMD_RTPRIV_IOCTL_VIRTUAL_INF_UP
+wifi_sys_open(), wdev idx = 1
+wdev_attr_update(): wdevId1 = 0a:4f:66:9a:5b:08
+[1;33m [RadarStateCheck] RD_NORMAL_MODE [m 
+AP inf up for ra_1(func_idx) OmacIdx=17
+ApAutoChannelAtBootUp----------------->
+ApAutoChannelAtBootUp: AutoChannelBootup[0] = 1
+@@@5G@@@, Rule 3 Channel Busy time value : Select Primary Channel 149
+@@@5G@@@, Rule 3 Channel Busy time value : Min Channel Busy = 0
+@@@5G@@@, Rule 3 Channel Busy time value : BW = 80
+ApAutoChannelAtBootUp : Auto channel selection: Selected channel = 149, IsAband = 1
+[1;33m [RadarStateCheck] RD_NORMAL_MODE [m 
+ApAutoChannelAtBootUp<-----------------
+@@@5G@@@, ap_run_at_boot() : ACS is enable !!!!!!!!!!!!!!!!!
+Enable 20/40 BSSCoex Channel Scan(BssCoex=1)
+wifi_sys_linkup(), wdev idx = 1
+Generate UUID for apidx(1)
+wifi_up_handle rai1.
+[mesh_trigger:38], caller[wifi_up_handle:123] wait:20000
+device rai1 entered promiscuous mode
+br0: port 6(rai1) entered forwarding state
+br0: port 6(rai1) entered forwarding state
+@@@2.4G@@@@@@,Set_SiteSurvey_Proc
+@@@@@@@@@@@svc_wlan11ac_updateNeighborTable@@@@@@@@@@
+ExtEventBeaconLostHandler::FW LOG, Beacon lost (0a:4f:66:9a:5b:08), Reason 0x10
+  Beacon lost - AP disabled!!!
+scan_ch_restore - End of SCAN(TYPE: 0, BandIdx: 0), restore to BW(2) channel 155, Total BSS[02]
+@@@@@@@@@@@@@@@@@@,check_startup_finish: system start use 81.89 seconds.
+[UpdateLanList] mkdir -p /usr/ubifs/data
+[UpdateLanList] enter wifimactab_commit.
+do wifiMacTab_update.
+@@@@@@, wifiMacTabEntryUpdate, 6061, pMacTable->Num1=0.
+@@@@@@, wifiMacTabEntryUpdate, 6061, pMacTable->Num9=0.
+
+tc3162ser_startup 
+@@@@@func=cancel_vendor_message_thread,line=1103,thread_id_send=0,thread_id_recv=0,thread_id_send_one_time=0
+I/F(apcli0) Set_ApCli_Enable_Proc::(enable = 0)
+ONT login: 
+ponmgr_v2 start after 10s.
+ adminJan  1 00:01:36 TCSysLog udhcpc[966]: Sending discover...
+Password: Jan  1 00:01:38 TCSysLog udhcpc[966]: Sending discover...
+Jan  1 00:01:40 TCSysLog udhcpc[966]: Sending discover...
+Jan  1 00:01:40 TCSysLog udhcpc[1348]: Sending discover...

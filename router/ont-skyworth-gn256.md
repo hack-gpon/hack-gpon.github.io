@@ -30,6 +30,10 @@ pon: GPON
 | Serial encoding | 8-N-1                                            |
 | Form Factor     | ONT                                              |
 
+::: details GN256 boot dump
+<<< ./serial_dump/Skyworth-GN256.txt
+:::
+
 # List of partitions (MTD)
 
 | dev   | size     | erasesize | name            |
