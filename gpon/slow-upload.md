@@ -30,6 +30,8 @@ The profile of the line can be lower still. On XGS-PON the fibre is faster, but 
 
 <UploadBuffer caption="What waits in the ONT when the router sends a burst" />
 
+How the speed of TCP changes after the losses, with real measures, is in [Congestion control and speed tests](/congestion-control).
+
 On GPON it can also happen with a link at 1 Gbps, when the upload of the profile is lower, for example 1000/300.
 
 # How to recognise it

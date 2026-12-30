@@ -14,7 +14,8 @@ export function useClock(start = 0) {
 
   function tick(now: number) {
     // after a pause of the page (e.g. another tab) it continues from where it was
-    time.value += Math.min(now - last, 100) / 1000
+    // the first frame can have a time a little before `last`: it never goes back
+    time.value += Math.max(0, Math.min(now - last, 100)) / 1000
     last = now
     frame = requestAnimationFrame(tick)
   }

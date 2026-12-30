@@ -21,6 +21,8 @@ The process for an unconfigured ONU to go online involves five states:
 
 The password is not configured on the OLT: if the automatic discovery function is enabled on the OLT's PON port, the OLT reports an ONU auto-discovery alarm to the CLI or NMS. The ONU goes online normally only after being confirmed.
 
+<OnuActivation caption="Messages between the OLT and the ONU, and state of the ONU" />
+
 ```mermaid
 graph TD
     O1[O1 Initial state] -->|Downstream Synchronization attained| O2[O2-03 Standby-Serial number]
