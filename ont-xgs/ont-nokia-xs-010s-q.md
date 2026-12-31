@@ -38,6 +38,10 @@ This stick is an OEM of the CIG XG-99S, the same hardware of the [FS.com XGS-ONU
 [^dump]: Read from the `mtd2` and `mtd4` dumps in the CA8271x repository https://github.com/YuukiJapanTech/CA8271x/tree/main/mtd/NOKIA_XS-010S-Q
 [^ca8271x]: *Hacking CA8271x / CA8289x XGS-PON & 10G-EPON ONTs*, YuukiJapanTech/CA8271x https://github.com/YuukiJapanTech/CA8271x
 
+# Firmware
+
+<FirmwareList />
+
 # Module Pinout
 
 |     |     |     |

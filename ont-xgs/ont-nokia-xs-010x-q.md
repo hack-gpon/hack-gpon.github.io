@@ -35,6 +35,9 @@ kernel: 4.4
 
 <NokiaName name="XS-010X-Q" />
 
+## Firmware
+
+<FirmwareList />
 
 ## Default credentials
 
