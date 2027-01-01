@@ -12,7 +12,7 @@ pon: GPON
 | --------------- | --------------------------------------------------------- |
 | Vendor/Brand    | Sandlight                                                 |
 | Model           | SA976V                                                    |
-| Chipset         | Realtek RTL9607C (`rtk,9607c`, Formosa platform)          |
+| Chipset         | [Realtek RTL9607C](/chipset-realtek-rtl960x) (`rtk,9607c`, Formosa platform) |
 | RAM             | ~158.5 MB usable (`158576 kB`, likely 256 MB physical)    |
 | CPU             | MIPS interAptiv (multi) V2.0 (2 cores / 4 VPEs)           |
 | BogoMIPS        | 766.77                                                    |

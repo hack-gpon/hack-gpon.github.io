@@ -14,7 +14,7 @@ pon: GPON
 | ODM          | ✅                               |
 | CPU          | ZTE                             |
 | CPU Clock    | 266 MHz                         |
-| Chipset      | ZTE                             |
+| Chipset      | [ZTE](/chipset-zte-zx279)       |
 | Flash        | 128 MB (Kioxia TC58BVG0S3HTAI0) |
 | RAM          | 315 MB                          |
 | System       |                                 |
