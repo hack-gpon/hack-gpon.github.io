@@ -57,7 +57,7 @@ So far the RTL960x firmwares show four dies:
 | -------- | ------------------------------------- | ---------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
 | RTL9601B | RTL9601B                              | Lexra (Realtek RLX), 1 core  | 1 Gbps only                               | Luna SDK 1.x, Linux 2.6.30                    | none                                                  |
 | RTL9602C | RTL9601C, RTL9601C1, RTL9601CI, RTL9601D, RTL9602C | Lexra RLX5281, 1 core, 300 MHz | 1 Gbps, 2.5 Gbps over HSGMII              | Luna SDK 1.9 (Linux 2.6.30), Luna SDK 3.3 (Linux 3.18) | [odi-oss](/firmware-odi-oss), [ReefOS](/firmware-reefos) (RTL9601D boards) |
-| RTL9607C | RTL9607C, RTL9603C, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 1 Gbps, optional 2.5 Gbps | Linux 4.4 and 5.10 (SMP, MSDK) | [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon) (routers), [OpenWrt](https://github.com/openwrt/openwrt/tree/main/target/linux/realtek/rtl960x) `realtek/rtl960x` |
+| RTL9607C | RTL9607C, RTL9603C, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 1 Gbps, optional 2.5 Gbps | Linux 4.4 and 5.10 (SMP, MSDK) | none for ONTs, OpenWrt on some routers[^openwrt-20064] |
 | RTL9603CVD | RTL9603CVD                          | MIPS interAptiv, 1 core, 2 VPEs |                   | Linux 4.4.140                   | none                                                  |
 
 ## How to tell the die of a device
@@ -79,7 +79,6 @@ The first GPON chip of the family, for SFP sticks and box ONTs, with its own die
 - **CPU and software**: Lexra (Realtek RLX) core; the stock firmwares run Luna SDK 1.x (up to 1.7.1 seen) with Linux 2.6.30.9.
 - **Memory**: 32 MB DDR2 at 325 MHz ([Vantiva AFM0002](/ont-technicolor-afm0002), [Nokia G-010G-Q](/ont-nokia-g-010g-q)).
 - **Ethernet**: 1 Gbps only, no 2.5 Gbps mode.
-- **Open firmwares**: none, and the open firmwares of the RTL9601D do not run on it: its switch and PON MAC drivers would have to be written from scratch.
 
 ## RTL9601C and RTL9601CI
 
@@ -89,7 +88,6 @@ The RTL9601C chips are the RTL9602C die: the Realtek tools list the RTL9601C as 
 - **Memory**: 32 MB on the CIG, D-Link and Vantiva/LEOX sticks, 64 MB on the UF-Instant, V-SOL V2801F, T&W TWCGPON657 and CarlitoxxPro sticks.
 - **Ethernet**: 1 Gbps, and 2.5 Gbps over HSGMII on some sticks, often only with a modded firmware (see the table above).
 - **Differences from the RTL9601D**: the PON SerDes setup, see [Notes for firmware developers](#notes-for-firmware-developers).
-- **Open firmwares**: none tested on an RTL9601C or RTL9601CI. odi-oss and ReefOS drive the same die, but they are built for their RTL9601D boards (flash layout, GPIOs, optics).
 - **End of life**: Realtek stops making the RTL9601C and RTL9601CI at the end of November 2026.
 
 ## RTL9601D
@@ -101,7 +99,6 @@ The RTL9601D is the RTL9602C die too, as found on the [ODI Realtek DFP-34X-2C2](
 - **Ethernet**: 2.5 Gbps over HSGMII, straight to the host on the SFP sticks, through an external 2.5G PHY (Realtek RTL8221B or RTL8226B) on the box ONTs. The RTL9601D is also used in standalone GPON ONTs with a single Gigabit Ethernet port, such as the [Innbox G23+](/ont-iskratel-innbox-g23-plus/) and the [Nokia G-010G-R](/ont-nokia-g-010g-r). The [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) of the Innbox G23+ is marked `GP601R-V3 R1V1`; the G-010G-R uses the Gigabit PHY built into the chip, which its stock firmware picks from the board type (the G-010G-T, same firmware, uses its RTL8221B instead).
 - **Laser TX disable**: on several boards SoC GPIO 13 is the TX disable line of the optics, active high (high means no light): [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^odi-gpio13], [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu)[^reefos-gpio13], and the CIG boards ([CIG G-97CP](/ont-cig-g-97cp), [ZTE F6005](/ont-zte-f6005), [Nokia G-010G-T](/ont-nokia-g-010g-t)), whose stock GPON driver drives GPIO 13 low to turn the laser on.
 - **Block diagrams**: [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#architecture) (SFP stick), [CIG G-97CP](/ont-cig-g-97cp#architecture) / [ZTE F6005](/ont-zte-f6005#architecture) / [Nokia G-010G-T](/ont-nokia-g-010g-t#architecture) (box ONT with Semtech GN25L95 and RTL8221B) and [TP-Link XZ005-G6](/ont-tplink-xz005-g6#architecture) (box ONT with UX3320S BOSA and RTL8221B). For the RTL9601CI on the HiSense LTE3415-SH+ board see [Vantiva AFM0003](/ont-technicolor-afm0003#architecture).
-- **Open firmwares**: full GPON replacements (OMCI, web UI), each for its own boards only: [odi-oss](/firmware-odi-oss) for the ODI DFP-34X-2C2 and its clones (DFP-34X-2C3, Luleey LL-XS2510, HSGQ XPON stick), [ReefOS](/firmware-reefos) for the [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu) and the same ODI sticks.
 
 ## RTL9607C
 
@@ -113,8 +110,6 @@ A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die 
   - [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1) firmware V4.1.1: Linux 4.4.140, MSDK 4.8.5.
   - Electra G22 router: Linux 4.4.140, MSDK 4.8.5[^rtl9607c-dumps].
   - Electra F30AX router: Linux 5.10.70, MSDK 10.3.0[^rtl9607c-dumps].
-- **Open firmwares**: nothing replaces the stock firmware of an ONT yet. OpenWrt boots on some RTL9607C and RTL8198D routers as a router (subtarget [`realtek/rtl960x`](https://github.com/openwrt/openwrt/tree/main/target/linux/realtek/rtl960x), from [openwrt#20064](https://github.com/openwrt/openwrt/pull/20064): Alphion ASEE-1447, BT-PON BT-G711AX, Bananapi BPi-RT2, Buffalo WSR-1500AX2S, Eltex RG-5520).
-- **For developers**: stock NAND dumps and dump/restore scripts in [rtl9607c-router-dumps](https://github.com/ProMix0/rtl9607c-router-dumps), a mainline U-Boot started by the stock Bismarck preloader in [uboot-rtl9607c](https://github.com/martiancomputer/uboot-rtl9607c), and the [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon) port.
 
 ## RTL9603CVD
 
@@ -132,7 +127,7 @@ An ARM SoC built on the Cortina Access "Taurus" platform of the RTL9615C (see [C
 - **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), plus three ARM packet engines at 800 MHz for the network offload (`ca_ne`, `ca_rtk`, `fc_mgr`).
 - **Memory and flash**: 512 MB, 512 MB SPI-NAND (Micron MT29F4G01ABAFD) with the system in UBI, A/B slots, a `pon_info` partition with the GPON optical calibration and a `mrd` partition with MACs and serial number.
 - **Other**: USB 3.0 and USB 2.0, a Cortina thermal sensor, two UARTs at 115200.
-- **Open firmwares**: none; upstream OpenWrt does not support it. The [Nokia G-010G-D](/ont-nokia-g-010g-d) uses an RTL9607FS with the Realtek Unified SDK 2.2.0.
+- **Software**: the [Nokia G-010G-D](/ont-nokia-g-010g-d) (RTL9607FS) runs the Realtek Unified SDK 2.2.0.
 
 ## Stock firmwares checked
 
@@ -202,8 +197,8 @@ The `env`, `env2` and `config` partitions of the [Vantiva AFM0003](/ont-technico
 [^rtl9602c-die]: *ODI Realtek DFP-34X-2C2: add the odi-oss open firmware*, hack-gpon/hack-gpon.github.io#538 https://github.com/hack-gpon/hack-gpon.github.io/pull/538#issuecomment-7116400087
 [^rtl960x-fw]: *Firmware*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/tree/main/Firmware
 [^ctn-gpon]: *CTN_GPON*, Troll338cz/CTN_GPON https://github.com/Troll338cz/CTN_GPON
-[^odi-gpio13]: *The module TX-disable line is SoC GPIO 13*, AndreZiviani/odi-oss https://github.com/AndreZiviani/odi-oss/blob/main/docs/kb/dfp34x-laser-tx-disable-is-soc-gpio-13.md
-[^reefos-gpio13]: *ubnt-wave-fiber-onu.dts*, micallan17/open-wave-fiber-onu-fw https://github.com/micallan17/open-wave-fiber-onu-fw/blob/main/linux/arch/mips/boot/dts/realtek/ubnt-wave-fiber-onu.dts
+[^odi-gpio13]: *The module TX-disable line is SoC GPIO 13*, AndreZiviani/odi-oss at 5d93cee https://github.com/AndreZiviani/odi-oss/blob/5d93ceed25865fc870985a5db42cec2c7aa6bc59/docs/kb/dfp34x-laser-tx-disable-is-soc-gpio-13.md
+[^reefos-gpio13]: *ubnt-wave-fiber-onu.dts*, micallan17/open-wave-fiber-onu-fw https://github.com/micallan17/open-wave-fiber-onu-fw/blob/5ea63eab30c075c1ff6ee47298ca02e74301e1e4/linux/arch/mips/boot/dts/realtek/ubnt-wave-fiber-onu.dts
 
 # RTL9601 datasheet
 
@@ -245,8 +240,7 @@ If the upload is slow only to the far servers the cause is usually the small buf
   - trap (reserved instruction): `mul`, `clz`, `teq`, `beql`, `bnel`;
   - run with a wrong result: `bltzl`, whose delay slot always runs and whose branch is never taken.
 
-  A stock MIPS toolchain emits all of these, so the open toolchains build with `-march=mips2 -mno-branch-likely -mdivide-breaks` (`-march=mips1` for programs without a libc) and check every binary for the denied instructions: [odi-toolchain](https://github.com/AndreZiviani/odi-toolchain), [nijika-toolchain](https://github.com/Anime4000/nijika-toolchain). A kernel can also emulate the trapping instructions, at the cost of one exception each.
-- **OpenWrt.** Experimental OpenWrt ports for the RTL9602C die: [rtl9602c-openwrt](https://github.com/Mr-T-443/rtl9602c-openwrt) (OpenWrt and LuCI over the odi-oss drivers, on an ODI DFP-34X-2C2) and [alphaonex86/openwrt](https://github.com/alphaonex86/openwrt).
+  A stock MIPS toolchain emits all of these, so the open toolchains build with `-march=mips2 -mno-branch-likely -mdivide-breaks` (`-march=mips1` for programs without a libc) and check every binary for the denied instructions (odi-toolchain, nijika-toolchain[^nijika-toolchain]). A kernel can also emulate the trapping instructions, at the cost of one exception each.
 - **PON SerDes on the RTL9602C die.** The stock driver picks one of three PON SerDes setups at run time, from the chip revision and from the chip subtype stored in the eFuse: the first setup below revision 2; from revision 2, a third setup on the RTL9601C subtypes and a second one on the other chips (RTL9601D, RTL9602C). A firmware moved between an RTL9601D and an RTL9601C/CI has to make the same choice.
 
 # Devices
@@ -258,11 +252,11 @@ If the upload is slow only to the far servers the cause is usually the small buf
 <ChipsetFirmwares />
 
 [^rtl960x]: *Hacking RTL960x*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x
-[^nijika-toolchain]: *nijika-toolchain*, Anime4000/nijika-toolchain https://github.com/Anime4000/nijika-toolchain
-[^rtl9602c-openwrt]: *RTL9602C OpenWrt development*, Mr-T-443/rtl9602c-openwrt https://github.com/Mr-T-443/rtl9602c-openwrt
-[^uboot-rtl9607c]: *RTL9607Cv2 U-Boot*, martiancomputer/uboot-rtl9607c https://github.com/martiancomputer/uboot-rtl9607c
-[^rtl9607c-dumps]: *rtl9607c-router-dumps*, ProMix0/rtl9607c-router-dumps https://github.com/ProMix0/rtl9607c-router-dumps
-[^openwrt-luna]: *realtek-luna* OpenWrt target, `rtl9603cvd.dtsi`, alphaonex86/openwrt https://github.com/alphaonex86/openwrt/blob/main/target/linux/realtek-luna/files-6.18/arch/mips/boot/dts/realtek-luna/rtl9603cvd.dtsi
+[^nijika-toolchain]: *CLAUDE.md*, section Target, Anime4000/nijika-toolchain at ade3771 https://github.com/Anime4000/nijika-toolchain/blob/ade37710f3cf37e46f0f38deaf72bb61cfe4bf74/CLAUDE.md
+[^rtl9602c-openwrt]: *README.md*, Mr-T-443/rtl9602c-openwrt at daa8998 https://github.com/Mr-T-443/rtl9602c-openwrt/blob/daa899855fdbfd91617a05df66edb34465dcbc44/README.md
+[^uboot-rtl9607c]: *RTL9607Cv2 U-Boot*, martiancomputer/uboot-rtl9607c at 833adc8 https://github.com/martiancomputer/uboot-rtl9607c/tree/833adc8fe6299f809da6681c98c8b599490ce6c9
+[^rtl9607c-dumps]: *rtl9607c-router-dumps*, ProMix0/rtl9607c-router-dumps at c4d6840 https://github.com/ProMix0/rtl9607c-router-dumps/tree/c4d6840e7f6e20fbd710f2830070e4a787c30b34
+[^openwrt-luna]: *rtl9603cvd.dtsi*, alphaonex86/openwrt at eb13ae7 https://github.com/alphaonex86/openwrt/blob/eb13ae79cec0dcab682aa36d1d9ed6fc4a6a4dcd/target/linux/realtek-luna/files-6.18/arch/mips/boot/dts/realtek-luna/rtl9603cvd.dtsi
 [^openwrt-20064]: *realtek: add a new subtarget rtl9607c/rtl8198d with basic support*, openwrt/openwrt#20064 https://github.com/openwrt/openwrt/pull/20064
-[^openwrt-plus]: *Hardware & Partition Reference - Airtel Zyxel AOT5222ZY (PX5311-R1)*, anxkhn/openwrt-plus https://github.com/anxkhn/openwrt-plus/blob/main/docs/HARDWARE.md
+[^openwrt-plus]: *docs/HARDWARE.md*, anxkhn/openwrt-plus at 680b086 https://github.com/anxkhn/openwrt-plus/blob/680b0865064c4541f53e2e7bb74cf5046b2da04c/docs/HARDWARE.md
 [^wikidevi-soc]: *Realtek/SoC*, WikiDevi https://wikidevi.wi-cat.ru/Realtek/SoC

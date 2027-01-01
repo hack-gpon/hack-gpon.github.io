@@ -3,7 +3,7 @@ title: LEOX LXT-010S-H
 has_children: false
 parent: LEOX
 sdk: Realtek Luna SDK 3.3
-kernel: 3.18
+kernel: 3.18.24
 uni: PPTP, VEIP
 ---
 
@@ -18,7 +18,7 @@ uni: PPTP, VEIP
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x) |
 | Flash            | 128MB                                   |
 | RAM              | 32MB                                    |
-| System           | Linux 3.18 (Luna SDK 3.3)               |
+| System           | Linux 3.18.24 (Luna SDK 3.3.4)               |
 | SFP interfaces   | HSGMII                                  |
 | Optics           | SC/UPC or SC/APC                        |
 | IP address       | 192.168.100.1/24                        |

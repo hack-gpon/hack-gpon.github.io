@@ -3,6 +3,7 @@ title: ZTE F6005
 has_children: false
 parent: ZTE
 sdk: Realtek Luna SDK 1.9
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -16,7 +17,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset          | [Realtek RTL9601D](/chipset-realtek-rtl960x) |
 | Flash            | 16MB                              |
 | RAM              | 32MB                              |
-| System           | Linux (Luna SDK 1.9.0)            |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)            |
 | 2.5GBaseT        | Yes                               |
 | Optics           | SC/APC                            |
 | IP address       | 192.168.1.1                       |

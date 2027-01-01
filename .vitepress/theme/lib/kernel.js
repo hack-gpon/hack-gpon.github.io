@@ -40,6 +40,7 @@ export const kernel26 = { released: '2003-12-18' }
  * of the SDK that do not document their kernel, and mark it as inferred.
  */
 export const sdks = {
+  'Realtek Luna SDK 1.7': { vendor: 'Realtek', kernel: '2.6.30' },
   'Realtek Luna SDK 1.9': { vendor: 'Realtek', kernel: '2.6.30' },
   'Realtek Luna SDK 3.3': { vendor: 'Realtek', kernel: '3.18' },
   'Realtek MSDK 4.8': { vendor: 'Realtek' },

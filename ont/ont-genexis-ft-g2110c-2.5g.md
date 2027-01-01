@@ -3,7 +3,7 @@ title: FiberTwist G2110C-2.5G
 has_children: false
 parent: Genexis
 sdk: Realtek Luna SDK 3.3
-kernel: 3.18
+kernel: 3.18.24
 ---
 
 # Hardware Specifications
@@ -15,7 +15,7 @@ kernel: 3.18
 | Chipset         | [Realtek RTL9601D](/chipset-realtek-rtl960x)                 |
 | Flash           | 128MB                                                        |
 | RAM             | 32MB                                                         |
-| System          | Linux 3.18 (Luna SDK 3.3)                                    |
+| System          | Linux 3.18.24 (Luna SDK 3.3.0)                                    |
 | LAN             | 2.5GBaseT                                                    |
 | Optics          | SC/APC                                                       |
 | IP address      | 192.168.100.1/24 or 192.168.1.1/24                           |
