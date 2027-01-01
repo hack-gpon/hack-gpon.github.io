@@ -141,6 +141,8 @@ The Deutsche Telekom variant does not require login credentials for the web inte
 | Username | `1UND1`                                              |
 | Password | `G6m%Z` followed by the last 5 digits of the GPON SN (Modem-ID on the sticker) |
 
+<OntPassword variant="sercomm-fg1000b-1und1" />
+
 ## Vodafone (FG1000B.VF)
 
 | Field    | Value                                                |
