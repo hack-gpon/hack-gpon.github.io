@@ -114,29 +114,13 @@ OUI `BC7EC3`, OMCC version `A0`); the factory LOID/password defaults are
 ## Unlock bootloader and root shell
 
 The T1 ships the same Zyxel zloader v2.8.6 as the [PM5100-T0](/ont-zyxel-pmg5100-t0),
-with the same AT command set, so the unlock procedure is identical. A full
-Linux shell (accounts `root`, `supervisor` and `admin`, each with a per-device
-password burned into flash) can be reached once `EngDebugFlag` is enabled.
+with the same AT command set. The firmware defines `root`, `supervisor` and
+`admin` accounts, each with a per-device password, and the U-Boot environment
+contains an `EngDebugFlag` variable.
 
-Default passwords can be obtained with the normal ATEN/ATSE unlock process:
-
-```sh
-# Generate unlock seed
-ATSE PM5100-T0
-# Generate ATEN key with https://github.com/cjdelisle/ATENv3
-ATEN 1,RESULT
-# Allow nvram write
-ATBT 1
-# Write EngDebugFlag to nvram
-ATSB
-# Dump passwords from nvram
-ATCK
-```
-
-If network upgrade isn't disabled by ISP branding, the [zyeng](https://github.com/bmork/zyxel-hacks)
-tool can write `EngDebugFlag` over the network instead. When both methods fail,
-the only option is to desolder the SPI flash and read the passwords from the
-U-Boot environment (partition `romfile`).
+The U-Boot environment lives in the `bootloader` partition (mtd0, offset
+`0x7c000`, per `/etc/fw_env.config`) and stores the `admin` and `supervisor`
+passwords in cleartext.
 
 The zloader exposes (among others) these commands over serial:
 
@@ -175,5 +159,3 @@ prolinecmd mt7570bob display  # show the current BoB calibration
 prolinecmd mt7570bob save     # write the BoB table back to flash
 prolinecmd xponsn display     # show / set the xPON serial number
 ```
-
-Changes made this way usually do not persist across a reboot.
