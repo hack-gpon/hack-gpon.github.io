@@ -100,6 +100,24 @@ console=ttyS0,115200n8 earlycon bootflag=0 serdes_sel=4
 board_args=ffffffff:0a000000 fw_port=2
 ```
 
+## GPIO
+
+Read from the device tree of the [OpenWrt port](/firmware-openwrt-pm5100):
+
+| GPIO | Function              | Active |
+| ---- | --------------------- | ------ |
+| 3    | LOS LED, red          | high   |
+| 6    | Power LED, red        | low    |
+| 10   | PON LED, green        | low    |
+| 11   | Power LED, green      | low    |
+| 28   | Reset of the EN8811H  | low    |
+
+The EN8811H is at address `0xf` of the MDIO bus, the EN7571 at address `0x70` of the I2C bus.
+
+## Firmware
+
+<FirmwareList />
+
 ## List of software versions
 
 - V5.42(ACOB.0)b4 (Zyxel, build 2025/04/02)
@@ -135,6 +153,20 @@ The zloader exposes (among others) these commands over serial:
 | `ATSW` | swap the boot image to the other partition |
 | `ATMB [x,y]` | upgrade the firmware image via multiboot |
 | `ATGU` / `ATGO` | drop to the U-Boot prompt / boot the system |
+
+## Multiboot
+
+At power on the bootloader listens for a firmware image on the 2.5G port, without a
+UART. The protocol is the one of `zycast`, from
+[bmork/zyxel-hacks](https://github.com/bmork/zyxel-hacks):
+
+- the image goes in UDP packets to the multicast group `225.0.0.0`, port `5631`, with 1024 bytes of data each;
+- the bootloader answers to `225.0.0.1`, port `5632`, with the result, the product name and the version of the **active** firmware. The first packet is enough to get the answer, and nothing is written until the image is complete;
+- the image starts with the `HDR2` header and must have the model ID `04 05 0f 04` at offset `0x118`.
+
+::: warning
+Multiboot always writes the slot that is **not** active, then starts from it. Doing it twice overwrites both firmwares.
+:::
 
 ## Useful commands
 
