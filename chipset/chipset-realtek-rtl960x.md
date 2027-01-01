@@ -21,8 +21,8 @@ The RTL960x family[^rtl960x]:
 | RTL9603CVD | RTL9603CVD | MIPS interAptiv           | 1050 MHz      | 1 (2 VPEs)      | SFU/HGU | All-in-one                                                    |
 | RTL9607C   | RTL9607C   | MIPS interAptiv           | 1150 MHz      | 2 (4 VPEs)      | SFU/HGU | All-in-one, USB and POTS                                      |
 | RTL9607D   |            | ARM Cortex-A55            | 1 GHz         | 2               | SFU/HGU | All-in-one                                                    |
-| RTL9607DQ  |            | ARM Cortex-A55            | 1 GHz         | 4               | SFU/HGU | All-in-one, Cortina "Taurus" (CA8277C), optional 2.5GbE and POTS |
-| RTL9607F   |            | ARM Cortex-A55            | 1.2 GHz       | 2 (+3 RISC-V PEs) | SFU/HGU | All-in-one, "Elnath", optional USB 3.0 and POTS |
+| RTL9607DQ  | RTL8277C   | ARM Cortex-A55            | 1.2 GHz       | 4               | SFU/HGU | All-in-one, Cortina "Taurus" (CA8277C), optional 2.5GbE and POTS |
+| RTL9607F   | RTL9607F   | ARM Cortex-A55            | 1.2 GHz       | 2 (+3 RISC-V PEs) | SFU/HGU | All-in-one, "Elnath", optional USB 3.0 and POTS |
 
 The clocks of the RTL9601B, RTL9601C, RTL9601D and the cores of the RTL9603C and RTL9607D are those listed by WikiDevi[^wikidevi-soc], the RTL9607C ones come from the boot log of the BT-PON BT-G711AX[^openwrt-20064]; the others come from the boot logs and specs of the device pages. WikiDevi names the Lexra core of the RTL9601 chips LX5280, while the RTL9602C die units report `RLX5281` in `/proc/cpuinfo`. The RTL9601C and the RTL9601D are the same die, and the clock is set by the boot loader of the board: the CIG boot loaders of the [Nokia G-010S-Q](/ont-nokia-g-010s-q) (RTL9601CI) and of the [Nokia G-010G-R](/ont-nokia-g-010g-r) (RTL9601D) both report 112 MHz, the other RTL9601D boards 300 MHz.
 
@@ -51,7 +51,7 @@ Realtek announced that the RTL9601C and RTL9601CI will be End Of Life at the end
 
 Realtek sells the same piece of silicon, the *die*, under several names: one per market, package or set of enabled features. What matters for a firmware is the die, not the name printed on the chip: the stock firmwares are built for a die, and a firmware written for one chip of a die can usually be moved to the other chips of the same die. The boards still differ (flash, GPIOs, optics, Ethernet PHY), so a firmware moved to another board still needs the settings of that board, and it has to come in the image format and the flash layout that the boot loader of that board reads: the CIG boot loader of the G-97 boards, for example, boots a uImage found inside a cramfs image, while the Luna U-Boot of the ODI sticks boots a bare uImage from the `k0`/`k1` partitions.
 
-So far the RTL960x firmwares show four dies:
+So far the RTL960x firmwares show six dies:
 
 | Die      | Chips on the label                    | CPU                          | Ethernet                                  | Stock firmwares seen                          | Open firmwares                                        |
 | -------- | ------------------------------------- | ---------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
@@ -59,6 +59,8 @@ So far the RTL960x firmwares show four dies:
 | RTL9602C | RTL9601C, RTL9601C1, RTL9601CI, RTL9601D, RTL9602C | Lexra RLX5281, 1 core, 300 MHz | 1 Gbps, 2.5 Gbps over HSGMII              | Luna SDK 1.9 (Linux 2.6.30), Luna SDK 3.3 (Linux 3.18) | [odi-oss](/firmware-odi-oss), [ReefOS](/firmware-reefos) (RTL9601D boards) |
 | RTL9607C | RTL9607C, RTL9603C, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 1 Gbps, optional 2.5 Gbps | Linux 4.4 and 5.10 (SMP, MSDK) | none for ONTs, OpenWrt on some routers[^openwrt-20064] |
 | RTL9603CVD | RTL9603CVD                          | MIPS interAptiv, 1 core, 2 VPEs |                   | Linux 4.4.140                   | none                                                  |
+| RTL8277C | RTL8277C, RTL9607CM, RTL9607DM, RTL9607DQ, RTL9617C, RTL9619C | ARM Cortex-A55, 4 cores | 1 Gbps, optional 2.5 Gbps | Linux 5.10 (Cortina drivers) | none |
+| RTL9607F | RTL9607F, RTL9607FS | ARM Cortex-A55, 2 cores, 3 RISC-V PEs | 1 Gbps, optional 2.5 Gbps | Linux 5.10 (Cortina drivers) | none |
 
 ## How to tell the die of a device
 
@@ -121,7 +123,7 @@ A die of its own, chip id `0x96030003`, despite the RTL9603 name. Measured on th
 
 ## RTL9607F
 
-An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset-cortina-access)), not the Luna one of the chips above. Its code name is "Elnath"; it is not the "Taurus" of the [RTL9607DQ](#rtl9607dq), which has the same network engine with several register blocks at other offsets (QM table, NI_HV/MCE, ARB tables)[^forum-elnath]. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus] and on the Aidata WR854GVR router[^forum-elnath]:
+An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset-cortina-access)), not the Luna one of the chips above. Its code name is "Elnath"; it is not the "Taurus" of the [RTL8277C](#rtl8277c), which has the same network engine with several register blocks at other offsets (QM table, NI_HV/MCE, ARB tables)[^forum-elnath]. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus] and on the Aidata WR854GVR router[^forum-elnath]:
 
 - **SoC**: "Elnath", chip ID `0x6900`, revision 67; the stock Linux of the PX5311-R1 drives it as a Cortina `ca_soc`.
 - **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), plus three RISC-V packet engines (PE) at 800 MHz for the network offload[^forum-elnath].
@@ -130,17 +132,27 @@ An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset
 - **Other**: USB 3.0 and USB 2.0, a Cortina thermal sensor, two UARTs at 115200.
 - **Software**: the [Nokia G-010G-D](/ont-nokia-g-010g-d) (RTL9607FS) runs the Realtek Unified SDK 2.2.0; the WR854GVR runs Linux 5.10.70[^forum-elnath].
 
-## RTL9607DQ
+## RTL8277C
 
-The Realtek version of the Cortina Access CA8277C, code name "Taurus"[^forum-taurus]. Measured on the [Zyxel PX5311-R0](/ont-zyxel-px5311-r0) (Airtel AOT5221ZY)[^forum-elnath]:
+The Cortina Access CA8277C, code name "Taurus", chip ID `0x6706`[^forum-elnath]. Like the RTL9602C die, it is one die sold under several names. The `diag` tool of the stock firmware of the [Zyxel PX5311-R0](/ont-zyxel-px5311-r0) recognizes a single chip, RTL8277C (`0x8277C000`), and then prints its subtype[^regen]:
 
-- **SoC**: chip ID `0x6706`.
-- **CPU**: the PX5311-R0 boots two ARM Cortex-A55 cores, up to 1.2 GHz.
-- **Boot chain**: U-Boot "Taurus 2020.01", which boots a FIT image with `bootm`.
-- **Serial**: UART at `0xf43291b0`, while the RTL9607F has it at `0xf43291c0`.
-- **Reference board**: its device tree is "Realtek Taurus ENG Board", `compatible = "realtek,taurus"`, with four Cortex-A55, the thermal sensor at `0xf4320264` and hardware NAT by the `fc_8277c.ko` module, named after the CA8277C[^regen].
+| Subtype | Name      | PON                   |
+| ------- | --------- | --------------------- |
+| `0x4d2` | RTL8277C  | none                  |
+| `0x040` | RTL9607DQ | GPON, EPON            |
+| `0x210` | RTL9607DM | GPON, EPON            |
+| `0x240` | RTL9607CM | GPON, EPON            |
+| `0x010` | RTL9617C  | XG(S)-PON, 10G-EPON   |
+| `0x110` | RTL9619C  | XG(S)-PON, 10G-EPON   |
 
-The sources do not agree on the Realtek name of this `0x6706` Taurus chip: the forum calls it RTL9607DQ[^forum-taurus], the reverse engineering of the Airtel PX5311-R0 calls it RTL9607C[^regen] and the access point guide RTL9617C[^forum-taurus].
+The PON column comes from the Realtek numbering, not from `diag`: the RTL960x are the GPON and EPON chips, the RTL961x the XG(S)-PON and 10G-EPON ones, such as the [RTL9615C](/chipset-cortina-access). The RTL9607CM belongs here, and not to the MIPS [RTL9607C](#rtl9607c) die, despite the name.
+
+This is why the sources name the chip of the PX5311-R0 in different ways: RTL9607DQ[^forum-taurus], RTL9617C[^ap-gist] or RTL9607C[^regen] (the last one is a different die, with a MIPS CPU). The PX5311-R0 is a GPON ONT, so RTL9607DQ is the name that fits. From the stock firmware of the PX5311-R0:
+
+- **CPU**: four ARM Cortex-A55, up to 1.2 GHz.
+- **Boot chain**: U-Boot "Taurus 2020.01", which boots a FIT image with `bootm`[^forum].
+- **Addresses**: UART at `0xf43291b0`, GPIO at `0xf43292c0`, thermal sensor at `0xf4320264`. The RTL9607F has the UART at `0xf43291c0`.
+- **Software**: Linux 5.10.138; the device tree is `compatible = "realtek,taurus"`, and the hardware NAT module is `fc_8277c.ko`.
 
 ## Stock firmwares checked
 
@@ -275,4 +287,6 @@ If the upload is slow only to the far servers the cause is usually the small buf
 [^forum-taurus]: Post 11 of *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848/11
 [^openwrt-plus]: *docs/HARDWARE.md*, anxkhn/openwrt-plus at 680b086 https://github.com/anxkhn/openwrt-plus/blob/680b0865064c4541f53e2e7bb74cf5046b2da04c/docs/HARDWARE.md
 [^wikidevi-soc]: *Realtek/SoC*, WikiDevi https://wikidevi.wi-cat.ru/Realtek/SoC
-[^regen]: *Airtel AOT5221ZY (Zyxel PX5311-R0) Reverse Engineering & Unlock Toolkit*, REGEN-HALOGEN at bb88358 https://github.com/REGEN-HALOGEN/Airtel-Fiber-Zyxel-AOT5221ZY-router-Reverse-Engineering/tree/bb88358
+[^regen]: *Airtel AOT5221ZY (Zyxel PX5311-R0) Reverse Engineering & Unlock Toolkit*, REGEN-HALOGEN at bb88358 https://github.com/REGEN-HALOGEN/Airtel-Fiber-Zyxel-AOT5221ZY-router-Reverse-Engineering/tree/bb88358bb5416f6e1016239ec00fc802404b4d57
+[^ap-gist]: *How to Turn the Airtel AOT5221ZY (Zyxel PX5311-R0) into a Rock-Solid Wi-Fi 6 Access Point*, adrijshikhar https://gist.github.com/adrijshikhar/6243fc1071990022e3b6e351d9530c21
+[^forum]: *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848

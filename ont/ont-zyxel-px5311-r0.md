@@ -14,9 +14,9 @@ kernel: 5.10.138
 | Model           | PX5311-R0                                                                     |
 | ISP             | Airtel Xstream Fiber (India), as AOT5221ZY                                    |
 | PCB             | `45-040-0001882`                                                              |
-| Chipset         | [Realtek RTL9607DQ](/chipset-realtek-rtl960x#rtl9607dq)                       |
-| CPU             | 2× ARM Cortex-A55 up to 1.2 GHz, GICv3, PSCI                                  |
-| Flash           | SPI-NAND (Micron)                                                             |
+| Chipset         | [Realtek RTL9607DQ](/chipset-realtek-rtl960x#rtl8277c)                        |
+| CPU             | 4× ARM Cortex-A55 up to 1.2 GHz                                               |
+| Flash           | 512 MiB SPI-NAND                                                              |
 | RAM             | 512 MiB DDR3                                                                  |
 | System          | Zyxel/MSTC firmware `R_2.11` on OpenWrt 22.03.0, Linux 5.10.138               |
 | Bootloader      | U-Boot "Taurus 2020.01", boots a FIT image with `bootm`                       |
@@ -25,7 +25,7 @@ kernel: 5.10.138
 | Optics          | SC/APC                                                                        |
 | PON PHY         | GPON                                                                          |
 | POTS            | 1 FXS                                                                         |
-| Wi-Fi           | AX3000 Wi-Fi 6: 5 GHz RTL8852CE (`wlan0`, up to 160 MHz) and 2.4 GHz RTL8192XBE (`wlan1`) |
+| Wi-Fi           | AX3000 Wi-Fi 6: 5 GHz RTL8852C (`wlan0`, up to 160 MHz) and 2.4 GHz RTL8192XB (`wlan1`) |
 | IP address      | 192.168.1.1                                                                   |
 | Web Gui         | ✅ user `admin`, password `admin` or the one on the label                      |
 | SSH             | ✅ after the configuration change below                                        |
@@ -40,67 +40,68 @@ The SoC reads back chip ID `0x6706`, the Realtek/Cortina "Taurus" (CA8277C), and
 
 Airtel ships it as Wi-Fi 6 router with its 1 Gbps plans; it looks like the Sercomm AOT4221SR, an earlier Airtel ONT with a similar model code[^bbf]. The stock firmware is locked.
 
-The hardware data on this page come from the OpenWrt port made for this ONT[^forum] and from its device tree[^aot5221zy-dts]; the stock kernel and the PCB code come from the unit described on Reddit[^reddit]; the stock firmware data from the access point guide of adrijshikhar[^ap-gist], which names the SoC RTL9617C.
+The hardware data on this page come from the OpenWrt port made for this ONT[^forum] and from its device tree[^aot5221zy-dts]; the stock kernel and the PCB code come from the unit described on Reddit[^reddit]; the stock firmware data from the access point guide of adrijshikhar[^ap-gist] and from the dump of REGEN-HALOGEN[^regen]. The sources give the SoC different names (RTL9607DQ, RTL9617C, RTL9607C): they are [names of the same die](/chipset-realtek-rtl960x#rtl8277c), except the RTL9607C, which is a MIPS chip.
 
 The PX5311-T0 is the model of the same family that Zyxel sells in EMEA; its data sheet lists AX3000 Wi-Fi 6 with 2.4 GHz 2x2 and 5 GHz 3x3 with 2 spatial streams, 160 MHz in 5 GHz, Gigabit fiber, GbE LAN, VoIP, TR-069 and the Zyxel OPAL platform[^px5311-t0]. These are data of the T0: for the Airtel R0 the sources above confirm only AX3000 with 160 MHz in 5 GHz.
 
 ## Hardware
 
-- **SoC**: chip ID `0x6706`; two Cortex-A55 brought up via PSCI, GICv3 at `0x4_f8000000`, 25 MHz architected timer.
+- **SoC**: chip ID `0x6706`; four Cortex-A55 in the stock device tree (the OpenWrt port declares only two), GICv3 at `0x4_f8000000`, 25 MHz architected timer.
 - **Serial**: Cortina UART at `0xf43291b0` (the RTL9607F X400AXF has it at `0xf43291c0`), 115200 8-N-1.
 - **Network**: Cortina NI network engine at `0x4_f4300000` (`cortina,ni-interface`) with four internal Gigabit PHYs, already initialized by U-Boot.
 - **GPON**: PON register window at `0x4_f5500000`; the laser driver is reached over the SoC I2C at `0x4_f4329160`.
-- **Flash**: the OpenWrt kernel detects a Micron SPI-NAND of 512 MiB (4 KiB pages, 256 KiB blocks, 256 B OOB); the stock partition table covers its first 128 MiB.
-- **PCIe**: the stock device tree has two PCIe root complexes, for the two Wi-Fi radios; the Wi-Fi chips are not identified yet.
-- **Wi-Fi**: 5 GHz Realtek RTL8852CE and 2.4 GHz Realtek RTL8192XBE, each on its own PCIe link[^regen].
+- **Flash**: 512 MiB SPI-NAND. The chip changes between the units: one has 128 KiB blocks[^regen], another a Micron with 256 KiB blocks[^forum].
+- **Wi-Fi**: two PCIe links in use; the stock driver `rtk_wifi6.ko` supports the Realtek RTL8852C (5 GHz) and RTL8192XB (2.4 GHz)[^regen].
 - **Stock software**: Linux 5.10.138, built with the OpenWrt GCC 11.2.0 and binutils 2.37 toolchain[^reddit]; the Airtel firmware `R_2.11` is OpenWrt 22.03.0 (r19685-512e76967f) with BusyBox 1.33.2 and the Zyxel/MSTC CCC stack (`ccc_be`, `ccc_das`, `zywifid`, `wlan_manager`, `btm`) on top[^ap-gist][^regen]. The network drivers are the Cortina ones: `ca-rtk.ko` (switch and MAC), `ca-ne.ko` (network engine) and `fc_8277c.ko` (hardware NAT), the last named after the CA8277C[^regen].
 - **LAN**: the four ports are `eth0.2.0` to `eth0.5.0`, bridged in `br0`; LAN 4 can be turned into an Ethernet WAN with PPPoE[^ap-gist][^regen].
 
 ## List of partitions
 
-| dev  | Name          | Offset     | Size      | Content                                                |
-| ---- | ------------- | ---------- | --------- | ------------------------------------------------------ |
-| mtd0 | `boot`        | `0x000000` | 2 MiB     | Boot loader                                            |
-|      |               | `0x200000` | 512 KiB   | Bad block list of the vendor, not mapped               |
-| mtd1 | `env`         | `0x280000` | 256 KiB   | U-Boot environment                                     |
-| mtd2 | `env2`        | `0x2c0000` | 256 KiB   | U-Boot environment (copy)                              |
-| mtd3 | `static_conf` | `0x300000` | 256 KiB   |                                                        |
-| mtd4 | `ubi_device`  | `0x340000` | to 128 MiB | UBI: system and `ubi_Config`                          |
+From the boot arguments of the stock firmware[^regen]:
 
-The SPI-NAND holds these MTD partitions[^regen]:
+| dev   | Name             | Offset       | Size      |
+| ----- | ---------------- | ------------ | --------- |
+| mtd0  | `uboot`          | `0x00000000` | 2 MiB     |
+| mtd1  | `env`            | `0x00280000` | 256 KiB   |
+| mtd2  | `env2`           | `0x002c0000` | 256 KiB   |
+| mtd3  | `zboot`          | `0x00300000` | 1 MiB     |
+| mtd4  | `devconf`        | `0x00400000` | 1 MiB     |
+| mtd5  | `devconf_backup` | `0x00500000` | 1 MiB     |
+| mtd6  | `pon_info`       | `0x00600000` | 1 MiB     |
+| mtd7  | `mrd`            | `0x00700000` | 512 KiB   |
+| mtd8  | `ubi_device`     | `0x00780000` | 230 MiB   |
+| mtd9  | `piubi`          | `0x0ed80000` | 259.5 MiB |
+| mtd10 | `reserved`       | `0x1f100000` | 15 MiB    |
 
-| Partition | Content |
-| --------- | ------- |
-| `uboot` | Boot loader |
-| `env`, `env2` | U-Boot environment and its copy |
-| `zboot` | Second stage loader |
-| `devconf`, `devconf_backup` | Device configuration |
-| `pon_info` | GPON optical calibration |
-| `mrd` | MAC addresses and serial number |
-| `ubi_device` | UBI: the system (dm-verity SquashFS) and the overlay |
-| `piubi` | UBI, second bank |
-| `reserved` | |
+On the [PX5311-R1](/chipset-realtek-rtl960x#rtl9607f) `pon_info` holds the GPON optical calibration and `mrd` the MAC addresses and the serial number: save both before writing the flash.
 
-The system runs from a read-only dm-verity SquashFS with a writable `/overlay`; `/etc` is an overlay on the flash, so `/etc/rc.local` survives a reboot.
+| UBI          | Volumes |
+| ------------ | ------- |
+| `ubi_device` | `ubi_Config` (10 MiB), two banks of device tree, kernel and root filesystem (`ubi_DTB0`, `ubi_k0`, `ubi_r0` and `ubi_DTB1`, `ubi_k1`, `ubi_r1`), `ubi_tlv`, `ubi_backup_tlv` |
+| `piubi`      | `ubi_apps` (195 MiB), `ubi_mrdcert1`, `ubi_mrdcert2`, `ubi_romd` |
+
+The root filesystem is a read-only SquashFS. `/etc` is an overlay kept in `/config/openwrt_config/upper`, so `/etc/rc.local` survives a reboot[^ap-gist].
 
 ## LEDs and buttons
 
-| Function | GPIO             |
-| -------- | ---------------- |
-| Power    | bank 0, pin 6    |
-| PON      | bank 3, pin 4    |
-| LOS (red)| bank 0, pin 11   |
-| Internet | bank 3, pin 12   |
-| LAN 1    | bank 3, pin 6    |
-| LAN 2    | bank 3, pin 3    |
-| LAN 3    | bank 3, pin 1    |
-| LAN 4    | bank 3, pin 7    |
-| WPS      | bank 3, pin 0    |
-| FXS      | bank 0, pin 12   |
-| Reset button (active low) | bank 4, pin 8  |
-| WPS button (active low)   | bank 3, pin 16 |
+From the stock device tree[^regen], which also declares a Wi-Fi button and two USB LEDs:
 
-The banks are those of the device tree: bank 0 at `0xf4329300`, bank 3 at `0xf432936c`, bank 4 at `0xf4329390`.
+| Function     | GPIO            | Active |
+| ------------ | --------------- | ------ |
+| Power        | bank 0, pin 11  | high   |
+| PON          | bank 0, pin 9   | low    |
+| LOS          | bank 0, pin 10  | low    |
+| Internet     | bank 0, pin 2   | low    |
+| LAN port 0   | bank 0, pin 4   | low    |
+| LAN port 1   | bank 0, pin 3   | low    |
+| LAN port 2   | bank 0, pin 1   | low    |
+| LAN port 3   | bank 0, pin 0   | low    |
+| WPS          | bank 0, pin 5   | high   |
+| FXS          | bank 0, pin 12  | high   |
+| Reset button | bank 0, pin 8   | low    |
+| WPS button   | bank 3, pin 7   | low    |
+
+The GPIO controller is at `0xf43292c0`, with five banks.
 
 ## Root shell
 
@@ -138,4 +139,4 @@ The GPON serial number, the MAC address and the laser calibration are per unit: 
 [^reddit]: *Looking for Zyxel AOT-5221ZY kernel sources*, r/openwrt https://www.reddit.com/r/openwrt/comments/1yc43bv/looking_for_zyxel_aot5221zy_kernel_sources_or_a/
 [^ap-gist]: *How to Turn the Airtel AOT5221ZY (Zyxel PX5311-R0) into a Rock-Solid Wi-Fi 6 Access Point*, adrijshikhar https://gist.github.com/adrijshikhar/6243fc1071990022e3b6e351d9530c21
 [^px5311-t0]: *PX5311-T0 Dual-Band Wireless AX3000 GPON VoIP IAD*, Zyxel https://www.zyxel.com/service-provider/emea/en/products/fiber-oltsonts/gpon/hgus/px5311-t0
-[^regen]: *Airtel AOT5221ZY (Zyxel PX5311-R0) Reverse Engineering & Unlock Toolkit*, REGEN-HALOGEN at bb88358 https://github.com/REGEN-HALOGEN/Airtel-Fiber-Zyxel-AOT5221ZY-router-Reverse-Engineering/tree/bb88358
+[^regen]: *Airtel AOT5221ZY (Zyxel PX5311-R0) Reverse Engineering & Unlock Toolkit*, REGEN-HALOGEN at bb88358 https://github.com/REGEN-HALOGEN/Airtel-Fiber-Zyxel-AOT5221ZY-router-Reverse-Engineering/tree/bb88358bb5416f6e1016239ec00fc802404b4d57

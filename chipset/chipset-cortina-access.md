@@ -4,7 +4,7 @@ has_children: false
 redirect_from: /chipset-cortina-ca827x, /chipset-realtek-rtl961x
 ---
 
-The Cortina Systems / Cortina Access (previously StorLink) SoCs: the CA8271 series (XGS-PON and 10G-EPON SFU ONTs and SFP+ sticks), the CA8289 (HGU, XGS-PON and 10G-EPON) and its Realtek versions RTL9615C (XG-PON/XGS-PON), and the Realtek GPON SoCs with the same network engine, RTL9607F "Elnath" and RTL9607DQ "Taurus" (CA8277C). The firmwares run the Cortina Linux of the Saturn SDK or of the Realtek Unified SDK (RTL9607F, such as the [Nokia G-010G-D](/ont-nokia-g-010g-d) with the Unified SDK 2.2.0).
+The Cortina Systems / Cortina Access (previously StorLink) SoCs: the CA8271 series (XGS-PON and 10G-EPON SFU ONTs and SFP+ sticks), the CA8289 (HGU, XGS-PON and 10G-EPON) and its Realtek versions RTL9615C (XG-PON/XGS-PON), and the Realtek SoCs with the same network engine, RTL9607F "Elnath" and the RTL8277C "Taurus" (CA8277C) with its PON versions, such as the RTL9607DQ. The firmwares run the Cortina Linux of the Saturn SDK or of the Realtek Unified SDK (RTL9607F, such as the [Nokia G-010G-D](/ont-nokia-g-010g-d) with the Unified SDK 2.2.0).
 
 Cortina Access makes the 10G SoCs used by many XGS-PON and 10G-EPON ONTs and SFP+ sticks[^ca8271x]:
 
@@ -14,7 +14,7 @@ Cortina Access makes the 10G SoCs used by many XGS-PON and 10G-EPON ONTs and SFP
 | CA8289   | AArch64 Cortex-A55, 4 cores | HGU ONTs, with multiple LAN PHYs, USB 3.0 and PCIe for the Wi-Fi                                          |
 | RTL9615C | AArch64 Cortex-A55, 2 cores | Low cost version of the CA8289 made by Realtek, with 2 XFI and 1 1G LAN, half the cores and memory channels |
 | RTL9607F | AArch64 Cortex-A55, 2 cores | GPON HGU ONTs, code name Elnath, see [Realtek RTL960x](/chipset-realtek-rtl960x#rtl9607f) |
-| RTL9607DQ | AArch64 Cortex-A55 | GPON HGU ONTs, the Realtek version of the CA8277C "Taurus", see [Realtek RTL960x](/chipset-realtek-rtl960x#rtl9607dq) |
+| CA8277C  | AArch64 Cortex-A55, 4 cores | The Realtek RTL8277C, without PON, and its versions with PON: RTL9607CM, RTL9607DM and RTL9607DQ (GPON, EPON), RTL9617C and RTL9619C (XG(S)-PON, 10G-EPON), see [Realtek RTL960x](/chipset-realtek-rtl960x#rtl8277c) |
 | CA7774   | AArch64 Cortex-A53, 4 cores | HGU routers, like the CA8289 without the PON interface                                                     |
 
 | SoC        | Family | Code name | Applications                                                   |
