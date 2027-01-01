@@ -116,7 +116,37 @@ then encrypt it again and restore it from the same page. After the restart, log 
 ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa admin@192.168.1.1
 ```
 
+To keep `admin` as it is, add instead a second user of level 0 in `X_5067F0_Ext` > `LoginPrivilegeMgmt`, after `<i1>`; it logs in with SSH as root[^backup-gist]:
+
+```xml
+<i2>
+  <Privilege PARAMETER="configured" TYPE="string" LENGTH="128">FFF FFF FFF FFF FFF FFF FFF FFF FFF</Privilege>
+  <Password PARAMETER="configured" TYPE="string" LENGTH="64">your_password</Password>
+  <UserName PARAMETER="configured" TYPE="string" LENGTH="32">user2</UserName>
+  <UserLevel PARAMETER="configured" TYPE="uint8" MAX="2" MIN="0">0</UserLevel>
+  <Enable PARAMETER="configured" TYPE="boolean">1</Enable>
+</i2>
+```
+
 The Zyxel stack starts at `S99` and takes 25-45 seconds; at the end it sets again its bridge rules (`ebtables` FORWARD rules that drop DHCP on the LAN and Wi-Fi ports), so a change made by `rc.local` must wait for it or keep checking.
+
+## Settings in the configuration file
+
+The decrypted backup follows the TR-069 data model, under `InternetGatewayDevice`. Useful entries[^backup-gist]:
+
+| Path                                            | Setting                                                                 |
+| ----------------------------------------------- | ----------------------------------------------------------------------- |
+| `X_5067F0_Ext/LoginPrivilegeMgmt`               | Users of the Web GUI and of SSH; the passwords are in plain text         |
+| `X_5067F0_RemoteMGMT/SSH`, `TELNET`, `HTTP`, `ICMP` | `Interface`: where the service answers, `LAN`, `WAN` or `Disable`    |
+| `ManagementServer`                              | TR-069. `EnableCWMP` at `0` disables it; add the line if it is missing   |
+| `WANDevice/i1/WANConnectionDevice`              | WAN connections: VLAN, PPPoE user and password                          |
+| `LANDevice/i1/LANHostConfigManagement`          | LAN address and DHCP server                                             |
+| `LANDevice/i1/WLANConfiguration`                | Wi-Fi networks                                                          |
+| `X_5067F0_NATExt`                               | DMZ and ALGs (`SIPALGEnable` and others)                                |
+
+With TR-069 enabled Airtel can change these settings again. The file has the passwords of the line: do not publish it.
+
+The Web GUI is made of CGI programs in `/usr/shared/web/cgi-bin/`, served by `mini_httpd`. Among them are `remMagSSH.cgi` and `remMagTELNET.cgi` (remote access, with a lowercase `r`) and `tr69cfg.cgi` (TR-069). A page opened directly from its address answers `You must supply a local referer`[^webui-gist].
 
 ## Booting from RAM
 
@@ -140,3 +170,5 @@ The GPON serial number, the MAC address and the laser calibration are per unit: 
 [^ap-gist]: *How to Turn the Airtel AOT5221ZY (Zyxel PX5311-R0) into a Rock-Solid Wi-Fi 6 Access Point*, adrijshikhar https://gist.github.com/adrijshikhar/6243fc1071990022e3b6e351d9530c21
 [^px5311-t0]: *PX5311-T0 Dual-Band Wireless AX3000 GPON VoIP IAD*, Zyxel https://www.zyxel.com/service-provider/emea/en/products/fiber-oltsonts/gpon/hgus/px5311-t0
 [^regen]: *Airtel AOT5221ZY (Zyxel PX5311-R0) Reverse Engineering & Unlock Toolkit*, REGEN-HALOGEN at bb88358 https://github.com/REGEN-HALOGEN/Airtel-Fiber-Zyxel-AOT5221ZY-router-Reverse-Engineering/tree/bb88358bb5416f6e1016239ec00fc802404b4d57
+[^backup-gist]: *AOT-5221ZY Backup Analysis*, ankurpandeyvns, with the comments of ak4zh (`EnableCWMP`) and revs-engineer (second user) https://gist.github.com/ankurpandeyvns/4f8732c1c734dad238bf7f7b2c863f65
+[^webui-gist]: *Zyxel AOT-5221ZY - Complete Web Interface Analysis*, ankurpandeyvns, with the comment of ak4zh https://gist.github.com/ankurpandeyvns/e4ac2e2b2bbe4a2a9ee40a5c6cfa0c33

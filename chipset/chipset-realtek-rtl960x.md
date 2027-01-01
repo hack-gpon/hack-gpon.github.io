@@ -159,6 +159,8 @@ Measured on the LANLY G24W from its boot log[^openwrt-luna]:
 - **Clocks**: `Board: RTL9603CVD MIPS interAptiv UP:1050MHz LX:200MHz DDR2:525MHz`.
 - **Software**: the stock firmware runs Linux 4.4.140.
 
+The [Digisol DG-GR6011](/ont-digisol-dg-gr6011) has the same CPU, clocks and L2 cache, with 64 MB of DDR2 inside the package and a 16 MB SPI NOR; its kernel prints the chip id as `0x96032000`. The device tree of its firmware says `rtk,9607c`, so this name alone does not mean an RTL9607C.
+
 ## RTL9607F
 
 An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset-cortina-access)), not the Luna one of the chips above. Its code name is "Elnath"; it is not the "Taurus" of the [RTL8277C](#rtl8277c), which has the same network engine with several register blocks at other offsets (QM table, NI_HV/MCE, ARB tables)[^forum-elnath]. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus] and on the Aidata WR854GVR router[^forum-elnath]:
