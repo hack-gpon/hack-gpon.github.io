@@ -167,7 +167,7 @@ The [Digisol DG-GR6011](/ont-digisol-dg-gr6011) has the same CPU, clocks and L2 
 An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset-cortina-access)), not the Luna one of the chips above. Its code name is "Elnath"; it is not the "Taurus" of the [RTL8277C](#rtl8277c), which has the same network engine with several register blocks at other offsets (QM table, NI_HV/MCE, ARB tables)[^forum-elnath]. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus] and on the Aidata WR854GVR router[^forum-elnath]:
 
 - **SoC**: "Elnath", chip ID `0x6900`, revision 67; the stock Linux of the PX5311-R1 drives it as a Cortina `ca_soc`.
-- **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), plus three RISC-V packet engines (PE) at 800 MHz for the network offload[^forum-elnath].
+- **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), with a clock that can go down to 500 MHz[^openxpon-x400axf], plus three RISC-V packet engines (PE) at 800 MHz for the network offload[^forum-elnath].
 - **Boot chain**: BL1 v1.5 `ELNATH_TAPEOUT_1_0` in ROM, BL2/BL31 TF-A v1.5, U-Boot 2022.10 "Elnath-SoC", which boots a FIT image with `bootm`[^forum-elnath].
 - **Memory and flash**: 512 MB, 512 MB SPI-NAND (Micron MT29F4G01ABAFD) with the system in UBI, A/B slots, a `pon_info` partition with the GPON optical calibration and a `mrd` partition with MACs and serial number.
 - **Other**: USB 3.0 and USB 2.0, a Cortina thermal sensor, two UARTs at 115200.
@@ -195,12 +195,14 @@ The PON column comes from the Realtek numbering, not from `diag`: the RTL960x ar
 
 This is why the sources name the chip of the PX5311-R0 in different ways: RTL9607DQ[^forum-taurus], RTL9617C[^ap-gist] or RTL9607C[^regen] (the last one is a different die, with a MIPS CPU). The PX5311-R0 is a GPON ONT, so RTL9607DQ is the name that fits. From the stock firmware of the PX5311-R0:
 
-- **CPU**: four ARM Cortex-A55, up to 1.2 GHz.
+- **CPU**: four ARM Cortex-A55, up to 1.2 GHz. The clock can be set from 400 to 1200 MHz, and some firmwares keep it at 1 GHz[^openxpon-g01].
 - **Boot chain**: U-Boot "Taurus 2020.01", which boots a FIT image with `bootm`[^forum].
 - **Addresses**: UART at `0xf43291b0`, GPIO at `0xf43292c0`, thermal sensor at `0xf4320264`. The RTL9607F has the UART at `0xf43291c0`.
 - **Software**: Linux 5.10.138; the device tree is `compatible = "realtek,taurus"`, and the hardware NAT module is `fc_8277c.ko`.
 
 The [D-Link DPN-FX3060V](/router/ont-d-link-dpn-fx3060v) is another RTL9607DQ router, with the CPU at 1 GHz, 256 MB of SPI-NAND and Linux 5.10.70. Its revision A1 has only Gigabit ports, while the B1 adds an RTL8221B for the 2.5 Gbps port.
+
+The die is not only in the ONTs: the HSGQ G01 is a small GPON OLT with an RTL8277C, one GPON port, four Gigabit ports and a 10G SFP+ port[^openxpon-g01].
 
 ## Stock firmwares checked
 
@@ -324,6 +326,8 @@ If the upload is slow only to the far servers the cause is usually the small buf
 
 <ChipsetFirmwares />
 
+[^openxpon-g01]: *RTL8277C HSGQ G01, Certificate of conformance*, OpenXpon, 1 January 2027 https://openxpon.confiabits.com/RTL8277C/HSGQ/G01/certificate.pdf, and the list of the OLTs in https://openxpon.confiabits.com/
+[^openxpon-x400axf]: *RTL9607F HSGQ X400AXF, Certificate of conformance*, OpenXpon https://openxpon.confiabits.com/RTL9607F/HSGQ/X400AXF/certificate.pdf
 [^rtl960x-families]: *RTL960x Families and their subtypes*, Anime4000/RTL960x at 06d5618 https://github.com/Anime4000/RTL960x/blob/06d561854da8ce4450c6da12266c5fd3bf06d97d/README.md#rtl960x-families-and-their-subtypes
 [^rtl960x]: *Hacking RTL960x*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x
 [^nijika-toolchain]: *CLAUDE.md*, section Target, Anime4000/nijika-toolchain at ade3771 https://github.com/Anime4000/nijika-toolchain/blob/ade37710f3cf37e46f0f38deaf72bb61cfe4bf74/CLAUDE.md
