@@ -1,6 +1,6 @@
 | Chipset                     | PON               | LAN speed | Notes                                                            |
 | --------------------------- | ----------------- | --------- | ---------------------------------------------------------------- |
-| RTL9601B                    | GPON, EPON        | 1 Gbps    | SFU and SFP ONTs                                                 |
+| RTL9601B                    | GPON, EPON        | 1 Gbps    | SFU and SFP ONTs, End Of Life                                    |
 | RTL9601C, RTL9601CI         | GPON, EPON        | 2.5 Gbps  | SFU and SFP ONTs, 2.5 Gbps only with some firmwares, End Of Life |
 | RTL9601D                    | GPON, EPON        | 2.5 Gbps  | SFU and SFP ONTs                                                 |
 | RTL9602C                    | GPON, EPON        | 2.5 Gbps  | SFU ONTs                                                         |
