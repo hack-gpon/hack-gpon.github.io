@@ -138,7 +138,7 @@ base64( sha256( 39 10 75 | V | "mp" | KEY ) )
 | `3FE46398HJJI05` | HJJ.I05p01       | `s954VSGvss+B`     | TELUS, 2022. Tested on a real stick    |
 | (any)            |                  | `SUGAR2A041`       | When `OperatorID` is `0000` or `9999`  |
 
-<OntPassword variant="nokia-g010sa-telus">
+<OntPassword variant="nokia-g010sa-telus" script-lang="python">
 
 ```py
 #!/usr/bin/env python3

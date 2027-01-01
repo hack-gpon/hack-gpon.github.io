@@ -8,11 +8,20 @@ import { ONT_PASSWORD_VARIANTS, ontPassword } from '../lib/ontPassword.js'
  * ontPassword.js. If a default slot is provided (the original Python script),
  * the component shows a "Generator" / "Original script" tab switch.
  */
-const props = defineProps<{ variant: string }>()
+const props = defineProps<{
+  variant: string
+  /** Language of the script in the default slot, to label its tab. */
+  scriptLang?: 'python' | 'bash'
+}>()
 
 const variant = computed(() => ONT_PASSWORD_VARIANTS[props.variant])
 const slots = useSlots()
 const hasScript = computed(() => !!slots.default)
+const scriptLabel = computed(() =>
+  props.scriptLang === 'python' ? 'Script Python'
+    : props.scriptLang === 'bash' ? 'Script Bash'
+    : 'Script'
+)
 const tab = ref<'generator' | 'script'>('generator')
 
 const values = reactive<Record<string, string>>({})
@@ -45,7 +54,7 @@ function generate(event: Event) {
         :class="{ active: tab === 'script' }"
         @click="tab = 'script'"
       >
-        Original script
+        {{ scriptLabel }}
       </button>
     </div>
 

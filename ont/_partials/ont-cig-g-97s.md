@@ -70,7 +70,7 @@ Two accounts are available, both running GponCLI as `uid=0(root)`:
 
 The telnet login prompt prints the exact serial string used, e.g. `sn [ALCLa1b2c3d4]`. Hash it to get the `ONTUSER` password:
 
-<OntPassword variant="cig-g97s">
+<OntPassword variant="cig-g97s" script-lang="bash">
 
 ```sh
 printf '%s' 'ALCLa1b2c3d4' | sha256sum
