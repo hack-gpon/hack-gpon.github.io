@@ -132,7 +132,7 @@ A die of its own, chip id `0x96030003`, despite the RTL9603 name. Measured on th
 
 ## RTL9607F
 
-An ARM SoC built on the Cortina Access platform (see [Cortina Access](/chipset-cortina-access)), not on the Luna one of the chips above. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus]:
+An ARM SoC built on the Cortina Access "Taurus" platform of the RTL9615C (see [Cortina Access](/chipset-cortina-access)), not on the Luna one of the chips above. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus]:
 
 - **SoC**: Linux names it "Elnath" and drives it as a Cortina "Taurus" `ca_soc`, chip ID `0x6900`, revision 67.
 - **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), plus three ARM packet engines at 800 MHz for the network offload (`ca_ne`, `ca_rtk`, `fc_mgr`).
