@@ -24,7 +24,7 @@ The RTL960x family[^rtl960x]:
 | RTL9607DQ  |            | ARM64                     | 1 GHz         | 4               | SFU/HGU | All-in-one, optional 2.5GbE and POTS                          |
 | RTL9607F   |            | ARM Cortex-A55            | 1.2 GHz       | 2               | SFU/HGU | All-in-one, Cortina "Taurus" platform, optional USB 3.0 and POTS |
 
-The clocks of the RTL9601B, RTL9601C, RTL9601D and the cores of the RTL9603C and RTL9607D are those listed by WikiDevi[^wikidevi-soc], the RTL9607C ones come from the boot log of the BT-PON BT-G711AX[^openwrt-20064]; the others come from the boot logs and specs of the device pages. WikiDevi names the Lexra core of the RTL9601 chips LX5280, while the RTL9602C die units report `RLX5281` in `/proc/cpuinfo`. The RTL9601C and the RTL9601D are the same die at different clocks: the CIG boot loader of the [Nokia G-010S-Q](/ont-nokia-g-010s-q) (RTL9601CI) also reports 112 MHz.
+The clocks of the RTL9601B, RTL9601C, RTL9601D and the cores of the RTL9603C and RTL9607D are those listed by WikiDevi[^wikidevi-soc], the RTL9607C ones come from the boot log of the BT-PON BT-G711AX[^openwrt-20064]; the others come from the boot logs and specs of the device pages. WikiDevi names the Lexra core of the RTL9601 chips LX5280, while the RTL9602C die units report `RLX5281` in `/proc/cpuinfo`. The RTL9601C and the RTL9601D are the same die, and the clock is set by the boot loader of the board: the CIG boot loaders of the [Nokia G-010S-Q](/ont-nokia-g-010s-q) (RTL9601CI) and of the [Nokia G-010G-R](/ont-nokia-g-010g-r) (RTL9601D) both report 112 MHz, the other RTL9601D boards 300 MHz.
 
 The Die column is explained in [Chips and dies](#chips-and-dies); it is empty where no firmware was checked.
 
@@ -49,7 +49,7 @@ Realtek announced that the RTL9601C and RTL9601CI will be End Of Life at the end
 
 # Chips and dies
 
-Realtek sells the same piece of silicon, the *die*, under several names: one per market, package or set of enabled features. What matters for a firmware is the die, not the name printed on the chip: the stock firmwares are built for a die, and a firmware written for one chip of a die can usually be moved to the other chips of the same die. The boards still differ (flash, GPIOs, optics, Ethernet PHY), so a firmware moved to another board still needs the settings of that board.
+Realtek sells the same piece of silicon, the *die*, under several names: one per market, package or set of enabled features. What matters for a firmware is the die, not the name printed on the chip: the stock firmwares are built for a die, and a firmware written for one chip of a die can usually be moved to the other chips of the same die. The boards still differ (flash, GPIOs, optics, Ethernet PHY), so a firmware moved to another board still needs the settings of that board, and it has to come in the image format and the flash layout that the boot loader of that board reads: the CIG boot loader of the G-97 boards, for example, boots a uImage found inside a cramfs image, while the Luna U-Boot of the ODI sticks boots a bare uImage from the `k0`/`k1` partitions.
 
 So far the RTL960x firmwares show four dies:
 
@@ -74,13 +74,12 @@ The same check works on a firmware image or a flash dump, after extracting its r
 
 ## RTL9601B
 
-The first GPON chip for SFP ONTs, with its own die: its driver shares nothing with the later chips.
+The first GPON chip of the family, for SFP sticks and box ONTs, with its own die: its driver shares nothing with the later chips.
 
 - **CPU and software**: Lexra (Realtek RLX) core; the stock firmwares run Luna SDK 1.x (up to 1.7.1 seen) with Linux 2.6.30.9.
 - **Memory**: 32 MB DDR2 at 325 MHz ([Vantiva AFM0002](/ont-technicolor-afm0002), [Nokia G-010G-Q](/ont-nokia-g-010g-q)).
 - **Ethernet**: 1 Gbps only, no 2.5 Gbps mode.
-- **Devices checked**: [Nokia G-010G-P](/ont-nokia-g-010g-p), [Nokia G-010G-Q](/ont-nokia-g-010g-q), [Vantiva AFM0002](/ont-technicolor-afm0002).
-- **Open firmwares**: none. odi-oss, ReefOS and the OpenWrt ports are written for the RTL9602C die; the switch and the PON MAC of the RTL9601B would have to be written from scratch.
+- **Open firmwares**: none, and the open firmwares of the RTL9601D do not run on it: its switch and PON MAC drivers would have to be written from scratch.
 
 ## RTL9601C and RTL9601CI
 
@@ -90,21 +89,19 @@ The RTL9601C chips are the RTL9602C die: the Realtek tools list the RTL9601C as 
 - **Memory**: 32 MB on the CIG, D-Link and Vantiva/LEOX sticks, 64 MB on the UF-Instant, V-SOL V2801F, T&W TWCGPON657 and CarlitoxxPro sticks.
 - **Ethernet**: 1 Gbps, and 2.5 Gbps over HSGMII on some sticks, often only with a modded firmware (see the table above).
 - **Differences from the RTL9601D**: the PON SerDes setup, see [Notes for firmware developers](#notes-for-firmware-developers).
-- **Devices checked**: [D-Link DPN-100 rev C1](/ont-d-link-dpn-100-rev-c1), [Vantiva AFM0003](/ont-technicolor-afm0003) and [LEOX LXT-010S-H](/ont-leox-lxt-010s-h) (same board), [UFiber UF-Instant](/ont-ufiber-uf-instant), [V-SOL V2801F](/ont-vsol-v2801f) and [T&W TWCGPON657](/ont-t-w-twcgpon657).
-- **Open firmwares**: none tested yet. Being the same die as the RTL9601D, the open firmwares of the RTL9601D are the starting point.
+- **Open firmwares**: none tested on an RTL9601C or RTL9601CI. odi-oss and ReefOS drive the same die, but they are built for their RTL9601D boards (flash layout, GPIOs, optics) and do not make the PON SerDes choice of the RTL9601C: flashing them on an RTL9601C stick is untested.
 - **End of life**: Realtek stops making the RTL9601C and RTL9601CI at the end of November 2026.
 
 ## RTL9601D
 
 The RTL9601D is the RTL9602C die too, as found on the [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^rtl9602c-die].
 
-- **CPU and software**: Lexra RLX5281 core. The boot loader prints the clocks at power on: `CPU:300MHz, LX:200MHz, MEM:325MHz, Type:DDR2` on the [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu), 300 MHz also on the Innbox G23, Tenda HG1, Comtrend GRG-4284 and FS.com ONU1710-1G; the CIG boot loader 3.09.08 of the [Nokia G-010G-R](/ont-nokia-g-010g-r) prints `CPU:112MHz` and its kernel measures 110 BogoMIPS. The stock firmwares seen run Luna SDK 1.9 (Linux 2.6.30.9) or Luna SDK 3.3 (Linux 3.18.24).
+- **CPU and software**: Lexra RLX5281 core. The boot loader prints the clocks at power on: `CPU:300MHz, LX:200MHz, MEM:325MHz, Type:DDR2` on the [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu), 300 MHz also on the Innbox G23, Tenda HG1, Comtrend GRG-4284 and FS.com ONU1710-1G; the CIG boot loader 3.09.08 of the [Nokia G-010G-R](/ont-nokia-g-010g-r) prints `CPU:112MHz`, and its kernel measures 110 BogoMIPS. The stock firmwares seen run Luna SDK 1.9 (Linux 2.6.30.9) or Luna SDK 3.3 (Linux 3.18.24).
 - **Memory**: DDR2 at 325 MHz inside the package, 32 MB on most boards, 64 MB on the Wave Fiber ONU, the V-SOL V2802RH and some ODI DFP-34X-2C2.
-- **Ethernet**: 2.5 Gbps over HSGMII, straight to the host on the SFP sticks, through an external 2.5G PHY (Realtek RTL8221B or RTL8226B) on the box ONTs. The chip also has a Gigabit PHY of its own, which the stock firmware of the [Nokia G-010G-R](/ont-nokia-g-010g-r) uses for its LAN port. Other box ONTs with a single Gigabit port use the RTL9601D too, such as the [Innbox G23+](/ont-iskratel-innbox-g23-plus/), whose [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) is marked `GP601R-V3 R1V1`.
+- **Ethernet**: 2.5 Gbps over HSGMII, straight to the host on the SFP sticks, through an external 2.5G PHY (Realtek RTL8221B or RTL8226B) on the box ONTs. The RTL9601D is also used in standalone GPON ONTs with a single Gigabit Ethernet port, such as the [Innbox G23+](/ont-iskratel-innbox-g23-plus/) and the [Nokia G-010G-R](/ont-nokia-g-010g-r). The [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) of the Innbox G23+ is marked `GP601R-V3 R1V1`; the G-010G-R uses the Gigabit PHY built into the chip, which its stock firmware picks from the board type (the G-010G-T, same firmware, uses its RTL8221B instead).
 - **Laser TX disable**: on several boards SoC GPIO 13 is the TX disable line of the optics, active high (high means no light): [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^odi-gpio13], [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu)[^reefos-gpio13], and the CIG boards ([CIG G-97CP](/ont-cig-g-97cp), [ZTE F6005](/ont-zte-f6005), [Nokia G-010G-T](/ont-nokia-g-010g-t)), whose stock GPON driver drives GPIO 13 low to turn the laser on.
 - **Block diagrams**: [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#architecture) (SFP stick), [CIG G-97CP](/ont-cig-g-97cp#architecture) / [ZTE F6005](/ont-zte-f6005#architecture) / [Nokia G-010G-T](/ont-nokia-g-010g-t#architecture) (box ONT with Semtech GN25L95 and RTL8221B) and [TP-Link XZ005-G6](/ont-tplink-xz005-g6#architecture) (box ONT with UX3320S BOSA and RTL8221B). For the RTL9601CI on the HiSense LTE3415-SH+ board see [Vantiva AFM0003](/ont-technicolor-afm0003#architecture).
-- **Devices checked**: [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2), [Nokia G-010G-T](/ont-nokia-g-010g-t), [Nokia G-010G-R](/ont-nokia-g-010g-r), [ZTE F6005](/ont-zte-f6005), [Genexis FT-G2110C-2.5G](/ont-genexis-ft-g2110c-2.5g), [Iskratel Innbox G23](/ont-iskratel-innbox-g23), [Tenda HG1](/ont-tenda-hg1), [Comtrend GRG-4284](/ont-comtrend-grg-4284), and a CIG firmware with the RTL9601D configuration (R4.2.137.125).
-- **Open firmwares**: [odi-oss](/firmware-odi-oss) and [ReefOS](/firmware-reefos).
+- **Open firmwares**: full GPON replacements (OMCI, web UI), each for its own boards only: [odi-oss](/firmware-odi-oss) for the ODI DFP-34X-2C2 and its clones (DFP-34X-2C3, Luleey LL-XS2510, HSGQ XPON stick), [ReefOS](/firmware-reefos) for the [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu) and the same ODI sticks. Neither runs on the [ZTE based DFP-34X-2C2](/ont-odi-zte-dfp-34x-2c2) nor on the other RTL9601D boards (CIG G-97, ZTE F6005, TP-Link XZ005-G6, Genexis), whose flash layout and optics differ.
 
 ## RTL9607C
 
@@ -116,11 +113,8 @@ A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die 
   - [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1) firmware V4.1.1: Linux 4.4.140, MSDK 4.8.5.
   - Electra G22 router: Linux 4.4.140, MSDK 4.8.5[^rtl9607c-dumps].
   - Electra F30AX router: Linux 5.10.70, MSDK 10.3.0[^rtl9607c-dumps].
-- **Open firmwares**:
-  - OpenWrt, subtarget [`realtek/rtl960x`](https://github.com/openwrt/openwrt/tree/main/target/linux/realtek/rtl960x), added by [openwrt#20064](https://github.com/openwrt/openwrt/pull/20064): Alphion ASEE-1447 and BT-PON BT-G711AX (RTL9607C), Bananapi BPi-RT2, Buffalo WSR-1500AX2S and Eltex RG-5520 (RTL8198D). At the merge there was no switch (DSA) driver yet: the LAN is the CPU port `eth0` only; GPON is not supported;
-  - [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon), an OpenWrt port for RTL9607C routers;
-  - the development branch of ProMix0 ([rtl9607c-dev](https://github.com/ProMix0/openwrt/tree/rtl9607c-dev)), whose dump scripts and stock dumps of the Electra G22, Electra F30AX and Eltex RG-5520G are in [rtl9607c-router-dumps](https://github.com/ProMix0/rtl9607c-router-dumps);
-  - [uboot-rtl9607c](https://github.com/martiancomputer/uboot-rtl9607c), a mainline U-Boot 2027.01 for an RTL9607Cv2 board, started by the stock Bismarck preloader.
+- **Open firmwares**: nothing replaces the stock firmware of an ONT yet. OpenWrt boots on some RTL9607C and RTL8198D routers as a router (subtarget [`realtek/rtl960x`](https://github.com/openwrt/openwrt/tree/main/target/linux/realtek/rtl960x), from [openwrt#20064](https://github.com/openwrt/openwrt/pull/20064): Alphion ASEE-1447, BT-PON BT-G711AX, Bananapi BPi-RT2, Buffalo WSR-1500AX2S, Eltex RG-5520), but without a switch driver only the CPU port works and there is no GPON.
+- **For developers**: stock NAND dumps and dump/restore scripts in [rtl9607c-router-dumps](https://github.com/ProMix0/rtl9607c-router-dumps), a mainline U-Boot started by the stock Bismarck preloader in [uboot-rtl9607c](https://github.com/martiancomputer/uboot-rtl9607c), and the [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon) port.
 
 ## RTL9603CVD
 
