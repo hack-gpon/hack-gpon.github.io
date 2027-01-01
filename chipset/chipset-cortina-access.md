@@ -27,7 +27,7 @@ Cortina Access makes the 10G SoCs used by many XGS-PON and 10G-EPON ONTs and SFP
 | CA8289     | CA8289 | VENUS     | PON HGU ONTs                                                   |
 | RTL9615C   | CA8277C | TAURUS   | Realtek XG-PON/XGS-PON ONTs                                    |
 | RTL9607F   | CA8289 | ELNATH    | Realtek GPON HGU ONTs (e.g. Zyxel PX5311-R1), chip ID `0x6900`[^openwrt-plus][^forum] |
-| RTL9607DQ  | CA8277C | TAURUS   | Realtek GPON HGU ONTs (e.g. [Zyxel PX5311-R0](/ont-zyxel-px5311-r0)), chip ID `0x6706`[^forum] |
+| RTL9607DQ  | CA8277C | TAURUS   | Realtek GPON HGU ONTs (e.g. [Zyxel PX5311-R0](/ont-zyxel-px5311-r0), [D-Link DPN-FX3060V](/router/ont-d-link-dpn-fx3060v)), chip ID `0x6706`[^forum] |
 | CA7774     | CA7774 | G3        | Routers without PON                                            |
 
 Some CA8271S sticks are the same hardware in an XGS-PON and in a 10G-EPON version, and can be switched between the two by replacing the firmware: CIG XG-99S ↔ [CIG XE-99S](/epon/CIG_XE-99S) and [HiSense LTF7267-BH+](/xgs/ont-hisense-ltf7267-bha+) ↔ [LTF7263-BH+](/epon/LTF7263-BH+). The community guides (root shell, `scfg.txt`, mtd dumps, SIEPON Package-A custom firmware) are in [Hacking CA8271x](https://github.com/YuukiJapanTech/CA8271x) by YuukiJapanTech.

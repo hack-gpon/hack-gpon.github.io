@@ -21,7 +21,7 @@ The RTL960x family[^rtl960x]:
 | RTL9603CVD | RTL9603CVD | MIPS interAptiv           | 1050 MHz      | 1 (2 VPEs)      | SFU/HGU | All-in-one                                                    |
 | RTL9607C   | RTL9607C   | MIPS interAptiv           | 1150 MHz      | 2 (4 VPEs)      | SFU/HGU | All-in-one, USB and POTS                                      |
 | RTL9607D   |            | ARM Cortex-A55            | 1 GHz         | 2               | SFU/HGU | All-in-one                                                    |
-| RTL9607DQ  | RTL8277C   | ARM Cortex-A55            | 1.2 GHz       | 4               | SFU/HGU | All-in-one, Cortina "Taurus" (CA8277C), optional 2.5GbE and POTS |
+| RTL9607DQ  | RTL8277C   | ARM Cortex-A55            | 1 to 1.2 GHz  | 4               | SFU/HGU | All-in-one, Cortina "Taurus" (CA8277C), optional 2.5GbE and POTS |
 | RTL9607F   | RTL9607F   | ARM Cortex-A55            | 1.2 GHz       | 2 (+3 RISC-V PEs) | SFU/HGU | All-in-one, "Elnath", optional USB 3.0 and POTS |
 
 The clocks of the RTL9601B, RTL9601C, RTL9601D and the cores of the RTL9603C and RTL9607D are those listed by WikiDevi[^wikidevi-soc], the RTL9607C ones come from the boot log of the BT-PON BT-G711AX[^openwrt-20064]; the others come from the boot logs and specs of the device pages. WikiDevi names the Lexra core of the RTL9601 chips LX5280, while the RTL9602C die units report `RLX5281` in `/proc/cpuinfo`. The RTL9601C and the RTL9601D are the same die, and the clock is set by the boot loader of the board: the CIG boot loaders of the [Nokia G-010S-Q](/ont-nokia-g-010s-q) (RTL9601CI) and of the [Nokia G-010G-R](/ont-nokia-g-010g-r) (RTL9601D) both report 112 MHz, the other RTL9601D boards 300 MHz.
@@ -58,7 +58,7 @@ So far the RTL960x firmwares show six dies:
 | RTL9601B | RTL9601B                              | Lexra (Realtek RLX), 1 core  | 1 Gbps only                               | Luna SDK 1.7 and 1.9, Linux 2.6.30           | none                                                  |
 | RTL9602C | RTL9601C, RTL9601C1, RTL9601CI, RTL9601D (VA), RTL9602C, RTL9602CP | Lexra RLX5281, 1 core, 300 MHz | 1 Gbps, 2.5 Gbps over HSGMII              | Luna SDK 1.9 (Linux 2.6.30), Luna SDK 3.3 (Linux 3.18) | [odi-oss](/firmware-odi-oss), [ReefOS](/firmware-reefos) (RTL9601D boards) |
 | RTL9607C | RTL9607C, RTL9607CP, RTL9607E, RTL9607EP, RTL9606C, RTL9603C, RTL9603CE, RTL9603CP, RTL9603CT, RTL9603CW, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 1 Gbps, optional 2.5 Gbps | Linux 4.4 and 5.10 (SMP, MSDK) | none for ONTs, OpenWrt on some routers[^openwrt-20064] |
-| RTL9603CVD | RTL9603C (VD), RTL9603CE (VD), RTL9602C (VD), RTL9601D (VD), RTL9601DW (VD) | MIPS interAptiv, 1 core, 2 VPEs |                   | Linux 4.4.140                   | none                                                  |
+| RTL9603CVD | RTL9603C (VD), RTL9603CE (VD), RTL9602C (VD) | MIPS interAptiv, 1 core, 2 VPEs |                   | Linux 4.4.140                   | none                                                  |
 | RTL8277C | RTL8277C, RTL9607DM, RTL9607DQ, RTL9607DS, RTL9615C, RTL9617C, RTL9617CM, RTL9619, RTL9619C, RTL8198XB, RTL8198XBL | ARM Cortex-A55, 4 cores | 1 Gbps, optional 2.5 Gbps | Linux 5.10 (Cortina drivers) | none |
 | RTL9607F | RTL9607F, RTL9607FS | ARM Cortex-A55, 2 cores, 3 RISC-V PEs | 1 Gbps, optional 2.5 Gbps | Linux 5.10 (Cortina drivers) | none |
 
@@ -82,7 +82,7 @@ Chip probe result : RTL9602C (ID = 0x96030002)
 RTL9601D-VA3
 ```
 
-The letters after the dash matter: an RTL9601D-VA is an [RTL9602C](#rtl9602c) die, an RTL9601D-VD is an [RTL9603CVD](#rtl9603cvd) die, with another CPU, and their firmwares cannot be exchanged.
+The letters after the dash matter: an RTL9603C-VA is an [RTL9607C](#rtl9607c) die, an RTL9603C-VD is an [RTL9603CVD](#rtl9603cvd) die, with another CPU, and their firmwares cannot be exchanged.
 
 ## RTL9601B
 
@@ -122,7 +122,7 @@ The RTL9601C chips are the RTL9602C die: the Realtek tools list the RTL9601C as 
 
 ## RTL9601D
 
-The RTL9601D-VA is the RTL9602C die too (the RTL9601D-VD is not, see [RTL9603CVD](#rtl9603cvd)), as found on the [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^rtl9602c-die].
+The RTL9601D-VA is the RTL9602C die too, as found on the [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^rtl9602c-die].
 
 - **CPU and software**: Lexra RLX5281 core. The boot loader prints the clocks at power on: `CPU:300MHz, LX:200MHz, MEM:325MHz, Type:DDR2` on the [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu), 300 MHz also on the Innbox G23, Tenda HG1, Comtrend GRG-4284 and FS.com ONU1710-1G; the CIG boot loader 3.09.08 of the [Nokia G-010G-R](/ont-nokia-g-010g-r) prints `CPU:112MHz`, and its kernel measures 110 BogoMIPS. The stock firmwares seen run Luna SDK 1.9 (Linux 2.6.30.9) or Luna SDK 3.3 (Linux 3.18.24).
 - **Memory**: DDR2 at 325 MHz inside the package, 32 MB on most boards, 64 MB on the Wave Fiber ONU, the V-SOL V2802RH and some ODI DFP-34X-2C2.
@@ -135,6 +135,7 @@ The RTL9601D-VA is the RTL9602C die too (the RTL9601D-VD is not, see [RTL9603CVD
 A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die from the RTL9601 chips. The plain RTL9603C is a subtype of this die; the RTL9603CVD is not, see below. The RTL8198D of the WiFi routers is the same SoC[^openwrt-20064].
 
 - **CPU**: two MIPS interAptiv cores (MIPS32 Release 2) with two VPEs each, so Linux sees four CPUs; 64 KB instruction cache, 32 KB data cache, 256 KB L2; MIPS GIC and Cluster Power Controller, unlike the RTL9603CVD. The Bismarck preloader prints a clock for each core: `CPU0 1150MHz, CPU1 600MHz, DDR3 666MHz, LX 200MHz, SRAM 500MHz, SPIF 100MHz` on the BT-PON BT-G711AX[^openwrt-20064]. Also measured: 900 MHz for CPU0 on an RTL9607Cv2 router with 256 MB[^uboot-rtl9607c]; 300 MHz, 597.60 BogoMIPS on the [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1).
+- **Two generations**: the list of Anime4000[^rtl960x-families] separates the first one (RTL9607C-VA, RTL9606C-VA, RTL8198D-VE), at about 900 MHz, from the second one (RTL9607C-VB, RTL9606C-VB, RTL8198D-VG), at 1150 MHz. Both are sold with 128, 256 or 512 MB of RAM.
 - **Memory and flash**: DDR2 or DDR3 (the preloader supports both); the routers checked boot from a 128 MB SPI-NAND with UBI (ESMT F50L1G41LB on the RTL9607Cv2 router).
 - **Software**: all with the `dal_rtl9607c` driver and an SMP kernel built with the Realtek MSDK.
   - [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1) firmware V4.1.1: Linux 4.4.140, MSDK 4.8.5.
@@ -143,15 +144,15 @@ A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die 
 
 ## RTL9603CVD
 
-A die of its own, chip id `0x96030003`, despite the RTL9603 name. The Realtek SDK lists these subtypes[^rtk-sdk]:
+A die of its own, chip id `0x96030003`, despite the RTL9603 name. These are its RTL9602C and RTL9603C subtypes in the Realtek SDK[^rtk-sdk]:
 
-| Subtype | Name          | Subtype | Name          |
-| ------- | ------------- | ------- | ------------- |
-| `0x01`  | RTL9603C-VD4  | `0x14`  | RTL9601D-VD3  |
-| `0x04`  | RTL9603C-VD5  | `0x18`  | RTL9601D-VD4  |
-| `0x08`  | RTL9603C-VD6  | `0x1c`  | RTL9601D-VD5  |
-| `0x09`  | RTL9603CE-VD  | `0x1d`  | RTL9601DW-VD5 |
-| `0x05`  | RTL9602C-VD5  |         |               |
+| Subtype | Name         |
+| ------- | ------------ |
+| `0x01`  | RTL9603C-VD4 |
+| `0x04`  | RTL9603C-VD5 |
+| `0x05`  | RTL9602C-VD5 |
+| `0x08`  | RTL9603C-VD6 |
+| `0x09`  | RTL9603CE-VD |
 
 Measured on the LANLY G24W from its boot log[^openwrt-luna]:
 
@@ -198,6 +199,8 @@ This is why the sources name the chip of the PX5311-R0 in different ways: RTL960
 - **Boot chain**: U-Boot "Taurus 2020.01", which boots a FIT image with `bootm`[^forum].
 - **Addresses**: UART at `0xf43291b0`, GPIO at `0xf43292c0`, thermal sensor at `0xf4320264`. The RTL9607F has the UART at `0xf43291c0`.
 - **Software**: Linux 5.10.138; the device tree is `compatible = "realtek,taurus"`, and the hardware NAT module is `fc_8277c.ko`.
+
+The [D-Link DPN-FX3060V](/router/ont-d-link-dpn-fx3060v) is another RTL9607DQ router, with the CPU at 1 GHz, 256 MB of SPI-NAND and Linux 5.10.70. Its revision A1 has only Gigabit ports, while the B1 adds an RTL8221B for the 2.5 Gbps port.
 
 ## Stock firmwares checked
 
@@ -321,6 +324,7 @@ If the upload is slow only to the far servers the cause is usually the small buf
 
 <ChipsetFirmwares />
 
+[^rtl960x-families]: *RTL960x Families and their subtypes*, Anime4000/RTL960x at 06d5618 https://github.com/Anime4000/RTL960x/blob/06d561854da8ce4450c6da12266c5fd3bf06d97d/README.md#rtl960x-families-and-their-subtypes
 [^rtl960x]: *Hacking RTL960x*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x
 [^nijika-toolchain]: *CLAUDE.md*, section Target, Anime4000/nijika-toolchain at ade3771 https://github.com/Anime4000/nijika-toolchain/blob/ade37710f3cf37e46f0f38deaf72bb61cfe4bf74/CLAUDE.md
 [^rtl9602c-openwrt]: *README.md*, Mr-T-443/rtl9602c-openwrt at daa8998 https://github.com/Mr-T-443/rtl9602c-openwrt/blob/daa899855fdbfd91617a05df66edb34465dcbc44/README.md
