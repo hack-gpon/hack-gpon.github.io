@@ -133,8 +133,8 @@ An ARM SoC built on the Cortina Access "Taurus" platform of the RTL9615C (see [C
 
 | Device (firmware)                                                   | Chip on the label | Driver         | Kernel and SDK                | Flash layout                    |
 | ------------------------------------------------------------------- | ----------------- | -------------- | ----------------------------- | ------------------------------- |
-| [Nokia G-010G-P](/ont-nokia-g-010g-p)                               | RTL9601B          | `dal_rtl9601b` | 2.6.30.9                      | [CIG](#cig), boot loader 3.04.09 |
-| [Nokia G-010G-Q](/ont-nokia-g-010g-q)                               | RTL9601B          | `dal_rtl9601b` | 2.6.30.9                      | [CIG](#cig), boot loader 3.04.30 |
+| [Nokia G-010G-P](/ont-nokia-g-010g-p)                               | RTL9601B          | `dal_rtl9601b` | 2.6.30.9 (`-cig-sfu-1`), Luna SDK modified by CIG | [CIG](#cig), boot loader 3.04.09 |
+| [Nokia G-010G-Q](/ont-nokia-g-010g-q)                               | RTL9601B          | `dal_rtl9601b` | 2.6.30.9 (`-cig-sfu-1`), Luna SDK modified by CIG | [CIG](#cig), boot loader 3.04.30 |
 | [Vantiva AFM0002](/ont-technicolor-afm0002) (V1.7.8)                | RTL9601B          | `dal_rtl9601b` | 2.6.30.9, Luna SDK 1.7.1      | [Luna, NOR](#luna-nor)          |
 | [D-Link DPN-100 rev C1](/ont-d-link-dpn-100-rev-c1)                 | RTL9601CI         | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [CIG](#cig)                     |
 | [LEOX LXT-010S-H](/ont-leox-lxt-010s-h) (V3.3.4L4)                  | RTL9601CI         | `dal_rtl9602c` | 3.18.24, Luna SDK 3.3.4       | [Luna, NAND](#luna-nand)        |

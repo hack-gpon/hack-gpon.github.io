@@ -17,7 +17,7 @@ kernel: 2.6.30.9
 | Chipset          | [Realtek RTL9601B](/chipset-realtek-rtl960x)                        |
 | Flash            |                                                                     |
 | RAM              |                                                                     |
-| System           | Linux 2.6.30.9                                                      |
+| System           | Linux 2.6.30.9 (Luna SDK modified by CIG)                                                      |
 | 2.5GBaseT        | No                                                                  |
 | Optics           | SC/APC                                                              |
 | IP address       | 192.168.100.1  (after a factory reset the ONT uses 10.89.42.157/16) |
