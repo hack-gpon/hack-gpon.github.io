@@ -2,7 +2,8 @@
 title: CIG G-97CM
 has_children: false
 parent: CIG
-kernel: 2.6.30
+kernel: 2.6.30.9
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -15,7 +16,7 @@ kernel: 2.6.30
 | Chipset          | [Realtek RTL9601B](/chipset-realtek-rtl960x) |
 | Flash            |                  |
 | RAM              |                  |
-| System           | Linux 2.6.30 (Luna SDK modified by CIG)                  |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                          |
 | 2.5GbaseT        | No               |
 | Optics           | SC/APC           |
 | IP address       | 192.168.1.1      |
