@@ -22,7 +22,7 @@ The RTL960x family[^rtl960x]:
 | RTL9607C   | RTL9607C   | MIPS interAptiv           | 1150 MHz      | 2 (4 VPEs)      | SFU/HGU | All-in-one, USB and POTS                                      |
 | RTL9607D   |            | ARM Cortex-A55            | 1 GHz         | 2               | SFU/HGU | All-in-one                                                    |
 | RTL9607DQ  |            | ARM64                     | 1 GHz         | 4               | SFU/HGU | All-in-one, optional 2.5GbE and POTS                          |
-| RTL9607F   |            | ARM64                     | 1 GHz         | 2               | SFU/HGU | All-in-one, optional USB and POTS                             |
+| RTL9607F   |            | ARM Cortex-A55            | 1.2 GHz       | 2               | SFU/HGU | All-in-one, Cortina "Taurus" platform, optional USB 3.0 and POTS |
 
 The clocks of the RTL9601B, RTL9601C, RTL9601D and the cores of the RTL9603C and RTL9607D are those listed by WikiDevi[^wikidevi-soc], the RTL9607C ones come from the boot log of the BT-PON BT-G711AX[^openwrt-20064]; the others come from the boot logs and specs of the device pages. WikiDevi names the Lexra core of the RTL9601 chips LX5280, while the RTL9602C die units report `RLX5281` in `/proc/cpuinfo`. The RTL9601C and the RTL9601D are the same die at different clocks: the CIG boot loader of the [Nokia G-010S-Q](/ont-nokia-g-010s-q) (RTL9601CI) also reports 112 MHz.
 
@@ -129,6 +129,16 @@ A die of its own, chip id `0x96030003`, despite the RTL9603 name. Measured on th
 - **CPU**: one MIPS interAptiv core with two VPEs (Linux sees CPU0 and CPU1), no Coherence Manager and no GIC; 64 KB instruction cache, 32 KB data cache, 128 KB L2.
 - **Clocks**: `Board: RTL9603CVD MIPS interAptiv UP:1050MHz LX:200MHz DDR2:525MHz`.
 - **Software**: the stock firmware runs Linux 4.4.140.
+
+## RTL9607F
+
+An ARM SoC built on the Cortina Access platform (see [Cortina Access](/chipset-cortina-access)), not on the Luna one of the chips above. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus]:
+
+- **SoC**: Linux names it "Elnath" and drives it as a Cortina "Taurus" `ca_soc`, chip ID `0x6900`, revision 67.
+- **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), plus three ARM packet engines at 800 MHz for the network offload (`ca_ne`, `ca_rtk`, `fc_mgr`).
+- **Memory and flash**: 512 MB, 512 MB SPI-NAND (Micron MT29F4G01ABAFD) with the system in UBI, A/B slots, a `pon_info` partition with the GPON optical calibration and a `mrd` partition with MACs and serial number.
+- **Other**: USB 3.0 and USB 2.0, a Cortina thermal sensor, two UARTs at 115200.
+- **Open firmwares**: none; upstream OpenWrt does not support it. The [Nokia G-010G-D](/ont-nokia-g-010g-d) uses an RTL9607FS with the Realtek Unified SDK 2.2.0.
 
 ## Stock firmwares checked
 
@@ -240,6 +250,7 @@ If the upload is slow only to the far servers the cause is usually the small buf
 [^rtl9607c-dumps]: *rtl9607c-router-dumps*, ProMix0/rtl9607c-router-dumps https://github.com/ProMix0/rtl9607c-router-dumps
 [^openwrt-luna]: *realtek-luna* OpenWrt target, `rtl9603cvd.dtsi`, simonebortolin/openwrt https://github.com/simonebortolin/openwrt/tree/ccr-7c1ca0bb-bfed80/target/linux/realtek-luna
 [^openwrt-20064]: *realtek: add a new subtarget rtl9607c/rtl8198d with basic support*, openwrt/openwrt#20064 https://github.com/openwrt/openwrt/pull/20064
+[^openwrt-plus]: *Hardware & Partition Reference - Airtel Zyxel AOT5222ZY (PX5311-R1)*, anxkhn/openwrt-plus https://github.com/anxkhn/openwrt-plus/blob/main/docs/HARDWARE.md
 [^wikidevi-soc]: *Realtek/SoC*, WikiDevi https://wikidevi.wi-cat.ru/Realtek/SoC
 [^nijika-toolchain]:
   - run: MIPS-I, `lwl` `lwr` `swl` `swr`, `movz` `movn`, `ll` `sc` `sync`, `madd`;
