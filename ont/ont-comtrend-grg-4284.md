@@ -3,6 +3,7 @@ title: Comtrend GRG-4284
 has_children: false
 parent: Comtrend
 kernel: 3.18.24
+sdk: Realtek Luna SDK 3.3
 ---
 
 # Hardware Specifications

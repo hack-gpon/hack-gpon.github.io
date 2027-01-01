@@ -2,7 +2,6 @@
 title: CIG G-97CM
 has_children: false
 parent: CIG
-sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -15,7 +14,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset          | [Realtek RTL9601B](/chipset-realtek-rtl960x) |
 | Flash            |                  |
 | RAM              |                  |
-| System           | Linux (Luna SDK 1.9.0) |
+| System           | Linux                  |
 | 2.5GbaseT        | No               |
 | Optics           | SC/APC           |
 | IP address       | 192.168.1.1      |
