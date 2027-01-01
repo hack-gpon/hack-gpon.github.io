@@ -83,7 +83,7 @@ The RTL9601C chips are the RTL9602C die: the Realtek tools list the RTL9601C as 
 - **CPU and software**: as the RTL9601D. The stock firmwares seen run Luna SDK 1.9 (Linux 2.6.30.9) or Luna SDK 3.3 (Linux 3.18.24).
 - **Ethernet**: 1 Gbps, and 2.5 Gbps over HSGMII on some sticks, often only with a modded firmware (see the table above).
 - **Differences from the RTL9601D**: the PON SerDes setup, see [Notes for firmware developers](#notes-for-firmware-developers).
-- **Devices checked**: [D-Link DPN-100 rev C1](/ont-d-link-dpn-100-rev-c1), [LEOX LXT-010S-H](/ont-leox-lxt-010s-h) (same board as the [Vantiva AFM0003](/ont-technicolor-afm0003)).
+- **Devices checked**: [D-Link DPN-100 rev C1](/ont-d-link-dpn-100-rev-c1), [Vantiva AFM0003](/ont-technicolor-afm0003) and [LEOX LXT-010S-H](/ont-leox-lxt-010s-h) (same board), [UFiber UF-Instant](/ont-ufiber-uf-instant), [V-SOL V2801F](/ont-vsol-v2801f) and [T&W TWCGPON657](/ont-t-w-twcgpon657).
 - **Open firmwares**: none tested yet. Being the same die as the RTL9601D, the open firmwares of the RTL9601D are the starting point.
 - **End of life**: Realtek stops making the RTL9601C and RTL9601CI at the end of November 2026.
 
@@ -95,7 +95,7 @@ The RTL9601D is the RTL9602C die too, as found on the [ODI Realtek DFP-34X-2C2](
 - **Ethernet**: 2.5 Gbps over HSGMII, straight to the host on the SFP sticks, through an external 2.5G PHY (Realtek RTL8221B or RTL8226B) on the box ONTs. It is also used in box ONTs with a single Gigabit port, such as the [Innbox G23+](/ont-iskratel-innbox-g23-plus/), whose [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) is marked `GP601R-V3 R1V1`.
 - **Laser TX disable**: on several boards SoC GPIO 13 is the TX disable line of the optics, active high (high means no light): [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^odi-gpio13], [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu)[^reefos-gpio13], and the CIG boards ([CIG G-97CP](/ont-cig-g-97cp), [ZTE F6005](/ont-zte-f6005), [Nokia G-010G-T](/ont-nokia-g-010g-t)), whose stock GPON driver drives GPIO 13 low to turn the laser on.
 - **Block diagrams**: [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#architecture) (SFP stick), [CIG G-97CP](/ont-cig-g-97cp#architecture) / [ZTE F6005](/ont-zte-f6005#architecture) / [Nokia G-010G-T](/ont-nokia-g-010g-t#architecture) (box ONT with Semtech GN25L95 and RTL8221B) and [TP-Link XZ005-G6](/ont-tplink-xz005-g6#architecture) (box ONT with UX3320S BOSA and RTL8221B). For the RTL9601CI on the HiSense LTE3415-SH+ board see [Vantiva AFM0003](/ont-technicolor-afm0003#architecture).
-- **Devices checked**: [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2), [Nokia G-010G-T](/ont-nokia-g-010g-t), [Nokia G-010G-R](#nokia-g-010g-r), [Genexis FT-G2110C-2.5G](/ont-genexis-ft-g2110c-2.5g), and a CIG firmware with the RTL9601D configuration (R4.2.137.125).
+- **Devices checked**: [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2), [Nokia G-010G-T](/ont-nokia-g-010g-t), [Nokia G-010G-R](#nokia-g-010g-r), [ZTE F6005](/ont-zte-f6005), [Genexis FT-G2110C-2.5G](/ont-genexis-ft-g2110c-2.5g), [Iskratel Innbox G23](/ont-iskratel-innbox-g23), [Tenda HG1](/ont-tenda-hg1), [Comtrend GRG-4284](/ont-comtrend-grg-4284), and a CIG firmware with the RTL9601D configuration (R4.2.137.125).
 - **Open firmwares**: [odi-oss](/firmware-odi-oss) and [ReefOS](/firmware-reefos).
 
 ### Nokia G-010G-R
@@ -121,11 +121,20 @@ A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die 
 | [Vantiva AFM0002](/ont-technicolor-afm0002) (V1.7.8)                | RTL9601B          | `dal_rtl9601b` | 2.6.30.9, Luna SDK 1.7.1      | [Luna, NOR](#luna-nor)          |
 | [D-Link DPN-100 rev C1](/ont-d-link-dpn-100-rev-c1)                 | RTL9601CI         | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [CIG](#cig)                     |
 | [LEOX LXT-010S-H](/ont-leox-lxt-010s-h) (V3.3.4L4)                  | RTL9601CI         | `dal_rtl9602c` | 3.18.24, Luna SDK 3.3.4       | [Luna, NAND](#luna-nand)        |
-| [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2) (V1.0-220414)       | RTL9601D          | `dal_rtl9602c` | 2.6.30.9                      | [Luna, NOR](#luna-nor)          |
+| [Vantiva AFM0003](/ont-technicolor-afm0003) (V1_7_8_220201)         | RTL9601CI         | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [Luna, NAND](#luna-nand)        |
+| [UFiber UF-Instant](/ont-ufiber-uf-instant) (v4.1.0)                | RTL9601CI         | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [Luna, NOR](#luna-nor)          |
+| [V-SOL V2801F](/ont-vsol-v2801f), [T&W TWCGPON657](/ont-t-w-twcgpon657) (V1.9.0-240204) | RTL9601CI | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0 |                  |
+| [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2) (V1.0-220414 to V1.1.4-250620) | RTL9601D | `dal_rtl9602c` | 2.6.30.9                | [Luna, NOR](#luna-nor)          |
 | [Nokia G-010G-T](/ont-nokia-g-010g-t) (3FE49717AOCK12)              | RTL9601D          | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [CIG](#cig), boot loader 3.09.08 |
 | CIG firmware R4.2.137.125                                           | RTL9601D          | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [CIG](#cig)                     |
+| [ZTE F6005](/ont-zte-f6005) (V6.0.10P4N03)                          | RTL9601D          | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [CIG](#cig)                     |
+| [Iskratel Innbox G23](/ont-iskratel-innbox-g23) (V1.9.0-231206)     | RTL9601D          | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      |                                 |
+| [Tenda HG1](/ont-tenda-hg1) (V1.9.0-240416)                         | RTL9601D          | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [Luna](#luna)                   |
+| [Comtrend GRG-4284](/ont-comtrend-grg-4284) (CTN-1.1.4b6)           | RTL9601D          | `dal_rtl9602c` | 3.18.24, Luna SDK 3.3.0       | [Luna](#luna)                   |
 | [Genexis FT-G2110C-2.5G](/ont-genexis-ft-g2110c-2.5g) (C-5.7.x)     | RTL9601D          | `dal_rtl9602c` | 3.18.24, Luna SDK 3.3.0       | [Luna, NAND](#luna-nand)        |
 | [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1) (V4.1.1L6)                | RTL9607C          | `dal_rtl9607c` | 4.4.140                       |                                 |
+
+Most of these firmwares are in the collections of Anime4000[^rtl960x-fw] and Troll338cz[^ctn-gpon]. The update images of the [V-SOL V2802RH](/ont-vsol-v2802rh) could not be checked: past the web pages (LZMA blocks) and the pictures, the system part has no known header and reads as random data, likely encrypted.
 
 ## Flash layouts
 
@@ -146,13 +155,16 @@ The layout of the Realtek Luna SDK, used by most of the other vendors. The parti
 
 #### Luna, NOR
 
-| Partition   | ODI DFP-34X-2C2 (8 MB) | Vantiva AFM0002         |
-| ----------- | ---------------------- | ----------------------- |
-| boot        | 256 KB                 | 256 KB                  |
-| env, env2   | 8 KB each              | 8 KB each               |
-| config      | 240 KB                 | 240 KB                  |
-| k0, k1      | 1328 KB each           | 3 MB each               |
-| r0, r1      | 2512 KB each           | 4.75 MB each            |
+| Partition   | ODI DFP-34X-2C2 (8 MB) | Vantiva AFM0002         | UFiber UF-Instant (16 MB) |
+| ----------- | ---------------------- | ----------------------- | ------------------------- |
+| boot        | 256 KB                 | 256 KB                  | 256 KB                    |
+| env, env2   | 8 KB each              | 8 KB each               | 8 KB each                 |
+| config      | 240 KB                 | 240 KB                  | 240 KB                    |
+| k0, k1      | 1328 KB each           | 3 MB each               | 3 MB each                 |
+| r0, r1      | 2512 KB each           | 4.75 MB each            | 4800 KB each              |
+| hw, sec     |                        |                         | 64 KB each                |
+
+On the UF-Instant the read-only `hw` partition holds the factory calibration of the RTL8290B laser driver (`europa.data`), a copy of it is in `config`.
 
 #### Luna, NAND
 
@@ -166,6 +178,8 @@ The layout of the Realtek Luna SDK, used by most of the other vendors. The parti
 The `env`, `env2` and `config` partitions of the [Vantiva AFM0003](/ont-technicolor-afm0003) have the same sizes.
 
 [^rtl9602c-die]: *ODI Realtek DFP-34X-2C2: add the odi-oss open firmware*, hack-gpon/hack-gpon.github.io#538 https://github.com/hack-gpon/hack-gpon.github.io/pull/538#issuecomment-7116400087
+[^rtl960x-fw]: *Firmware*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/tree/main/Firmware
+[^ctn-gpon]: *CTN_GPON*, Troll338cz/CTN_GPON https://github.com/Troll338cz/CTN_GPON
 [^odi-gpio13]: *The module TX-disable line is SoC GPIO 13*, AndreZiviani/odi-oss https://github.com/AndreZiviani/odi-oss/blob/main/docs/kb/dfp34x-laser-tx-disable-is-soc-gpio-13.md
 [^reefos-gpio13]: *ubnt-wave-fiber-onu.dts*, micallan17/open-wave-fiber-onu-fw https://github.com/micallan17/open-wave-fiber-onu-fw/blob/main/linux/arch/mips/boot/dts/realtek/ubnt-wave-fiber-onu.dts
 
