@@ -2,7 +2,7 @@
 title: Comtrend GRG-4284
 has_children: false
 parent: Comtrend
-kernel: 3.10
+kernel: 3.18.24
 ---
 
 # Hardware Specifications
@@ -18,7 +18,7 @@ kernel: 3.10
 | CPU Arch        | MIPSBE Realtek Lexra                                                       |
 | CPU Clock       | 300MHz                                                                     |
 | Bootloader      | U-Boot RSDK 2011                                                           |
-| System          | Linux 3.10                                                                 |
+| System          | Linux 3.18.24 (Luna SDK 3.3.0)                                             |
 | 2.5GBaseT       | No                                                                         |
 | Optics          | SC/APC                                                                     |
 | IP address      | 192.168.1.1/24                                                             |
