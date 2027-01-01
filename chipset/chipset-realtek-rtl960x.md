@@ -11,18 +11,18 @@ The Realtek xPON ICs (RTL9601, RTL9602, RTL9603, RTL9607 and the RTL8290 laser d
 
 The RTL960x family[^rtl960x]:
 
-| Chipset   | Architecture | Type    | Notes                                                       |
-| --------- | ------------ | ------- | ----------------------------------------------------------- |
-| RTL9601B  | Lexra        | SFU     | First generation of GPON SFP ONTs, 1G only, separate die    |
-| RTL9601C1 | Lexra        | SFU     | Second generation of GPON SFP ONTs, 1G and partially 2.5G, RTL9602C die |
-| RTL9601D  | Lexra        | SFU/HGU | Third generation of GPON SFP ONTs, stable 2.5G, RTL9602C die |
-| RTL9602C  | Lexra        | SFU/HGU | Only in box ONTs                                            |
-| RTL9603C  | MIPS         | SFU/HGU | All-in-one, 1 core at 900 MHz                               |
-| RTL9607C  | MIPS         | SFU/HGU | All-in-one, 2 cores at 1.15 GHz, USB and POTS               |
-| RTL9607DQ | ARM64        | SFU/HGU | All-in-one, 4 cores at 1 GHz, optional 2.5GbE and POTS      |
-| RTL9607F  | ARM64        | SFU/HGU | All-in-one, 2 cores at 1 GHz, optional USB and POTS         |
+| Chipset   | Die                           | Architecture | Type    | Notes                                                  |
+| --------- | ----------------------------- | ------------ | ------- | ------------------------------------------------------ |
+| RTL9601B  | RTL9601B                      | Lexra        | SFU     | First generation of GPON SFP ONTs, 1G only             |
+| RTL9601C1 | RTL9602C                      | Lexra        | SFU     | Second generation of GPON SFP ONTs, 1G and partially 2.5G |
+| RTL9601D  | RTL9602C                      | Lexra        | SFU/HGU | Third generation of GPON SFP ONTs, stable 2.5G         |
+| RTL9602C  | RTL9602C                      | Lexra        | SFU/HGU | Only in box ONTs                                       |
+| RTL9603C  |                               | MIPS         | SFU/HGU | All-in-one, 1 core at 900 MHz                          |
+| RTL9607C  | RTL9607C                      | MIPS         | SFU/HGU | All-in-one, 2 cores at 1.15 GHz, USB and POTS          |
+| RTL9607DQ |                               | ARM64        | SFU/HGU | All-in-one, 4 cores at 1 GHz, optional 2.5GbE and POTS |
+| RTL9607F  |                               | ARM64        | SFU/HGU | All-in-one, 2 cores at 1 GHz, optional USB and POTS    |
 
-The RTL9601D is also used in standalone GPON ONTs with a single Gigabit Ethernet port, such as the [Innbox G23+](/ont-iskratel-innbox-g23-plus/). Its [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) is marked `GP601R-V3 R1V1`.
+The Die column is explained in [Chips and dies](#chips-and-dies); it is empty where no firmware was checked.
 
 The most common RTL960x based SFP ONTs:
 
@@ -43,50 +43,131 @@ The useful commands for the Realtek sticks running the Luna SDK are in each devi
 Realtek announced that the RTL9601C and RTL9601CI will be End Of Life at the end of November 2026, and they will not get a replacement.
 :::
 
-# Chip names and dies
+# Chips and dies
 
-The name printed on the chip does not always match the die inside it: several RTL960x models are variants of the same die.
+Realtek sells the same piece of silicon, the *die*, under several names: one per market, package or set of enabled features. What matters for a firmware is the die, not the name printed on the chip: the stock firmwares are built for a die, and a firmware written for one chip of a die can usually be moved to the other chips of the same die. The boards still differ (flash, GPIOs, optics, Ethernet PHY), so a firmware moved to another board still needs the settings of that board.
 
-- The RTL9601D of the [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2) turned out to be an RTL9602C die, and the Realtek vendor tools list the RTL9601C as another variant of the same die[^rtl9602c-die].
-- The RTL9601B is a separate, older die, with its own driver in the Realtek SDK.
-- The [Nokia G-010G-R](/ont-nokia-g-010g-r) is an RTL9601D, not an RTL9601B: see [below](#nokia-g-010g-r).
+So far the RTL960x firmwares show three dies:
 
-## Telling the dies apart from a stock firmware
+| Die      | Chips on the label                    | CPU                          | Ethernet                                  | Stock firmwares seen                          | Open firmwares                                        |
+| -------- | ------------------------------------- | ---------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
+| RTL9601B | RTL9601B                              | Lexra (Realtek RLX), 1 core  | 1 Gbps only                               | Luna SDK 1.x, Linux 2.6.30                    | none                                                  |
+| RTL9602C | RTL9601C, RTL9601C1, RTL9601CI, RTL9601D, RTL9602C | Lexra (Realtek RLX), 1 core | 1 Gbps, 2.5 Gbps over HSGMII              | Luna SDK 1.9 (Linux 2.6.30), Luna SDK 3.3 (Linux 3.18) | [odi-oss](/firmware-odi-oss), [ReefOS](/firmware-reefos) (RTL9601D boards) |
+| RTL9607C | RTL9607C                              | MIPS interAptiv, 2 cores     | 1 Gbps, optional 2.5 Gbps                 | Linux 4.4 (SMP)                               | [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon) (routers) |
 
-The switch driver of the Luna SDK is built for one die, and the names of its functions carry the die: `dal_rtl9601b_*` for the RTL9601B, `dal_rtl9602c_*` for the RTL9602C die (RTL9601C, RTL9601CI, RTL9601D, RTL9602C). On the Luna SDK 1.x firmwares the driver is `rtk.ko`. From the shell of a running stick or ONT, the command prints the driver file only for the die it was built for:
+## How to tell the die of a device
+
+The switch driver of the Luna SDK is built for one die, and the names of its functions carry the die: `dal_rtl9601b_*`, `dal_rtl9602c_*`, `dal_rtl9607c_*`. Depending on the firmware, the driver is in the kernel module `rtk.ko`, in the library `/lib/librtk.so`, or in both. From the shell of the stick or ONT, this prints the die:
 
 ```sh
-grep -rl dal_rtl9601b /lib/modules
-grep -rl dal_rtl9602c /lib/modules
+for d in rtl9601b rtl9602c rtl9603cvd rtl9607c; do
+  grep -rlq dal_$d /lib/librtk.so /lib/modules 2>/dev/null && echo $d
+done
 ```
 
-The same check works on a firmware image or a flash dump, after extracting the root filesystem.
+The same check works on a firmware image or a flash dump, after extracting its root filesystem.
 
-The stock firmwares checked so far:
+## RTL9601B
 
-| Device                                                    | Chip on the label | Driver in the stock firmware | Stock kernel                  | Boot loader |
-| --------------------------------------------------------- | ----------------- | ---------------------------- | ----------------------------- | ----------- |
-| [Nokia G-010G-P](/ont-nokia-g-010g-p)                     | RTL9601B          | `dal_rtl9601b`               | 2.6.30.9                      | CIG 3.04.09 |
-| [Nokia G-010G-Q](/ont-nokia-g-010g-q)                     | RTL9601B          | `dal_rtl9601b`               | 2.6.30.9                      | CIG 3.04.30 |
-| [Vantiva AFM0002](/ont-technicolor-afm0002)               | RTL9601B          | `dal_rtl9601b`               | 2.6.30.9, Luna SDK 1.7.1      | Realtek     |
-| [D-Link DPN-100 rev C1](/ont-d-link-dpn-100-rev-c1)       | RTL9601CI         | `dal_rtl9602c`               | 2.6.30.9, Luna SDK 1.9.0      | CIG         |
-| [Nokia G-010G-T](/ont-nokia-g-010g-t)                     | RTL9601D          | `dal_rtl9602c`               | 2.6.30.9                      | CIG 3.09.08 |
-| [Genexis FT-G2110C-2.5G](/ont-genexis-ft-g2110c-2.5g)     | RTL9601D          | `dal_rtl9602c`               | 3.18.24, Luna SDK 3.3.0       | Realtek     |
+The first GPON chip for SFP ONTs, with its own die: its driver shares nothing with the later chips.
 
-On the CIG boards the boot loader prints its version at power on (`Flash bootload version is 3.09.08`). The 3.04 series of the G-010G-P and G-010G-Q is built from the Realtek RTL9601B template, the 3.09 series of the G-010G-T and G-010G-R from the RTL9602C one.
+- **CPU and software**: Lexra (Realtek RLX) core; the stock firmwares run Luna SDK 1.x (up to 1.7.1 seen) with Linux 2.6.30.9.
+- **Ethernet**: 1 Gbps only, no 2.5 Gbps mode.
+- **Devices checked**: [Nokia G-010G-P](/ont-nokia-g-010g-p), [Nokia G-010G-Q](/ont-nokia-g-010g-q), [Vantiva AFM0002](/ont-technicolor-afm0002).
+- **Open firmwares**: none. odi-oss, ReefOS and the OpenWrt ports are written for the RTL9602C die; the switch and the PON MAC of the RTL9601B would have to be written from scratch.
 
-## Nokia G-010G-R
+## RTL9601C and RTL9601CI
+
+The RTL9601C chips are the RTL9602C die: the Realtek tools list the RTL9601C as a subtype of the RTL9602C[^rtl9602c-die], stored in the eFuse of the chip. RTL9601C1 is the name used in some community lists.
+
+- **CPU and software**: as the RTL9601D. The stock firmwares seen run Luna SDK 1.9 (Linux 2.6.30.9) or Luna SDK 3.3 (Linux 3.18.24).
+- **Ethernet**: 1 Gbps, and 2.5 Gbps over HSGMII on some sticks, often only with a modded firmware (see the table above).
+- **Differences from the RTL9601D**: the PON SerDes setup, see [Notes for firmware developers](#notes-for-firmware-developers).
+- **Devices checked**: [D-Link DPN-100 rev C1](/ont-d-link-dpn-100-rev-c1), [LEOX LXT-010S-H](/ont-leox-lxt-010s-h) (same board as the [Vantiva AFM0003](/ont-technicolor-afm0003)).
+- **Open firmwares**: none tested yet. Being the same die as the RTL9601D, the open firmwares of the RTL9601D are the starting point.
+- **End of life**: Realtek stops making the RTL9601C and RTL9601CI at the end of November 2026.
+
+## RTL9601D
+
+The RTL9601D is the RTL9602C die too, as found on the [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^rtl9602c-die].
+
+- **CPU and software**: Lexra (Realtek RLX) core; the stock firmwares seen run Luna SDK 1.9 (Linux 2.6.30.9) or Luna SDK 3.3 (Linux 3.18.24).
+- **Ethernet**: 2.5 Gbps over HSGMII, straight to the host on the SFP sticks, through an external 2.5G PHY (Realtek RTL8221B or RTL8226B) on the box ONTs. It is also used in box ONTs with a single Gigabit port, such as the [Innbox G23+](/ont-iskratel-innbox-g23-plus/), whose [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) is marked `GP601R-V3 R1V1`.
+- **Laser TX disable**: on several boards SoC GPIO 13 is the TX disable line of the optics, active high (high means no light): [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^odi-gpio13], [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu)[^reefos-gpio13], and the CIG boards ([CIG G-97CP](/ont-cig-g-97cp), [ZTE F6005](/ont-zte-f6005), [Nokia G-010G-T](/ont-nokia-g-010g-t)), whose stock GPON driver drives GPIO 13 low to turn the laser on.
+- **Block diagrams**: [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#architecture) (SFP stick), [CIG G-97CP](/ont-cig-g-97cp#architecture) / [ZTE F6005](/ont-zte-f6005#architecture) / [Nokia G-010G-T](/ont-nokia-g-010g-t#architecture) (box ONT with Semtech GN25L95 and RTL8221B) and [TP-Link XZ005-G6](/ont-tplink-xz005-g6#architecture) (box ONT with UX3320S BOSA and RTL8221B). For the RTL9601CI on the HiSense LTE3415-SH+ board see [Vantiva AFM0003](/ont-technicolor-afm0003#architecture).
+- **Devices checked**: [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2), [Nokia G-010G-T](/ont-nokia-g-010g-t), [Nokia G-010G-R](#nokia-g-010g-r), [Genexis FT-G2110C-2.5G](/ont-genexis-ft-g2110c-2.5g), and a CIG firmware with the RTL9601D configuration (R4.2.137.125).
+- **Open firmwares**: [odi-oss](/firmware-odi-oss) and [ReefOS](/firmware-reefos).
+
+### Nokia G-010G-R
 
 The G-010G-R was listed with an RTL9601B, but everything points to an RTL9601D:
 
 - its [boot log](/ont-nokia-g-010g-r#boot-log) prints `Board: RTL9601D` and `RTL9602C PLL`, and boot loader version 3.09.08, like the G-010G-T;
 - it runs the same 3FE49717AOCK firmwares as the [Nokia G-010G-T](/ont-nokia-g-010g-t), and the driver in 3FE49717AOCK12 is `dal_rtl9602c` only: it cannot drive an RTL9601B.
 
-For the block diagram of the RTL9601D see [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#architecture) (SFP stick) and [CIG G-97CP](/ont-cig-g-97cp#architecture) / [ZTE F6005](/ont-zte-f6005#architecture) / [Nokia G-010G-T](/ont-nokia-g-010g-t#architecture) (box ONT with Semtech GN25L95 and RTL8221B 2.5G PHY) or [TP-Link XZ005-G6](/ont-tplink-xz005-g6#architecture) (box ONT with UX3320S BOSA and RTL8221B 2.5G PHY). For the RTL9601CI on the HiSense LTE3415-SH+ board see [Vantiva AFM0003](/ont-technicolor-afm0003#architecture).
+## RTL9607C
 
-The Chipset column below lists the name printed on the chip. The drivers and the firmwares of one variant can often be ported to the others, but the boards (flash, GPIOs, optics) still differ.
+A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die from the RTL9601 chips.
+
+- **Software**: the [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1) firmware V4.1.1 runs Linux 4.4.140 (SMP) built with MSDK 4.8.5, and its driver is `dal_rtl9607c`.
+- **Open firmwares**: [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon), an OpenWrt port for RTL9607C routers.
+
+## Stock firmwares checked
+
+| Device (firmware)                                                   | Chip on the label | Driver         | Kernel and SDK                | Flash layout                    |
+| ------------------------------------------------------------------- | ----------------- | -------------- | ----------------------------- | ------------------------------- |
+| [Nokia G-010G-P](/ont-nokia-g-010g-p)                               | RTL9601B          | `dal_rtl9601b` | 2.6.30.9                      | [CIG](#cig), boot loader 3.04.09 |
+| [Nokia G-010G-Q](/ont-nokia-g-010g-q)                               | RTL9601B          | `dal_rtl9601b` | 2.6.30.9                      | [CIG](#cig), boot loader 3.04.30 |
+| [Vantiva AFM0002](/ont-technicolor-afm0002) (V1.7.8)                | RTL9601B          | `dal_rtl9601b` | 2.6.30.9, Luna SDK 1.7.1      | [Luna, NOR](#luna-nor)          |
+| [D-Link DPN-100 rev C1](/ont-d-link-dpn-100-rev-c1)                 | RTL9601CI         | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [CIG](#cig)                     |
+| [LEOX LXT-010S-H](/ont-leox-lxt-010s-h) (V3.3.4L4)                  | RTL9601CI         | `dal_rtl9602c` | 3.18.24, Luna SDK 3.3.4       | [Luna, NAND](#luna-nand)        |
+| [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2) (V1.0-220414)       | RTL9601D          | `dal_rtl9602c` | 2.6.30.9                      | [Luna, NOR](#luna-nor)          |
+| [Nokia G-010G-T](/ont-nokia-g-010g-t) (3FE49717AOCK12)              | RTL9601D          | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [CIG](#cig), boot loader 3.09.08 |
+| CIG firmware R4.2.137.125                                           | RTL9601D          | `dal_rtl9602c` | 2.6.30.9, Luna SDK 1.9.0      | [CIG](#cig)                     |
+| [Genexis FT-G2110C-2.5G](/ont-genexis-ft-g2110c-2.5g) (C-5.7.x)     | RTL9601D          | `dal_rtl9602c` | 3.18.24, Luna SDK 3.3.0       | [Luna, NAND](#luna-nand)        |
+| [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1) (V4.1.1L6)                | RTL9607C          | `dal_rtl9607c` | 4.4.140                       |                                 |
+
+## Flash layouts
+
+The stock firmwares use two kinds of flash layout, both with two firmware banks (the ONT boots the other bank if an update fails).
+
+### CIG
+
+Used by the CIG boards and their rebadges (Nokia, D-Link, ZTE), on a 16 MB SPI NOR flash:
+
+- the boot loader at the start of the flash, then the factory and configuration data;
+- Image A at 0x200000 and Image B at 0x900000, each a big-endian cramfs with the kernel (`/uImage`) inside it.
+
+The boot loader prints its version at power on (`Flash bootload version is 3.09.08`). The 3.04 series of the G-010G-P and G-010G-Q is built from the Realtek RTL9601B template, the 3.09 series of the G-010G-T and G-010G-R from the RTL9602C one.
+
+### Luna
+
+The layout of the Realtek Luna SDK, used by most of the other vendors. The partitions are `boot`, `env`, `env2`, `config`, then `k0`/`r0` (kernel and root filesystem of the first bank) and `k1`/`r1` (second bank); the kernel is a U-Boot uImage, the root filesystem a squashfs. The U-Boot variables `sw_active`, `sw_tryactive` and `sw_commit` choose the bank.
+
+#### Luna, NOR
+
+| Partition   | ODI DFP-34X-2C2 (8 MB) | Vantiva AFM0002         |
+| ----------- | ---------------------- | ----------------------- |
+| boot        | 256 KB                 | 256 KB                  |
+| env, env2   | 8 KB each              | 8 KB each               |
+| config      | 240 KB                 | 240 KB                  |
+| k0, k1      | 1328 KB each           | 3 MB each               |
+| r0, r1      | 2512 KB each           | 4.75 MB each            |
+
+#### Luna, NAND
+
+| Partition   | Genexis FT-G2110C-2.5G (128 MB) |
+| ----------- | ------------------------------- |
+| env, env2   | 128 KB each                     |
+| config      | 24 MB                           |
+| k0, k1      | 8 MB each                       |
+| r0, r1      | 42.25 MB each                   |
+
+The `env`, `env2` and `config` partitions of the [Vantiva AFM0003](/ont-technicolor-afm0003) have the same sizes.
 
 [^rtl9602c-die]: *ODI Realtek DFP-34X-2C2: add the odi-oss open firmware*, hack-gpon/hack-gpon.github.io#538 https://github.com/hack-gpon/hack-gpon.github.io/pull/538#issuecomment-7116400087
+[^odi-gpio13]: *The module TX-disable line is SoC GPIO 13*, AndreZiviani/odi-oss https://github.com/AndreZiviani/odi-oss/blob/main/docs/kb/dfp34x-laser-tx-disable-is-soc-gpio-13.md
+[^reefos-gpio13]: *ubnt-wave-fiber-onu.dts*, micallan17/open-wave-fiber-onu-fw https://github.com/micallan17/open-wave-fiber-onu-fw/blob/main/linux/arch/mips/boot/dts/realtek/ubnt-wave-fiber-onu.dts
 
 # RTL9601 datasheet
 
@@ -122,13 +203,8 @@ If the upload is slow only to the far servers the cause is usually the small buf
 
 # Notes for firmware developers
 
-- **CPU.** All the stock firmwares above run on the Realtek RLX (Lexra) board support (`arch/rlx/bsp_rtl8686`), on the RTL9601B as on the RTL9602C die. The Luna SDK 1.x firmwares use Linux 2.6.30.9 built with RSDK 1.5.6 (GCC 4.4.6), the Luna SDK 3.3 firmwares Linux 3.18.24 built with RSDK 4.8.5 (GCC 4.8.5).
-- **PON SerDes on the RTL9602C die.** The stock driver picks one of three PON SerDes setups at run time, from the chip revision and from a chip subtype stored in the eFuse: the first setup below revision 2; from revision 2, a third setup on the RTL9601C subtypes and a second one on the other chips. A firmware moved between an RTL9601D and an RTL9601C/CI has to make the same choice.
-- **Laser TX disable.** On several RTL9601D boards SoC GPIO 13 is the TX disable line of the optics, active high (high means no light): the [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^odi-gpio13], the [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu)[^reefos-gpio13] and the CIG boards ([CIG G-97CP](/ont-cig-g-97cp), [ZTE F6005](/ont-zte-f6005), [Nokia G-010G-T](/ont-nokia-g-010g-t)), whose stock GPON driver drives GPIO 13 low to turn the laser on.
-- **Open firmwares.** [odi-oss](/firmware-odi-oss) and [ReefOS](/firmware-reefos) support RTL9601D boards (RTL9602C die), and [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon) is an OpenWrt port for RTL9607C routers. None of them supports the RTL9601B, whose switch and PON MAC differ from the RTL9602C die.
-
-[^odi-gpio13]: *The module TX-disable line is SoC GPIO 13*, AndreZiviani/odi-oss https://github.com/AndreZiviani/odi-oss/blob/main/docs/kb/dfp34x-laser-tx-disable-is-soc-gpio-13.md
-[^reefos-gpio13]: *ubnt-wave-fiber-onu.dts*, micallan17/open-wave-fiber-onu-fw https://github.com/micallan17/open-wave-fiber-onu-fw/blob/main/linux/arch/mips/boot/dts/realtek/ubnt-wave-fiber-onu.dts
+- **CPU and toolchains.** All the Lexra chips above run on the Realtek RLX board support of the Luna SDK (`arch/rlx/bsp_rtl8686`), the RTL9601B as the RTL9602C die. The Luna SDK 1.x firmwares use Linux 2.6.30.9 built with RSDK 1.5.6 (GCC 4.4.6), the Luna SDK 3.3 firmwares Linux 3.18.24 built with RSDK 4.8.5 (GCC 4.8.5).
+- **PON SerDes on the RTL9602C die.** The stock driver picks one of three PON SerDes setups at run time, from the chip revision and from the chip subtype stored in the eFuse: the first setup below revision 2; from revision 2, a third setup on the RTL9601C subtypes and a second one on the other chips (RTL9601D, RTL9602C). A firmware moved between an RTL9601D and an RTL9601C/CI has to make the same choice.
 
 # Devices
 
