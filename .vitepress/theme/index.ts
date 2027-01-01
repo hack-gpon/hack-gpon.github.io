@@ -41,6 +41,7 @@ import OntIdentities from './components/OntIdentities.vue'
 import NokiaFirmware from './components/NokiaFirmware.vue'
 import NokiaSerial from './components/NokiaSerial.vue'
 import OmciVlanParser from './components/OmciVlanParser.vue'
+import OntPassword from './components/OntPassword.vue'
 import RootLantiq from './components/RootLantiq.vue'
 import SfpDrawing from './components/SfpDrawing.vue'
 import SfpEeprom from './components/SfpEeprom.vue'
@@ -96,6 +97,7 @@ export default {
     app.component('NokiaFirmware', NokiaFirmware)
     app.component('NokiaSerial', NokiaSerial)
     app.component('OmciVlanParser', OmciVlanParser)
+    app.component('OntPassword', OntPassword)
     app.component('RootLantiq', RootLantiq)
     app.component('SfpDrawing', SfpDrawing)
     app.component('SfpEeprom', SfpEeprom)

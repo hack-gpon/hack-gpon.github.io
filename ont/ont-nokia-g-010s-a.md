@@ -138,6 +138,8 @@ base64( sha256( 39 10 75 | V | "mp" | KEY ) )
 | `3FE46398HJJI05` | HJJ.I05p01       | `s954VSGvss+B`     | TELUS, 2022. Tested on a real stick    |
 | (any)            |                  | `SUGAR2A041`       | When `OperatorID` is `0000` or `9999`  |
 
+<OntPassword variant="nokia-g010sa-telus" script-lang="python">
+
 ```py
 #!/usr/bin/env python3
 # usage: g010sa_password.py 3FE46398HJJI05   (or just the 3 characters: JJI)
@@ -148,6 +150,8 @@ code = v[9:12] if len(v) > 3 else v
 digest = hashlib.sha256(bytes.fromhex("391075") + code.encode() + b"mp" + KEY).digest()
 print(base64.b64encode(digest).decode()[:12])
 ```
+
+</OntPassword>
 
 Once logged in, unlock the stick so the password stays `SUGAR2A041` and the other `ritool` fields can be changed (see [Enabling parameter modification](#enabling-parameter-modification)), then reboot:
 
