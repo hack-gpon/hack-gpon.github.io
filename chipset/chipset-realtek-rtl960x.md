@@ -17,8 +17,9 @@ The RTL960x family[^rtl960x]:
 | RTL9601C1 | RTL9602C                      | Lexra RLX5281 | SFU     | Second generation of GPON SFP ONTs, 1G and 2.5G        |
 | RTL9601D  | RTL9602C                      | Lexra RLX5281 | SFU/HGU | Third generation of GPON SFP ONTs, 1G and 2.5G[^rtl9602c-die] |
 | RTL9602C  | RTL9602C                      | Lexra RLX5281 | SFU/HGU | Only in box ONTs                                       |
-| RTL9603C  |                               | MIPS         | SFU/HGU | All-in-one, 1 core at 900 MHz                          |
-| RTL9607C  | RTL9607C                      | MIPS         | SFU/HGU | All-in-one, 2 cores at 1.15 GHz, USB and POTS          |
+| RTL9603C  | RTL9607C                      | MIPS interAptiv | SFU/HGU | All-in-one, 1 core at 900 MHz                       |
+| RTL9603CVD | RTL9603CVD                   | MIPS interAptiv | SFU/HGU | All-in-one, 1 core with 2 VPEs at 1050 MHz          |
+| RTL9607C  | RTL9607C                      | MIPS interAptiv | SFU/HGU | All-in-one, 2 cores up to 1.15 GHz, USB and POTS    |
 | RTL9607DQ |                               | ARM64        | SFU/HGU | All-in-one, 4 cores at 1 GHz, optional 2.5GbE and POTS |
 | RTL9607F  |                               | ARM64        | SFU/HGU | All-in-one, 2 cores at 1 GHz, optional USB and POTS    |
 
@@ -47,13 +48,14 @@ Realtek announced that the RTL9601C and RTL9601CI will be End Of Life at the end
 
 Realtek sells the same piece of silicon, the *die*, under several names: one per market, package or set of enabled features. What matters for a firmware is the die, not the name printed on the chip: the stock firmwares are built for a die, and a firmware written for one chip of a die can usually be moved to the other chips of the same die. The boards still differ (flash, GPIOs, optics, Ethernet PHY), so a firmware moved to another board still needs the settings of that board.
 
-So far the RTL960x firmwares show three dies:
+So far the RTL960x firmwares show four dies:
 
 | Die      | Chips on the label                    | CPU                          | Ethernet                                  | Stock firmwares seen                          | Open firmwares                                        |
 | -------- | ------------------------------------- | ---------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
 | RTL9601B | RTL9601B                              | Lexra (Realtek RLX), 1 core  | 1 Gbps only                               | Luna SDK 1.x, Linux 2.6.30                    | none                                                  |
 | RTL9602C | RTL9601C, RTL9601C1, RTL9601CI, RTL9601D, RTL9602C | Lexra RLX5281, 1 core, 300 MHz | 1 Gbps, 2.5 Gbps over HSGMII              | Luna SDK 1.9 (Linux 2.6.30), Luna SDK 3.3 (Linux 3.18) | [odi-oss](/firmware-odi-oss), [ReefOS](/firmware-reefos) (RTL9601D boards) |
-| RTL9607C | RTL9607C                              | MIPS interAptiv, 2 cores     | 1 Gbps, optional 2.5 Gbps                 | Linux 4.4 (SMP)                               | [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon) (routers) |
+| RTL9607C | RTL9607C, RTL9603C                    | MIPS interAptiv, 2 cores     | 1 Gbps, optional 2.5 Gbps                 | Linux 4.4 (SMP)                               | [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon) (routers) |
+| RTL9603CVD | RTL9603CVD                          | MIPS interAptiv, 1 core, 2 VPEs |                   | Linux 4.4.140                   | none                                                  |
 
 ## How to tell the die of a device
 
@@ -103,11 +105,26 @@ The RTL9601D is the RTL9602C die too, as found on the [ODI Realtek DFP-34X-2C2](
 
 ## RTL9607C
 
-A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die from the RTL9601 chips.
+A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die from the RTL9601 chips. The plain RTL9603C is a subtype of this die; the RTL9603CVD is not, see below.
 
-- **CPU**: 300 MHz, 597.60 BogoMIPS on the [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1).
-- **Software**: the [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1) firmware V4.1.1 runs Linux 4.4.140 (SMP) built with MSDK 4.8.5, and its driver is `dal_rtl9607c`.
-- **Open firmwares**: [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon), an OpenWrt port for RTL9607C routers.
+- **CPU**: MIPS interAptiv (MIPS32 Release 2). The Bismarck preloader of the routers prints a clock for each core (`CPU0 %dMHz, CPU1 %dMHz, DRAM %dMHz, LX %dMHz`). Measured: 900 MHz for CPU0 on an RTL9607Cv2 router with 256 MB[^uboot-rtl9607c]; 300 MHz, 597.60 BogoMIPS on the [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1).
+- **Memory and flash**: DDR2 or DDR3 (the preloader supports both); the routers checked boot from a 128 MB SPI-NAND with UBI (ESMT F50L1G41LB on the RTL9607Cv2 router).
+- **Software**: all with the `dal_rtl9607c` driver and an SMP kernel built with the Realtek MSDK.
+  - [LEOX LXT-240G-C1](/ont-leox-lxt-240g-c1) firmware V4.1.1: Linux 4.4.140, MSDK 4.8.5.
+  - Electra G22 router: Linux 4.4.140, MSDK 4.8.5[^rtl9607c-dumps].
+  - Electra F30AX router: Linux 5.10.70, MSDK 10.3.0[^rtl9607c-dumps].
+- **Open firmwares**:
+  - [rtl960x-openwrt-xpon](https://github.com/fluffdotrip/rtl960x-openwrt-xpon), an OpenWrt port for RTL9607C routers;
+  - the OpenWrt port of ProMix0 ([rtl9607c-dev](https://github.com/ProMix0/openwrt/tree/rtl9607c-dev), [openwrt#20064](https://github.com/openwrt/openwrt/pull/20064)), whose dump scripts and stock dumps of the Electra G22, Electra F30AX and Eltex RG-5520G are in [rtl9607c-router-dumps](https://github.com/ProMix0/rtl9607c-router-dumps);
+  - [uboot-rtl9607c](https://github.com/martiancomputer/uboot-rtl9607c), a mainline U-Boot 2027.01 for an RTL9607Cv2 board, started by the stock Bismarck preloader.
+
+## RTL9603CVD
+
+A die of its own, chip id `0x96030003`, despite the RTL9603 name. Measured on the LANLY G24W from its boot log[^openwrt-luna]:
+
+- **CPU**: one MIPS interAptiv core with two VPEs (Linux sees CPU0 and CPU1), no Coherence Manager and no GIC; 64 KB instruction cache, 32 KB data cache, 128 KB L2.
+- **Clocks**: `Board: RTL9603CVD MIPS interAptiv UP:1050MHz LX:200MHz DDR2:525MHz`.
+- **Software**: the stock firmware runs Linux 4.4.140.
 
 ## Stock firmwares checked
 
@@ -215,7 +232,10 @@ If the upload is slow only to the far servers the cause is usually the small buf
 # Notes for firmware developers
 
 - **CPU and toolchains.** All the Lexra chips above run on the Realtek RLX board support of the Luna SDK (`arch/rlx/bsp_rtl8686`), the RTL9601B as the RTL9602C die. The Luna SDK 1.x firmwares use Linux 2.6.30.9 built with RSDK 1.5.6 (GCC 4.4.6), the Luna SDK 3.3 firmwares Linux 3.18.24 built with RSDK 4.8.5 (GCC 4.8.5).
-- **Instruction set of the RLX5281.** The core implements parts of several MIPS levels, with PRId `0x0000dc02`[^nijika-toolchain] (ODI DFP-34X-2C2 units report `RLX5281 V0.2`[^rtl9602c-openwrt]). Measured on a unit by ODI OSS[^nijika-toolchain]:
+- **Instruction set of the RLX5281.** The core implements parts of several MIPS levels, with PRId `0x0000dc02`[^nijika-toolchain] (ODI DFP-34X-2C2 units report `RLX5281 V0.2`[^rtl9602c-openwrt]). Measured on a unit by ODI OSS[^uboot-rtl9607c]: *RTL9607Cv2 U-Boot*, martiancomputer/uboot-rtl9607c https://github.com/martiancomputer/uboot-rtl9607c
+[^rtl9607c-dumps]: *rtl9607c-router-dumps*, ProMix0/rtl9607c-router-dumps https://github.com/ProMix0/rtl9607c-router-dumps
+[^openwrt-luna]: *realtek-luna* OpenWrt target, `rtl9603cvd.dtsi`, simonebortolin/openwrt https://github.com/simonebortolin/openwrt/tree/ccr-7c1ca0bb-bfed80/target/linux/realtek-luna
+[^nijika-toolchain]:
   - run: MIPS-I, `lwl` `lwr` `swl` `swr`, `movz` `movn`, `ll` `sc` `sync`, `madd`;
   - trap (reserved instruction): `mul`, `clz`, `teq`, `beql`, `bnel`;
   - run with a wrong result: `bltzl`, whose delay slot always runs and whose branch is never taken.
