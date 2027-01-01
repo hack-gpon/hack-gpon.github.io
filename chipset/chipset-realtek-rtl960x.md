@@ -21,8 +21,8 @@ The RTL960x family[^rtl960x]:
 | RTL9603CVD | RTL9603CVD | MIPS interAptiv           | 1050 MHz      | 1 (2 VPEs)      | SFU/HGU | All-in-one                                                    |
 | RTL9607C   | RTL9607C   | MIPS interAptiv           | 1150 MHz      | 2 (4 VPEs)      | SFU/HGU | All-in-one, USB and POTS                                      |
 | RTL9607D   |            | ARM Cortex-A55            | 1 GHz         | 2               | SFU/HGU | All-in-one                                                    |
-| RTL9607DQ  |            | ARM64                     | 1 GHz         | 4               | SFU/HGU | All-in-one, optional 2.5GbE and POTS                          |
-| RTL9607F   |            | ARM Cortex-A55            | 1.2 GHz       | 2               | SFU/HGU | All-in-one, Cortina "Taurus" platform, optional USB 3.0 and POTS |
+| RTL9607DQ  |            | ARM Cortex-A55            | 1 GHz         | 4               | SFU/HGU | All-in-one, Cortina "Taurus" (CA8277C), optional 2.5GbE and POTS |
+| RTL9607F   |            | ARM Cortex-A55            | 1.2 GHz       | 2 (+3 RISC-V PEs) | SFU/HGU | All-in-one, "Elnath", optional USB 3.0 and POTS |
 
 The clocks of the RTL9601B, RTL9601C, RTL9601D and the cores of the RTL9603C and RTL9607D are those listed by WikiDevi[^wikidevi-soc], the RTL9607C ones come from the boot log of the BT-PON BT-G711AX[^openwrt-20064]; the others come from the boot logs and specs of the device pages. WikiDevi names the Lexra core of the RTL9601 chips LX5280, while the RTL9602C die units report `RLX5281` in `/proc/cpuinfo`. The RTL9601C and the RTL9601D are the same die, and the clock is set by the boot loader of the board: the CIG boot loaders of the [Nokia G-010S-Q](/ont-nokia-g-010s-q) (RTL9601CI) and of the [Nokia G-010G-R](/ont-nokia-g-010g-r) (RTL9601D) both report 112 MHz, the other RTL9601D boards 300 MHz.
 
@@ -121,13 +121,23 @@ A die of its own, chip id `0x96030003`, despite the RTL9603 name. Measured on th
 
 ## RTL9607F
 
-An ARM SoC built on the Cortina Access "Taurus" platform of the RTL9615C (see [Cortina Access](/chipset-cortina-access)), not on the Luna one of the chips above. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus]:
+An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset-cortina-access)), not the Luna one of the chips above. Its code name is "Elnath"; it is not the "Taurus" of the [RTL9607DQ](#rtl9607dq), which has the same network engine with several register blocks at other offsets (QM table, NI_HV/MCE, ARB tables)[^forum-elnath]. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus] and on the Aidata WR854GVR router[^forum-elnath]:
 
-- **SoC**: Linux names it "Elnath" and drives it as a Cortina "Taurus" `ca_soc`, chip ID `0x6900`, revision 67.
-- **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), plus three ARM packet engines at 800 MHz for the network offload (`ca_ne`, `ca_rtk`, `fc_mgr`).
+- **SoC**: "Elnath", chip ID `0x6900`, revision 67; the stock Linux of the PX5311-R1 drives it as a Cortina `ca_soc`.
+- **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), plus three RISC-V packet engines (PE) at 800 MHz for the network offload[^forum-elnath].
+- **Boot chain**: BL1 v1.5 `ELNATH_TAPEOUT_1_0` in ROM, BL2/BL31 TF-A v1.5, U-Boot 2022.10 "Elnath-SoC", which boots a FIT image with `bootm`[^forum-elnath].
 - **Memory and flash**: 512 MB, 512 MB SPI-NAND (Micron MT29F4G01ABAFD) with the system in UBI, A/B slots, a `pon_info` partition with the GPON optical calibration and a `mrd` partition with MACs and serial number.
 - **Other**: USB 3.0 and USB 2.0, a Cortina thermal sensor, two UARTs at 115200.
-- **Software**: the [Nokia G-010G-D](/ont-nokia-g-010g-d) (RTL9607FS) runs the Realtek Unified SDK 2.2.0.
+- **Software**: the [Nokia G-010G-D](/ont-nokia-g-010g-d) (RTL9607FS) runs the Realtek Unified SDK 2.2.0; the WR854GVR runs Linux 5.10.70[^forum-elnath].
+
+## RTL9607DQ
+
+The Realtek version of the Cortina Access CA8277C, code name "Taurus"[^forum-taurus]. Measured on the [Zyxel AOT-5221Zy](/ont-zyxel-aot-5221zy)[^forum-elnath]:
+
+- **SoC**: chip ID `0x6706`.
+- **CPU**: the AOT-5221Zy boots two ARM Cortex-A55 cores, up to 1.2 GHz.
+- **Boot chain**: U-Boot "Taurus 2020.01", which boots a FIT image with `bootm`.
+- **Serial**: UART at `0xf43291b0`, while the RTL9607F has it at `0xf43291c0`.
 
 ## Stock firmwares checked
 
@@ -258,5 +268,7 @@ If the upload is slow only to the far servers the cause is usually the small buf
 [^rtl9607c-dumps]: *rtl9607c-router-dumps*, ProMix0/rtl9607c-router-dumps at c4d6840 https://github.com/ProMix0/rtl9607c-router-dumps/tree/c4d6840e7f6e20fbd710f2830070e4a787c30b34
 [^openwrt-luna]: *rtl9603cvd.dtsi*, alphaonex86/openwrt at eb13ae7 https://github.com/alphaonex86/openwrt/blob/eb13ae79cec0dcab682aa36d1d9ed6fc4a6a4dcd/target/linux/realtek-luna/files-6.18/arch/mips/boot/dts/realtek-luna/rtl9603cvd.dtsi
 [^openwrt-20064]: *realtek: add a new subtarget rtl9607c/rtl8198d with basic support*, openwrt/openwrt#20064 https://github.com/openwrt/openwrt/pull/20064
+[^forum-elnath]: Post 9 of *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848/9
+[^forum-taurus]: Post 11 of *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848/11
 [^openwrt-plus]: *docs/HARDWARE.md*, anxkhn/openwrt-plus at 680b086 https://github.com/anxkhn/openwrt-plus/blob/680b0865064c4541f53e2e7bb74cf5046b2da04c/docs/HARDWARE.md
 [^wikidevi-soc]: *Realtek/SoC*, WikiDevi https://wikidevi.wi-cat.ru/Realtek/SoC
