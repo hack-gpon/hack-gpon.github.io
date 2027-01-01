@@ -3,7 +3,7 @@ title: FiberTwist G2110C-2.5G
 has_children: false
 parent: Genexis
 sdk: Realtek Luna SDK 3.3
-kernel: 3.18
+kernel: 3.18.24
 ---
 
 # Hardware Specifications
@@ -15,7 +15,7 @@ kernel: 3.18
 | Chipset         | [Realtek RTL9601D](/chipset-realtek-rtl960x)                 |
 | Flash           | 128MB                                                        |
 | RAM             | 32MB                                                         |
-| System          | Linux 3.18 (Luna SDK 3.3)                                    |
+| System          | Linux 3.18.24 (Luna SDK 3.3.0)                                    |
 | LAN             | 2.5GBaseT                                                    |
 | Optics          | SC/APC                                                       |
 | IP address      | 192.168.100.1/24 or 192.168.1.1/24                           |
@@ -58,20 +58,22 @@ Some USB TTL adapters label TX and RX pins the other way around: try swapping th
 
 | dev   | size     | erasesize | name            |
 | ----- | -------- | --------- | --------------- |
-| mtd0  | 00040000 | 00001000  | "boot"          |
-| mtd1  | 00002000 | 00001000  | "env"           |
-| mtd2  | 00002000 | 00001000  | "env2"          |
-| mtd3  | 0003c000 | 00001000  | "config"        |
-| mtd4  | 00300000 | 00001000  | "k0"            |
-| mtd5  | 004c0000 | 00001000  | "r0"            |
-| mtd6  | 00300000 | 00001000  | "k1"            |
-| mtd7  | 004c0000 | 00001000  | "r1"            |
-| mtd8  | 00001000 | 00001000  | "Partition_008" |
-| mtd9  | 00001000 | 00001000  | "Partition_009" |
-| mtd10 | 00001000 | 00001000  | "Partition_010" |
-| mtd11 | 00001000 | 00001000  | "Partition_011" |
-| mtd12 | 00300000 | 00001000  | "linux"         |
-| mtd13 | 004c0000 | 00001000  | "rootfs"        |
+| mtd0  | 000c0000 | 00020000  | "boot"          |
+| mtd1  | 00020000 | 00020000  | "env"           |
+| mtd2  | 00020000 | 00020000  | "env2"          |
+| mtd3  | 01800000 | 00020000  | "config"        |
+| mtd4  | 00800000 | 00020000  | "k0"            |
+| mtd5  | 02a40000 | 00020000  | "r0"            |
+| mtd6  | 00800000 | 00020000  | "k1"            |
+| mtd7  | 02a40000 | 00020000  | "r1"            |
+| mtd8  | 00001000 | 00020000  | "Partition_008" |
+| mtd9  | 00001000 | 00020000  | "Partition_009" |
+| mtd10 | 00001000 | 00020000  | "Partition_010" |
+| mtd11 | 00001000 | 00020000  | "Partition_011" |
+| mtd12 | 00800000 | 00020000  | "linux"         |
+| mtd13 | 02a40000 | 00020000  | "rootfs"        |
+
+The flash is a 128 MB SPI-NAND. The sizes come from the `mtdparts0` variable of the boot loader environment in a C-5.7.0 dump (`768K(boot),128K(env),128K(env2),24M(config),8M(k0),43264K(r0),8M(k1),43264K(r1),4K@0,4K@0,4K@0,4K@0,8M@25M(linux),43264K@33M(rootfs)`); `linux` and `rootfs` are the active bank again, `k0`/`r0` or `k1`/`r1` depending on the one booted. The erase size is the usual 128 KB block of a SPI-NAND. The update script of the firmware looks up the kernel and the root filesystem by the names `k0`/`r0` and `k1`/`r1`.
 
 This ONT supports dual boot. 
 

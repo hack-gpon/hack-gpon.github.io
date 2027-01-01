@@ -4,6 +4,7 @@ has_children: false
 parent: Vantiva (formerly Technicolor)
 alias: HiSense LTE3415-SH+
 sdk: Realtek Luna SDK 1.9
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -17,7 +18,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x)   |
 | Flash            | 128MB                                           |
 | RAM              | 32MB                                            |
-| System           | Linux 2.6 (Luna SDK 1.9)                        |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                        |
 | SFP interfaces   | HSGMII (not working with stock firmware)        |
 | Optics           | SC/APC                                          |
 | IP address       | 192.168.2.1                                     |

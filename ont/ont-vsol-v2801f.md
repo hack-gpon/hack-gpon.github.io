@@ -6,6 +6,7 @@ sdk: Realtek Luna SDK 1.9
 uni: PPTP, VEIP
 pon: GPON, EPON
 epon: 1/1
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -18,7 +19,7 @@ epon: 1/1
 | PON          | GPON and EPON, chosen automatically, see the [data of V-SOL](https://es.vsolcn.com/wp-content/uploads/2023/10/XPON-SFP-ONT-V2801F-Datasheet-V1.2-EN.pdf) |
 | Flash        | 8 MB                                  |
 | RAM          | 64 MB                                 |
-| System       | Linux (Luna SDK 1.9)                   |
+| System       | Linux 2.6.30.9 (Luna SDK 1.9.0)                   |
 | SFP interfaces | 1000BASE-X, HSGMII only with the firmware `V1.9.0-240614` |
 | Optics       | SC/UPC                                |
 | IP address   |                                       |

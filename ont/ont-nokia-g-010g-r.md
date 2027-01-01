@@ -2,6 +2,7 @@
 title: Nokia G-010G-R
 has_children: false
 parent: Nokia
+alias: CIG G-97CL
 sdk: Realtek Luna SDK 1.9
 kernel: 2.6.30.9
 ---
@@ -14,10 +15,10 @@ kernel: 2.6.30.9
 | Model            | G-010G-R                                                                    |
 | ODM              | CIG                                                                         |
 | ODM Product Code | G-97C                                                                       |
-| Chipset          | [Realtek RTL9601B](/chipset-realtek-rtl960x)                                |
+| Chipset          | [Realtek RTL9601D](/chipset-realtek-rtl960x)                                |
 | Flash            | 16MB                                                                        |
 | RAM              | 32MB                                                                        |
-| System           | Linux (Luna SDK 1.9.0)                                                      |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                                                      |
 | 2.5GBaseT        | No                                                                          |
 | Optics           | SC/APC                                                                      |
 | IP address       | 192.168.100.1  (after a factory reset the ONT uses 10.89.42.157/16)         |
@@ -33,10 +34,16 @@ kernel: 2.6.30.9
 
 ## Hardware variants
 
+The G-010G-R is the Gigabit replacement for the [G-010G-Q](/ont-nokia-g-010g-q).
+
 Some G-010G-R models use a G-97CL PCB with a SEMTECH 25L95 laser driver. On these models, the `ONT>` console may only be accessible at 9600 baud rate instead of the standard 115200.
+
+The G-010G-R runs the same firmware as the [G-010G-T](/ont-nokia-g-010g-t) (3FE49717AOCK) and the same boot loader (CIG 3.09.08). The firmware tells the two apart by the board type that the boot loader prints as `major`: `f2` on the G-010G-R, `f4` on the G-010G-T. With `f4` it drives the LAN port through an external Realtek RTL8221B (2.5GBase-T); with any other type it uses the Gigabit PHY inside the RTL9601D. The LEDs and some GPIOs are set up per type as well.
 
 ::: warning Note
 The enable password generator may not work on all variants. If the `ONT>` console is accessible but commands are limited, a flash dump and analysis may be needed to change the serial number.
+
+On a G-010G-R with firmware 3FE49717AOCK55, a password derived from the serial number (SHA-256 of `<serial>-ONTUSER`) was rejected, while the [Nokia magic packet](#enable-full-telnet-shell) gave a working telnet login[^issue380].
 :::
 
 ## List of software versions
@@ -312,3 +319,5 @@ Newly available login will be `ATE` / `CATS2388` with GponCLI shell.
 - [MIB file parser](https://github.com/nanomad/nokia-ont-mib-parser) for NOKIA's GPON ONTs (*helps you parsing the .mib file located in `/mnt/rwdir`*)
 - [Full 16MB SPI Flash Dump (3FE49717AOCK12 / 3FE49717AOCK67)](https://github.com/KYTECHNGAMING/gpon-ont-dumps/tree/main/Nokia/G-010G-R)
 
+
+[^issue380]: *Nokia ALCL G-010G-R ont login incorrect*, Anime4000/RTL960x issue 380 https://github.com/Anime4000/RTL960x/issues/380

@@ -3,6 +3,7 @@ title: UFiber UF-Instant
 has_children: false
 parent: UFiber
 sdk: Realtek Luna SDK 1.9
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -14,7 +15,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset      | [Realtek RTL9601CI](/chipset-realtek-rtl960x) |
 | Flash        | 16 MB             |
 | RAM          | 64 MB             |
-| System       | Linux (Luna SDK 1.9) |
+| System       | Linux 2.6.30.9 (Luna SDK 1.9.0) |
 | SFP interfaces | 1 Gbps only, no HSGMII |
 | Optics       | SC/APC            |
 | IP address   | 192.168.1.1       |
