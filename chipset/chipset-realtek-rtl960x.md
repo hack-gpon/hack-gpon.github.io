@@ -55,7 +55,7 @@ So far the RTL960x firmwares show four dies:
 
 | Die      | Chips on the label                    | CPU                          | Ethernet                                  | Stock firmwares seen                          | Open firmwares                                        |
 | -------- | ------------------------------------- | ---------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
-| RTL9601B | RTL9601B                              | Lexra (Realtek RLX), 1 core  | 1 Gbps only                               | Luna SDK 1.x, Linux 2.6.30                    | none                                                  |
+| RTL9601B | RTL9601B                              | Lexra (Realtek RLX), 1 core  | 1 Gbps only                               | Luna SDK 1.7 and 1.9, Linux 2.6.30           | none                                                  |
 | RTL9602C | RTL9601C, RTL9601C1, RTL9601CI, RTL9601D, RTL9602C | Lexra RLX5281, 1 core, 300 MHz | 1 Gbps, 2.5 Gbps over HSGMII              | Luna SDK 1.9 (Linux 2.6.30), Luna SDK 3.3 (Linux 3.18) | [odi-oss](/firmware-odi-oss), [ReefOS](/firmware-reefos) (RTL9601D boards) |
 | RTL9607C | RTL9607C, RTL9603C, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 1 Gbps, optional 2.5 Gbps | Linux 4.4 and 5.10 (SMP, MSDK) | none for ONTs, OpenWrt on some routers[^openwrt-20064] |
 | RTL9603CVD | RTL9603CVD                          | MIPS interAptiv, 1 core, 2 VPEs |                   | Linux 4.4.140                   | none                                                  |
@@ -76,7 +76,7 @@ The same check works on a firmware image or a flash dump, after extracting its r
 
 The first GPON chip of the family, for SFP sticks and box ONTs, with its own die: its driver shares nothing with the later chips.
 
-- **CPU and software**: Lexra (Realtek RLX) core; the stock firmwares run Luna SDK 1.x (up to 1.7.1 seen) with Linux 2.6.30.9.
+- **CPU and software**: Lexra (Realtek RLX) core; the stock firmwares run Linux 2.6.30.9 with Luna SDK 1.7.1 (Vantiva AFM0002) or with the CIG build of Luna SDK 1.9 (kernel `2.6.30.9-cig-sfu-1`, Nokia G-010G-P and G-010G-Q).
 - **Memory**: 32 MB DDR2 at 325 MHz ([Vantiva AFM0002](/ont-technicolor-afm0002), [Nokia G-010G-Q](/ont-nokia-g-010g-q)).
 - **Ethernet**: 1 Gbps only, no 2.5 Gbps mode.
 
