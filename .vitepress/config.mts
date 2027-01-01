@@ -3,6 +3,7 @@ import path from 'node:path'
 import { createMarkdownRenderer, defineConfig, type MarkdownRenderer } from 'vitepress'
 import { configureMarkdown, extractHardwareSpecs } from './markdown'
 import { deviceSummary, firstImage } from './theme/lib/preview.js'
+import { searchOptions, withPageTitle } from './theme/lib/search.js'
 import { pageDrawing } from './theme/lib/sfpDrawings.js'
 import { chipsets, firmwares, isExternal, modules, nav, pages, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
 
@@ -167,11 +168,12 @@ export default defineConfig({
     search: {
       provider: 'local',
       options: {
+        miniSearch: searchOptions,
         _render(src, env, md) {
           const html = md.render(src, env)
           if (env.frontmatter?.search === false || env.frontmatter?.redirect_to) return ''
           // footnote references in the headings would be taken as section anchors
-          return html.replace(/<sup class="footnote-ref">.*?<\/sup>/g, '')
+          return withPageTitle(html.replace(/<sup class="footnote-ref">.*?<\/sup>/g, ''), env.frontmatter)
         }
       }
     },
