@@ -14,7 +14,7 @@ kernel: 2.6.30.9
 | Model            | G-010G-R                                                                    |
 | ODM              | CIG                                                                         |
 | ODM Product Code | G-97C                                                                       |
-| Chipset          | [Realtek RTL9601B](/chipset-realtek-rtl960x)                                |
+| Chipset          | [Realtek RTL9601D](/chipset-realtek-rtl960x)                                |
 | Flash            | 16MB                                                                        |
 | RAM              | 32MB                                                                        |
 | System           | Linux (Luna SDK 1.9.0)                                                      |
@@ -32,6 +32,8 @@ kernel: 2.6.30.9
 <NokiaName name="G-010G-R" />
 
 ## Hardware variants
+
+The G-010G-R was listed with an RTL9601B, but its boot log and its firmware are those of an RTL9601D: see [Realtek RTL960x](/chipset-realtek-rtl960x#nokia-g-010g-r).
 
 Some G-010G-R models use a G-97CL PCB with a SEMTECH 25L95 laser driver. On these models, the `ONT>` console may only be accessible at 9600 baud rate instead of the standard 115200.
 

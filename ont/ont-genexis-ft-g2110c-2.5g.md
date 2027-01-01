@@ -56,22 +56,18 @@ Some USB TTL adapters label TX and RX pins the other way around: try swapping th
 
 ## List of partitions
 
-| dev   | size     | erasesize | name            |
-| ----- | -------- | --------- | --------------- |
-| mtd0  | 00040000 | 00001000  | "boot"          |
-| mtd1  | 00002000 | 00001000  | "env"           |
-| mtd2  | 00002000 | 00001000  | "env2"          |
-| mtd3  | 0003c000 | 00001000  | "config"        |
-| mtd4  | 00300000 | 00001000  | "k0"            |
-| mtd5  | 004c0000 | 00001000  | "r0"            |
-| mtd6  | 00300000 | 00001000  | "k1"            |
-| mtd7  | 004c0000 | 00001000  | "r1"            |
-| mtd8  | 00001000 | 00001000  | "Partition_008" |
-| mtd9  | 00001000 | 00001000  | "Partition_009" |
-| mtd10 | 00001000 | 00001000  | "Partition_010" |
-| mtd11 | 00001000 | 00001000  | "Partition_011" |
-| mtd12 | 00300000 | 00001000  | "linux"         |
-| mtd13 | 004c0000 | 00001000  | "rootfs"        |
+| dev  | size     | name     |
+| ---- | -------- | -------- |
+| mtd0 |          | "boot"   |
+| mtd1 | 00020000 | "env"    |
+| mtd2 | 00020000 | "env2"   |
+| mtd3 | 01800000 | "config" |
+| mtd4 | 00800000 | "k0"     |
+| mtd5 | 02a40000 | "r0"     |
+| mtd6 | 00800000 | "k1"     |
+| mtd7 | 02a40000 | "r1"     |
+
+The sizes of `mtd1` to `mtd7` come from a dump of the C-5.7.0 firmware, which does not include `mtd0`. The update script of the firmware looks up the kernel and the root filesystem by the names `k0`/`r0` and `k1`/`r1`; the other names follow the usual Luna SDK layout.
 
 This ONT supports dual boot. 
 
