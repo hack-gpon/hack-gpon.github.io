@@ -43,6 +43,7 @@ import NokiaSerial from './components/NokiaSerial.vue'
 import OmciVlanParser from './components/OmciVlanParser.vue'
 import OntPassword from './components/OntPassword.vue'
 import RootLantiq from './components/RootLantiq.vue'
+import RouterFreedom from './components/RouterFreedom.vue'
 import SfpDrawing from './components/SfpDrawing.vue'
 import SfpEeprom from './components/SfpEeprom.vue'
 import SfpSerial from './components/SfpSerial.vue'
@@ -99,6 +100,7 @@ export default {
     app.component('OmciVlanParser', OmciVlanParser)
     app.component('OntPassword', OntPassword)
     app.component('RootLantiq', RootLantiq)
+    app.component('RouterFreedom', RouterFreedom)
     app.component('SfpDrawing', SfpDrawing)
     app.component('SfpEeprom', SfpEeprom)
     app.component('SfpSerial', SfpSerial)

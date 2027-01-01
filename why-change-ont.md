@@ -50,12 +50,15 @@ On a PON many houses share the same fibre. An ONT with a wrong laser or a copied
 
 It depends on the country: in some of them the ISP must let you use your own router, and sometimes also your own ONT. In that case ask the ISP to register yours, there is nothing to clone.
 
-The Free Software Foundation Europe follows the rules of the EU countries:
+What matters is where the network of the ISP ends, the *network termination point* (NTP). At **point A** it ends at the socket on the wall, and the ONT is yours to choose. At **point B** it ends at the ONT or modem, and only the router is yours.
 
-- [Router Freedom Tracker](https://umap.openstreetmap.fr/en/map/router-freedom-tracker_581123), the map with the state of each country;
-- [Router Freedom](https://fsfe.org/activities/routers/), the page of the campaign, with the explanations.
+The [Free Software Foundation Europe](https://fsfe.org/activities/routers/) follows the rules of each country:
 
-The map shows where the network of the ISP ends (the *network termination point*). If it ends at the fibre socket, the ONT is yours to choose; if it ends at the ONT, only the router is. Check also the rules of your ISP.
+<RouterFreedom />
+
+- **With limits** often means that the fibre is an exception: read the details.
+- **Not guaranteed** does not mean forbidden: often there is no rule, and the ISP decides.
+- The rules can be newer than these data: check also the site of the regulator and the conditions of your ISP.
 
 # If an AI sent you here {#ai}
 
