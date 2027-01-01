@@ -88,7 +88,7 @@ This is the first RTL9601, with 128 pins. The pins are not the same on the other
 
 # RTL9601B
 
-The first generation of the GPON SFP sticks, used in box ONTs too, chip ID `0x96010002`[^rtk-chip]. It has its own die: its driver, `dal_rtl9601b`, shares nothing with the later chips.
+The first generation of the GPON SFP sticks, used in box ONTs too, chip ID `0x96010002`[^rtk-chip]. It has its own die: its driver, `dal_rtl9601b`, shares nothing with the later chips. The RTL9601B is End Of Life.
 
 - **CPU**: one Lexra (Realtek RLX) core at 100 MHz[^wikidevi-soc].
 - **Memory**: 32 MB DDR2 at 325 MHz ([Vantiva AFM0002](/ont-technicolor-afm0002), [Nokia G-010G-Q](/ont-nokia-g-010g-q)).
