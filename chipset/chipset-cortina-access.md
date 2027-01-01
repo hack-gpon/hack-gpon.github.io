@@ -14,7 +14,7 @@ Cortina Access makes the 10G SoCs used by many XGS-PON and 10G-EPON ONTs and SFP
 | CA8289   | AArch64 Cortex-A55, 4 cores | HGU ONTs, with multiple LAN PHYs, USB 3.0 and PCIe for the Wi-Fi                                          |
 | RTL9615C | AArch64 Cortex-A55, 2 cores | Low cost version of the CA8289 made by Realtek, with 2 XFI and 1 1G LAN, half the cores and memory channels |
 | RTL9607F | AArch64 Cortex-A55, 2 cores | GPON HGU ONTs, code name Elnath, see [Realtek RTL960x](/chipset-realtek-rtl960x#rtl9607f) |
-| CA8277C  | AArch64 Cortex-A55, 4 cores | The Realtek RTL8277C, without PON, and its versions with PON: RTL9607DM, RTL9607DQ and RTL9607DS (GPON, EPON), RTL9615C, RTL9617C and RTL9619C (XG(S)-PON, 10G-EPON), see [Realtek RTL960x](/chipset-realtek-rtl960x#rtl8277c) |
+| CA8277C  | AArch64 Cortex-A55, 4 cores | The Realtek RTL8277C and its versions: RTL9607DM, RTL9607DQ and RTL9607DS (GPON, EPON), RTL9615C, RTL9617C and RTL9619C (XG(S)-PON, 10G-EPON), see [Realtek RTL960x](/chipset-realtek-rtl960x#rtl8277c) |
 | CA7774   | AArch64 Cortex-A53, 4 cores | HGU routers, like the CA8289 without the PON interface                                                     |
 
 | SoC        | Family | Code name | Applications                                                   |

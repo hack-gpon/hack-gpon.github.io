@@ -178,7 +178,7 @@ The Cortina Access CA8277C, code name "Taurus", chip ID `0x6706`[^forum-elnath].
 
 | Subtype | Name      | PON                   |
 | ------- | --------- | --------------------- |
-| `0x4d2` | RTL8277C  | none                  |
+| `0x4d2` | RTL8277C  |                       |
 | `0x040` | RTL9607DQ | GPON, EPON            |
 | `0x210` | RTL9607DM | GPON, EPON            |
 | `0x220` | RTL9607DS | GPON, EPON            |
@@ -190,7 +190,7 @@ The Cortina Access CA8277C, code name "Taurus", chip ID `0x6706`[^forum-elnath].
 | `0x080` | RTL8198XB  |                      |
 | `0x280` | RTL8198XBL |                      |
 
-The PON column comes from the Realtek numbering, not from `diag`: the RTL960x are the GPON and EPON chips, the RTL961x the XG(S)-PON and 10G-EPON ones, such as the [RTL9615C](/chipset-cortina-access). The chip `0x240` has two names, so its PON is not known.
+The PON column comes from the Realtek numbering, not from `diag`: the RTL960x are the GPON and EPON chips, the RTL961x the XG(S)-PON and 10G-EPON ones, such as the [RTL9615C](/chipset-cortina-access). Where the column is empty the PON is not known; the chip `0x240` has two names.
 
 This is why the sources name the chip of the PX5311-R0 in different ways: RTL9607DQ[^forum-taurus], RTL9617C[^ap-gist] or RTL9607C[^regen] (the last one is a different die, with a MIPS CPU). The PX5311-R0 is a GPON ONT, so RTL9607DQ is the name that fits. From the stock firmware of the PX5311-R0:
 
