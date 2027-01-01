@@ -16,6 +16,10 @@ test('ponChipsets skips the rows without PON and the CPU cores', () => {
     assert.deepEqual(ponChipsets(table('| EN7516 | | | DSL |', '| FA626TE | GPON | | |')), []);
 });
 
+test('ponChipsets finds the columns from the header', () => {
+    assert.deepEqual(ponChipsets('| Die | Chipset | PON |\n| --- | --- | --- |\n| [D1](/x) | A1, A2 | GPON |\n| D1 | A3 | |'), ['A1', 'A2']);
+});
+
 test('ponChipsets reads only the tables of the chipsets', () => {
     const other = '| Device | PON |\n| --- | --- |\n| X1 | GPON |\n';
     assert.deepEqual(ponChipsets(`${other}\n${table('| A1 | GPON | | |')}\n\n${other}\n| Chipset | [Realtek RTL9601D](/chipset-realtek-rtl960x) |\n| System | Linux |`), ['A1']);
