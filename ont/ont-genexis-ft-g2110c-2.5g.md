@@ -56,18 +56,24 @@ Some USB TTL adapters label TX and RX pins the other way around: try swapping th
 
 ## List of partitions
 
-| dev  | size     | name     |
-| ---- | -------- | -------- |
-| mtd0 |          | "boot"   |
-| mtd1 | 00020000 | "env"    |
-| mtd2 | 00020000 | "env2"   |
-| mtd3 | 01800000 | "config" |
-| mtd4 | 00800000 | "k0"     |
-| mtd5 | 02a40000 | "r0"     |
-| mtd6 | 00800000 | "k1"     |
-| mtd7 | 02a40000 | "r1"     |
+| dev   | size     | erasesize | name            |
+| ----- | -------- | --------- | --------------- |
+| mtd0  | 000c0000 | 00020000  | "boot"          |
+| mtd1  | 00020000 | 00020000  | "env"           |
+| mtd2  | 00020000 | 00020000  | "env2"          |
+| mtd3  | 01800000 | 00020000  | "config"        |
+| mtd4  | 00800000 | 00020000  | "k0"            |
+| mtd5  | 02a40000 | 00020000  | "r0"            |
+| mtd6  | 00800000 | 00020000  | "k1"            |
+| mtd7  | 02a40000 | 00020000  | "r1"            |
+| mtd8  | 00001000 | 00020000  | "Partition_008" |
+| mtd9  | 00001000 | 00020000  | "Partition_009" |
+| mtd10 | 00001000 | 00020000  | "Partition_010" |
+| mtd11 | 00001000 | 00020000  | "Partition_011" |
+| mtd12 | 00800000 | 00020000  | "linux"         |
+| mtd13 | 02a40000 | 00020000  | "rootfs"        |
 
-The sizes of `mtd1` to `mtd7` come from a dump of the C-5.7.0 firmware, which does not include `mtd0`. The update script of the firmware looks up the kernel and the root filesystem by the names `k0`/`r0` and `k1`/`r1`; the other names follow the usual Luna SDK layout.
+The flash is a 128 MB SPI-NAND. The sizes come from the `mtdparts0` variable of the boot loader environment in a C-5.7.0 dump (`768K(boot),128K(env),128K(env2),24M(config),8M(k0),43264K(r0),8M(k1),43264K(r1),4K@0,4K@0,4K@0,4K@0,8M@25M(linux),43264K@33M(rootfs)`); `linux` and `rootfs` are the active bank again, `k0`/`r0` or `k1`/`r1` depending on the one booted. The erase size is the usual 128 KB block of a SPI-NAND. The update script of the firmware looks up the kernel and the root filesystem by the names `k0`/`r0` and `k1`/`r1`.
 
 This ONT supports dual boot. 
 

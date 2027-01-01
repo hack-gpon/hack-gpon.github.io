@@ -34,7 +34,7 @@ kernel: 2.6.30.9
 
 ## Hardware variants
 
-The G-010G-R was listed with an RTL9601B, but its boot log and its firmware are those of an RTL9601D: see [Realtek RTL960x](/chipset-realtek-rtl960x#nokia-g-010g-r).
+The G-010G-R is the Gigabit replacement for the [G-010G-Q](/ont-nokia-g-010g-q).
 
 Some G-010G-R models use a G-97CL PCB with a SEMTECH 25L95 laser driver. On these models, the `ONT>` console may only be accessible at 9600 baud rate instead of the standard 115200.
 
