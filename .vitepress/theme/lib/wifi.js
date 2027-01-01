@@ -61,3 +61,15 @@ export function wifiSummary(radios) {
   const generations = [...new Set(best.values())].filter(Boolean).sort()
   return generations.length ? `Wi-Fi ${generations.join('/')}` : ''
 }
+
+/**
+ * Name of a device with both its vendor and its model. The title of the SFP cage pages is the vendor: the only
+ * model of the page is added (`models`), while more of them are told apart by the variants of the table. The
+ * title of some router pages is only the model: the vendor is added, unless the title already has (a part of) it.
+ */
+export function wifiDeviceName({ title, vendor = '', models = [] }) {
+  const has = (name) => title.toLowerCase().includes(name.trim().toLowerCase())
+  const before = vendor && !vendor.split('/').some(has) ? `${vendor} ` : ''
+  const after = models.length === 1 && !has(models[0]) ? ` ${models[0]}` : ''
+  return before + title + after
+}

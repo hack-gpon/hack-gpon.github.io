@@ -22,7 +22,7 @@ import { expandPartials } from './partials'
 import { eponSpeeds, documentedSettings, moduleAccess, moduleSpeed, defaultUni, parseUni, settingIds } from './theme/lib/ontFinder.js'
 import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
 import { firmwareLinks, variantFirmwares } from './theme/lib/openFirmware.js'
-import { parseWifi, wifiSummary } from './theme/lib/wifi.js'
+import { parseWifi, wifiDeviceName, wifiSummary } from './theme/lib/wifi.js'
 
 export const root = path.resolve(__dirname, '..')
 
@@ -457,6 +457,8 @@ export interface WifiDevice {
 }
 
 const wifiRadios = new Map<string, WifiRadio[]>()
+/** Names with the vendor and the model, by page URL. */
+const wifiNames = new Map<string, string>()
 
 for (const page of pages) {
   if (!['router', 'sfp-cage'].includes(page.collection ?? '') || page.frontmatter.redirect_to) continue
@@ -465,7 +467,14 @@ for (const page of pages) {
     const radios = parseWifi(source) as WifiRadio[]
     const rows = specRows(source)
     const open = (variant: string) => variantFirmwares(rows.get('Model') ?? [], rows.get('Open source firmware') ?? [], variant)
-    if (radios.length) wifiRadios.set(page.url, radios.map((r) => ({ ...r, chipset: cellText(r.chipset), openFirmwares: open(r.variant) })))
+    if (!radios.length) continue
+    wifiRadios.set(page.url, radios.map((r) => ({ ...r, chipset: cellText(r.chipset), openFirmwares: open(r.variant) })))
+    const title = String(page.frontmatter.title).trim()
+    wifiNames.set(page.url, wifiDeviceName(
+      page.collection === 'sfp-cage'
+        ? { title, models: (rows.get('Model') ?? []).map(cellText).filter(Boolean) }
+        : { title, vendor: String(page.frontmatter.parent ?? '').trim() }
+    ))
   } catch (e) {
     throw new Error(`[wifi] ${page.file}: ${(e as Error).message}`)
   }
@@ -474,7 +483,7 @@ for (const page of pages) {
 /** The statistics page lists them with the `<WifiList />` component. */
 export const wifiDevices: WifiDevice[] = pages
   .filter((p) => wifiRadios.has(p.url))
-  .map((p) => ({ url: p.url, title: String(p.frontmatter.title).trim(), radios: wifiRadios.get(p.url)! }))
+  .map((p) => ({ url: p.url, title: wifiNames.get(p.url)!, radios: wifiRadios.get(p.url)! }))
   .sort((a, b) => a.title.localeCompare(b.title))
 
 /** Values of the `pon` key of the router pages (comma separated). */

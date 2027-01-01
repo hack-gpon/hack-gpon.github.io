@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseWifi, wifiGeneration, wifiSummary } from '../.vitepress/theme/lib/wifi.js';
+import { parseWifi, wifiDeviceName, wifiGeneration, wifiSummary } from '../.vitepress/theme/lib/wifi.js';
 
 const page = (...rows) => `# Hardware Specifications\n\n| | |\n| - | - |\n| Model | X |\n\n# Wi-Fi\n\n${rows.join('\n')}\n\n# Usage\n`;
 const header = '| Band | Standard | MIMO | Max PHY rate | Chipset |';
@@ -38,4 +38,14 @@ test('parseWifi explains the errors', () => {
 test('wifiGeneration knows only the exact names', () => {
     assert.equal(wifiGeneration('Wi-Fi 6 (802.11ax)'), 6);
     assert.equal(wifiGeneration('ax'), 0);
+});
+
+test('wifiDeviceName has the vendor and the model', () => {
+    // SFP cages: the title is the vendor, the variants already tell the models apart
+    assert.equal(wifiDeviceName({ title: 'Keenetic', models: ['Hero (KN-1013)'] }), 'Keenetic Hero (KN-1013)');
+    assert.equal(wifiDeviceName({ title: 'Turris', models: ['Omnia', 'Mox'] }), 'Turris');
+    // routers: the parent page is the vendor
+    assert.equal(wifiDeviceName({ title: 'HG6145F1', vendor: 'FiberHome' }), 'FiberHome HG6145F1');
+    assert.equal(wifiDeviceName({ title: 'ZTE F660', vendor: 'ZTE' }), 'ZTE F660');
+    assert.equal(wifiDeviceName({ title: 'FreeBox Pop/IliadBox', vendor: 'Free/Iliad' }), 'FreeBox Pop/IliadBox');
 });
