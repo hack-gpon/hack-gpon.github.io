@@ -14,9 +14,9 @@ The RTL960x family[^rtl960x]:
 | Chipset   | Die                           | Architecture | Type    | Notes                                                  |
 | --------- | ----------------------------- | ------------ | ------- | ------------------------------------------------------ |
 | RTL9601B  | RTL9601B                      | Lexra        | SFU     | First generation of GPON SFP ONTs, 1G only             |
-| RTL9601C1 | RTL9602C                      | Lexra        | SFU     | Second generation of GPON SFP ONTs, 1G and 2.5G        |
-| RTL9601D  | RTL9602C                      | Lexra        | SFU/HGU | Third generation of GPON SFP ONTs, 1G and 2.5G[^rtl9602c-die] |
-| RTL9602C  | RTL9602C                      | Lexra        | SFU/HGU | Only in box ONTs                                       |
+| RTL9601C1 | RTL9602C                      | Lexra RLX5281 | SFU     | Second generation of GPON SFP ONTs, 1G and 2.5G        |
+| RTL9601D  | RTL9602C                      | Lexra RLX5281 | SFU/HGU | Third generation of GPON SFP ONTs, 1G and 2.5G[^rtl9602c-die] |
+| RTL9602C  | RTL9602C                      | Lexra RLX5281 | SFU/HGU | Only in box ONTs                                       |
 | RTL9603C  |                               | MIPS         | SFU/HGU | All-in-one, 1 core at 900 MHz                          |
 | RTL9607C  | RTL9607C                      | MIPS         | SFU/HGU | All-in-one, 2 cores at 1.15 GHz, USB and POTS          |
 | RTL9607DQ |                               | ARM64        | SFU/HGU | All-in-one, 4 cores at 1 GHz, optional 2.5GbE and POTS |
@@ -215,6 +215,13 @@ If the upload is slow only to the far servers the cause is usually the small buf
 # Notes for firmware developers
 
 - **CPU and toolchains.** All the Lexra chips above run on the Realtek RLX board support of the Luna SDK (`arch/rlx/bsp_rtl8686`), the RTL9601B as the RTL9602C die. The Luna SDK 1.x firmwares use Linux 2.6.30.9 built with RSDK 1.5.6 (GCC 4.4.6), the Luna SDK 3.3 firmwares Linux 3.18.24 built with RSDK 4.8.5 (GCC 4.8.5).
+- **Instruction set of the RLX5281.** The core implements parts of several MIPS levels, with PRId `0x0000dc02`[^nijika-toolchain] (ODI DFP-34X-2C2 units report `RLX5281 V0.2`[^rtl9602c-openwrt]). Measured on a unit by ODI OSS[^nijika-toolchain]:
+  - run: MIPS-I, `lwl` `lwr` `swl` `swr`, `movz` `movn`, `ll` `sc` `sync`, `madd`;
+  - trap (reserved instruction): `mul`, `clz`, `teq`, `beql`, `bnel`;
+  - run with a wrong result: `bltzl`, whose delay slot always runs and whose branch is never taken.
+
+  A load between a `mult` or `div` and its `mflo` or `mfhi` is reported to corrupt HI or LO. A stock MIPS toolchain emits all of these, so the open toolchains build with `-march=mips2 -mno-branch-likely -mdivide-breaks` (`-march=mips1` for programs without a libc) and check every binary for the denied instructions: [odi-toolchain](https://github.com/AndreZiviani/odi-toolchain), [nijika-toolchain](https://github.com/Anime4000/nijika-toolchain). A kernel can also emulate the trapping instructions, at the cost of one exception each.
+- **OpenWrt.** Experimental OpenWrt ports for the RTL9602C die: [rtl9602c-openwrt](https://github.com/Mr-T-443/rtl9602c-openwrt) (OpenWrt and LuCI over the odi-oss drivers, on an ODI DFP-34X-2C2) and [alphaonex86/openwrt](https://github.com/alphaonex86/openwrt).
 - **PON SerDes on the RTL9602C die.** The stock driver picks one of three PON SerDes setups at run time, from the chip revision and from the chip subtype stored in the eFuse: the first setup below revision 2; from revision 2, a third setup on the RTL9601C subtypes and a second one on the other chips (RTL9601D, RTL9602C). A firmware moved between an RTL9601D and an RTL9601C/CI has to make the same choice.
 
 # Devices
@@ -226,3 +233,5 @@ If the upload is slow only to the far servers the cause is usually the small buf
 <ChipsetFirmwares />
 
 [^rtl960x]: *Hacking RTL960x*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x
+[^nijika-toolchain]: *nijika-toolchain*, Anime4000/nijika-toolchain https://github.com/Anime4000/nijika-toolchain
+[^rtl9602c-openwrt]: *RTL9602C OpenWrt development*, Mr-T-443/rtl9602c-openwrt https://github.com/Mr-T-443/rtl9602c-openwrt
