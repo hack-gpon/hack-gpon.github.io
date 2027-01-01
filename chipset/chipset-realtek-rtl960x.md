@@ -14,8 +14,8 @@ The RTL960x family[^rtl960x]:
 | Chipset   | Die                           | Architecture | Type    | Notes                                                  |
 | --------- | ----------------------------- | ------------ | ------- | ------------------------------------------------------ |
 | RTL9601B  | RTL9601B                      | Lexra        | SFU     | First generation of GPON SFP ONTs, 1G only             |
-| RTL9601C1 | RTL9602C                      | Lexra        | SFU     | Second generation of GPON SFP ONTs, 1G and partially 2.5G |
-| RTL9601D  | RTL9602C                      | Lexra        | SFU/HGU | Third generation of GPON SFP ONTs, stable 2.5G         |
+| RTL9601C1 | RTL9602C                      | Lexra        | SFU     | Second generation of GPON SFP ONTs, 1G and 2.5G        |
+| RTL9601D  | RTL9602C                      | Lexra        | SFU/HGU | Third generation of GPON SFP ONTs, 1G and 2.5G[^rtl9602c-die] |
 | RTL9602C  | RTL9602C                      | Lexra        | SFU/HGU | Only in box ONTs                                       |
 | RTL9603C  |                               | MIPS         | SFU/HGU | All-in-one, 1 core at 900 MHz                          |
 | RTL9607C  | RTL9607C                      | MIPS         | SFU/HGU | All-in-one, 2 cores at 1.15 GHz, USB and POTS          |
