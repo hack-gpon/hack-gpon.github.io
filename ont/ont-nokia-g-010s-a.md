@@ -99,15 +99,19 @@ Some USB TTL adapters label TX and RX pins the other way around: try to swap the
 
 ## List of software versions
 
-- 3FE46398AFGA95
-- 3FE46398AFGB89
-- 3FE46398BFGA06
-- 3FE46398BFGB18
-- 3FE46398BFIB36
-- 3FE46398BGCB22
-- 3FE47111AFGB89
-- 3FE47111BFHB32
-- 3FE46398HJJI05 (HJJ.I05p01, TELUS Canada, generated SSH password, see [Telus firmware](#telus-firmware-generated-ssh-password))
+| Image version  | Software version | Build date | Notes                                                                                              |
+| -------------- | ---------------- | ---------- | -------------------------------------------------------------------------------------------------- |
+| 3FE46398AFGA95 | AFG.A95p02       | 2017-03-28 |                                                                                                    |
+| 3FE46398BFGA06 | BFG.A06p02       | 2017-04-07 |                                                                                                    |
+| 3FE46398AFGB89 | AFG.B89p04       | 2017-06-30 |                                                                                                    |
+| 3FE47111AFGB89 | AFG.B89          | 2017-07-11 |                                                                                                    |
+| 3FE47111BFHB32 | BFH.B32p01       | 2018-02-07 |                                                                                                    |
+| 3FE46398BFGB18 | BFG.B18p01       | 2018-05-22 |                                                                                                    |
+| 3FE46398BFIB36 | BFI.B36p08       | 2018-07-06 |                                                                                                    |
+| 3FE46398BGCB22 | BGC.B22p03       | 2019-12-26 |                                                                                                    |
+| 3FE46398BGCB22 | BGC.B22          | 2021-01-25 |                                                                                                    |
+| 3FE46398HJJI05 | HJJ.I05p01       | 2022       | TELUS Canada, generated SSH password, see [Telus firmware](#telus-firmware-generated-ssh-password) |
+| 3FE47111AGAA92 |                  |            |                                                                                                    |
 
 See more info on: [Firmwares G-010S-A](https://github.com/hwti/G-010S-A#firmwares)
 
