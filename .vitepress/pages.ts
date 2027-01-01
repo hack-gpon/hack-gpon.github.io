@@ -510,7 +510,7 @@ for (const page of pages) {
       const text = cellText(cell)
       if (text && text !== '-' && !/^unknown$/i.test(text)) chips.push({ model: text })
     }
-    for (const [, label, target] of cell.matchAll(/\[([^\]]+)\]\((\/chipset-[^)#]*)\)/g)) {
+    for (const [, label, target] of cell.matchAll(/\[([^\]]+)\]\((\/chipset-[^)#]*)(?:#[^)]*)?\)/g)) {
       const url = resolvePageUrl(target)
       const devices = url && chipsetDevices.get(url)
       if (!devices) throw new Error(`[chipset] ${page.file}: the chipset page ${target} does not exist`)
