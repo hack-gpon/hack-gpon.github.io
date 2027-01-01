@@ -181,7 +181,7 @@ The layout of the Realtek Luna SDK, used by most of the other vendors. The parti
 | r0, r1      | 2512 KB each           | 4.75 MB each            | 4800 KB each              |
 | hw, sec     |                        |                         | 64 KB each                |
 
-On the UF-Instant the read-only `hw` partition holds the factory calibration of the RTL8290B laser driver (`europa.data`), a copy of it is in `config`.
+On the UF-Instant the read-only `hw` partition holds the factory calibration of its RTL8290 ("Europa") laser driver, `europa.data` (1600 bytes), and a copy of it is in `config`. The stock driver `europa_drv.ko` loads it at boot: the A0h and A2h pages of the SFP EEPROM at 0 and 256, an image of the laser driver registers `0x200`-`0x27f` at 512, the APD table at 768 and the bias and modulation table by temperature at 1024. The RTL8290B of the other sticks keeps its calibration in `rtl8290b.data` with another layout.
 
 #### Luna, NAND
 
