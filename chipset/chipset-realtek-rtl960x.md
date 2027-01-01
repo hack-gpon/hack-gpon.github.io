@@ -132,12 +132,15 @@ An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset
 
 ## RTL9607DQ
 
-The Realtek version of the Cortina Access CA8277C, code name "Taurus"[^forum-taurus]. Measured on the [Zyxel AOT-5221Zy](/ont-zyxel-aot-5221zy)[^forum-elnath]:
+The Realtek version of the Cortina Access CA8277C, code name "Taurus"[^forum-taurus]. Measured on the [Zyxel PX5311-R0](/ont-zyxel-px5311-r0) (Airtel AOT5221ZY)[^forum-elnath]:
 
 - **SoC**: chip ID `0x6706`.
-- **CPU**: the AOT-5221Zy boots two ARM Cortex-A55 cores, up to 1.2 GHz.
+- **CPU**: the PX5311-R0 boots two ARM Cortex-A55 cores, up to 1.2 GHz.
 - **Boot chain**: U-Boot "Taurus 2020.01", which boots a FIT image with `bootm`.
 - **Serial**: UART at `0xf43291b0`, while the RTL9607F has it at `0xf43291c0`.
+- **Reference board**: its device tree is "Realtek Taurus ENG Board", `compatible = "realtek,taurus"`, with four Cortex-A55, the thermal sensor at `0xf4320264` and hardware NAT by the `fc_8277c.ko` module, named after the CA8277C[^regen].
+
+The sources do not agree on the Realtek name of this `0x6706` Taurus chip: the forum calls it RTL9607DQ[^forum-taurus], the reverse engineering of the Airtel PX5311-R0 calls it RTL9607C[^regen] and the access point guide RTL9617C[^forum-taurus].
 
 ## Stock firmwares checked
 
@@ -272,3 +275,4 @@ If the upload is slow only to the far servers the cause is usually the small buf
 [^forum-taurus]: Post 11 of *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848/11
 [^openwrt-plus]: *docs/HARDWARE.md*, anxkhn/openwrt-plus at 680b086 https://github.com/anxkhn/openwrt-plus/blob/680b0865064c4541f53e2e7bb74cf5046b2da04c/docs/HARDWARE.md
 [^wikidevi-soc]: *Realtek/SoC*, WikiDevi https://wikidevi.wi-cat.ru/Realtek/SoC
+[^regen]: *Airtel AOT5221ZY (Zyxel PX5311-R0) Reverse Engineering & Unlock Toolkit*, REGEN-HALOGEN at bb88358 https://github.com/REGEN-HALOGEN/Airtel-Fiber-Zyxel-AOT5221ZY-router-Reverse-Engineering/tree/bb88358
