@@ -3,7 +3,7 @@ title: Realtek RTL960x
 has_children: false
 ---
 
-The Realtek RTL960x xPON SoCs: RTL9601 series (SFU ONTs and SFP ONTs), RTL9602/RTL9603 series (routers with integrated PON) and RTL9607 series (multi WAN SoCs for HGUs). The XGS-PON RTL9615C is a version of the Cortina CA8289, see [Cortina Access](/chipset-cortina-access).
+The Realtek RTL960x xPON SoCs: RTL9601 series (SFU ONTs and SFP ONTs), RTL9602/RTL9603 series (routers with integrated PON) and RTL9607 series (multi WAN SoCs for HGUs). The XGS-PON RTL9615C is a name of the [RTL8277C](#rtl8277c) die, see also [Cortina Access](/chipset-cortina-access).
 
 The 2.5 Gbps chipsets are relatively recent, they became more common starting in 2020, and are used in many ONTs. Realtek offers an official SDK, Luna SDK, which offers very good performance in queue management, unfortunately it is not used by all devices based on these chipsets.
 
@@ -56,10 +56,10 @@ So far the RTL960x firmwares show six dies:
 | Die      | Chips on the label                    | CPU                          | Ethernet                                  | Stock firmwares seen                          | Open firmwares                                        |
 | -------- | ------------------------------------- | ---------------------------- | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------------- |
 | RTL9601B | RTL9601B                              | Lexra (Realtek RLX), 1 core  | 1 Gbps only                               | Luna SDK 1.7 and 1.9, Linux 2.6.30           | none                                                  |
-| RTL9602C | RTL9601C, RTL9601C1, RTL9601CI, RTL9601D, RTL9602C | Lexra RLX5281, 1 core, 300 MHz | 1 Gbps, 2.5 Gbps over HSGMII              | Luna SDK 1.9 (Linux 2.6.30), Luna SDK 3.3 (Linux 3.18) | [odi-oss](/firmware-odi-oss), [ReefOS](/firmware-reefos) (RTL9601D boards) |
-| RTL9607C | RTL9607C, RTL9603C, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 1 Gbps, optional 2.5 Gbps | Linux 4.4 and 5.10 (SMP, MSDK) | none for ONTs, OpenWrt on some routers[^openwrt-20064] |
-| RTL9603CVD | RTL9603CVD                          | MIPS interAptiv, 1 core, 2 VPEs |                   | Linux 4.4.140                   | none                                                  |
-| RTL8277C | RTL8277C, RTL9607CM, RTL9607DM, RTL9607DQ, RTL9617C, RTL9619C | ARM Cortex-A55, 4 cores | 1 Gbps, optional 2.5 Gbps | Linux 5.10 (Cortina drivers) | none |
+| RTL9602C | RTL9601C, RTL9601C1, RTL9601CI, RTL9601D (VA), RTL9602C, RTL9602CP | Lexra RLX5281, 1 core, 300 MHz | 1 Gbps, 2.5 Gbps over HSGMII              | Luna SDK 1.9 (Linux 2.6.30), Luna SDK 3.3 (Linux 3.18) | [odi-oss](/firmware-odi-oss), [ReefOS](/firmware-reefos) (RTL9601D boards) |
+| RTL9607C | RTL9607C, RTL9607CP, RTL9607E, RTL9607EP, RTL9606C, RTL9603C, RTL9603CE, RTL9603CP, RTL9603CT, RTL9603CW, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 1 Gbps, optional 2.5 Gbps | Linux 4.4 and 5.10 (SMP, MSDK) | none for ONTs, OpenWrt on some routers[^openwrt-20064] |
+| RTL9603CVD | RTL9603C (VD), RTL9603CE (VD), RTL9602C (VD), RTL9601D (VD), RTL9601DW (VD) | MIPS interAptiv, 1 core, 2 VPEs |                   | Linux 4.4.140                   | none                                                  |
+| RTL8277C | RTL8277C, RTL9607DM, RTL9607DQ, RTL9607DS, RTL9615C, RTL9617C, RTL9617CM, RTL9619, RTL9619C, RTL8198XB, RTL8198XBL | ARM Cortex-A55, 4 cores | 1 Gbps, optional 2.5 Gbps | Linux 5.10 (Cortina drivers) | none |
 | RTL9607F | RTL9607F, RTL9607FS | ARM Cortex-A55, 2 cores, 3 RISC-V PEs | 1 Gbps, optional 2.5 Gbps | Linux 5.10 (Cortina drivers) | none |
 
 ## How to tell the die of a device
@@ -74,6 +74,16 @@ done
 
 The same check works on a firmware image or a flash dump, after extracting its root filesystem.
 
+The name on the label is in the eFuse of the chip, as a *subtype* of the die. The `diag` tool of the stock firmware prints both, here on an [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^odi-identity]:
+
+```
+# diag debug get version detail
+Chip probe result : RTL9602C (ID = 0x96030002)
+RTL9601D-VA3
+```
+
+The letters after the dash matter: an RTL9601D-VA is an [RTL9602C](#rtl9602c) die, an RTL9601D-VD is an [RTL9603CVD](#rtl9603cvd) die, with another CPU, and their firmwares cannot be exchanged.
+
 ## RTL9601B
 
 The first GPON chip of the family, for SFP sticks and box ONTs, with its own die: its driver shares nothing with the later chips.
@@ -81,6 +91,24 @@ The first GPON chip of the family, for SFP sticks and box ONTs, with its own die
 - **CPU and software**: Lexra (Realtek RLX) core; the stock firmwares run Linux 2.6.30.9 with Luna SDK 1.7.1 (Vantiva AFM0002) or with the CIG build of Luna SDK 1.9 (kernel `2.6.30.9-cig-sfu-1`, Nokia G-010G-P and G-010G-Q).
 - **Memory**: 32 MB DDR2 at 325 MHz ([Vantiva AFM0002](/ont-technicolor-afm0002), [Nokia G-010G-Q](/ont-nokia-g-010g-q)).
 - **Ethernet**: 1 Gbps only, no 2.5 Gbps mode.
+
+## RTL9602C
+
+Chip id `0x96030002`. These are the subtypes known by the `diag` tool of the [Tenda HG1](/ont-tenda-hg1) firmware V1.9.0-240416, the same as in the Realtek SDK[^rtk-sdk]:
+
+| Subtype | Name                       |
+| ------- | -------------------------- |
+| `0x01`  | RTL9601C-VB, RTL9601CI-VB3 |
+| `0x02`  | RTL9602CP                  |
+| `0x03`  | RTL9601C                   |
+| `0x04`  | RTL9602C-VA4               |
+| `0x05`  | RTL9602C-VA5               |
+| `0x06`  | RTL9601D-VA3               |
+| `0x07`  | RTL9601D-VA4               |
+| `0x09`  | RTL9601CI-VB4              |
+| `0x26`  | RTL9601D-VA2               |
+
+The older firmwares know fewer names: the one of the [UF-Instant](/ont-ufiber-uf-instant) has no RTL9601D. The subtype selects the PON SerDes setup (see [Notes for firmware developers](#notes-for-firmware-developers)) and the Ethernet port: the SDK[^rtk-sdk] leaves only port 0 on the RTL9601C, while on the RTL9601D-VA3 and VA4 the firmware build chooses port 0 (SFP sticks) or port 1 (box ONTs).
 
 ## RTL9601C and RTL9601CI
 
@@ -94,7 +122,7 @@ The RTL9601C chips are the RTL9602C die: the Realtek tools list the RTL9601C as 
 
 ## RTL9601D
 
-The RTL9601D is the RTL9602C die too, as found on the [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^rtl9602c-die].
+The RTL9601D-VA is the RTL9602C die too (the RTL9601D-VD is not, see [RTL9603CVD](#rtl9603cvd)), as found on the [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^rtl9602c-die].
 
 - **CPU and software**: Lexra RLX5281 core. The boot loader prints the clocks at power on: `CPU:300MHz, LX:200MHz, MEM:325MHz, Type:DDR2` on the [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu), 300 MHz also on the Innbox G23, Tenda HG1, Comtrend GRG-4284 and FS.com ONU1710-1G; the CIG boot loader 3.09.08 of the [Nokia G-010G-R](/ont-nokia-g-010g-r) prints `CPU:112MHz`, and its kernel measures 110 BogoMIPS. The stock firmwares seen run Luna SDK 1.9 (Linux 2.6.30.9) or Luna SDK 3.3 (Linux 3.18.24).
 - **Memory**: DDR2 at 325 MHz inside the package, 32 MB on most boards, 64 MB on the Wave Fiber ONU, the V-SOL V2802RH and some ODI DFP-34X-2C2.
@@ -115,7 +143,17 @@ A MIPS interAptiv SoC with two cores, for box ONTs and routers; a different die 
 
 ## RTL9603CVD
 
-A die of its own, chip id `0x96030003`, despite the RTL9603 name. Measured on the LANLY G24W from its boot log[^openwrt-luna]:
+A die of its own, chip id `0x96030003`, despite the RTL9603 name. The Realtek SDK lists these subtypes[^rtk-sdk]:
+
+| Subtype | Name          | Subtype | Name          |
+| ------- | ------------- | ------- | ------------- |
+| `0x01`  | RTL9603C-VD4  | `0x14`  | RTL9601D-VD3  |
+| `0x04`  | RTL9603C-VD5  | `0x18`  | RTL9601D-VD4  |
+| `0x08`  | RTL9603C-VD6  | `0x1c`  | RTL9601D-VD5  |
+| `0x09`  | RTL9603CE-VD  | `0x1d`  | RTL9601DW-VD5 |
+| `0x05`  | RTL9602C-VD5  |         |               |
+
+Measured on the LANLY G24W from its boot log[^openwrt-luna]:
 
 - **CPU**: one MIPS interAptiv core with two VPEs (Linux sees CPU0 and CPU1), no Coherence Manager and no GIC; 64 KB instruction cache, 32 KB data cache, 128 KB L2.
 - **Clocks**: `Board: RTL9603CVD MIPS interAptiv UP:1050MHz LX:200MHz DDR2:525MHz`.
@@ -134,18 +172,23 @@ An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset
 
 ## RTL8277C
 
-The Cortina Access CA8277C, code name "Taurus", chip ID `0x6706`[^forum-elnath]. Like the RTL9602C die, it is one die sold under several names. The `diag` tool of the stock firmware of the [Zyxel PX5311-R0](/ont-zyxel-px5311-r0) recognizes a single chip, RTL8277C (`0x8277C000`), and then prints its subtype[^regen]:
+The Cortina Access CA8277C, code name "Taurus", chip ID `0x6706`[^forum-elnath]. Like the RTL9602C die, it is one die sold under several names. The `diag` tool of the stock firmware of the [Zyxel PX5311-R0](/ont-zyxel-px5311-r0) recognizes a single chip, RTL8277C (`0x8277C000`), and then prints its subtype[^regen]; the Realtek SDK lists a few more[^rtk-sdk]:
 
 | Subtype | Name      | PON                   |
 | ------- | --------- | --------------------- |
 | `0x4d2` | RTL8277C  | none                  |
 | `0x040` | RTL9607DQ | GPON, EPON            |
 | `0x210` | RTL9607DM | GPON, EPON            |
-| `0x240` | RTL9607CM | GPON, EPON            |
+| `0x220` | RTL9607DS | GPON, EPON            |
 | `0x010` | RTL9617C  | XG(S)-PON, 10G-EPON   |
+| `0x030` | RTL9615C  | XG(S)-PON, 10G-EPON   |
+| `0x100` | RTL9619   | XG(S)-PON, 10G-EPON   |
 | `0x110` | RTL9619C  | XG(S)-PON, 10G-EPON   |
+| `0x240` | RTL9617CM (RTL9607CM in `diag`) | |
+| `0x080` | RTL8198XB  |                      |
+| `0x280` | RTL8198XBL |                      |
 
-The PON column comes from the Realtek numbering, not from `diag`: the RTL960x are the GPON and EPON chips, the RTL961x the XG(S)-PON and 10G-EPON ones, such as the [RTL9615C](/chipset-cortina-access). The RTL9607CM belongs here, and not to the MIPS [RTL9607C](#rtl9607c) die, despite the name.
+The PON column comes from the Realtek numbering, not from `diag`: the RTL960x are the GPON and EPON chips, the RTL961x the XG(S)-PON and 10G-EPON ones, such as the [RTL9615C](/chipset-cortina-access). The chip `0x240` has two names, so its PON is not known.
 
 This is why the sources name the chip of the PX5311-R0 in different ways: RTL9607DQ[^forum-taurus], RTL9617C[^ap-gist] or RTL9607C[^regen] (the last one is a different die, with a MIPS CPU). The PX5311-R0 is a GPON ONT, so RTL9607DQ is the name that fits. From the stock firmware of the PX5311-R0:
 
@@ -290,3 +333,5 @@ If the upload is slow only to the far servers the cause is usually the small buf
 [^regen]: *Airtel AOT5221ZY (Zyxel PX5311-R0) Reverse Engineering & Unlock Toolkit*, REGEN-HALOGEN at bb88358 https://github.com/REGEN-HALOGEN/Airtel-Fiber-Zyxel-AOT5221ZY-router-Reverse-Engineering/tree/bb88358bb5416f6e1016239ec00fc802404b4d57
 [^ap-gist]: *How to Turn the Airtel AOT5221ZY (Zyxel PX5311-R0) into a Rock-Solid Wi-Fi 6 Access Point*, adrijshikhar https://gist.github.com/adrijshikhar/6243fc1071990022e3b6e351d9530c21
 [^forum]: *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848
+[^rtk-sdk]: *sdk/include/dal*, `dal_rtl*_switch.h`, jameywine/GPL-for-GP3000 at 5090fbc https://github.com/jameywine/GPL-for-GP3000/tree/5090fbcb6ba743dd7b1314811ef557bad0460147/linux-5.10.x/drivers/net/ethernet/realtek/rtl86900/sdk/include/dal
+[^odi-identity]: *The die and the marketed part number are different names for the same chip*, AndreZiviani/odi-oss at 5d93cee https://github.com/AndreZiviani/odi-oss/blob/5d93ceed25865fc870985a5db42cec2c7aa6bc59/docs/kb/rtl9602c-chip-identity.md
