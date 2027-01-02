@@ -76,6 +76,12 @@ const labels = {
     t(438, 64, 13, 'PMG3000-D20B') +
     lines(438, 76, [34, 128, 86], 14) +
     p('M650 54a18 18 0 1 0 0 32M696 54a18 18 0 1 0 0 32M680 70h12', 'ce'),
+  mikrotik: (d) =>
+    r(360, 20, 324, 94, 'label', 7) +
+    t(374, 50, 27, d.brand) +
+    t(374, 73, 17, d.model) +
+    bars(374, 84, 286, 20) +
+    lines(540, 42, [110], 10),
   huawei: () =>
     r(424, 22, 286, 96, 'label', 5) +
     t(436, 43, 18, 'HUAWEI') +
@@ -566,6 +572,41 @@ const draw = {
     p('M268 58L288 70L268 82z', 'metal') +
     [6, 112].map((y) => r(250, y, 80, 22, 'metal', 7) + r(266, y + 7, 16, 8, 'thin', 4) + r(302, y + 7, 16, 8, 'thin', 4)).join('') +
     label(d, 340, 284),
+  // from the mechanical diagram and the photo of its datasheet, 10 units for each mm
+  mkTop: (d) =>
+    r(-88, 38, 62, 58, 'latch', 3) +
+    p('M-66 38V96') +
+    r(36, 2, 684, 130, 'body', 3) +
+    r(-30, 0, 66, 134, 'head', 2) +
+    p('M-30 57H24a10 10 0 0 1 0 20H-30z', 'slot') +
+    r(79, 53, 21, 28, 'hole', 2) +
+    [13, 87].map((y) => r(276, y, 62, 32, 'hole', 5) + r(286, y + 4, 52, 24, 'metal', 2)).join('') +
+    r(353, 13, 338, 108, 'recess', 10) +
+    labels.mikrotik(d),
+  mkSide: () =>
+    p('M-30 90H-74a9 9 0 1 0 7 15', '') +
+    p('M36 0H720V32L645 84H36z', 'body') +
+    p('M-30 0H36V84H244L168 114H55L36 101H-30z', 'head') +
+    p('M36 5H716', 'thin') +
+    r(56, 15, 19, 17, 'hole', 2) +
+    r(300, 20, 60, 32, 'hole', 5) +
+    r(308, 25, 52, 22, 'metal', 2) +
+    r(269, 59, 17, 10, 'hole', 2) +
+    r(580, 27, 19, 25, 'hole', 2) +
+    `<circle cx="75" cy="106" r="4" class="hole"/>`,
+  mkBack: () =>
+    r(36, 1, 684, 132, 'body', 3) +
+    r(-30, 0, 275, 134, 'head', 2) +
+    r(615, 2, 105, 130, 'recess', 2) +
+    r(615, 15, 75, 104, 'pcb', 5) +
+    N(10, (i) => r(640, 24 + i * 8.8, 46, 5.4, 'gold', 1)) +
+    [3, 113].map((y) => r(587, y, 15, 18, 'metal', 1)).join('') +
+    r(-88, 37, 150, 60, 'metal', 3) +
+    p('M-60 37V97') +
+    p('M62 45H14a12 12 0 0 0 -12 12V77a12 12 0 0 0 12 12H62', 'thin') +
+    p('M62 20H84L102 34H274L290 45V89L274 100H102L84 114H62z', 'metal') +
+    p('M130 34V100M245 34V100', 'thin') +
+    p('M272 54L296 67L272 80z', 'hole'),
   // from the mechanical diagram of its datasheet, 10 units for each mm
   fsTop: () =>
     r(236, 3, 484, 134, 'body') +
@@ -940,6 +981,14 @@ const shells = {
       ['bottom', 'conBack', 0, 140]
     ]
   },
+  mikrotik: {
+    left: -92,
+    views: [
+      ['top', 'mkTop', 0, 134],
+      ['side', 'mkSide', 0, 114],
+      ['bottom', 'mkBack', 0, 134]
+    ]
+  },
   fsMac: {
     left: -84,
     views: [
@@ -1000,6 +1049,7 @@ const shells = {
 }
 
 const green = '#11b584'
+const grey = '#a9a8b8'
 const blue = '#2c84fa'
 
 /** `latch` is the colour of the connector (green SC/APC, blue SC/UPC), `sides` the only sides known for that device. */
@@ -1030,6 +1080,7 @@ export const devices = {
   'huawei-s600e': { shell: 'optixstarShort', brand: 'Huawei', model: 'OptiXstar S600E', latch: green },
   'huawei-s800e': { shell: 'optixstar', brand: 'Huawei', model: 'OptiXstar S800E', latch: green },
   'leox-lxt-010s-h': { shell: 'technicolor', brand: 'LEOX', model: 'LXT-010S-H', latch: green },
+  'mikrotik-sfponu': { shell: 'mikrotik', brand: 'MikroTik', name: 'MikroTik SFPONU', model: 'S-GPON-ONU', latch: grey },
   'nokia-g-010s-a': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-A', latch: green, label: 'nokia' },
   'nokia-g-010s-b': { shell: 'arrows', brand: 'Nokia', model: 'G-010S-B', latch: blue, label: 'nokia' },
   'nokia-g-010s-p': { shell: 'sourcephotonics', brand: 'Nokia', model: 'G-010S-P', latch: green, label: 'alcatel' },

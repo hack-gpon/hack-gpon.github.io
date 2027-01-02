@@ -3,7 +3,7 @@ title: Faraday / GalaChip
 has_children: false
 ---
 
-The GPON SoCs of Faraday Technology (GalaChip): GC1601. The sticks are managed with the `gccli` commands.
+The GPON and EPON SoCs of Faraday Technology (GalaChip): GC1601. The sticks are managed with the `gccli` commands.
 
 ::: danger Warning
 Do not use `gccli image switch` or `gcImageSwitch`: on many devices the second image is only a small recovery system, and at least one stick did not start any more[^issue]. At the start the boot loader waits 3 seconds for a new firmware sent in multicast, but the tool to send it is made for the C-Data ONTs.
