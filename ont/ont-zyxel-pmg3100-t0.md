@@ -23,4 +23,6 @@ parent: Zyxel
 | Serial       |                 |
 | Form Factor  | ONT             |
 
+<ImageFigure file="zyxel-pmg5100/front.jpg" alt="Zyxel PM5100-T0, which has the same case as the PM3100-T0" caption="The PM3100-T0 has the same case as the PM5100-T0 in this photo" />
+
 
