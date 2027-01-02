@@ -37,6 +37,11 @@ epon: 10/10
 | Form Factor      | miniONT SFP                                                                |
 
 <SfpDrawing name="fs-xgs-onu-25-20ni" />
+
+::: warning
+The FS.com stick *with MAC and Web Interface* is another one, with a MaxLinear chipset: see the [XGS-SFP-ONT-MAC-I](/xgs/ont-fs-com-xgs-sfp-ont-mac-i).
+:::
+
 <ImageFigure file="XGS-ONU-25-20NI/front.jpg" alt="XGS-ONU-25-20NI front plate" caption="XGS-ONU-25-20NI front plate" />
 <ImageFigure file="XGS-ONU-25-20NI/internal.jpg" alt="XGS-ONU-25-20NI internal" caption="XGS-ONU-25-20NI internal layout" />
 

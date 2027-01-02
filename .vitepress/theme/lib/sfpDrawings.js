@@ -1020,6 +1020,7 @@ export const devices = {
   'fs-gpon-onu-34-20bi': { shell: 'sourcephotonics', brand: 'FS.com', model: 'GPON-ONU-34-20BI', latch: green },
   'fs-gpon-sfp-ont-mac-i': { shell: 'fsMac', brand: 'FS.com', model: 'GPON-SFP-ONT-MAC-I', latch: green },
   'fs-xgs-onu-25-20ni': { shell: 'fins', brand: 'FS.com', model: 'XGS-ONU-25-20NI', latch: green },
+  'fs-xgs-sfp-ont-mac-i': { shell: 'fsMac', brand: 'FS.com', model: 'XGS-SFP-ONT-MAC-I', latch: green },
   'halny-hl-gsfp': { shell: 'halny', brand: 'HALNy', model: 'HL-GSFP', latch: green },
   'halny-hlx-sfpx': { shell: 'halnyX', brand: 'HALNy', model: 'HLX-SFPX', latch: green },
   'hilink-hl23446': { shell: 'hilink', brand: 'GPON ONU STICK', name: 'Hilink HL23446', model: 'HL23446', latch: blue },
