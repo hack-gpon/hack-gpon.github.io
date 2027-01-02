@@ -370,7 +370,7 @@ export interface Chipset {
 }
 
 /** Plain text of a table cell: no links, code spans, footnotes or HTML. */
-function cellText(cell: string) {
+export function cellText(cell: string) {
   return cell
     .replace(/\[\^[^\]]*\]/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
@@ -382,7 +382,7 @@ function cellText(cell: string) {
 }
 
 /** Rows of the "Hardware Specifications" table, by label (all the cells after the label). */
-function specRows(src: string): Map<string, string[]> {
+export function specRows(src: string): Map<string, string[]> {
   const rows = new Map<string, string[]>()
   const heading = /^#{1,6}[ \t]+Hardware Specifications[ \t]*$/m.exec(src)
   if (!heading) return rows

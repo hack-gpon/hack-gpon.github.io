@@ -12,7 +12,7 @@ test('every drawing is used by one page, and every page uses a drawing that exis
 
 test('the drawings are complete', () => {
     for (const name of Object.keys(devices)) {
-        for (const svg of [sfpDrawing(name), previewCard(name, 'Title', 'GPON &amp; more')]) {
+        for (const svg of [sfpDrawing(name), previewCard(name, 'Title', 'GPON & more')]) {
             assert.doesNotMatch(svg, /undefined|NaN|\[object/, name);
             assert.doesNotMatch(svg, /&(?!amp;)/, name);
             assert.equal(svg.match(/<g[ >]/g).length, svg.match(/<\/g>/g).length, name);
@@ -25,4 +25,10 @@ test('the caption names only the sides that are drawn', () => {
     assert.equal(drawingCaption('huawei-ma5671a'), 'Huawei MA5671A: top, side and bottom');
     assert.equal(drawingCaption('halny-hl-gsfp'), 'HALNy HL-GSFP: top and bottom');
     assert.equal(drawingCaption('alcatel-lucent-o-010s-p'), 'Alcatel-Lucent O-010S-P: top');
+});
+
+test('the card of a page on a stick keeps its long title', () => {
+    const title = 'Flash Nokia G-010S-A firmware through Web Serial';
+    assert.match(previewCard('nokia-g-010s-a', title), />Nokia G-010S-A</);
+    assert.ok(previewCard('nokia-g-010s-a', title, '', true).includes(`>${title}<`));
 });

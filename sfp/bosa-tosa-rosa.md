@@ -4,6 +4,7 @@ section: SFP
 nav_title: BOSA, TOSA and ROSA
 nav_order: 5
 has_children: false
+description: The parts of a transceiver that turn the light into an electrical signal and back
 ---
 
 In optical-electrical conversions, special components called TOSA (Transmitter Optical Sub Assembly) and ROSA (Receiver Optical Sub Assembly) are used to convert the signal.

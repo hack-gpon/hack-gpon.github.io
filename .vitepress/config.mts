@@ -2,9 +2,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createMarkdownRenderer, defineConfig, type MarkdownRenderer } from 'vitepress'
 import { configureMarkdown, extractHardwareSpecs } from './markdown'
-import { deviceSummary, firstImage } from './theme/lib/preview.js'
+import { previewImage, writePreviews } from './previews'
+import { deviceSummary } from './theme/lib/preview.js'
 import { searchOptions, withPageTitle } from './theme/lib/search.js'
-import { pageDrawing } from './theme/lib/sfpDrawings.js'
 import { chipsets, firmwares, isExternal, modules, nav, pages, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
 
 const hostname = 'https://hack-gpon.org'
@@ -44,7 +44,7 @@ export default defineConfig({
     ['meta', { name: 'theme-color', content: '#27262b' }]
   ],
 
-  transformHead({ pageData, siteConfig, siteData }) {
+  transformHead({ pageData, siteData }) {
     const head: [string, Record<string, string>][] = []
     const page = pages.find((p) => p.file === pageData.filePath)
     const redirect = pageData.frontmatter.redirect_to
@@ -54,18 +54,16 @@ export default defineConfig({
       head.push(['link', { rel: 'canonical', href: isExternal(target) ? target : hostname + target }])
     } else if (page) {
       head.push(['link', { rel: 'canonical', href: hostname + page.url }])
-      // preview of the links on Telegram, on the forums and on the social networks. The JPEG copies of the photos and the
-      // cards with the drawings are made by scripts/optimize-images.mjs, that reads their names from these tags
-      const source = fs.readFileSync(path.join(siteConfig.srcDir, page.file), 'utf8')
-      const drawing = pageDrawing(source)
-      const image = drawing ? `sfp/${drawing}.svg` : firstImage(source)
+      // preview of the links on Telegram, on the forums and on the social networks
       const tags = {
         'og:site_name': 'Hack GPON',
         'og:type': page.url === '/' ? 'website' : 'article',
         'og:title': pageData.title || 'Hack GPON',
         'og:description': pageData.description || siteData.description,
         'og:url': hostname + page.url,
-        'og:image': hostname + (image ? `/assets/preview/${image.replace(/\.\w+$/, '.jpg')}` : '/preview.png')
+        'og:image': hostname + previewImage(page),
+        'og:image:width': '1200',
+        'og:image:height': '630'
       }
       for (const [property, content] of Object.entries(tags)) head.push(['meta', { property, content }])
       head.push(['meta', { name: 'twitter:card', content: 'summary_large_image' }])
@@ -75,6 +73,7 @@ export default defineConfig({
 
   // the old URLs of the pages (`redirect_from`), kept as small redirect pages
   buildEnd({ outDir, site }) {
+    writePreviews(outDir)
     for (const [from, to] of Object.entries(redirects)) {
       const target = site.base.replace(/\/$/, '') + (resolveLink(to) ?? to)
       const dir = path.join(outDir, from)

@@ -4,6 +4,7 @@ section: OMCI
 nav_title: Vendor ID list
 nav_order: 4
 has_children: false
+description: The 4 letters at the start of the serial number, for each vendor
 ---
 
 > 4 ASCII characters
