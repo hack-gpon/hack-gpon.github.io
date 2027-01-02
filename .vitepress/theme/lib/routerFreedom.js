@@ -10,6 +10,8 @@ const order = ['free', 'limited', 'none', 'unknown']
 
 /** Our notes, shown after the text of the map: same markup, always with the source. */
 const siteNotes = {
+  Austria:
+    'You have the right to use your own router: if the ISP gives a router with the modem inside, it must be possible to put it in bridge mode, and the ISP must explain how: [[https://www.rtr.at/nap | RTR, with the links to the instructions of the main ISPs]]. For the modem or the ONT there is no such rule: each ISP decides in its conditions where its network ends ([[https://elektro.at/wp-content/uploads/2023/11/Routerfreiheit_und_die_Lage_des_NAP.pdf | RTR, November 2023]]).',
   Italy:
     'The ISP can impose only the external ONT, the converter from fibre to Ethernet, and not its router. If it gives a router with the ONT inside, you can ask for an external ONT and use your own router: [[https://www.agcom.it/sites/default/files/migration/comunicazione/Comunicazione%2002-07-2019.pdf | AGCOM, 2 July 2019]]. In 2025 AGCOM started to [[https://www.agcom.it/sites/default/files/provvedimenti/delibera/2025/DELIBERA%2031_25_CONS.pdf | review this rule]].'
 }
