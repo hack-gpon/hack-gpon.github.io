@@ -30,6 +30,8 @@ kernel: 4.4.115
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT                                                                        |
 
+<OntDrawing name="iskratel-innbox-x24" />
+
 <ImageFigure file="innbox_X24_teardown_1.jpg" alt="Innbox X24 PCB" caption="Innbox X24 PCB" />
 
 ## List of software versions

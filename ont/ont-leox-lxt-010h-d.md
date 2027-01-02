@@ -29,6 +29,8 @@ uni: PPTP, VEIP
 | Serial encoding | 8-N-1                                                                  |
 | Form Factor     | ONT                                                                    |
 
+<OntDrawing name="leox-lxt-010h-d" />
+
 # External Photos
 
 <ImageFigure file="ont-leox-lxt-010-h-d_top.jpg" alt="Leox LXT-010H-D Top" caption="Leox LXT-010H-D Top" /> 

@@ -6,7 +6,7 @@
 
 const r = (x, y, w, h, c = '', rx = 3) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`
 const p = (d, c = '') => `<path d="${d}" class="${c}"/>`
-const escape = (text) => text.replace(/&/g, '&amp;')
+export const escape = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const t = (x, y, size, text) => `<text x="${x}" y="${y}" font-size="${size}">${escape(text)}</text>`
 /** Repeats a drawing n times. */
 const N = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('')
@@ -566,6 +566,35 @@ const draw = {
     p('M268 58L288 70L268 82z', 'metal') +
     [6, 112].map((y) => r(250, y, 80, 22, 'metal', 7) + r(266, y + 7, 16, 8, 'thin', 4) + r(302, y + 7, 16, 8, 'thin', 4)).join('') +
     label(d, 340, 284),
+  // from the mechanical diagram of its datasheet, 10 units for each mm
+  fsTop: () =>
+    r(236, 3, 484, 134, 'body') +
+    r(-56, 0, 300, 140, 'head', 2) +
+    N(11, (i) => r(-29 + i * 26.1, 0, 12.5, 140, 'metal', 1)) +
+    p('M-80 59H-24a11 11 0 0 1 0 22H-80z', 'slot') +
+    r(-80, 8, 18, 124, 'latch', 4) +
+    r(71, 34, 20, 72, 'hole', 2) +
+    screw(81, 18) +
+    screw(81, 122) +
+    N(5, (i) => r(249, 9 + i * 26, 25, 18, 'slot', 2) + `<circle cx="284" cy="${18 + i * 26}" r="3" class="ink"/>`) +
+    [28, 104].map((y) => r(327, y, 16, 9, 'hole', 1)).join('') +
+    p('M366 3V137M713 3V137', 'thin') +
+    screw(694, 20) +
+    screw(694, 120),
+  fsSide: () =>
+    p('M236 0H720V72L674 84H236z', 'body') +
+    N(11, (i) => r(-29 + i * 26.1, -32, 12.5, 36, 'metal', 1)) +
+    p('M-76 6L-62 -4H244V102H-80V6z', 'head') +
+    r(-58, 20, 290, 10, 'hole', 5) +
+    r(-48, 41, 280, 10, 'hole', 5) +
+    r(-38, 62, 224, 10, 'hole', 5) +
+    p('M-58 84H100L118 102', 'thin') +
+    r(190, 76, 42, 20, 'metal', 2) +
+    r(204, 81, 13, 9, 'slot', 1) +
+    p('M-62 -14L-72 8V78L-62 86') +
+    r(-70, -18, 14, 14, 'latch', 7) +
+    N(4, (i) => r(249, 10 + i * 18, 25, 12, 'slot', 2)) +
+    p('M366 0V84M366 14H678M678 0V84', 'thin'),
   serTop: (d) =>
     `<circle cx="-46" cy="70" r="34" class="plug"/><circle cx="-46" cy="70" r="18" class="metal"/>` +
     r(-22, 14, 26, 112, 'plug', 4) +
@@ -911,6 +940,13 @@ const shells = {
       ['bottom', 'conBack', 0, 140]
     ]
   },
+  fsMac: {
+    left: -84,
+    views: [
+      ['top', 'fsTop', 0, 140],
+      ['side', 'fsSide', 34, 104]
+    ]
+  },
   sercomm: {
     left: -88,
     views: [
@@ -982,7 +1018,9 @@ export const devices = {
   'fibermall-clb': { shell: 'fibermall', brand: 'FiberMall', model: 'GPON-ONU-CLB+', latch: blue },
   'fibermall-stb': { shell: 'zte', brand: 'FiberMall', model: 'GPON-ONU-STB+', latch: blue, label: 'small' },
   'fs-gpon-onu-34-20bi': { shell: 'sourcephotonics', brand: 'FS.com', model: 'GPON-ONU-34-20BI', latch: green },
+  'fs-gpon-sfp-ont-mac-i': { shell: 'fsMac', brand: 'FS.com', model: 'GPON-SFP-ONT-MAC-I', latch: green },
   'fs-xgs-onu-25-20ni': { shell: 'fins', brand: 'FS.com', model: 'XGS-ONU-25-20NI', latch: green },
+  'fs-xgs-sfp-ont-mac-i': { shell: 'fsMac', brand: 'FS.com', model: 'XGS-SFP-ONT-MAC-I', latch: green },
   'halny-hl-gsfp': { shell: 'halny', brand: 'HALNy', model: 'HL-GSFP', latch: green },
   'halny-hlx-sfpx': { shell: 'halnyX', brand: 'HALNy', model: 'HLX-SFPX', latch: green },
   'hilink-hl23446': { shell: 'hilink', brand: 'GPON ONU STICK', name: 'Hilink HL23446', model: 'HL23446', latch: blue },
@@ -1062,6 +1100,8 @@ export const lightColors = {
   board: '#a8e3d2'
 }
 const cssColors = Object.fromEntries(Object.keys(lightColors).map((key) => [key, `var(--sfp-${key})`]))
+/** The colours of the drawings in the pages, that follow the theme, and in the images. */
+export const deviceColors = { page: cssColors, image: lightColors }
 
 const list = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0])
 
@@ -1080,22 +1120,30 @@ export function sfpDrawing(name) {
 /** Drawing used by a page, if there is one. */
 export const pageDrawing = (source) => /<SfpDrawing\b[^>]*?\sname="([^"]+)"/.exec(source)?.[1]
 
-/** Image of 1200x630 for the previews of the links. `pageTitle` and `text` are already escaped. */
-export function previewCard(name, pageTitle, text = '') {
-  // a long title would be too small to read
-  const title = pageTitle.length > 44 ? escape(deviceName(name)) : pageTitle
+/** The first two views in an area of an image, with the colours of `drawingStyle`. */
+export function drawingGroup(name, area) {
   const { content, left, width, height } = stack(name, 2)
-  const area = { x: 60, y: 200, w: 1080, h: 370 }
   const scale = Math.min(area.w / width, area.h / height)
   const x = area.x + (area.w - width * scale) / 2 - left * scale
   const y = area.y + (area.h - height * scale) / 2
-  const size = Math.min(60, 1700 / title.length)
+  return `<g class="sfp-drawing" transform="translate(${x} ${y}) scale(${scale})">${content}</g>`
+}
+export const drawingStyle = (name) => paint(lightColors, devices[name].latch)
+
+/**
+ * Image of 1200x630 for the previews of the links. A title that is too long is replaced by the name of the stick,
+ * but not in the other pages on it (`child`), where the title is what tells them apart.
+ */
+export function previewCard(name, pageTitle, text = '', child = false) {
+  // a long title would be too small to read
+  const title = pageTitle.length > 44 && !child ? deviceName(name) : pageTitle
+  const size = Math.min(60, (child ? 1900 : 1700) / title.length)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, sans-serif">
-<style>${paint(lightColors, devices[name].latch)}</style>
+<style>${drawingStyle(name)}</style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ece8fe"/></linearGradient></defs>
 <rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="12" fill="#7253ed"/>
-<text x="60" y="96" font-size="${size}" font-weight="700" fill="#27262b">${title}</text>
-<text x="60" y="148" font-size="${Math.min(28, 1900 / (text.length || 1))}" fill="#5c5962">${text}</text>
+<text x="60" y="96" font-size="${size}" font-weight="700" fill="#27262b">${escape(title)}</text>
+<text x="60" y="148" font-size="${Math.min(28, 1900 / (text.length || 1))}" fill="#5c5962">${escape(text)}</text>
 <text x="1140" y="604" font-size="24" font-weight="600" fill="#7253ed" text-anchor="end">hack-gpon.org</text>
-<g class="sfp-drawing" transform="translate(${x} ${y}) scale(${scale})">${content}</g></svg>`
+${drawingGroup(name, { x: 60, y: 200, w: 1080, h: 370 })}</svg>`
 }

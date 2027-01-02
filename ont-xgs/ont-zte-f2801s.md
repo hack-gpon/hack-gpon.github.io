@@ -26,6 +26,8 @@ parent: ZTE
 | Serial       | ✅                                |
 | Form Factor  | ONT                               |
 
+<OntDrawing name="zte-f2801s" />
+
 <ImageFigure file="f2801s/front.jpg" alt="F2801S front plate" caption="F2801S front plate" />
 <ImageFigure file="f2801s/internal.jpg" alt="F2801S internal" caption="F2801S internal layout" />
 

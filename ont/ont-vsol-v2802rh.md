@@ -28,6 +28,8 @@ epon: 1/1
 | Serial       |                                                                       |
 | Form Factor  | ONT                                                                   |
 
+<OntDrawing name="vsol-v2802rh" />
+
 ## List of firmwares and files
 
 - [V-SOL V2802RH | O3 Labs](https://www.tripleoxygen.net/wiki/ont/vsol/v2802rh)

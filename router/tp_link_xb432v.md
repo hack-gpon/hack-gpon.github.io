@@ -31,6 +31,8 @@ pon: GPON
 | Serial baud     | 115200                                                   |
 | Form Factor     | CPE with ONT                                             |
 
+<OntDrawing name="tp-link-xb432v" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset |

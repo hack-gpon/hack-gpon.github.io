@@ -26,6 +26,8 @@ pon: GPON
 | Serial           | `ttyAMA1`, 115200 baud in boot arguments; physical access untested |
 | Form Factor      | Wi-Fi 7 CPE with integrated GPON ONT                         |
 
+<OntDrawing name="t3-t723" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset |

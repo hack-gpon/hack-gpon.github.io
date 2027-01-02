@@ -25,6 +25,8 @@ parent: Genexis
 | Serial encoding |                    |
 | Form Factor     | ONT                |
 
+<OntDrawing name="genexis-g2110c" />
+
 <ImageFigure file="ft-g2110c-front.jpg" alt="FiberTwist G2110C Front" caption="FiberTwist G2110C Front" />
 
 <ImageFigure file="ft-g2110c-back.jpg" alt="FiberTwist G2110C Back" caption="FiberTwist G2110C Back" />

@@ -32,6 +32,10 @@ kernel: 2.6.30.9
 
 <NokiaName name="G-010G-R" />
 
+<OntDrawing name="nokia-g-010g-r" />
+
+<ImageFigure file="g-010g-q.png" alt="Nokia G-010G-Q, which has the same case as the G-010G-R" caption="The G-010G-R has the same case as the G-010G-Q in this photo" />
+
 ## Hardware variants
 
 The G-010G-R is the Gigabit replacement for the [G-010G-Q](/ont-nokia-g-010g-q).

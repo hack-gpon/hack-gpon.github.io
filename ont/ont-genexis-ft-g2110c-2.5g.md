@@ -27,6 +27,8 @@ kernel: 3.18.24
 | Serial encoding | 8-N-1                                                        |
 | Form Factor     | ONT                                                          |
 
+<OntDrawing name="genexis-g2110c-2.5g" />
+
 <ImageFigure file="ft-g2110c-2.5g-front.jpg" alt="FiberTwist G2110C-2.5G Front" caption="FiberTwist G2110C-2.5G Front" />
 
 <ImageFigure file="ft-g2110c-2.5g-back.jpg" alt="FiberTwist G2110C-2.5G Back" caption="FiberTwist G2110C-2.5G Back" />

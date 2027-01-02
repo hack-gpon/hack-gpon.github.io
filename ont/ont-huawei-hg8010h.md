@@ -27,6 +27,8 @@ pon: GPON, EPON
 | Serial | 5-pin header **J2** (unpopulated); see [Serial (UART)](#serial-uart) |
 | Form Factor  | ONT                                                                                            |
 
+<OntDrawing name="huawei-hg8010h" />
+
 ## Serial (UART)
 
 The v6 board (**HG8010XGE03 VER.A**, HiSilicon **SD5117L**) has an unpopulated 5-pin serial header labelled **J2**, near the top-right corner of the PCB.

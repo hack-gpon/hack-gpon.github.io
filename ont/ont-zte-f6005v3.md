@@ -27,6 +27,8 @@ os: linux
 | Serial       | ✅ [^2]                                                           |
 | Form Factor  | ONT                                                               |
 
+<OntDrawing name="zte-f6005v3" />
+
 <ImageFigure file="f6005v3_tim_1.jpg" alt="F6005v3 TIM" caption="F6005v3 TIM" />
 
 <ImageFigure file="f6005v3_of_1.jpg" alt="F6005v3 OpenFiber" caption="F6005v3 OpenFiber" />

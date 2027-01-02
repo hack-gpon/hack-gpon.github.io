@@ -32,6 +32,8 @@ kernel: 5.10.70
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT                                                                        |
 
+<OntDrawing name="comtrend-grg-4362" />
+
 # External/Internal Photo
 
 <ImageFigure file="grg-4362/comtrend_grg-4362_teardown_2.jpg" alt="Comtrend GRG-4362 Top Cover" caption="Comtrend GRG-4362 Top Cover" />

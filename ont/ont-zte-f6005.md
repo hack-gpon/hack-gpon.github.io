@@ -26,6 +26,8 @@ kernel: 2.6.30.9
 | Telnet           | Not enabled in stock firmware     |
 | Serial           |                                   |
 | Form Factor      | ONT                               |
+
+<OntDrawing name="zte-f6005" />
  
 <ImageFigure file="f6005_of.jpg" alt="F6005 Open Fiber" caption="F6005 with Open Fiber branding <a href='https://forum.fibra.click/u/mirko991'>@mirko991</a>" />
 <ImageFigure file="f6005_tim.jpg" alt="F6005 TIM" caption="F6005 with ZTE branding, like the ones used by TIM" />

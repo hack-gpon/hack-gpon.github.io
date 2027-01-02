@@ -26,6 +26,8 @@ parent: Adtran
 | Serial encoding |                                  |
 | Form Factor     | ONT                              |
 
+<OntDrawing name="adtran-sdx-631" />
+
 The SDX 631 is the 10GbE indoor ONT of the Adtran SDX 630 series. The 2.5GbE variant is the [SDX 631q](/xgs/ont-adtran-sdx-631q).
 
 ## Specifications

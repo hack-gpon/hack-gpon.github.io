@@ -29,6 +29,8 @@ This device is built specifically for Ubiquiti Fiber OLTs. On the stock firmware
 | Serial       | ✅ 4-pin unpopulated header `J2` (3.3V TTL, `115200 8N1`, `ttyS0`)                        |
 | Form Factor  | ONT                                                                                       |
 
+<OntDrawing name="ufiber-wave" />
+
 <ImageFigure file="ufiber-wave-fiber-onu/pcb-top.jpg" alt="Wave Fiber ONU PCB top view" caption="Wave Fiber ONU PCB top (LED) side showing Realtek RTL9601D SoC (U1) and RTL8290C BOSA driver (U10)" />
 <ImageFigure file="ufiber-wave-fiber-onu/pcb-bottom.jpg" alt="Wave Fiber ONU PCB bottom view" caption="Wave Fiber ONU PCB underside showing J2 UART header, MX25L12833F SPI NOR flash (U3), RTL8221B 2.5GbE PHY (U8), and SC/APC pigtail" />
 <ImageFigure file="ufiber-wave-fiber-onu/soc-rtl9601d.jpg" alt="Realtek RTL9601D SoC" caption="Close-up of the Realtek RTL9601D SoC (U1)" />

@@ -30,6 +30,8 @@ pon: GPON
 | Serial       |                                                                                           |
 | Form Factor  | CPE with ONT                                                                              |
 
+<OntDrawing name="sagemcom-5655v2" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset           |

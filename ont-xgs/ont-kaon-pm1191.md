@@ -31,6 +31,8 @@ kernel: 4.14.275
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT                                                                        |
 
+<OntDrawing name="kaon-pm1191" />
+
 # External/Internal Photo
 
 <ImageFigure file="kaon_pm1191_teardown_1.jpg" alt="PM1191 PCB Top" caption="PM1191 PCB Top" />

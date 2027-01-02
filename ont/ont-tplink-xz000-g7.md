@@ -26,6 +26,8 @@ kernel: 3.16.0
 | Serial       | ✅ 115200 8-N-1 (Direct UID 0 root shell on v1.20)                                          |
 | Form Factor  | ONT                                                                                         |
 
+<OntDrawing name="tp-link-xz000-g7" />
+
 ::: info Note
 This ONT uses the Faraday/Galachip GC1601 chipset, which is relatively uncommon. The device uses a custom Galachip-specific SDK. Very little public documentation exists about this chipset.
 :::

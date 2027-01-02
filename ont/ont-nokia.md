@@ -11,6 +11,7 @@ Choose a model to see what its name says. Below it there are all the codes.
 <NokiaName pon="GPON" />
 
 - The last letter tells who makes the ONT. Two models that differ only in this letter are different devices, with another hardware and another firmware.
+- The letter is not always right about the case: the [I-240G-D](/ont-alcatel-lucent-i-240g-d) ends with a letter of Alcatel-Lucent, but it has the same case as the [CIG G-97X2](/ont-cig-g-97x2).
 - There can be two interfaces, such as `WX` in the XS-250WX-A: Wi-Fi and 10 Gigabit Ethernet.
 - The business models have one more digit after the TV, for the E1 or T1 ports.
 

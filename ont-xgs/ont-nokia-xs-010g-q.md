@@ -28,6 +28,8 @@ parent: Nokia
 
 <NokiaName name="XS-010G-Q" />
 
+<OntDrawing name="nokia-xs-010g-q" />
+
 The XS-010G-Q is the XGS-PON SFU ONT of Nokia with one 1/2.5GbE port. The 10GbE variant is the [Nokia XS-010X-Q](/xgs/ont-nokia-xs-010x-q).
 
 ## Specifications

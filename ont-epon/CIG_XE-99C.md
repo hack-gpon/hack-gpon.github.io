@@ -26,6 +26,8 @@ parent: CIG
 | Serial           |                                       |
 | Form Factor      | ONT                                   |
 
+<OntDrawing name="cig-xe-99c" />
+
 The XE-99C is the 10G-EPON ONT of the CIG XE-99 series (the SFP+ version is the [CIG XE-99S](/epon/CIG_XE-99S)).
 
 It is compliant with IEEE 802.3av, IEEE 1904.1, DPoE v2.0 and CTC V3.0 EPON standards, and it has a 2-pin power plug (+12 VDC), a power switch and a pin-hole reset button.

@@ -488,3 +488,15 @@
 .dark .fibre-plug.apc::before {
   background: #3cc285;
 }
+
+/* Drawings of the devices of a page, next to each other. */
+.device-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 16px;
+}
+
+.device-row > * {
+  flex: 1 1 260px;
+}

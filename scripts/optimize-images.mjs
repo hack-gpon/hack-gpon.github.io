@@ -1,13 +1,13 @@
 // Create a WebP copy of every JPEG/PNG in the built site, at most MAX_SIZE
 // pixels on the longer side: <ImageFigure> serves it and links to the original.
-// Then a small JPEG of the photos used as `og:image` by the pages, for the previews of the links,
-// or a card with the drawing for the SFP sticks.
+// Then the JPEG cards used as `og:image` by the pages, for the previews of the links, from the list
+// written by .vitepress/previews.ts.
 // Runs after `vitepress build`, so the images in the repository are untouched.
-import { mkdir, readFile, readdir, stat } from 'node:fs/promises'
+import { readFile, readdir, rm, stat } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
 import path from 'node:path'
 import sharp from 'sharp'
-import { previewCard } from '../.vitepress/theme/lib/sfpDrawings.js'
+import { pictureArea } from '../.vitepress/theme/lib/previewCard.js'
 
 const IMG_DIR = path.resolve('.vitepress/dist/assets/img')
 const MAX_SIZE = 1920
@@ -48,31 +48,36 @@ await each(files, convert)
 const mb = (bytes) => (bytes / 1024 / 1024).toFixed(1)
 console.log(`Converted ${files.length} images to WebP: ${mb(before)} MB -> ${mb(after)} MB`)
 
-const DIST = path.resolve('.vitepress/dist')
-const PREVIEW_DIR = path.join(DIST, 'assets/preview')
-const names = new Map()
-const meta = (html, property) => new RegExp(`<meta property="${property}" content="([^"]*)">`).exec(html)?.[1] ?? ''
-await each((await readdir(DIST, { recursive: true })).filter((file) => file.endsWith('.html')), async (file) => {
-  const html = await readFile(path.join(DIST, file), 'utf8')
-  const name = /<meta property="og:image" content="[^"]*\/assets\/preview\/([^"]+)\.jpg">/.exec(html)?.[1]
-  // the first sentence of the description is the summary of the device, if it has the dots
-  const summary = meta(html, 'og:description').split('. ')[0].replace(/ · access by .*/, '')
-  if (name) names.set(name, { title: meta(html, 'og:title'), text: summary.includes(' · ') ? summary : '' })
-})
-await each(names, async ([name, { title, text }]) => {
-  const output = path.join(PREVIEW_DIR, `${name}.jpg`)
-  await mkdir(path.dirname(output), { recursive: true })
-  if (name.startsWith('sfp/')) {
-    await sharp(Buffer.from(previewCard(name.slice(4), title, text))).jpeg({ quality: 88 }).toFile(output)
-    return
-  }
-  const source = files.find((file) => path.relative(IMG_DIR, file).replace(/\\/g, '/').replace(/\.\w+$/, '') === name)
-  if (!source) throw new Error(`The image of the preview ${name} does not exist`)
-  await sharp(source)
+/** The photo of a card, with round corners, in the middle of its space. */
+async function photo(file) {
+  const { x, y, w, h } = pictureArea
+  const { data, info } = await sharp(path.join(IMG_DIR, file))
     .rotate()
-    .resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true })
+    .resize({ width: w, height: h, fit: 'inside' })
     .flatten({ background: '#fff' })
-    .jpeg({ quality: 75 })
-    .toFile(output)
+    .png()
+    .toBuffer({ resolveWithObject: true })
+  const { width, height } = info
+  const corners = (style) => Buffer.from(`<svg width="${width}" height="${height}"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="14" ${style}/></svg>`)
+  const input = await sharp(data)
+    .ensureAlpha()
+    .composite([
+      { input: corners('fill="#fff"'), blend: 'dest-in' },
+      { input: corners('fill="none" stroke="#4b2fb5" stroke-width="2"') }
+    ])
+    .png()
+    .toBuffer()
+  return { input, left: Math.round(x + (w - width) / 2), top: Math.round(y + (h - height) / 2) }
+}
+
+const PREVIEW_DIR = path.resolve('.vitepress/dist/assets/preview')
+const LIST = path.join(PREVIEW_DIR, 'cards.json')
+const cards = JSON.parse(await readFile(LIST, 'utf8'))
+await each(cards, async (card) => {
+  await sharp(Buffer.from(card.svg))
+    .composite(card.photo ? [await photo(card.photo)] : [])
+    .jpeg({ quality: 85, chromaSubsampling: '4:4:4' })
+    .toFile(path.join(PREVIEW_DIR, `${card.name}.jpg`))
 })
-console.log(`Made ${names.size} images for the previews of the links`)
+await rm(LIST)
+console.log(`Made ${cards.length} images for the previews of the links`)

@@ -32,6 +32,8 @@ sdk: Realtek Luna SDK 3.3
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT                                                                        |
 
+<OntDrawing name="comtrend-grg-4284" />
+
 ## Hardware Revisions
 
 - V1.0 

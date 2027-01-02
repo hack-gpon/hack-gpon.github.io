@@ -33,6 +33,8 @@ sdk: Realtek Luna SDK 1.9
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT                                                                        |
 
+<OntDrawing name="tenda-hg1" />
+
 ## Hardware Revisions
 
 - V2.0 (Black Case)

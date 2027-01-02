@@ -29,6 +29,8 @@ kernel: 2.6.36
 | Serial login    | `admin` / `1234`                                  |
 | Form Factor     | ONT                                               |
 
+<OntDrawing name="tp-link-xz000-g3" />
+
 <ImageFigure file="tp-link/xz000-g3-teardown.jpg" alt="TP-Link XZ000-G3 teardown" caption="TP-Link XZ000-G3: teardown (source: vantc.net)" />
 <ImageFigure file="tp-link/xz000-g3-pcb-front.jpg" alt="TP-Link XZ000-G3 PCB front" caption="TP-Link XZ000-G3: PCB front, serial header TX/RX/GND/VCC on the top edge (source: vantc.net)" />
 <ImageFigure file="tp-link/xz000-g3-pcb-back.jpg" alt="TP-Link XZ000-G3 PCB back" caption="TP-Link XZ000-G3: PCB back (source: vantc.net)" />

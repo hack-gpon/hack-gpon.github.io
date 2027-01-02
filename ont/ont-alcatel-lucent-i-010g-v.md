@@ -24,6 +24,10 @@ kernel: 2.6.32.42
 
 <NokiaName name="I-010G-V" />
 
+<OntDrawing name="alcatel-lucent-i-010g-v" />
+
+<ImageFigure file="g-010g-a.jpg" alt="Nokia G-010G-A, which has the same case as the I-010G-V" caption="The I-010G-V has the same case as the Nokia G-010G-A in this photo" />
+
 It is an indoor ONT with one Gigabit Ethernet port, released in August 2013[^wikidevi].
 
 [^wikidevi]: *Alcatel-Lucent I-010G-V* https://wikidevi.wi-cat.ru/Alcatel_Lucent_I-010G-V

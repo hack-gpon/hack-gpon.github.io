@@ -26,6 +26,8 @@ kernel: 4.9.337
 | Serial encoding |                                  |
 | Form Factor     | ONT                              |
 
+<OntDrawing name="adtran-sdx-631q" />
+
 The SDX 631q is the 2.5GbE indoor ONT of the Adtran SDX 630 series. The 10GbE variant is the [SDX 631](/xgs/ont-adtran-sdx-631), the variant with one FXS port is the SDX 631qv.
 
 ## Specifications

@@ -28,6 +28,8 @@ uni: PPTP, VEIP
 | SSH             | NO                                                                     |
 | Form Factor     | ONT                                                                    |
 
+<OntDrawing name="leox-lxt-240g-c1" />
+
 # External Photos
 
 <ImageFigure file="ont-leox-lxt-240g-c1_top.jpg" alt="Leox LXT-240G-C1 Top" caption="Leox LXT-240G-C1 Top" /> 

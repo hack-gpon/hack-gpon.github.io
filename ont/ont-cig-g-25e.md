@@ -32,6 +32,8 @@ kernel: 2.6
 | Serial encoding | 8-N-1                                               |
 | Form Factor     | ONT                                                 |
 
+<OntDrawing name="cig-g-25e" />
+
 ::: info Note
 This is an old BroadLight-based device and is mostly of archival interest. Editing OMCI parameters beyond the serial number is not worth the effort; the general [CIG unlock approach](/ont-cig-g-97x2) applies.
 :::
