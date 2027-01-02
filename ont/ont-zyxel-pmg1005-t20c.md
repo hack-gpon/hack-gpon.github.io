@@ -25,6 +25,8 @@ parent: Zyxel
 | Serial encoding |                                                   |
 | Form Factor     | ONT                                               |
 
+<OntDrawing name="zyxel-pmg1005-t20c" />
+
 The PMG1005-T20C is a GPON SFU (Single Family Unit) with one GPON uplink and one GbE LAN port, working as a simple Layer-2 bridge. It is the successor of the [PMG1005-T20B](/ont-zyxel-pmg1005-t20b).
 
 The web interface allows to change the admin password, see traffic statistics, upgrade the firmware and reset to factory defaults.

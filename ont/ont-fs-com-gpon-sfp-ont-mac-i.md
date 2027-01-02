@@ -2,7 +2,7 @@
 title: FS.com GPON-SFP-ONT-MAC-I
 has_children: false
 parent: FS.com
-alias: FS.com GPON ONU Stick with MAC and Web Interface (SKU 351553, 351563, 351565)
+alias: FS.com GPON ONU Stick with MAC and Web Interface (SKU 351545, 351549, 351551, 351553, 351555, 351557, 351559, 351561, 351563, 351565, 358669)
 ---
 
 # Hardware Specifications
@@ -38,13 +38,23 @@ Do not use `gccli image switch`: it made [another stick with the same chipset](/
 
 ## SKUs
 
-| SKU    | Notes                                                 |
-| ------ | ----------------------------------------------------- |
-| 351553 |                                                       |
-| 351563 | Sold as compatible with TP-Link                       |
-| 351565 | GalaChip GC1601 confirmed by a user[^issue]           |
+All of them have the part number GPON-SFP-ONT-MAC-I, the web interface, SC/APC and class B+:
 
-From the product pages they seem to differ only in the brand of the router or switch that they are made for[^issue].
+| SKU                                               | Sold as compatible with | Notes                                                                                                |
+| ------------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| [351545](https://www.fs.com/products/351545.html) | Arista                  |                                                                                                      |
+| [351549](https://www.fs.com/products/351549.html) | Brocade                 |                                                                                                      |
+| [351551](https://www.fs.com/products/351551.html) | Extreme                 |                                                                                                      |
+| [351553](https://www.fs.com/products/351553.html) | Generic                 |                                                                                                      |
+| [351555](https://www.fs.com/products/351555.html) | H3C                     |                                                                                                      |
+| [351557](https://www.fs.com/products/351557.html) | Huawei OptiXstar S600E  | The only one named after an ONT and not after a switch: see the [S600E](/ont-huawei-optixstar-s600e) |
+| [351559](https://www.fs.com/products/351559.html) | FS.com switches         |                                                                                                      |
+| [351561](https://www.fs.com/products/351561.html) | Fortinet                |                                                                                                      |
+| [351563](https://www.fs.com/products/351563.html) | TP-Link                 |                                                                                                      |
+| [351565](https://www.fs.com/products/351565.html) | Ubiquiti                | GalaChip GC1601 confirmed by a user[^issue]                                                          |
+| [358669](https://www.fs.com/products/358669.html) | Customized              | Made to order                                                                                        |
+
+From the product pages they seem to differ only in the brand of the router or switch that they are made for[^issue]: the chipset was checked only on the 351565.
 
 ## Optical and electrical values
 

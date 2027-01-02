@@ -35,6 +35,7 @@ epon: 1/1
 | Serial       | 115200 8-N-1 3.3V                            |
 | Form Factor  | Desktop ONT                                  |
 
+<OntDrawing name="fs-onu1710-1g" />
 
 ## Specifications
 

@@ -7,6 +7,7 @@ import path from 'node:path'
 import { cellText, chipsets, collections, firmwares, modules, pages, resolveLink, root, specRows, wifiDevices, type Page } from './pages'
 import { badgeInfo } from './theme/lib/firmware'
 import { deviceKind, deviceLine, deviceRows, firstImage, pageTopics } from './theme/lib/preview.js'
+import { pageOnt } from './theme/lib/ontDrawings.js'
 import { pageCard } from './theme/lib/previewCard.js'
 import { pageDrawing, previewCard } from './theme/lib/sfpDrawings.js'
 import { wifiSummary } from './theme/lib/wifi.js'
@@ -33,6 +34,7 @@ const drawingOf = (url: string) => {
   return page && pageDrawing(read(page))
 }
 const firstDrawing = (urls: string[]) => urls.map(drawingOf).find(Boolean)
+const firstOnt = (urls: string[]) => urls.map((url) => pages.find((p) => p.url === url)).map((p) => p && pageOnt(read(p))).find(Boolean)
 
 /** Names of the devices of a vendor, without the vendor. */
 const shortNames = (list: { title: string }[], vendor = '') =>
@@ -96,7 +98,7 @@ function content(page: Page, source: string): Parameters<typeof pageCard>[0] {
       ['Platform', firmware.platform ?? ''],
       ['Devices', devices.map((d) => d.title).join(', ')]
     ]
-    return { ...base, subtitle: 'Firmware', rows, drawing: firstDrawing(devices.map((d) => d.url)), picture: 'firmware' }
+    return { ...base, subtitle: 'Firmware', rows, drawing: firstDrawing(devices.map((d) => d.url)), ont: firstOnt(devices.map((d) => d.url)), picture: 'firmware' }
   }
 
   if (page.collection === 'sfp-cage') {
@@ -137,6 +139,7 @@ function content(page: Page, source: string): Parameters<typeof pageCard>[0] {
       text: shortNames(devices, base.title),
       // better a stick with the name of the vendor
       drawing: firstDrawing(devices.filter((d) => d.title.startsWith(base.title)).map((d) => d.url)) ?? firstDrawing(devices.map((d) => d.url)),
+      ont: firstOnt(devices.map((d) => d.url)),
       picture: page.collection === 'router' ? 'router' : 'ont'
     }
   }
@@ -156,7 +159,10 @@ function card(page: Page): Card {
     const device = moduleOf.get((parent ?? page).url)
     return { name, svg: previewCard(drawing, title(page), device && deviceLine(device), !own) }
   }
-  const photo = firstImage(source) ?? (parent && moduleOf.has(parent.url) ? firstImage(read(parent)) : undefined)
+  const parentSource = parent && moduleOf.has(parent.url) ? read(parent) : ''
+  const ont = pageOnt(source) ?? pageOnt(parentSource)
+  if (ont) return { name, svg: pageCard({ ...content(page, source), ont }) }
+  const photo = firstImage(source) ?? firstImage(parentSource)
   return { name, photo, svg: pageCard({ ...content(page, source), photo: !!photo }) }
 }
 

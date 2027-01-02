@@ -25,6 +25,8 @@ parent: Zyxel
 | Serial encoding |                                  |
 | Form Factor     | ONT                              |
 
+<OntDrawing name="zyxel-pmg1005-t20b" />
+
 ## List of software versions
 
 ## List of partitions

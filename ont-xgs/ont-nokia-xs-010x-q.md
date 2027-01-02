@@ -35,6 +35,7 @@ kernel: 4.4
 
 <NokiaName name="XS-010X-Q" />
 
+<OntDrawing name="nokia-xs-010x-q" />
 
 ## Default credentials
 

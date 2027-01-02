@@ -23,6 +23,7 @@ parent: Zyxel
 | Serial       | ✅                         |
 | Form Factor  | ONT                        |
 
+<OntDrawing name="zyxel-pm5100-t0" />
 
 <ImageFigure file="zyxel-pmg5100/front.jpg" alt="PM5100-T0" caption="PM5100-T0" />
 <ImageFigure file="zyxel-pmg5100/back.jpg" alt="PM5100-T0" caption="PM5100-T0" />

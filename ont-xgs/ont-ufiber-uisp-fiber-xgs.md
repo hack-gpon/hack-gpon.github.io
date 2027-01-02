@@ -25,6 +25,8 @@ parent: UFiber
 | Serial encoding |                                  |
 | Form Factor     | ONT                              |
 
+<OntDrawing name="ufiber-xgs" />
+
 The UISP Fiber XGS is the XGS-PON ONU of the Ubiquiti UISP Fiber line, with one XGS-PON port and one 10GbE RJ45 LAN port, supporting bridge and router mode. It is managed with the UISP application.
 
 ::: warning

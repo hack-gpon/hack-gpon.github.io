@@ -32,6 +32,8 @@ kernel: 3.18.24
 | Serial encoding | 8-N-1                                    |
 | Form Factor     | ONT                                      |
 
+<OntDrawing name="adtran-sdx-611" />
+
 ## Disassembly
 
 1. Remove the two screws hidden under the rubber feet on the back of the unit

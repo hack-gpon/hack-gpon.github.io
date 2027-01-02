@@ -34,6 +34,8 @@ sdk: Realtek Luna SDK 1.9
 
 <NokiaName name="G-010G-Q" />
 
+<OntDrawing name="nokia-g-010g-q" />
+
 <ImageFigure file="g-010g-q.png" alt="G-010G-Q " caption="Nokia G-010G-Q" />
 
 ## List of software versions

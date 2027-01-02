@@ -29,6 +29,8 @@ sdk: Realtek Unified SDK 2.2
 
 <NokiaName name="G-010G-D" />
 
+<OntDrawing name="nokia-g-010g-d" />
+
 ## List of software versions
 - 3TN00816JJLJ25 
 

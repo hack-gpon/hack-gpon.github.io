@@ -27,6 +27,8 @@ parent: CIG
 | Serial encoding |                                                |
 | Form Factor     | ONT                                            |
 
+<OntDrawing name="cig-xg-99c" />
+
 The XG-99C is the XGS-PON SFU ONT of the CIG XG-99 series (the SFP+ version is the [CIG XG-99S](/xgs/ont-cig-XG-99S)).
 
 | Product | 10GBase-T | 10/100/1000Base-T |

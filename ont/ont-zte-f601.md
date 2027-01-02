@@ -24,6 +24,8 @@ parent: ZTE
 | Serial       | ✅                                                                | ✅                                                                |             |                                     |
 | Form Factor  | ONT                                                              | ONT                                                              | ONT         | ONT                                 |
 
+<OntDrawing name="zte-f601" />
+
 <ImageFigure file="f601_v6_1.jpg" alt="F601 v6" caption="F601 v6" />
 <ImageFigure file="f601_v7.jpg" alt="F601 v7" caption="A wall made out of broken F601 v7" />
 <ImageFigure file="f601v9/front.jpg" alt="F601 v9" caption="F601 v9 <a href='https://forum.fibra.click/u/mirko991'>@mirko991</a>" />

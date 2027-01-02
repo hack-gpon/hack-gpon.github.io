@@ -25,6 +25,8 @@ parent: Calix
 | Serial encoding |                                  |
 | Form Factor     | ONT                              |
 
+<OntDrawing name="calix-gp1000g" />
+
 ## List of software versions
 
 ## List of partitions

@@ -28,6 +28,8 @@ epon: 1/1
 | Serial       |                                                                       |
 | Form Factor  | ONT                                                                   |
 
+<OntDrawing name="vsol-v2802rh" />
+
 <ImageFigure file="vsol-v2802rh/pcb-front.jpg" alt="V-SOL V2802RH PCB front" caption="V-SOL V2802RH PCB front" />
 <ImageFigure file="vsol-v2802rh/pcb-back.jpg" alt="V-SOL V2802RH PCB back" caption="V-SOL V2802RH PCB back" />
 

@@ -27,6 +27,8 @@ kernel: 2.6.30.9
 | Serial          | ✅ 4-pin header next to the `VCC` silkscreen (unpopulated)   |
 | Form Factor     | ONT                                                          |
 
+<OntDrawing name="tp-link-xz005-g6" />
+
 <ImageFigure file="tp-link/xz005-g6-pcb-front.jpg" alt="TP-Link XZ005-G6 PCB front" caption="TP-Link XZ005-G6 (UN) V1.0: PCB front (source: tripleoxygen.net)" />
 <ImageFigure file="tp-link/xz005-g6-pcb-back.jpg" alt="TP-Link XZ005-G6 PCB back" caption="TP-Link XZ005-G6 (UN) V1.0: PCB back, XMC SPI NOR flash (source: tripleoxygen.net)" />
 

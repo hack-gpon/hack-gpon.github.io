@@ -25,6 +25,8 @@ parent: Huawei
 | Serial encoding |                                  |
 | Form Factor     | ONT                              |
 
+<OntDrawing name="huawei-hg8110h" />
+
 ## List of software versions
 
 ## List of partitions

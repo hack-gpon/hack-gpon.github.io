@@ -28,6 +28,8 @@ sdk: Realtek Luna SDK 1.9
 | Serial encoding  | 8-N-1            |
 | Form Factor      | ONT              |
 
+<OntDrawing name="cig-g-97cm" />
+
 # Miscellaneous Links
 
 - [CUG G-97CM DataSheet](https://web.archive.org/web/20230803031339/https://www.cigtech.com/wp-content/uploads/2018/02/G-97CM_DataSheet_V3.pdf)

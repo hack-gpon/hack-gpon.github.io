@@ -30,6 +30,8 @@ kernel: 2.6.30.9
 | Power           | 12 V DC nominal                 |
 | Form Factor     | Indoor ONT                       |
 
+<OntDrawing name="calix-801gv2" />
+
 ::: info Tested configuration
 One 801Gv2 running `1.0.5.3.100` with fibre disconnected (O1). Both saved boot environments had `massproduct=1` (manufacturing mode). [Local access can differ in O5](#management-in-o5).
 :::

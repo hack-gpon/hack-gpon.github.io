@@ -35,6 +35,8 @@ sdk: Cortina Saturn SDK
 | Power            | 12 to 19 V DC, barrel jack. A second jack passes the supply on to the gateway |
 | Form Factor      | ONT         |
 
+<OntDrawing name="free-f-mdconu5a" />
+
 The F-MDONU05A is a standalone 10G-EPON ONU with two SFP+ cages: one holds the PON transceiver, the other carries the link to the gateway (UNI). It has nothing in common with the Broadcom-based [F-MDCONU3A](/epon/free_iliad_F-MDCONU3A): the SoC is a Cortina CA8271A, as in the [Nokia XS-010X-Q](/xgs/ont-nokia-xs-010x-q) and the [KAON PM1191](/xgs/ont-kaon-pm1191), and it runs Linux. See [Free/Iliad network](/epon/free_iliad) for the OLT and OAM dialogue, and the [router page](/router/free_iliad) for the WAN configuration.
 
 ::: info Note

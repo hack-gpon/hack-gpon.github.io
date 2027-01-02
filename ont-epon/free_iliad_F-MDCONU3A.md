@@ -33,6 +33,8 @@ epon: 10/1
 | Serial encoding  | 8-N-1                           |
 | Form Factor      | ONT                             |
 
+<OntDrawing name="free-f-mdconu3a" />
+
 The F-MDCONU3A is a standalone 10G-EPON ONU in a metal enclosure, powered from 12 V DC (0.45 A on the label). It is built around the BCM55030, a 10G-EPON DPoE (DOCSIS Provisioning over EPON) ONU chip. The PON transceiver is a pluggable module in the board's own SFP+ cage. Free runs the PON in asymmetric mode: 10G downstream, 1G upstream. See [Free/Iliad network](/epon/free_iliad) for the OLT and OAM dialogue, and the [router page](/router/free_iliad) for the WAN configuration behind the user port.
 
 The boot, memory, CLI, flash and 10G descriptions of this page come from measurements on two units, from the serial console and from reverse engineering of the vendor firmware. Registers are given by address, because their official names are not known.

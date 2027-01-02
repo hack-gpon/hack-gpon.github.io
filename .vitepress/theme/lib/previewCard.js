@@ -2,6 +2,7 @@
  * Cards of 1200x630 for the previews of the links: name and main characteristics of the page on the left, a photo or a
  * drawing on the right. The SFP sticks have their own card, with the whole drawing: see `previewCard` in `sfpDrawings.js`.
  */
+import { ontGroup, ontStyle } from './ontDrawings.js'
 import { drawingGroup, drawingStyle, escape } from './sfpDrawings.js'
 
 /** Space of the photo or of the drawing. */
@@ -170,9 +171,9 @@ const chipMark = (mark) => {
 /**
  * The card of a page. `rows` are its characteristics ([label, value], the empty ones are left out), `text` is for the
  * pages without them. On the right: nothing with `photo`, as it is added later, or the drawing of an SFP stick
- * (`drawing`) or one of `pictures`. `mark` is what is written on the chip of the `chipset` picture.
+ * (`drawing`), of an ONT (`ont`) or one of `pictures`. `mark` is what is written on the chip of the `chipset` picture.
  */
-export function pageCard({ title, subtitle = '', rows = [], text = '', photo = false, drawing, picture = 'guide', mark = '' }) {
+export function pageCard({ title, subtitle = '', rows = [], text = '', photo = false, drawing, ont, picture = 'guide', mark = '' }) {
   // the biggest size that keeps the title in 2 lines, or else 3 small lines
   const size = [64, 56, 48, 42].find((s) => wrapText(title, WIDTH / s, 3, true).length < 3) ?? 42
   let y = 60
@@ -208,9 +209,9 @@ export function pageCard({ title, subtitle = '', rows = [], text = '', photo = f
     }
   }
   const { x: px, y: py } = pictureArea
-  const right = photo ? '' : drawing ? drawingGroup(drawing, pictureArea) : `<g class="picture" transform="translate(${px} ${py})">${pictures[picture]}${chipMark(mark)}</g>`
+  const right = photo ? '' : drawing ? drawingGroup(drawing, pictureArea) : ont ? ontGroup(ont, pictureArea) : `<g class="picture" transform="translate(${px} ${py})">${pictures[picture]}${chipMark(mark)}</g>`
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Inter, sans-serif">
-<style>${drawing && !photo ? drawingStyle(drawing) : pictureStyle}</style>
+<style>${drawing && !photo ? drawingStyle(drawing) : ont && !photo ? ontStyle : pictureStyle}</style>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ece8fe"/></linearGradient></defs>
 <rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="12" fill="#7253ed"/>
 ${content}<text x="1140" y="604" font-size="24" font-weight="600" fill="#7253ed" text-anchor="end">hack-gpon.org</text>

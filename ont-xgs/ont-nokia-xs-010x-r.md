@@ -32,6 +32,7 @@ kernel: 4.14.172
 
 <NokiaName name="XS-010X-R" />
 
+<OntDrawing name="nokia-xs-010x-r" />
 
 # External/Internal Photo
 

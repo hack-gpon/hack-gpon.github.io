@@ -27,6 +27,8 @@ sdk: Huawei Dopra Linux
 | Serial       |                                                                                      |
 | Form Factor  | ONT                                                                                  |
 
+<OntDrawing name="huawei-eg8010h" />
+
 ## Hardware revisions
 - v1: Horizontal PON port 
 - v2: Horizontal PON port 

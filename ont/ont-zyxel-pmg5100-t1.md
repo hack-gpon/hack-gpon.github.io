@@ -28,6 +28,8 @@ kernel: 4.4.115
 | Serial          | ✅ (ttyS0, 115200 8-N-1)                             |
 | Form Factor     | ONT                                                   |
 
+<OntDrawing name="zyxel-pm5100-t1" />
+
 <ImageFigure file="zyxel-pmg5100t1/front.jpg" alt="PM5100-T1" caption="PM5100-T1" />
 <ImageFigure file="zyxel-pmg5100t1/back.jpg" alt="PM5100-T1" caption="PM5100-T1" />
 <ImageFigure file="zyxel-pmg5100t1/port.jpg" alt="PM5100-T1" caption="PM5100-T1" />

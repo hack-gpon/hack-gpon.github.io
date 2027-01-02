@@ -30,6 +30,7 @@ parent: Sercomm
 | Serial encoding | 8-N-1                          |
 | Form Factor     | ONT                            |
 
+<OntDrawing name="sercomm-fg1000r" />
 
 <ImageFigure file="fg1000r_rear.jpg" alt="Sercomm FG1000R" caption="Sercomm FG1000R rear" />
 <ImageFigure file="fg1000r_inside.jpg" alt="Sercomm FG1000R inside" caption="Sercomm FG1000R inside" />

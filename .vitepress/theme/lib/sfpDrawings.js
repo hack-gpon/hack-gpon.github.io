@@ -1099,6 +1099,8 @@ export const lightColors = {
   board: '#a8e3d2'
 }
 const cssColors = Object.fromEntries(Object.keys(lightColors).map((key) => [key, `var(--sfp-${key})`]))
+/** The colours of the drawings in the pages, that follow the theme, and in the images. */
+export const deviceColors = { page: cssColors, image: lightColors }
 
 const list = (words) => (words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words.at(-1)}` : words[0])
 

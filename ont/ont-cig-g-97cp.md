@@ -26,6 +26,8 @@ kernel: 2.6.30.9
 | Serial           | ✅                                                                       |
 | Form Factor      | ONT                                                                      |
 
+<OntDrawing name="cig-g-97cp" />
+
 <ImageFigure file="cig/cig-1.jpg" alt="CIG G-97CP Unidata" caption="CIG G-97CP Unidata <a href='https://forum.fibra.click/u/papin'>@papin</a>" /> 
 <ImageFigure file="cig/cig-2.jpg" alt="CIG G-97CP Unidata" caption="CIG G-97CP Unidata <a href='https://forum.fibra.click/u/papin'>@papin</a>" />
 

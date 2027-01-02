@@ -23,6 +23,8 @@ parent: Zyxel
 | Serial       | ✅ (TTL 3.3V @ 115200,8n1)             |
 | Form Factor  | ONT                                    |
 
+<OntDrawing name="zyxel-pm7300-t0" />
+
 <ImageFigure file="zyxel-pm7300/ports.jpg" alt="Zyxel PM7300-T0 ports" caption="Zyxel PM7300-T0 ports" />
 
 
