@@ -14,7 +14,7 @@ As in the other Realtek chips, one *die* is sold under several names, and the fi
 | ------------------------------ | -------------------------------------------------- | ---------------------------- | ----------------------- | --------------------------- |
 | [CA8271](#ca8271) "Saturn"     | CA8271A, CA8271N, CA8271NI, CA8271S, NLD0605APB    | MIPS                         | XGS-PON, 10G-EPON       | SFU ONTs and SFP+ sticks    |
 | [CA8289](#ca8289) "Venus"      | CA8289                                             | ARM Cortex-A55, 4 cores      | XGS-PON, 10G-EPON       | HGUs                        |
-| [RTL8277C](#rtl8277c) "Taurus" | RTL9607DM, RTL9607DQ, RTL9607DS                    | ARM Cortex-A55, 4 cores      | GPON, EPON              | HGUs                        |
+| [RTL8277C](#rtl8277c) "Taurus" | RTL9607DM, RTL9607DQ, RTL9607DS                    | ARM Cortex-A55, 4 cores on the RTL9607DQ      | GPON, EPON              | HGUs                        |
 | [RTL8277C](#rtl8277c) "Taurus" | RTL9615C, RTL9617C, RTL9619, RTL9619C              | ARM Cortex-A55, 2 cores on the RTL9615C | XG(S)-PON, 10G-EPON | HGUs                 |
 | [RTL8277C](#rtl8277c) "Taurus" | RTL9617CM, RTL8198XB, RTL8198XBL                   | ARM Cortex-A55               |                         |                             |
 | CA7774 "G3"                    | CA7774                                             | ARM Cortex-A53, 4 cores      | none                    | Routers, like the CA8289 without the PON |

@@ -21,7 +21,7 @@ The 2.5 Gbps chips became more common starting in 2020. Realtek offers an offici
 | [RTL9603CVD](#rtl9603cvd) | RTL9602C-VD, RTL9603C-VD, RTL9603CE-VD | MIPS interAptiv, 1 core, 2 VPEs | 1050 MHz     |                           | 4.4                          |
 | [RTL9607C](#rtl9607c) "ApolloPro" | RTL9603C, RTL9603CE, RTL9603CP, RTL9603CT, RTL9603CW, RTL9606C, RTL9607C, RTL9607CP, RTL9607E, RTL9607EP, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 300 to 1150 MHz | 1 Gbps, optional 2.5 Gbps | 4.4, 5.10 |
 | [RTL9607F](#rtl9607f) "Elnath" | RTL9607F, RTL9607FS              | ARM Cortex-A55, 2 cores, 3 RISC-V PEs | 1.2 GHz | 1 Gbps, optional 2.5 Gbps | 5.10 |
-| [RTL8277C](/chipset-cortina-access#rtl8277c) "Taurus" | RTL9607DM, RTL9607DQ, RTL9607DS | ARM Cortex-A55, 4 cores | 1 to 1.2 GHz | 1 Gbps, optional 2.5 Gbps | 5.10 |
+| [RTL8277C](/chipset-cortina-access#rtl8277c) "Taurus" | RTL9607DM, RTL9607DQ, RTL9607DS | ARM Cortex-A55, 4 cores on the RTL9607DQ | 1 to 1.2 GHz | 1 Gbps, optional 2.5 Gbps | 5.10 |
 
 The names in quotes are the code names used by Realtek. In the SDK[^rtk-names] the RTL9601B and the RTL9603CVD have only the number.
 

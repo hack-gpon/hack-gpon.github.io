@@ -1,13 +1,13 @@
-| Die                                               | Chipset              | PON        | LAN speed | Notes                                                            |
-| ------------------------------------------------- | -------------------- | ---------- | --------- | ---------------------------------------------------------------- |
-| [RTL9600](/chipset-realtek-rtl960x#rtl9600)       | RTL9606              | GPON       | 1 Gbps    | ONTs with 4 LAN ports                                            |
-| [RTL9601B](/chipset-realtek-rtl960x#rtl9601b)     | RTL9601B             | GPON, EPON | 1 Gbps    | SFU and SFP ONTs, End Of Life                                    |
-| [RTL9602C](/chipset-realtek-rtl960x#rtl9602c)     | RTL9601C, RTL9601CI  | GPON, EPON | 2.5 Gbps  | SFU and SFP ONTs, 2.5 Gbps only with some firmwares, End Of Life |
-| [RTL9602C](/chipset-realtek-rtl960x#rtl9602c)     | RTL9601D             | GPON, EPON | 2.5 Gbps  | SFU and SFP ONTs                                                 |
-| [RTL9602C](/chipset-realtek-rtl960x#rtl9602c)     | RTL9602C             | GPON, EPON | 2.5 Gbps  | SFU ONTs                                                         |
-| [RTL9603CVD](/chipset-realtek-rtl960x#rtl9603cvd) | RTL9603CVD           | GPON, EPON | 1 Gbps    | SFU ONTs and HGUs                                                |
-| [RTL9607C](/chipset-realtek-rtl960x#rtl9607c)     | RTL9603C             | GPON, EPON |           | SFU ONTs and HGUs                                                |
-| [RTL9607C](/chipset-realtek-rtl960x#rtl9607c)     | RTL9607C, RTL9607Cv2 | GPON, EPON | 1 Gbps    | HGUs                                                             |
-| [RTL8277C](/chipset-cortina-access#rtl8277c)      | RTL9607DQ            | GPON, EPON | 2.5 Gbps  | HGUs, the 2.5 Gbps port is optional                              |
-| [RTL8277C](/chipset-cortina-access#rtl8277c)      | RTL9607DM, RTL9607DS | GPON, EPON |           |                                                                  |
-| [RTL9607F](/chipset-realtek-rtl960x#rtl9607f)     | RTL9607F, RTL9607FS  | GPON, EPON | 2.5 Gbps  | SFU ONTs and HGUs                                                |
+| Die                                               | Chipset              | PON        | LAN speed | Features                                                                                                                |
+| ------------------------------------------------- | -------------------- | ---------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
+| [RTL9600](/chipset-realtek-rtl960x#rtl9600)       | RTL9606              | GPON       | 1 Gbps    | Lexra RLX5281 at 700 MHz, 4 Gigabit LAN ports                                                                           |
+| [RTL9601B](/chipset-realtek-rtl960x#rtl9601b)     | RTL9601B             | GPON, EPON | 1 Gbps    | Lexra RLX5281 at 100 MHz, 1 Gigabit port, no HSGMII. End Of Life                                                        |
+| [RTL9602C](/chipset-realtek-rtl960x#rtl9602c)     | RTL9601C, RTL9601CI  | GPON, EPON | 2.5 Gbps  | Lexra RLX5281 at 112 MHz, 32 or 64 MB of RAM, SGMII/HSGMII link (2.5 Gbps only with some firmwares). End Of Life        |
+| [RTL9602C](/chipset-realtek-rtl960x#rtl9602c)     | RTL9601D             | GPON, EPON | 2.5 Gbps  | Lexra RLX5281 at 112 or 300 MHz, 32 or 64 MB of RAM, 1 Gigabit RJ45 port with internal PHY, SGMII/HSGMII link           |
+| [RTL9602C](/chipset-realtek-rtl960x#rtl9602c)     | RTL9602C             | GPON, EPON | 2.5 Gbps  | Lexra RLX5281 at 625 MHz, Gigabit RJ45 with internal PHY, SGMII/HSGMII link                                             |
+| [RTL9603CVD](/chipset-realtek-rtl960x#rtl9603cvd) | RTL9603CVD           | GPON, EPON | 1 Gbps    | MIPS interAptiv at 1050 MHz, 1 core and 2 threads, Gigabit LAN, POTS                                                    |
+| [RTL9607C](/chipset-realtek-rtl960x#rtl9607c)     | RTL9603C             | GPON, EPON |           | MIPS interAptiv at 900 MHz, 1 core                                                                                      |
+| [RTL9607C](/chipset-realtek-rtl960x#rtl9607c)     | RTL9607C, RTL9607Cv2 | GPON, EPON | 1 Gbps    | MIPS interAptiv at 900 MHz (1150 MHz on the v2), 2 cores and 4 threads, 4 Gigabit LAN ports, USB, POTS                  |
+| [RTL8277C](/chipset-cortina-access#rtl8277c)      | RTL9607DQ            | GPON, EPON | 2.5 Gbps  | ARM Cortex-A55 up to 1.2 GHz, 4 cores, 4 Gigabit LAN ports with internal PHYs, 2.5 Gbps with an external PHY, USB, POTS |
+| [RTL8277C](/chipset-cortina-access#rtl8277c)      | RTL9607DM, RTL9607DS | GPON, EPON |           | ARM Cortex-A55                                                                                                          |
+| [RTL9607F](/chipset-realtek-rtl960x#rtl9607f)     | RTL9607F, RTL9607FS  | GPON, EPON | 2.5 Gbps  | ARM Cortex-A55 up to 1.2 GHz, 2 cores, 3 RISC-V cores for the network offload, USB 3.0 and USB 2.0                      |
