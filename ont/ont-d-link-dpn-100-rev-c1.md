@@ -3,6 +3,7 @@ title: D-LINK DPN-100 Rev C1
 has_children: false
 parent: D-LINK
 sdk: Realtek Luna SDK 1.9
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -16,7 +17,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x)            |
 | Flash            | 16 MB (Macronix MX25L12835F)                             |
 | RAM              | 32 MB                                                    |
-| System           | Linux (Luna SDK 1.9.0)                                   |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                                   |
 | SFP interfaces   | HSGMII                                                   |
 | Optics           | SC/APC                                                   |
 | IP address       | 192.168.100.1                                            |

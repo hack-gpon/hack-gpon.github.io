@@ -2,9 +2,10 @@
 title: Tenda HG1
 has_children: true
 parent: Tenda
-kernel: 2.6
+kernel: 2.6.30.9
 pon: GPON, EPON
 epon: 1/1
+sdk: Realtek Luna SDK 1.9
 ---
 
 # Hardware Specifications
@@ -19,7 +20,7 @@ epon: 1/1
 | CPU Arch        | MIPSBE Realtek Lexra                                                       |
 | CPU Clock       | 300MHz                                                                     |
 | Bootloader      | U-Boot RSDK 2011                                                           |
-| System          | Linux 2.6                                                                  |
+| System          | Linux 2.6.30.9 (Luna SDK 1.9.0)                                                                  |
 | 2.5GBaseT       | No                                                                         |
 | Optics          | SC/APC                                                                     |
 | IP address      | 192.168.1.1/24                                                             |
@@ -31,6 +32,8 @@ epon: 1/1
 | Serial baud     | 115200                                                                     |
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT                                                                        |
+
+<OntDrawing name="tenda-hg1" />
 
 ## Hardware Revisions
 

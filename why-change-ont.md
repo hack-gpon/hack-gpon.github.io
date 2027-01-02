@@ -46,6 +46,20 @@ On a PON many houses share the same fibre. An ONT with a wrong laser or a copied
 3. If it is not enough, find out what your ISP uses: PON type, VLAN, PPPoE or DHCP, how the phone works.
 4. Read the values of the original ONT and [replace it](/clone-ont).
 
+# Can you use your own device? {#router-freedom}
+
+It depends on the country: in some of them the ISP must let you use your own router, and sometimes also your own ONT. In that case ask the ISP to register yours, there is nothing to clone.
+
+What matters is where the network of the ISP ends, the *network termination point* (NTP). At **point A** it ends at the socket on the wall, and the ONT is yours to choose. At **point B** it ends at the ONT or modem, and only the router is yours.
+
+The [Free Software Foundation Europe](https://fsfe.org/activities/routers/) follows the rules of each country:
+
+<RouterFreedom />
+
+- **With limits** often means that the fibre is an exception: read the details.
+- **Not guaranteed** does not mean forbidden: often there is no rule, and the ISP decides.
+- The rules can be newer than these data: check also the site of the regulator and the conditions of your ISP.
+
 # If an AI sent you here {#ai}
 
 The chatbots often invent commands, models and serial numbers that do not exist. Check each step on the page of your ONT, and never write a value that you did not read on your own device.

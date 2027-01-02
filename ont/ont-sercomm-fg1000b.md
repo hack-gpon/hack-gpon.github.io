@@ -31,6 +31,7 @@ parent: Sercomm
 | Serial encoding | 8-N-1                                                               |
 | Form Factor     | ONT                                                                 |
 
+<OntDrawing name="sercomm-fg1000b" />
 
 <ImageFigure file="fg1000b-11_rear.jpg" alt="Sercomm FG1000B.11" caption="Sercomm FG1000B.11 rear" />
 <ImageFigure file="fg1000b-11_bottom.jpg" alt="Sercomm FG1000B.11 bottom" caption="Sercomm FG1000B.11 bottom" />
@@ -140,6 +141,8 @@ The Deutsche Telekom variant does not require login credentials for the web inte
 | -------- | ---------------------------------------------------- |
 | Username | `1UND1`                                              |
 | Password | `G6m%Z` followed by the last 5 digits of the GPON SN (Modem-ID on the sticker) |
+
+<OntPassword variant="sercomm-fg1000b-1und1" />
 
 ## Vodafone (FG1000B.VF)
 

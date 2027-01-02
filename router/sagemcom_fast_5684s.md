@@ -32,6 +32,8 @@ pon: XGS-PON
 | Serial       |                                                                         |
 | Form Factor  | CPE with SFP                                                            |
 
+<OntDrawing name="sagemcom-5684s" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset |

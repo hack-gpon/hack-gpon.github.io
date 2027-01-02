@@ -24,4 +24,5 @@ parent: Huawei
 | Serial       |         |
 | Form Factor  | ONT     |
 
+<OntDrawing name="huawei-eg8010n" />
 

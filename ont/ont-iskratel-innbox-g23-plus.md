@@ -37,6 +37,8 @@ uni: PPTP, VEIP
 | Serial encoding   | 8-N-1                                                               |
 | Form Factor       | GPON ONT                                                            |
 
+<OntDrawing name="iskratel-innbox-g23-plus" />
+
 <ImageFigure file="innbox-g23-plus/top.jpg" alt="White vented cover with the Hyperoptic logo and four LED labels along the edge" caption="Innbox G23+ (Hyperoptic)" />
 
 <ImageFigure file="innbox-g23-plus/ports.jpg" alt="Barrel power socket, reset pinhole and yellow RJ-45 socket labelled GE" caption="Power, Reset and GE LAN" />

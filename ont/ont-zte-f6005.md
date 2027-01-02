@@ -3,6 +3,7 @@ title: ZTE F6005
 has_children: false
 parent: ZTE
 sdk: Realtek Luna SDK 1.9
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -16,7 +17,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset          | [Realtek RTL9601D](/chipset-realtek-rtl960x) |
 | Flash            | 16MB                              |
 | RAM              | 32MB                              |
-| System           | Linux (Luna SDK 1.9.0)            |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)            |
 | 2.5GBaseT        | Yes                               |
 | Optics           | SC/APC                            |
 | IP address       | 192.168.1.1                       |
@@ -25,6 +26,8 @@ sdk: Realtek Luna SDK 1.9
 | Telnet           | Not enabled in stock firmware     |
 | Serial           |                                   |
 | Form Factor      | ONT                               |
+
+<OntDrawing name="zte-f6005" />
  
 <ImageFigure file="f6005_of.jpg" alt="F6005 Open Fiber" caption="F6005 with Open Fiber branding <a href='https://forum.fibra.click/u/mirko991'>@mirko991</a>" />
 <ImageFigure file="f6005_tim.jpg" alt="F6005 TIM" caption="F6005 with ZTE branding, like the ones used by TIM" />

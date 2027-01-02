@@ -7,6 +7,7 @@ redirect_from: /ont-twcgpon657
 uni: PPTP, VEIP
 pon: GPON, EPON
 epon: 1/1
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -19,7 +20,7 @@ epon: 1/1
 | Chipset          | [Realtek RTL9601CI](/chipset-realtek-rtl960x) |
 | Flash            | 16 MB                              |
 | RAM              | 64 MB                              |
-| System           | Linux (Luna SDK 1.9)                |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                |
 | SFP interfaces   | HSGMII                             |
 | Optics           | SC/APC                             |
 | IP address       |                                    |

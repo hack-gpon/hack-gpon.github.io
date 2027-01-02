@@ -27,6 +27,8 @@ This device is designed to be used with the Ubiquiti Fiber OLT. Third-party OLTs
 | Serial       |                                          |
 | Form Factor  | ONT                                      |
 
+<OntDrawing name="ufiber-nano" />
+
 ## Serial
 
 ## Root procedure

@@ -32,6 +32,8 @@ pon: GPON
 | Serial encoding | 8-N-1                                                             |
 | Form Factor     | ONT                                                               |
 
+<OntDrawing name="zte-f660" />
+
 # Wi-Fi
 
 | Band    | Standard          | MIMO | Max PHY rate | Chipset |

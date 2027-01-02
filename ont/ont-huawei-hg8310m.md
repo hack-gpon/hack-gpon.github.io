@@ -28,6 +28,8 @@ kernel: 3.10.53
 | Serial encoding | 8-N-1                            |
 | Form Factor     | ONT                              |
 
+<OntDrawing name="huawei-hg8310m" />
+
 The EchoLife HG8310M is a bridge type GPON ONT with one GE port. Some resellers sell it as an XPON (GPON/EPON) ONT, but the datasheet only lists GPON.
 
 The HG8310M is also sold rebadged by small ISPs. One confirmed example is the **UBIQCOM UB5010G** ("XPON ONU", seen on Instanet Broadband, India): identical hardware under a different skin, same Huawei firmware and `WAP>` CLI. `display equipId` on it returns `HG8310M`.

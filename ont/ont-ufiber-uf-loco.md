@@ -29,6 +29,8 @@ This device is designed to be used with the Ubiquiti Fiber OLT. Third-party OLTs
 | Serial       | ✅ 4-pin unpopulated header `J4` (3.3V, `115200 8N1`)                                         |
 | Form Factor  | ONT                                                                                           |
 
+<OntDrawing name="ufiber-loco" />
+
 <ImageFigure file="ufiber-uf-loco/pcb-top.jpg" alt="UFiber Loco PCB top view" caption="UFiber Loco (UF-LOCO) PCB top view showing NAND (U9), SPI NOR (U10), BOSA driver (U6), and UART header (J4)" />
 <ImageFigure file="ufiber-uf-loco/soc-bcm68481.jpg" alt="Broadcom BCM68481KFBG SoC" caption="Broadcom BCM68481KFBG SoC on the underside of the UFiber Loco PCB" />
 

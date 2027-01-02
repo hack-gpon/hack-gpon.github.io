@@ -32,6 +32,8 @@ epon: 1/1
 | Serial encoding | 8-N-1                                                                  |
 | Form Factor     | ONT HGU                                                                |
 
+<OntDrawing name="yotc-m2-2050-g40" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset           |

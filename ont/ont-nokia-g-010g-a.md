@@ -26,6 +26,7 @@ parent: Nokia
 
 <NokiaName name="G-010G-A" />
 
+<OntDrawing name="nokia-g-010g-a" />
 
 <ImageFigure file="g-010g-a.jpg" alt="G-010G-A" caption="Nokia G-010G-A" />
 

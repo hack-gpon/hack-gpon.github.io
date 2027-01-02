@@ -12,7 +12,7 @@ kernel: 5.10.70
 | --------------- | -------------------------------------------------------------------------- |
 | Vendor/Brand    | Comtrend                                                                   |
 | Model           | GRG-4362                                                                   |
-| Chipset         | [Realtek RTL9615C](/chipset-cortina-access)                               |
+| Chipset         | [Realtek RTL9615C](/chipset-cortina-access#rtl8277c)                      |
 | Flash           | SPI NAND 128MiB (Winbond W25N01GVZEIG)                                     |
 | RAM             | 512MiB                                                                     |
 | CPU             | Dualcore AArch64 A55                                                       |
@@ -31,6 +31,8 @@ kernel: 5.10.70
 | Serial baud     | 115200                                                                     |
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT                                                                        |
+
+<OntDrawing name="comtrend-grg-4362" />
 
 # External/Internal Photo
 

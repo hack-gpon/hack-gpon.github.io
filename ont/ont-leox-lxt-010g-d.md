@@ -27,6 +27,8 @@ kernel: 3.18
 | Serial encoding | 8-N-1                                |
 | Form Factor     | ONT                                  |
 
+<OntDrawing name="leox-lxt-010g-d" />
+
 # Serial
 
 The ONT has a TTL 3.3v UART console (configured as 115200 8-N-1) that can be accessed from the top surface.

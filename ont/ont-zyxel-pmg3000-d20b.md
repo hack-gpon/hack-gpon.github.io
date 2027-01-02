@@ -61,6 +61,10 @@ Some USB TTL adapters label TX and RX pins the other way around: try to swap the
 
 <FirmwareList />
 
+::: warning Before you buy
+A stick with V1.00(ABVJ.1) has no SSH, so the commands of this page cannot be used until you [enable it again](#getting-ssh-back-on-v1-00-abvj-1). The version is in the web page of the stick: ask the seller which one it has.
+:::
+
 ## List of software versions
 - V1.00(ABVJ.0) (OpenWrt 12.09, with ssh)
   - V1.00(ABVJ.0)b3i (2020)
@@ -74,6 +78,28 @@ Some USB TTL adapters label TX and RX pins the other way around: try to swap the
   - V2.50(ABVJ.1)b1b (2022-08-10)
   - V2.50(ABVJ.1)b1d (2023-04-21)
   - V2.50(ABVJ.1)b1f (2023-07-14)
+
+### Compatibility of V1.00(ABVJ.1)
+
+V1.00(ABVJ.1) seems to work only in the routers, switches and NICs that keep the *Rate Select* pin (pin 7) high[^gist]. Some users lost the link after the update, for example with an Intel X710-DA NIC. For two of them it came back at 1 Gbps with this command, which needs SSH[^issue41]:
+
+```sh
+hal
+set speed 1g mode full
+```
+
+The setting survives the restarts and the updates, but not a factory reset.
+
+### Automatic updates from the ISP
+
+The OLT can update the stick via OMCI, without asking. In 2026 Deutsche Telekom did it on some lines, from V1.00(ABVJ.0)b3v to V1.00(ABVJ.1), and the users lost SSH[^gist][^issue41].
+
+- The update is written to the inactive partition, so the previous version stays in the other one until the next update.
+- From V1.00(ABVJ.1)b1i the web page has the option `OMCi UPGRADE` in the `Management` tab: choose `disable omci upgrade`. It is not in the older versions.
+
+::: warning Note
+Without updates you also lose the fixes, and an ISP can require a certain version.
+:::
 
 ## List of partitions
  
@@ -232,6 +258,50 @@ After rebooting, the password set here can be used for root access.
 
 Under certain circumstances, the Web GUI admin credentials might get changed from the default `admin`/`1234` combination.
 To restore the default combination try following [this method](https://github.com/xvzf/zyxel-gpon-sfp/issues/6#issuecomment-1065864650).
+
+## Getting SSH back on V1.00(ABVJ.1)
+
+Both ways use the web page, `Management` > `Update Software`, and a `.upf` image. There is a [collection of images](https://gist.github.com/maurice-w/faeb60bf8201ce70391873bcb9059bc2) of all the versions.
+
+::: danger Warning
+A wrong image can brick the stick. Keep the original ONT, or a [serial adapter](#serial), at hand.
+:::
+
+- **Install a version with SSH**: V1.00(ABVJ.0) or V2.50(ABVJ.1). Going from one branch to the other is like a normal update[^gist]. The configuration is in another partition and it is not reset[^issue41].
+- **Keep V1.00(ABVJ.1) and enable SSH**: [pmg3000-d20b-firmware-patcher](https://github.com/maurice-w/pmg3000-d20b-firmware-patcher) changes the image of b1i and b1j, the only versions that it supports. It needs [firmware-mod-kit](https://github.com/rampageX/firmware-mod-kit). From the dump of a partition it makes `firmware_ssh.upf`, with SSH, and `firmware.upf`, without changes:
+
+```sh
+./patch.sh mtd2.img
+```
+
+Then [turn off the automatic updates](#automatic-updates-from-the-isp), if the version has the option: one user reports that the ISP wrote the version without SSH again after about a minute[^issue41].
+
+## Creating an image for the web page
+
+The web page accepts only the images with a header of 512 bytes, which a dump of `mtd2` or `mtd3` does not have. To add it you need a Linux computer with `bash` and `hexdump`, and the [`header` file](https://gist.github.com/maurice-w/faeb60bf8201ce70391873bcb9059bc2#file-header) of the collection.
+
+1. On the stick, from the Linux shell, make the dump and copy it to the computer, for example with TFTP:
+
+```sh
+dd if=/dev/mtd2 of=/tmp/mtd2
+tftp -pl /tmp/mtd2 -r mtd2 TFTP_SERVER_IP
+```
+
+2. On the computer, add the header, then write in it the version and the CRC32 of the image:
+
+```sh
+# header + dump
+cat header mtd2 > firmware.upf
+# version, copied from the dump to the header
+dd if=firmware.upf of=firmware.upf bs=1 skip=632 seek=124 count=32 conv=notrunc
+# CRC32
+v=$(cat firmware.upf | gzip | tail -c 8 | head -c 4 | hexdump -e '1/4 "%08x"')
+echo -e -n "\x${v:0:2}\x${v:2:2}\x${v:4:2}\x${v:6:2}" | dd of=firmware.upf bs=1 seek=104 conv=notrunc
+```
+
+3. Check the size: `firmware.upf` must be 3736064 bytes, 512 more than the dump.
+
+The patcher above does the same steps.
 
 ## Creating a new rootfs
 The stick has a tricky image packing method, fortunately it has been reverse engineered. A script to help you create a custom rootfs can be found here: [https://github.com/hack-gpon/zyxel-pmg-3000-mod-kit](https://github.com/hack-gpon/zyxel-pmg-3000-mod-kit)
@@ -399,6 +469,9 @@ For more information, see the SFF-8472 Rev 11.0 specification.
 - [Zyxel PMG-3000 mod kit](https://github.com/hack-gpon/zyxel-pmg-3000-mod-kit)
 - [Rollback SFP Zyxel con il W3 HUB per risolvere il problema dell'upload cappato](https://forum.fibra.click/d/36541-rollback-sfp-zyxel-con-il-w3-hub-per-risolvere-il-problema-dellupload-cappato)
 - [Zyxel PMG3000-D20B firmware image files](https://gist.github.com/maurice-w/faeb60bf8201ce70391873bcb9059bc2)
+
+[^gist]: *Zyxel PMG3000-D20B firmware image files*, maurice-w, with the comments https://gist.github.com/maurice-w/faeb60bf8201ce70391873bcb9059bc2
+[^issue41]: *V1.00(ABVJ.1)b1i pushed via OMCI*, xvzf/zyxel-gpon-sfp issue 41 https://github.com/xvzf/zyxel-gpon-sfp/issues/41
 
 [^subunit]: The subunit are 10000 times smaller than the specified unit
 

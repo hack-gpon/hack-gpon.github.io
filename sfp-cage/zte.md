@@ -17,6 +17,8 @@ has_children: false
 | SGMII    | ✅                                                 |
 | Type     | Router                                             |
 
+<OntDrawing name="zte-h6645p" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset |

@@ -31,6 +31,8 @@ kernel: 2.6.30.9
 | Serial encoding | 8-N-1                                                                      | 
 | Form Factor     | ONT                                                                        |
 
+<OntDrawing name="iskratel-innbox-g23" />
+
 # External/Internal Photo
 
 <ImageFigure file="innbox-g23/innbox-g23-top.jpg" alt="Innbox G23 Front Cover" caption="Innbox Front cover" />

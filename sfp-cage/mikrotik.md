@@ -18,6 +18,13 @@ redirect_from: /mikrotik-ccr-2004, /mikrotik-crs-305
 | Type     | Router          | Switch          | Router             | Router          |
 | Open source firmware | [OpenWrt](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mvebu%2Fcortexa72&id=mikrotik_rb5009ug) |  |  |  |
 
+<div class="device-row">
+<OntDrawing name="mikrotik-rb5009" />
+<OntDrawing name="mikrotik-crs305" />
+<OntDrawing name="mikrotik-ccr2004" />
+<OntDrawing name="mikrotik-ccr2116" />
+</div>
+
 Note that Mikrotik RouterOS before 7.15beta4 requires the fiber to be plugged before allowing ping/telnet/webGUI to the xPON SFP.
 This will trigger an alarm on the OLT at least on the first config.
 It is suggested upgrade to 7.15 and activate "Interface/SFP/Ignore Rx LOS", or use a media converter for the first config.

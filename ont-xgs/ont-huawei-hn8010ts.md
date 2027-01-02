@@ -25,6 +25,8 @@ sdk: Huawei Dopra Linux
 | Serial       |                                                                 |
 | Form Factor  | ONT                                                             |
 
+<OntDrawing name="huawei-hn8010ts" />
+
 <ImageFigure file="huawei-hn8010ts-20/top_board_view.jpg" alt="Huawei HN8010Ts board with the heatsinks" caption="Huawei HN8010Ts board with the heatsinks" />
 <ImageFigure file="huawei-hn8010ts-20/top_board_view2.jpg" alt="Huawei HN8010Ts teardown top" caption="Huawei HN8010Ts teardown top" />
 <ImageFigure file="huawei-hn8010ts-20/bottom_board_view.jpg" alt="Huawei HN8010Ts teardown bottom" caption="Huawei HN8010Ts teardown bottom" />

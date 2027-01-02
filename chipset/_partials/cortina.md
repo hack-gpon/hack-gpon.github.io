@@ -1,7 +1,9 @@
-| Chipset                    | PON               | LAN speed | Notes                                   |
-| -------------------------- | ----------------- | --------- | --------------------------------------- |
-| CS8032 (QWCS8032E)         | EPON              |           | SFU ONTs                                |
-| CA8271A, CA8271N, CA8271NI | XGS-PON, 10G-EPON | 10 Gbps   | SFU ONTs                                |
-| CA8271S                    | XGS-PON, 10G-EPON | 10 Gbps   | SFP+ sticks, some also work at 2.5 Gbps |
-| NLD0605APB                 | 10G-EPON          | 10 Gbps   | CA8271NI made by NTT Electronics        |
-| CA8289                     | XGS-PON, 10G-EPON | 10 Gbps   | HGUs                                    |
+| Die                                          | Chipset                     | PON               | LAN speed | Features                                                                                                                   |
+| -------------------------------------------- | --------------------------- | ----------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
+|                                              | CS8032 (QWCS8032E)          | EPON              |           | CPU at 500 MHz, VoIP                                                                                                       |
+| [CA8271](/chipset-cortina-access#ca8271)     | CA8271A, CA8271N, CA8271NI  | XGS-PON, 10G-EPON | 10 Gbps   | MIPS Taroko at 500 or 666 MHz, 128 or 256 MB of RAM, 1 LAN port up to 10 Gbps                                              |
+| [CA8271](/chipset-cortina-access#ca8271)     | CA8271S                     | XGS-PON, 10G-EPON | 10 Gbps   | MIPS Taroko at 500 MHz on most devices, 128 MB of RAM, 10GBASE-R link for the SFP+ sticks, also 2500BASE-X on some of them |
+| [CA8271](/chipset-cortina-access#ca8271)     | NLD0605APB                  | 10G-EPON          | 10 Gbps   | The CA8271NI made by NTT Electronics                                                                                       |
+| [CA8289](/chipset-cortina-access#ca8289)     | CA8289                      | XGS-PON, 10G-EPON | 10 Gbps   | ARM Cortex-A55, 4 cores, LAN ports with internal PHYs, USB 3.0, PCIe                                                       |
+| [RTL8277C](/chipset-cortina-access#rtl8277c) | RTL9615C                    | XGS-PON, 10G-EPON | 10 Gbps   | ARM Cortex-A55 at 1 GHz, 2 cores, 2 XFI ports up to 10 Gbps, 1 Gigabit port                                                |
+| [RTL8277C](/chipset-cortina-access#rtl8277c) | RTL9617C, RTL9619, RTL9619C | XGS-PON, 10G-EPON |           | ARM Cortex-A55                                                                                                             |

@@ -3,6 +3,7 @@ import { useData, withBase } from 'vitepress'
 import { computed, onMounted, ref, watch } from 'vue'
 import type { OntModule } from '../../pages'
 import { ponNames } from '../lib/ontFinder.js'
+import { pageTitleAnchor } from '../lib/search.js'
 import FirmwareBadge from './FirmwareBadge.vue'
 
 const { frontmatter, page, theme } = useData()
@@ -130,7 +131,7 @@ watch(() => page.value.filePath, load)
 </script>
 
 <template>
-  <header class="page-header">
+  <header :id="pageTitleAnchor" class="page-header">
     <h1>
       {{ frontmatter.title ?? page.title }}
       <a v-if="editUrl" class="edit-link" :href="editUrl" target="_blank" rel="noopener" :title="theme.editLink.text" :aria-label="theme.editLink.text">

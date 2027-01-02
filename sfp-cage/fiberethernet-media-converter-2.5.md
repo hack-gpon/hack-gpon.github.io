@@ -16,6 +16,8 @@ has_children: false
 | SGMII    | ✅ (only if eth is 1 Gbps)    |
 | Type     | Media Converter               |
 
+<OntDrawing name="fiberethernet-2.5g" />
+
 <ImageFigure file="mc-2.5-schemas.png" alt="MC 2.5 Schematic diagram of functionality" caption="MC 2.5 Schematic diagram of functionality" />
 <ImageFigure file="mc-2.5-tetris.png" alt="MC 2.5 in operation" caption="MC 2.5 in operation" />
 

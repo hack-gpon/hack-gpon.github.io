@@ -3,6 +3,7 @@ title: Nokia G-010G-Q
 has_children: false
 parent: Nokia
 alias: CIG G-97CU
+kernel: 2.6.30.9
 sdk: Realtek Luna SDK 1.9
 ---
 
@@ -17,7 +18,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset               | [Realtek RTL9601B](/chipset-realtek-rtl960x)                                                                      |
 | Flash                 | 16 MB (Winbond [W25Q128JV](https://www.winbond.com/resource-files/w25q128jv%20revf%2003272018%20plus.pdf) 3V SPI) |
 | RAM                   | DDR2 325MHz                                                                                                       |
-| System                | Linux (Luna SDK 1.9.0)                                                                                            |
+| System                | Linux 2.6.30.9 (Luna SDK 1.9.0)                                                                                                              |
 | 2.5GBaseT             | No                                                                                                                |
 | Optics                | SC/APC                                                                                                            |
 | IP address            | 192.168.100.1                                                                                                     |
@@ -32,6 +33,8 @@ sdk: Realtek Luna SDK 1.9
 | Form Factor           | ONT                                                                                                               |
 
 <NokiaName name="G-010G-Q" />
+
+<OntDrawing name="nokia-g-010g-q" />
 
 <ImageFigure file="g-010g-q.png" alt="G-010G-Q " caption="Nokia G-010G-Q" />
 

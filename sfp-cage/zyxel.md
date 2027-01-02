@@ -27,6 +27,8 @@ alias: EX5601-T0
 | Type     | Router                                   |
 | Open source firmware | [OpenWrt](/zyxel#openwrt-firmware) |
 
+<OntDrawing name="zyxel-ex5601-t0" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset                     |

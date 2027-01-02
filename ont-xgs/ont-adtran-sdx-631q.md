@@ -17,7 +17,7 @@ kernel: 4.9.337
 | System          | Linux 4.9.337                    |
 | 2.5GBaseT       | Yes (1x 10M/100M/1G/2.5G)        |
 | Optics          | SC/APC                           |
-| IP address      |                                  |
+| IP address      | 192.168.0.1                      |
 | Web Gui         |                                  |
 | SSH             |                                  |
 | Telnet          |                                  |
@@ -25,6 +25,8 @@ kernel: 4.9.337
 | Serial baud     |                                  |
 | Serial encoding |                                  |
 | Form Factor     | ONT                              |
+
+<OntDrawing name="adtran-sdx-631q" />
 
 The SDX 631q is the 2.5GbE indoor ONT of the Adtran SDX 630 series. The 10GbE variant is the [SDX 631](/xgs/ont-adtran-sdx-631), the variant with one FXS port is the SDX 631qv.
 

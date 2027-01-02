@@ -4,6 +4,7 @@ section: OMCI
 nav_title: Vendor ID list
 nav_order: 4
 has_children: false
+description: The 4 letters at the start of the serial number, for each vendor
 ---
 
 > 4 ASCII characters
@@ -46,6 +47,7 @@ Here is a list of the most popular Vendor IDs:
 | `KAON` | `4b414f4e` | KAONMEDIA               |
 | `LEOX` | `4c454f58` | LEOX                    |
 | `LQDE` | `4c514445` | Lantiq                  |
+| `MKTK` | `4d4b544b` | MikroTik                |
 | `MSTC` | `4d535443` | Mitrastar               |
 | `NOKG` | `4e4f4b47` | Nokia (GemTek ODM)      |
 | `NOKW` | `4e4f4b57` | Nokia (GemTek ODM)      |

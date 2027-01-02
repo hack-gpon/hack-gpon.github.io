@@ -26,6 +26,8 @@ kernel: 3.16.0
 | Serial       | ✅ 115200 8-N-1 (Direct UID 0 root shell on v1.20)                                          |
 | Form Factor  | ONT                                                                                         |
 
+<OntDrawing name="tp-link-xz000-g7" />
+
 ::: info Note
 This ONT uses the Faraday/Galachip GC1601 chipset, which is relatively uncommon. The device uses a custom Galachip-specific SDK. Very little public documentation exists about this chipset.
 :::
@@ -36,6 +38,8 @@ On hardware revision **v1.20** (tested on build `0.8.0 3.0.0 v608e.0 Build 25092
 
 - **Format:** `TsPeLbN` + last 4 bytes of the LAN MAC address in uppercase hexadecimal.
 - **Example:** For LAN MAC `02:00:00:12:34:56`, the default password is `TsPeLbN00123456`.
+
+<OntPassword variant="tplink-xz000g7" />
 
 # Internal Photo
 

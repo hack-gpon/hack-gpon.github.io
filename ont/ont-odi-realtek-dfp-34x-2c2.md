@@ -9,6 +9,7 @@ redirect_from: /ont-luna-sdk-useful-commands, /luna-sdk-userful-commands, /ont-d
 uni: PPTP, VEIP
 pon: GPON, EPON
 epon: 1/1
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -20,7 +21,7 @@ epon: 1/1
 | Chipset      | [Realtek RTL9601D](/chipset-realtek-rtl960x) |
 | Flash        | 8 MB                              |
 | RAM          | 32 MB / 64 MB                     |
-| System       | Linux (Luna SDK 1.9)              |
+| System       | Linux 2.6.30.9 (Luna SDK 1.9)              |
 | SFP interfaces | HSGMII                                  |
 | Optics       | SC/UPC or SC/APC (depends on the variant) |
 | IP address   | 192.168.1.1                       |

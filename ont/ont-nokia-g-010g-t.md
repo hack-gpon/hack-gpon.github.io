@@ -4,6 +4,7 @@ has_children: false
 parent: Nokia
 alias: CIG G-97CP/G-97CU
 sdk: Realtek Luna SDK 1.9
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -17,7 +18,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset          | [Realtek RTL9601D](/chipset-realtek-rtl960x)                                   |
 | Flash            | 16MB                                                                           |
 | RAM              | 32MB                                                                           |
-| System           | Linux (Luna SDK 1.9.0)                                                         |
+| System           | Linux 2.6.30.9 (Luna SDK 1.9.0)                                                         |
 | 2.5GBaseT        | Yes                                                                            |
 | Optics           | SC/APC                                                                         |
 | IP address       | 192.168.100.1  (after a factory reset the ONT uses 10.89.42.157/16)            |
@@ -30,6 +31,8 @@ sdk: Realtek Luna SDK 1.9
 | Form Factor      | ONT                                                                            |
 
 <NokiaName name="G-010G-T" />
+
+<OntDrawing name="nokia-g-010g-t" />
 
 <ImageFigure file="q-010g-t_front.jpg" alt="Nokia G-010G-T Front" caption="Nokia G-010G-T Front" />
 <ImageFigure file="q-010g-t_back.jpg" alt="Nokia G-010G-T Back" caption="Nokia G-010G-T Back" />

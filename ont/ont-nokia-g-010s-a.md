@@ -99,15 +99,19 @@ Some USB TTL adapters label TX and RX pins the other way around: try to swap the
 
 ## List of software versions
 
-- 3FE46398AFGA95
-- 3FE46398AFGB89
-- 3FE46398BFGA06
-- 3FE46398BFGB18
-- 3FE46398BFIB36
-- 3FE46398BGCB22
-- 3FE47111AFGB89
-- 3FE47111BFHB32
-- 3FE46398HJJI05 (HJJ.I05p01, TELUS Canada, generated SSH password, see [Telus firmware](#telus-firmware-generated-ssh-password))
+| Image version  | Software version | Build date | Notes                                                                                              |
+| -------------- | ---------------- | ---------- | -------------------------------------------------------------------------------------------------- |
+| 3FE46398AFGA95 | AFG.A95p02       | 2017-03-28 |                                                                                                    |
+| 3FE46398BFGA06 | BFG.A06p02       | 2017-04-07 |                                                                                                    |
+| 3FE46398AFGB89 | AFG.B89p04       | 2017-06-30 |                                                                                                    |
+| 3FE47111AFGB89 | AFG.B89          | 2017-07-11 |                                                                                                    |
+| 3FE47111BFHB32 | BFH.B32p01       | 2018-02-07 |                                                                                                    |
+| 3FE46398BFGB18 | BFG.B18p01       | 2018-05-22 |                                                                                                    |
+| 3FE46398BFIB36 | BFI.B36p08       | 2018-07-06 |                                                                                                    |
+| 3FE46398BGCB22 | BGC.B22p03       | 2019-12-26 |                                                                                                    |
+| 3FE46398BGCB22 | BGC.B22          | 2021-01-25 |                                                                                                    |
+| 3FE46398HJJI05 | HJJ.I05p01       | 2022       | TELUS Canada, generated SSH password, see [Telus firmware](#telus-firmware-generated-ssh-password) |
+| 3FE47111AGAA92 |                  |            |                                                                                                    |
 
 See more info on: [Firmwares G-010S-A](https://github.com/hwti/G-010S-A#firmwares)
 
@@ -134,6 +138,8 @@ base64( sha256( 39 10 75 | V | "mp" | KEY ) )
 | `3FE46398HJJI05` | HJJ.I05p01       | `s954VSGvss+B`     | TELUS, 2022. Tested on a real stick    |
 | (any)            |                  | `SUGAR2A041`       | When `OperatorID` is `0000` or `9999`  |
 
+<OntPassword variant="nokia-g010sa-telus" script-lang="python">
+
 ```py
 #!/usr/bin/env python3
 # usage: g010sa_password.py 3FE46398HJJI05   (or just the 3 characters: JJI)
@@ -144,6 +150,8 @@ code = v[9:12] if len(v) > 3 else v
 digest = hashlib.sha256(bytes.fromhex("391075") + code.encode() + b"mp" + KEY).digest()
 print(base64.b64encode(digest).decode()[:12])
 ```
+
+</OntPassword>
 
 Once logged in, unlock the stick so the password stays `SUGAR2A041` and the other `ritool` fields can be changed (see [Enabling parameter modification](#enabling-parameter-modification)), then reboot:
 

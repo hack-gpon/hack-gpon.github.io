@@ -10,8 +10,11 @@ Do not flash the firmware of other sticks with the same chipset, like the [V-SOL
 | Version       | Stick                 | Notes                    |
 | ------------- | --------------------- | ------------------------ |
 | R4.2.104.033e | D-Link DPN-100 Rev C1 | Wind, has telnet enabled |
+| R4.2.104.035a | CIG G-97S             | Vendor ID `RSHF`         |
 | R4.2.104.039  | D-Link DPN-100 Rev C1 | Wind, no telnet access   |
 | R4.2.104.046  | Nokia G-010S-Q        | From its boot log        |
+| R4.2.104.049  | GO Fiber G-97S        | Vendor ID `DRCO`         |
+| R4.2.104.049  | GO Fiber GF25         | Vendor ID `GFBD`         |
 
 ## List of partitions
 
@@ -67,9 +70,13 @@ Two accounts are available, both running GponCLI as `uid=0(root)`:
 
 The telnet login prompt prints the exact serial string used, e.g. `sn [ALCLa1b2c3d4]`. Hash it to get the `ONTUSER` password:
 
+<OntPassword variant="cig-g97s" script-lang="bash">
+
 ```sh
 printf '%s' 'ALCLa1b2c3d4' | sha256sum
 ```
+
+</OntPassword>
 
 ### Step 4: Drop to root shell
 

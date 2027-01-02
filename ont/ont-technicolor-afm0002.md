@@ -3,7 +3,8 @@ title: Vantiva AFM0002 (formerly Technicolor AFM0002)
 has_children: false
 parent: Vantiva (formerly Technicolor)
 alias: HiSense LTE3415-SCA+
-sdk: Realtek Luna SDK 1.9
+sdk: Realtek Luna SDK 1.7
+kernel: 2.6.30.9
 ---
 
 # Hardware Specifications
@@ -17,7 +18,7 @@ sdk: Realtek Luna SDK 1.9
 | Chipset          | [Realtek RTL9601B](/chipset-realtek-rtl960x)    |
 | Flash            | 16MB                                            |
 | RAM              | 32MB                                            |
-| System           | Linux (Luna SDK 1.9)                            |
+| System           | Linux 2.6.30.9 (Luna SDK 1.7.1)                            |
 | SFP interfaces   | 1 Gbps only, no HSGMII                          |
 | Optics           | SC/APC                                          |
 | IP address       | 192.168.2.1 / 169.0.0.1                         |

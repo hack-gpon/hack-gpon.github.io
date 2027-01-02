@@ -6,6 +6,10 @@ on:
   push:
     branches: ["main"]
 
+  # Every week, to read again the data that come from other sites (Router Freedom)
+  schedule:
+    - cron: "23 4 * * 1"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 

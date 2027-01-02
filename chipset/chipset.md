@@ -14,9 +14,9 @@ See [Realtek RTL960x](/chipset-realtek-rtl960x). The RTL8290 is not a PON SoC, b
 
 <!--@partial: ./_partials/realtek.md-->
 
-## Cortina Access
+## Realtek RTL961x (formerly Cortina Access)
 
-See [Cortina Access](/chipset-cortina-access). Previously Cortina Systems and StorLink.
+See [Realtek RTL961x (formerly Cortina Access)](/chipset-cortina-access). Before Cortina Access the names were Cortina Systems and StorLink.
 
 <!--@partial: ./_partials/cortina.md-->
 
@@ -64,11 +64,14 @@ The continuation of EcoNet, see [MediaTek / EcoNet / Airoha](/chipset-econet).
 
 ## Other vendors
 
-| Chipset                                        | PON     | LAN speed | Notes            |
-| ---------------------------------------------- | ------- | --------- | ---------------- |
-| [Faraday / GalaChip GC1601](/chipset-galachip) | GPON    | 1 Gbps    | SFU and SFP ONTs |
-| Marvell 88F6601                                |         |           |                  |
-| [Zaram ZX300](/xgs/ont-zaram-zxos11npi)        | XGS-PON | 10 Gbps   | SFP+ sticks      |
+BroadLight is now part of Broadcom.
+
+| Chipset                                                    | PON        | LAN speed | Features                                                             |
+| ---------------------------------------------------------- | ---------- | --------- | -------------------------------------------------------------------- |
+| [BroadLight BL23570 (Lilac)](/ont-alcatel-lucent-i-240g-d) | GPON       | 1 Gbps    | MIPS 74Kc, 4 Gigabit LAN ports, POTS                                 |
+| [Faraday / GalaChip GC1601](/chipset-galachip)             | GPON, EPON | 1 Gbps    | ARM FA626TE at 533 MHz, 32 MB of RAM, 1 Gigabit port                 |
+| [Marvell 88F6601](/ont-mikrotik-sfponu)                    | GPON, EPON | 1 Gbps    | ARM CPU, 1 Gigabit port with internal PHY, 2 POTS channels[^88f6601] |
+| [Zaram ZX300](/xgs/ont-zaram-zxos11npi)                    | XGS-PON    | 10 Gbps   | SPARC LEON3, 64 MB of RAM, 10GBASE-R link for the SFP+ sticks        |
 
 # Families
 
@@ -94,3 +97,5 @@ The device pages link their family from the `Chipset` row of the "Hardware Speci
 ```
 
 The `Chipset` row holds only the chip; the operating system and the SDK (e.g. Luna SDK, Saturn SDK, OpenWrt) go in the `System` row.
+
+[^88f6601]: *Marvell Expands AVANTA Family With One-of-a-kind UPON Media Converter*, Marvell, 8 January 2013 https://www.marvell.com/company/newsroom/marvell-expands-avanta-family-with-one-of-a-kind-upon-media-converter.html

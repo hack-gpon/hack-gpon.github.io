@@ -26,6 +26,8 @@ epon: 1/1
 | Serial encoding |                                  |
 | Form Factor     | ONT                              |
 
+<OntDrawing name="zte-f401" />
+
 The ZTE F401 is a bridge type EPON ONT (1G-EPON, 1.25 Gbps symmetric, IEEE 802.3ah) with one 10/100/1000Base-T Ethernet port.
 
 ::: warning
