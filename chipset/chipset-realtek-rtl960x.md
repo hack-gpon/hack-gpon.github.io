@@ -15,13 +15,15 @@ The 2.5 Gbps chips became more common starting in 2020. Realtek offers an offici
 
 | Die                       | Names on the chip                     | CPU                          | Clock            | Ethernet                  | Linux of the stock firmwares |
 | ------------------------- | ------------------------------------- | ---------------------------- | ---------------- | ------------------------- | ---------------------------- |
-| [Apollo MP](#apollo-mp)   | RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607, RTL9607P | Lexra                        | up to 700 MHz    | 1 Gbps                    | 2.6.30                       |
+| [RTL9600](#rtl9600) "Apollo MP" | RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607, RTL9607P | Lexra                        | up to 700 MHz    | 1 Gbps                    | 2.6.30                       |
 | [RTL9601B](#rtl9601b)     | RTL9601B                              | Lexra, 1 core                | 100 MHz          | 1 Gbps                    | 2.6.30                       |
-| [RTL9602C](#rtl9602c)     | RTL9601C, RTL9601CI, RTL9601D, RTL9602C, RTL9602CP | Lexra RLX5281, 1 core | 112 to 625 MHz | 1 Gbps RJ45 with internal PHY, and SGMII/HSGMII up to 2.5 Gbps | 2.6.30, 3.18          |
+| [RTL9602C](#rtl9602c) "ApolloFE" | RTL9601C, RTL9601CI, RTL9601D, RTL9602C, RTL9602CP | Lexra RLX5281, 1 core | 112 to 625 MHz | 1 Gbps RJ45 with internal PHY, and SGMII/HSGMII up to 2.5 Gbps | 2.6.30, 3.18          |
 | [RTL9603CVD](#rtl9603cvd) | RTL9602C-VD, RTL9603C-VD, RTL9603CE-VD | MIPS interAptiv, 1 core, 2 VPEs | 1050 MHz     |                           | 4.4                          |
-| [RTL9607C](#rtl9607c)     | RTL9603C, RTL9603CE, RTL9603CP, RTL9603CT, RTL9603CW, RTL9606C, RTL9607C, RTL9607CP, RTL9607E, RTL9607EP, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 300 to 1150 MHz | 1 Gbps, optional 2.5 Gbps | 4.4, 5.10 |
+| [RTL9607C](#rtl9607c) "ApolloPro" | RTL9603C, RTL9603CE, RTL9603CP, RTL9603CT, RTL9603CW, RTL9606C, RTL9607C, RTL9607CP, RTL9607E, RTL9607EP, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 300 to 1150 MHz | 1 Gbps, optional 2.5 Gbps | 4.4, 5.10 |
 | [RTL9607F](#rtl9607f) "Elnath" | RTL9607F, RTL9607FS              | ARM Cortex-A55, 2 cores, 3 RISC-V PEs | 1.2 GHz | 1 Gbps, optional 2.5 Gbps | 5.10 |
 | [RTL8277C](/chipset-cortina-access#rtl8277c) "Taurus" | RTL9607DM, RTL9607DQ, RTL9607DS | ARM Cortex-A55, 4 cores | 1 to 1.2 GHz | 1 Gbps, optional 2.5 Gbps | 5.10 |
+
+The names in quotes are the code names used by Realtek. In the SDK[^rtk-names] the RTL9601B and the RTL9603CVD have only the number.
 
 The names can mislead:
 
@@ -57,9 +59,9 @@ RTL9601D-VA3
 
 The RTL9607F and the RTL8277C have the Cortina network engine and not the Luna one, and can be told from their chip ID: `0x6900` is the RTL9607F, `0x6706` the RTL8277C[^forum-elnath].
 
-# Apollo MP
+# RTL9600
 
-The first generation of the xPON chips, chip ID `0x96000001`[^rtk-chip]. The names are those of the list of Anime4000[^rtl960x-families]: RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607 and RTL9607P, all without the C of the later chips.
+The first generation of the xPON chips, which the SDK calls "RTL9600 series" and, by code name, "Apollo MP"[^rtk-names]; chip ID `0x96000001`[^rtk-chip]. The names are those of the list of Anime4000[^rtl960x-families]: RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607 and RTL9607P, all without the C of the later chips.
 
 - **CPU and software**: Lexra core; the [CIG G-97X2](/ont-cig-g-97x2), with an RTL9606 at 700 MHz, runs Linux 2.6.30.9 with the CIG build of Luna SDK 1.9.
 - **Ethernet**: 1 Gbps, up to 4 LAN ports.
@@ -84,9 +86,9 @@ The preliminary [datasheet of the RTL9601-CG](https://github.com/Anime4000/RTL96
 This is the first RTL9601, with 128 pins. The pins are not the same on the other variants: on the RTL9601CI, with 76 pins, the UART is on the pins 12 (TX) and 13 (RX), see [UFiber UF-Instant](/ont-ufiber-uf-instant#serial).
 :::
 
-## Apollo MP devices
+## RTL9600 devices
 
-<ChipsetDevices die="Apollo MP" />
+<ChipsetDevices die="RTL9600" />
 
 # RTL9601B
 
@@ -111,7 +113,7 @@ The first generation of the GPON SFP sticks, used in box ONTs too, chip ID `0x96
 
 # RTL9602C
 
-The die of most GPON sticks and SFU ONTs, chip ID `0x96030002`, with the driver `dal_rtl9602c`. The Realtek tools list the RTL9601C and the RTL9601D as its subtypes, stored in the eFuse of the chip[^rtl9602c-die]:
+The die of most GPON sticks and SFU ONTs, code name "ApolloFE"[^rtk-names], chip ID `0x96030002`, with the driver `dal_rtl9602c`. The Realtek tools list the RTL9601C and the RTL9601D as its subtypes, stored in the eFuse of the chip[^rtl9602c-die]:
 
 | Chip                | Clock                         | RAM         | Used in                                                         |
 | ------------------- | ----------------------------- | ----------- | --------------------------------------------------------------- |
@@ -331,6 +333,7 @@ If the upload is slow only to the far servers the cause is usually the small buf
 <ChipsetFirmwares />
 
 [^rtl960x]: *Hacking RTL960x*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x
+[^rtk-names]: `Compiler_Flag`, `mac_probe.c` and the `rtk_rg_acl_apolloFE` and `rtk_rg_apolloPro` files of the Realtek SDK, `drivers/net/ethernet/realtek/rtl86900`, jameywine/GPL-for-GP3000 at 5090fbc https://github.com/jameywine/GPL-for-GP3000/tree/5090fbcb6ba743dd7b1314811ef557bad0460147/linux-5.10.x/drivers/net/ethernet/realtek/rtl86900
 [^wikidevi-soc]: *Realtek/SoC*, WikiDevi https://wikidevi.wi-cat.ru/Realtek/SoC
 [^odi-identity]: *The die and the marketed part number are different names for the same chip*, AndreZiviani/odi-oss at 5d93cee https://github.com/AndreZiviani/odi-oss/blob/5d93ceed25865fc870985a5db42cec2c7aa6bc59/docs/kb/rtl9602c-chip-identity.md
 [^forum-elnath]: Post 9 of *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848/9

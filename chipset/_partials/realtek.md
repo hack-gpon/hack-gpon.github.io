@@ -1,6 +1,6 @@
 | Die                                               | Chipset              | PON        | LAN speed | Notes                                                            |
 | ------------------------------------------------- | -------------------- | ---------- | --------- | ---------------------------------------------------------------- |
-| [Apollo MP](/chipset-realtek-rtl960x#apollo-mp)   | RTL9606              | GPON       | 1 Gbps    | ONTs with 4 LAN ports                                            |
+| [RTL9600](/chipset-realtek-rtl960x#rtl9600)       | RTL9606              | GPON       | 1 Gbps    | ONTs with 4 LAN ports                                            |
 | [RTL9601B](/chipset-realtek-rtl960x#rtl9601b)     | RTL9601B             | GPON, EPON | 1 Gbps    | SFU and SFP ONTs, End Of Life                                    |
 | [RTL9602C](/chipset-realtek-rtl960x#rtl9602c)     | RTL9601C, RTL9601CI  | GPON, EPON | 2.5 Gbps  | SFU and SFP ONTs, 2.5 Gbps only with some firmwares, End Of Life |
 | [RTL9602C](/chipset-realtek-rtl960x#rtl9602c)     | RTL9601D             | GPON, EPON | 2.5 Gbps  | SFU and SFP ONTs                                                 |

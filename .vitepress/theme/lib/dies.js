@@ -11,7 +11,7 @@ const dies = [
   ['RTL9607C', /9607[CE]|9606C|9603C|8198D/i],
   ['RTL9602C', /9601[CD]|9602C/i],
   ['RTL9601B', /9601B/i],
-  ['Apollo MP', /960[1-9](?![A-Z0-9])|9602B|9607P/i]
+  ['RTL9600', /960[1-9](?![A-Z0-9])|9602B|9607P/i]
 ]
 
 /** Die of the chip, or "unknown" when the name does not tell it. */
