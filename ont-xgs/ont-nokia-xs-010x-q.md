@@ -37,6 +37,10 @@ kernel: 4.4
 
 <OntDrawing name="nokia-xs-010x-q" />
 
+## Firmware
+
+<FirmwareList />
+
 ## Default credentials
 
 | Service | Username  | Password | Notes                                                       |

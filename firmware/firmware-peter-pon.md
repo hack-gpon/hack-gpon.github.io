@@ -175,7 +175,7 @@ These forks are not part of Peter-Pon and are not supported by the project: repo
 
 | Fork | Adds | Page |
 | --- | --- | --- |
-| [OpenWrt-Ponstick](https://github.com/wackejohn/OpenWrt-Ponstick) | Port to the MaxLinear PRX126 XGS-PON sticks, TR-069, VoIP, IPTV relay, Simplified Chinese | [OpenWrt-Ponstick](/firmware-openwrt-ponstick) |
+| [OpenWrt-Ponstick](https://github.com/wackejohn/OpenWrt-Ponstick) | Ports to the MaxLinear PRX126 XGS-PON sticks and to the Nokia XS-010S-Q and XS-010X-Q, TR-069, VoIP, IPTV relay, Simplified Chinese | [OpenWrt-Ponstick](/firmware-openwrt-ponstick) |
 
 # List of software versions
 
