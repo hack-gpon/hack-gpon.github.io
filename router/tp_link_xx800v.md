@@ -32,6 +32,8 @@ pon: GPON, EPON
 | Serial encoding | 8-N-1                                                    |
 | Form Factor     | CPE with ONT                                             |
 
+<OntDrawing name="tp-link-xx800v" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset  |

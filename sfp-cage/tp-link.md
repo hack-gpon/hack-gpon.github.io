@@ -19,6 +19,12 @@ has_children: false
 | SGMII    | ✅                | ✅          |                                               |                              |                                        |
 | Type     | Router           | VPN Router | Router                                        | Router                       | Router                                 |
 
+<div class="device-row">
+<OntDrawing name="tp-link-vx830v" />
+<OntDrawing name="tp-link-vx800v" />
+<OntDrawing name="tp-link-vb430v" />
+</div>
+
 On the VX800v the SFP port and the 2.5GbE WAN/LAN port are independent: they can be used at the same time.
 
 # Wi-Fi

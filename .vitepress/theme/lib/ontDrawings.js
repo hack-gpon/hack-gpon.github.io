@@ -3,39 +3,8 @@
  * devices that have it. The drawings follow photos and datasheets, but the sizes are not exact.
  */
 import { deviceColors, escape } from './sfpDrawings.js'
-
-const rect = (x, y, w, h, c = '', rx = 4) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${c}"/>`
-const path = (d, c = '') => `<path d="${d}" class="${c}"/>`
-const circle = (x, y, r, c = '') => `<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`
-const write = (x, y, size, text, c = '') => `<text x="${x}" y="${y}" font-size="${size}" class="${c}">${escape(text)}</text>`
-const times = (n, draw) => Array.from({ length: n }, (_, i) => draw(i)).join('')
-/** A grid of things that starts at x, y. */
-const grid = (x, y, columns, rows, dx, dy, draw) => times(rows, (j) => times(columns, (i) => draw(x + i * dx, y + j * dy, i, j)))
-const dots = (x, y, columns, rows, d = 14, r = 3) => grid(x, y, columns, rows, d, d, (a, b) => circle(a, b, r, 'ink'))
-
-// ---- ports: width, and drawing in a space that starts at 0 and has its centre at y = 0
-const rj = (color = 'metal', label = 'LAN') => ({ w: 54, label, svg: rect(0, -20, 54, 40, color) + path('M8 13V-5H17V-12H37V-5H46V13z', 'hole') })
-const rj11 = (label) => ({ w: 40, label, svg: rect(0, -17, 40, 34, 'metal') + path('M7 10V-4H14V-10H26V-4H33V10z', 'hole') })
-/** SC connector, vertical or horizontal. */
-const pon = (color = 'green', upright = false) =>
-  upright ? { w: 38, label: 'PON', svg: rect(0, -22, 38, 44, color) + rect(9, -13, 20, 26, 'metal', 2) } : { w: 48, label: 'PON', svg: rect(0, -18, 48, 36, color) + rect(11, -10, 26, 20, 'metal', 2) }
-const power = (label = 'Power') => ({ w: 34, label, svg: rect(0, -17, 34, 34, 'metal') + circle(17, 0, 5, 'ink') })
-/** Power connector with 8 pins. */
-const power8 = { w: 46, label: 'Power', svg: rect(2, -15, 42, 30, 'hole') + path('M2 0H44M16 -15V15M30 -15V15') }
-/** Opening for the fibre, when the connector is inside the case. */
-const slot = { w: 40, label: 'PON', svg: path('M40 -8H14a9 9 0 1 0 0 16H24L40 2', 'hole') }
-const button = (color = 'metal') => ({ w: 30, label: 'On/Off', svg: circle(15, 0, 14, color) + circle(15, 0, 8) })
-const reset = { w: 10, label: '', svg: circle(5, 0, 4, 'ink') }
-/** Empty cage for an SFP. */
-const sfp = (label) => ({ w: 62, label, svg: rect(0, -16, 62, 32, 'metal') + rect(7, -9, 48, 18, 'hole', 2) })
-const usb = { w: 32, label: 'Power', svg: rect(0, -7, 32, 14, 'metal', 6) + path('M8 0H24') }
-/** Ports one next to the other, with one label. */
-const row = (label, ...ports) => {
-  let w = 0
-  const svg = ports.map((p) => `<g transform="translate(${(w += p.w) - p.w} 0)">${p.svg}</g>`).join('')
-  return { w, label, svg }
-}
-const space = (w) => ({ w, label: '', svg: '' })
+import { rect, path, circle, write, times, grid, dots, rj, rj11, pon, power, power8, slot, button, reset, sfp, usb, row, space } from './deviceParts.js'
+import { routerCases, routers } from './routerDrawings.js'
 
 const PON4 = ['Power', 'Alarm', 'PON', 'LAN']
 const CALIX4 = ['Power', 'Broadband', 'Service', 'Ethernet']
@@ -259,6 +228,9 @@ export const onts = {
   'zyxel-pmg5318': { box: 'zyxelWide', title: 'Zyxel PMG5318' }
 }
 
+const devices = { ...onts, ...routers }
+const boxes = { ...cases, ...routerCases }
+
 /** The lights, with their names. The one of the alarm is off. */
 function lights(names, [edge, distance], { w, h, gap = 54, center, tilt }) {
   const upright = edge === 'left' || edge === 'right'
@@ -305,16 +277,16 @@ function portSide(box, ports) {
 
 /** The views one below the other, and the space that they take. */
 function stack(name) {
-  const device = onts[name]
+  const device = devices[name]
   if (!device) throw new Error(`There is no drawing of ${name}`)
-  const box = cases[device.box]
+  const box = boxes[device.box]
   const options = device.options ?? []
   const { w, h } = box
   const logo = device.logo ?? box.logo
   const ports = box.ports?.(...options)
-  let content = box.top(w, h) + (box.extra?.() ?? '') + lights(typeof box.leds === 'function' ? box.leds(...options) : box.leds, box.at, box) + (logo ? write(...logo.slice(1), logo[0]) : '')
+  let content = box.top(w, h, ...options) + (box.extra?.() ?? '') + lights(typeof box.leds === 'function' ? box.leds(...options) : box.leds, box.at, box) + (logo ? write(...logo.slice(1), logo[0]) : '')
   if (ports) content += `<g transform="translate(0 ${h + GAP})">${portSide(box, ports)}</g>`
-  return { content, ports: !!ports, width: w, height: ports ? h + GAP + box.side + 26 : h }
+  return { content, view: box.view ?? (ports ? 'top and side of the ports' : 'top'), width: w, height: ports ? h + GAP + box.side + 26 : h }
 }
 
 const paint = (c) => `
@@ -334,7 +306,7 @@ const paint = (c) => `
 .ont-drawing .wave{stroke-width:6}
 .ont-drawing .cable{stroke-width:8}`
 
-export const ontCaption = (name) => `${onts[name].title}: top${stack(name).ports ? ' and side of the ports' : ''}`
+export const ontCaption = (name) => `${devices[name].title}: ${stack(name).view}`
 
 /** The drawing for a page, with the same CSS variables as the one of the SFP sticks. */
 export function ontDrawing(name) {
@@ -343,7 +315,9 @@ export function ontDrawing(name) {
 }
 
 /** Drawing used by a page, if there is one. */
-export const pageOnt = (source) => /<OntDrawing\b[^>]*?\sname="([^"]+)"/.exec(source)?.[1]
+export const pageOnt = (source) => pageOnts(source)[0]
+/** All the drawings of a page with more devices. */
+export const pageOnts = (source) => [...source.matchAll(/<OntDrawing\b[^>]*?\sname="([^"]+)"/g)].map((m) => m[1])
 
 /** The drawing in an area of an image, with the colours of `ontStyle`. */
 export function ontGroup(name, area) {

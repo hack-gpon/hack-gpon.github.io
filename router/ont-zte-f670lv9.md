@@ -29,6 +29,8 @@ The ZTE ZXHN F670L is an AC1200 dual-band Wi-Fi 5 (802.11ac) GPON optical networ
 | Optics          | SC/APC                                          |
 | Form Factor     | ONT HGU                                         |
 
+<OntDrawing name="zte-f670lv9" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset          |

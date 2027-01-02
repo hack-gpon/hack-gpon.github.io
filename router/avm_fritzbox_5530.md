@@ -32,6 +32,8 @@ pon: GPON, XGS-PON
 | Serial encoding | 8-N-1                                                                    |
 | Form Factor     | CPE with SFP w/o MAC support                                             |
 
+<OntDrawing name="avm-fritzbox-5530" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset              |

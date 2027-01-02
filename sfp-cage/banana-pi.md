@@ -18,6 +18,11 @@ has_children: false
 | Type         | Router               | Router               | Router               |
 | Open source firmware | [OpenWrt](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r3) | [OpenWrt](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r4) | [OpenWrt](https://firmware-selector.openwrt.org/?version=SNAPSHOT&target=mediatek%2Ffilogic&id=bananapi_bpi-r4-poe) |
 
+<div class="device-row">
+<OntDrawing name="banana-pi-r3" />
+<OntDrawing name="banana-pi-r4" />
+</div>
+
 # Wi-Fi
 
 | Model                       | Band    | Standard           | MIMO | Max PHY rate | Chipset                       |

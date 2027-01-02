@@ -34,6 +34,8 @@ epon: 10/1
 | Serial encoding  | 8-N-1                                                                              |
 | Form Factor      | CPE with SFP w/o MAC support                                                       |
 
+<OntDrawing name="free-box-pop" />
+
 # Wi-Fi
 
 | Version          | Band    | Standard           | MIMO | Max PHY rate | Chipset |

@@ -17,4 +17,6 @@ alias:
 | SGMII    | ✅ (only if eth is 1 Gbps)   |
 | Type     | Media Converter              |
 
+<OntDrawing name="digitus-dn-82211" />
+
 - [Come avere i 2.5 Gbps su un unico dispositivo senza il Fastgate](https://forum.fibra.click/d/17836-come-avere-i-25-gbps-su-un-unico-dispositivo-senza-il-fastgate)

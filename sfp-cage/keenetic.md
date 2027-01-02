@@ -24,6 +24,8 @@ alias: Keenetic Hero (KN-1013)
 | Power    | 12 V, 3 A                     |
 | Type     | Router                        |
 
+<OntDrawing name="keenetic-hero" />
+
 # Wi-Fi
 
 | Band    | Standard           | MIMO | Max PHY rate | Chipset         |
