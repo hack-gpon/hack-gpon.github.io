@@ -22,6 +22,7 @@ import { expandPartials } from './partials'
 import { eponSpeeds, documentedSettings, moduleAccess, moduleSpeed, defaultUni, parseUni, settingIds } from './theme/lib/ontFinder.js'
 import { ethernetSpeed, isSfpModule, knownText, manufacturer, memorySize, opticalConnector } from './theme/lib/modules.js'
 import { firmwareLinks, variantFirmwares } from './theme/lib/openFirmware.js'
+import { ponChipsets } from './theme/lib/chipsets.js'
 import { parseWifi, wifiDeviceName, wifiSummary } from './theme/lib/wifi.js'
 
 export const root = path.resolve(__dirname, '..')
@@ -509,7 +510,7 @@ for (const page of pages) {
       const text = cellText(cell)
       if (text && text !== '-' && !/^unknown$/i.test(text)) chips.push({ model: text })
     }
-    for (const [, label, target] of cell.matchAll(/\[([^\]]+)\]\((\/chipset-[^)#]*)\)/g)) {
+    for (const [, label, target] of cell.matchAll(/\[([^\]]+)\]\((\/chipset-[^)#]*)(?:#[^)]*)?\)/g)) {
       const url = resolvePageUrl(target)
       const devices = url && chipsetDevices.get(url)
       if (!devices) throw new Error(`[chipset] ${page.file}: the chipset page ${target} does not exist`)
@@ -599,6 +600,10 @@ export const chipsets: Chipset[] = chipsetPages
       .sort((a, b) => typeOrder.indexOf(a.type) - typeOrder.indexOf(b.type) || a.title.localeCompare(b.title))
   }))
   .sort((a, b) => a.title.localeCompare(b.title))
+
+/** Number of PON chipsets in the tables of the Chipsets page, for the home page. */
+const chipsetIndex = path.join(root, 'chipset/chipset.md')
+export const ponChipsetCount = ponChipsets(expandPartials(fs.readFileSync(chipsetIndex, 'utf8'), chipsetIndex)).length
 
 /**
  * Software of the devices, from the front matter of the device pages:
