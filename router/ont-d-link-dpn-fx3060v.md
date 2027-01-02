@@ -13,7 +13,7 @@ pon: GPON
 | Vendor/Brand    | D-LINK                                                                           |
 | Model           | DPN-FX3060V                                                                      |
 | ISP             | Telekom Malaysia (Unifi)                                                         |
-| Chipset         | [Realtek RTL9607DQ](/chipset-realtek-rtl960x#rtl8277c)                           |
+| Chipset         | [Realtek RTL9607DQ](/chipset-cortina-access#rtl8277c)                            |
 | CPU             | 4× ARM Cortex-A55                                                                |
 | CPU Clock       | 1 GHz                                                                            |
 | Flash           | 256 MB SPI-NAND                                                                  |

@@ -7,6 +7,11 @@ The Realtek RTL960x xPON SoCs[^rtl960x], for SFP sticks, SFU ONTs, HGUs and rout
 
 Realtek sells the same piece of silicon, the *die*, under several names: one per market, package or set of enabled features. What matters for a firmware is the die, not the name printed on the chip, so this page is ordered by die.
 
+This page is about the dies with the Luna network engine. The others have the Cortina one and are in [Realtek RTL961x (formerly Cortina Access)](/chipset-cortina-access):
+
+- [RTL8277C "Taurus"](/chipset-cortina-access#rtl8277c): RTL9607DM, RTL9607DQ, RTL9607DS, RTL9615C, RTL9617C, RTL9617CM, RTL9619, RTL9619C, RTL8198XB and RTL8198XBL;
+- [RTL9607F "Elnath"](/chipset-cortina-access#rtl9607f): RTL9607F and RTL9607FS.
+
 The 2.5 Gbps chips became more common starting in 2020. Realtek offers an official SDK, the Luna SDK, which manages the queues very well, but not all the devices with these chips use it.
 
 # Dies
@@ -15,11 +20,9 @@ The 2.5 Gbps chips became more common starting in 2020. Realtek offers an offici
 | ------------------------- | ------------------------------------- | ---------------------------- | ---------------- | ------------------------- | ---------------------------- |
 | [Apollo MP](#apollo-mp)   | RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607, RTL9607P | Lexra                        | up to 700 MHz    | 1 Gbps                    | 2.6.30                       |
 | [RTL9601B](#rtl9601b)     | RTL9601B                              | Lexra, 1 core                | 100 MHz          | 1 Gbps                    | 2.6.30                       |
-| [RTL9602C](#rtl9602c)     | RTL9601C, RTL9601CI, RTL9601D, RTL9602C, RTL9602CP | Lexra RLX5281, 1 core | 112 to 625 MHz | 1 Gbps, 2.5 Gbps over HSGMII | 2.6.30, 3.18          |
+| [RTL9602C](#rtl9602c)     | RTL9601C, RTL9601CI, RTL9601D, RTL9602C, RTL9602CP | Lexra RLX5281, 1 core | 112 to 625 MHz | 1 Gbps RJ45 with internal PHY, and SGMII/HSGMII up to 2.5 Gbps | 2.6.30, 3.18          |
 | [RTL9603CVD](#rtl9603cvd) | RTL9602C-VD, RTL9603C-VD, RTL9603CE-VD | MIPS interAptiv, 1 core, 2 VPEs | 1050 MHz     |                           | 4.4                          |
 | [RTL9607C](#rtl9607c)     | RTL9603C, RTL9603CE, RTL9603CP, RTL9603CT, RTL9603CW, RTL9606C, RTL9607C, RTL9607CP, RTL9607E, RTL9607EP, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 300 to 1150 MHz | 1 Gbps, optional 2.5 Gbps | 4.4, 5.10 |
-| [RTL8277C](#rtl8277c) "Taurus" | RTL9607DM, RTL9607DQ, RTL9607DS, RTL9615C, RTL9617C, RTL9617CM, RTL9619, RTL9619C, RTL8198XB, RTL8198XBL | ARM Cortex-A55, 4 cores | 1 to 1.2 GHz | 1 Gbps, optional 2.5 Gbps, 10 Gbps on the XG(S)-PON ones | 5.10 |
-| [RTL9607F](#rtl9607f) "Elnath" | RTL9607F, RTL9607FS              | ARM Cortex-A55, 2 cores, 3 RISC-V PEs | 1.2 GHz | 1 Gbps, optional 2.5 Gbps | 5.10                         |
 
 The names can mislead:
 
@@ -53,7 +56,7 @@ Chip probe result : RTL9602C (ID = 0x96030002)
 RTL9601D-VA3
 ```
 
-The SoCs with the Cortina network engine can be told from their chip ID: `0x6706` is the RTL8277C, `0x6900` the RTL9607F[^forum-elnath].
+The SoCs with the [Cortina network engine](/chipset-cortina-access) can be told from their chip ID: `0x6706` is the RTL8277C, `0x6900` the RTL9607F[^forum-elnath].
 
 # Apollo MP
 
@@ -148,7 +151,11 @@ The older firmwares know fewer names: the one of the [UF-Instant](/ont-ufiber-uf
 - **Memory**: DDR2 at 325 MHz inside the package.
   - RTL9601C and RTL9601CI: 32 MB on the CIG, D-Link and Vantiva/LEOX sticks, 64 MB on the UF-Instant, V-SOL V2801F, T&W TWCGPON657 and CarlitoxxPro sticks.
   - RTL9601D: 32 MB on most boards, 64 MB on the Wave Fiber ONU, the V-SOL V2802RH and some ODI DFP-34X-2C2.
-- **Ethernet**: a built-in Gigabit PHY, and 2.5 Gbps over HSGMII: straight to the host on the SFP sticks, through an external 2.5G PHY (Realtek RTL8221B or RTL8226B) on the box ONTs. Some ONTs have only the Gigabit port, such as the [Innbox G23+](/ont-iskratel-innbox-g23-plus/), with the [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) marked `GP601R-V3 R1V1`, and the [Nokia G-010G-R](/ont-nokia-g-010g-r), whose stock firmware picks the built-in PHY from the board type (the G-010G-T, same firmware, uses its RTL8221B instead).
+- **Ethernet**: two separate ports.
+  - A direct 10/100/1000 RJ45 port, with the PHY inside the chip.
+  - An SGMII/HSGMII link (1 or 2.5 Gbps), which goes straight to the host on the SFP sticks, and to an external 2.5G PHY (Realtek RTL8221B or RTL8226B) on the box ONTs.
+
+  A board can use only one of them. The RJ45 port is used, for example, by the [Innbox G23+](/ont-iskratel-innbox-g23-plus/), with the [PCB](/assets/img/innbox-g23-plus/pcb-reverse-side.jpg) marked `GP601R-V3 R1V1`, and the [Nokia G-010G-R](/ont-nokia-g-010g-r), whose stock firmware picks the built-in PHY from the board type (the G-010G-T, same firmware, uses its RTL8221B instead).
 - **Laser TX disable**: on several boards SoC GPIO 13 is the TX disable line of the optics, active high (high means no light): [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2)[^odi-gpio13], [Ubiquiti Wave Fiber ONU](/ont-ufiber-wave-fiber-onu)[^reefos-gpio13], and the CIG boards ([CIG G-97CP](/ont-cig-g-97cp), [ZTE F6005](/ont-zte-f6005), [Nokia G-010G-T](/ont-nokia-g-010g-t)), whose stock GPON driver drives GPIO 13 low to turn the laser on.
 - **Block diagrams**: [ODI Realtek DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#architecture) (SFP stick), [CIG G-97CP](/ont-cig-g-97cp#architecture) / [ZTE F6005](/ont-zte-f6005#architecture) / [Nokia G-010G-T](/ont-nokia-g-010g-t#architecture) (box ONT with Semtech GN25L95 and RTL8221B) and [TP-Link XZ005-G6](/ont-tplink-xz005-g6#architecture) (box ONT with UX3320S BOSA and RTL8221B). For the RTL9601CI on the HiSense LTE3415-SH+ board see [Vantiva AFM0003](/ont-technicolor-afm0003#architecture).
 
@@ -165,7 +172,7 @@ The older firmwares know fewer names: the one of the [UF-Instant](/ont-ufiber-uf
 
 The useful commands for the sticks running the Luna SDK are in each device page, e.g. [ODI DFP-34X-2C2](/ont-odi-realtek-dfp-34x-2c2#gpon-onu-status).
 
-Community guides for the RTL960x based sticks and ONTs (OMCI cloning, flash variables, 4-port emulation, 2.5G compatibility, firmwares and key generators): [Hacking RTL960x](https://github.com/Anime4000/RTL960x) by Anime4000 and its [forum](https://pururin.moe/viewtopic.php?t=7), and the [Hacking RTL960x your ISP Fiber](https://github.com/fernandothx/Hacking-RTL960x-your-ISP-Fiber) fork. The XGS-PON sticks based on the Realtek/Cortina CA8271x are documented in [CA8271x](https://github.com/YuukiJapanTech/CA8271x), see [Cortina Access](/chipset-cortina-access).
+Community guides for the RTL960x based sticks and ONTs (OMCI cloning, flash variables, 4-port emulation, 2.5G compatibility, firmwares and key generators): [Hacking RTL960x](https://github.com/Anime4000/RTL960x) by Anime4000 and its [forum](https://pururin.moe/viewtopic.php?t=7), and the [Hacking RTL960x your ISP Fiber](https://github.com/fernandothx/Hacking-RTL960x-your-ISP-Fiber) fork. The XGS-PON sticks based on the Realtek/Cortina CA8271x are documented in [CA8271x](https://github.com/YuukiJapanTech/CA8271x), see [Realtek RTL961x (formerly Cortina Access)](/chipset-cortina-access).
 
 ## RTL9602C stock firmwares
 
@@ -250,64 +257,6 @@ All with an SMP kernel built with the Realtek MSDK. There is no open firmware fo
 
 <ChipsetDevices die="RTL9607C" />
 
-# RTL8277C
-
-The Cortina Access CA8277C, code name "Taurus", chip ID `0x6706`[^forum-elnath], with the network engine of the [Cortina Access](/chipset-cortina-access) SoCs. It is sold under several names, for GPON, for XG(S)-PON and for routers without PON.
-
-## RTL8277C subtypes
-
-The `diag` tool of the stock firmware of the [Zyxel PX5311-R0](/ont-zyxel-px5311-r0) recognizes a single chip, RTL8277C (`0x8277C000`), and then prints its subtype[^regen]; the Realtek SDK lists a few more[^rtk-sdk]:
-
-| Subtype | Name      | PON                   |
-| ------- | --------- | --------------------- |
-| `0x4d2` | RTL8277C  |                       |
-| `0x040` | RTL9607DQ | GPON, EPON            |
-| `0x210` | RTL9607DM | GPON, EPON            |
-| `0x220` | RTL9607DS | GPON, EPON            |
-| `0x010` | RTL9617C  | XG(S)-PON, 10G-EPON   |
-| `0x030` | RTL9615C  | XG(S)-PON, 10G-EPON   |
-| `0x100` | RTL9619   | XG(S)-PON, 10G-EPON   |
-| `0x110` | RTL9619C  | XG(S)-PON, 10G-EPON   |
-| `0x240` | RTL9617CM (RTL9607CM in `diag`) | |
-| `0x080` | RTL8198XB  |                      |
-| `0x280` | RTL8198XBL |                      |
-
-The PON column comes from the Realtek numbering, not from `diag`: the RTL960x are the GPON and EPON chips, the RTL961x the XG(S)-PON and 10G-EPON ones, such as the [RTL9615C](/chipset-cortina-access). Where the column is empty the PON is not known; the chip `0x240` has two names.
-
-This is why the sources name the chip of the PX5311-R0 in different ways: RTL9607DQ[^forum-taurus], RTL9617C[^ap-gist] or RTL9607C[^regen] (the last one is a different die, with a MIPS CPU). The PX5311-R0 is a GPON ONT, so RTL9607DQ is the name that fits.
-
-## RTL8277C hardware
-
-From the stock firmware of the PX5311-R0:
-
-- **CPU**: four ARM Cortex-A55, up to 1.2 GHz. The clock can be set from 400 to 1200 MHz, and some firmwares keep it at 1 GHz[^openxpon-g01].
-- **Boot chain**: U-Boot "Taurus 2020.01", which boots a FIT image with `bootm`[^forum].
-- **Addresses**: UART at `0xf43291b0`, GPIO at `0xf43292c0`, thermal sensor at `0xf4320264`. The RTL9607F has the UART at `0xf43291c0`.
-- **Software**: Linux 5.10.138; the device tree is `compatible = "realtek,taurus"`, and the hardware NAT module is `fc_8277c.ko`.
-
-The [D-Link DPN-FX3060V](/router/ont-d-link-dpn-fx3060v) is another RTL9607DQ router, with the CPU at 1 GHz, 256 MB of SPI-NAND and Linux 5.10.70. Its revision A1 has only Gigabit ports, while the B1 adds an RTL8221B for the 2.5 Gbps port.
-
-The die is not only in the ONTs: the HSGQ G01 is a small GPON OLT with an RTL8277C, one GPON port, four Gigabit ports and a 10G SFP+ port[^openxpon-g01].
-
-## RTL8277C devices
-
-<ChipsetDevices die="RTL8277C" />
-
-# RTL9607F
-
-An ARM SoC with the Cortina Access network engine (see [Cortina Access](/chipset-cortina-access)), as the RTL8277C, and not the Luna one of the older chips. Its code name is "Elnath"; it is not the "Taurus" of the [RTL8277C](#rtl8277c), which has several register blocks at other offsets (QM table, NI_HV/MCE, ARB tables)[^forum-elnath]. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus] and on the Aidata WR854GVR router[^forum-elnath]:
-
-- **SoC**: "Elnath", chip ID `0x6900`, revision 67; the stock Linux of the PX5311-R1 drives it as a Cortina `ca_soc`.
-- **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), with a clock that can go down to 500 MHz[^openxpon-x400axf], plus three RISC-V packet engines (PE) at 800 MHz for the network offload[^forum-elnath].
-- **Boot chain**: BL1 v1.5 `ELNATH_TAPEOUT_1_0` in ROM, BL2/BL31 TF-A v1.5, U-Boot 2022.10 "Elnath-SoC", which boots a FIT image with `bootm`[^forum-elnath].
-- **Memory and flash**: 512 MB, 512 MB SPI-NAND (Micron MT29F4G01ABAFD) with the system in UBI, A/B slots, a `pon_info` partition with the GPON optical calibration and a `mrd` partition with MACs and serial number.
-- **Other**: USB 3.0 and USB 2.0, a Cortina thermal sensor, two UARTs at 115200.
-- **Software**: the [Nokia G-010G-D](/ont-nokia-g-010g-d) (RTL9607FS) runs the Realtek Unified SDK 2.2.0; the WR854GVR runs Linux 5.10.70[^forum-elnath].
-
-## RTL9607F devices
-
-<ChipsetDevices die="RTL9607F" />
-
 # Devices with an unknown die
 
 <ChipsetDevices die="unknown" />
@@ -386,10 +335,3 @@ If the upload is slow only to the far servers the cause is usually the small buf
 [^openwrt-20064]: *realtek: add a new subtarget rtl9607c/rtl8198d with basic support*, openwrt/openwrt#20064 https://github.com/openwrt/openwrt/pull/20064
 [^uboot-rtl9607c]: *RTL9607Cv2 U-Boot*, martiancomputer/uboot-rtl9607c at 833adc8 https://github.com/martiancomputer/uboot-rtl9607c/tree/833adc8fe6299f809da6681c98c8b599490ce6c9
 [^rtl9607c-dumps]: *rtl9607c-router-dumps*, ProMix0/rtl9607c-router-dumps at c4d6840 https://github.com/ProMix0/rtl9607c-router-dumps/tree/c4d6840e7f6e20fbd710f2830070e4a787c30b34
-[^regen]: *Airtel AOT5221ZY (Zyxel PX5311-R0) Reverse Engineering & Unlock Toolkit*, REGEN-HALOGEN at bb88358 https://github.com/REGEN-HALOGEN/Airtel-Fiber-Zyxel-AOT5221ZY-router-Reverse-Engineering/tree/bb88358bb5416f6e1016239ec00fc802404b4d57
-[^forum-taurus]: Post 11 of *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848/11
-[^ap-gist]: *How to Turn the Airtel AOT5221ZY (Zyxel PX5311-R0) into a Rock-Solid Wi-Fi 6 Access Point*, adrijshikhar https://gist.github.com/adrijshikhar/6243fc1071990022e3b6e351d9530c21
-[^openxpon-g01]: *RTL8277C HSGQ G01, Certificate of conformance*, OpenXpon, 1 January 2027 https://openxpon.confiabits.com/RTL8277C/HSGQ/G01/certificate.pdf, and the list of the OLTs in https://openxpon.confiabits.com/
-[^forum]: *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848
-[^openwrt-plus]: *docs/HARDWARE.md*, anxkhn/openwrt-plus at 680b086 https://github.com/anxkhn/openwrt-plus/blob/680b0865064c4541f53e2e7bb74cf5046b2da04c/docs/HARDWARE.md
-[^openxpon-x400axf]: *RTL9607F HSGQ X400AXF, Certificate of conformance*, OpenXpon https://openxpon.confiabits.com/RTL9607F/HSGQ/X400AXF/certificate.pdf

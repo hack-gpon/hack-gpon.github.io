@@ -2,11 +2,11 @@
 import { useData, withBase } from 'vitepress'
 import { computed } from 'vue'
 import type { Chipset } from '../lib/firmware'
-import { realtekDie } from '../lib/realtekDies.js'
+import { chipDie } from '../lib/dies.js'
 
 /**
  * Devices of the current chipset family page, from the `Chipset` row of their specifications.
- * On the Realtek page `die` keeps only the devices with a chip of that die, or with an "unknown" one.
+ * On the Realtek and Cortina pages `die` keeps only the devices with a chip of that die, or with an "unknown" one.
  */
 const props = defineProps<{ die?: string }>()
 const { page, theme } = useData()
@@ -15,7 +15,7 @@ const chipset = computed(() => {
   const url = '/' + page.value.relativePath.replace(/(^|\/)index\.md$/, '$1')
   return ((theme.value.chipsets ?? []) as Chipset[]).find((c) => c.url === url)
 })
-const devices = computed(() => (chipset.value?.devices ?? []).filter((d) => !props.die || realtekDie(d.model) === props.die))
+const devices = computed(() => (chipset.value?.devices ?? []).filter((d) => !props.die || chipDie(d.model) === props.die))
 </script>
 
 <template>

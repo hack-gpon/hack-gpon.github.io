@@ -14,7 +14,7 @@ kernel: 5.10.138
 | Model           | PX5311-R0                                                                     |
 | ISP             | Airtel Xstream Fiber (India), as AOT5221ZY                                    |
 | PCB             | `45-040-0001882`                                                              |
-| Chipset         | [Realtek RTL9607DQ](/chipset-realtek-rtl960x#rtl8277c)                        |
+| Chipset         | [Realtek RTL9607DQ](/chipset-cortina-access#rtl8277c)                        |
 | CPU             | 4× ARM Cortex-A55 up to 1.2 GHz                                               |
 | Flash           | 512 MiB SPI-NAND                                                              |
 | RAM             | 512 MiB DDR3                                                                  |
@@ -34,13 +34,13 @@ kernel: 5.10.138
 | Serial encoding | 8-N-1                                                                         |
 | Form Factor     | ONT                                                                           |
 
-The Zyxel PX5311-R0 is sold by Airtel as AOT5221ZY; the [Zyxel PX5311-R1](/chipset-realtek-rtl960x#rtl9607f) is its AOT5222ZY, with an RTL9607F.
+The Zyxel PX5311-R0 is sold by Airtel as AOT5221ZY; the [Zyxel PX5311-R1](/chipset-cortina-access#rtl9607f) is its AOT5222ZY, with an RTL9607F.
 
 The SoC reads back chip ID `0x6706`, the Realtek/Cortina "Taurus" (CA8277C), and not the `0x6900` of the RTL9607F "Elnath" of the PX5311-R1[^forum-retake][^forum-ultron]. The two chips share most of the network engine, but several register blocks are at other offsets (QM table, NI_HV/MCE, ARB tables), so the device trees and drivers of one do not work unchanged on the other.
 
 Airtel ships it as Wi-Fi 6 router with its 1 Gbps plans; it looks like the Sercomm AOT4221SR, an earlier Airtel ONT with a similar model code[^bbf]. The stock firmware is locked.
 
-The hardware data on this page come from the OpenWrt port made for this ONT[^forum] and from its device tree[^aot5221zy-dts]; the stock kernel and the PCB code come from the unit described on Reddit[^reddit]; the stock firmware data from the access point guide of adrijshikhar[^ap-gist] and from the dump of REGEN-HALOGEN[^regen]. The sources give the SoC different names (RTL9607DQ, RTL9617C, RTL9607C): they are [names of the same die](/chipset-realtek-rtl960x#rtl8277c), except the RTL9607C, which is a MIPS chip.
+The hardware data on this page come from the OpenWrt port made for this ONT[^forum] and from its device tree[^aot5221zy-dts]; the stock kernel and the PCB code come from the unit described on Reddit[^reddit]; the stock firmware data from the access point guide of adrijshikhar[^ap-gist] and from the dump of REGEN-HALOGEN[^regen]. The sources give the SoC different names (RTL9607DQ, RTL9617C, RTL9607C): they are [names of the same die](/chipset-cortina-access#rtl8277c), except the RTL9607C, which is a MIPS chip.
 
 The PX5311-T0 is the model of the same family that Zyxel sells in EMEA; its data sheet lists AX3000 Wi-Fi 6 with 2.4 GHz 2x2 and 5 GHz 3x3 with 2 spatial streams, 160 MHz in 5 GHz, Gigabit fiber, GbE LAN, VoIP, TR-069 and the Zyxel OPAL platform[^px5311-t0]. These are data of the T0: for the Airtel R0 the sources above confirm only AX3000 with 160 MHz in 5 GHz.
 
@@ -73,7 +73,7 @@ From the boot arguments of the stock firmware[^regen]:
 | mtd9  | `piubi`          | `0x0ed80000` | 259.5 MiB |
 | mtd10 | `reserved`       | `0x1f100000` | 15 MiB    |
 
-On the [PX5311-R1](/chipset-realtek-rtl960x#rtl9607f) `pon_info` holds the GPON optical calibration and `mrd` the MAC addresses and the serial number: save both before writing the flash.
+On the [PX5311-R1](/chipset-cortina-access#rtl9607f) `pon_info` holds the GPON optical calibration and `mrd` the MAC addresses and the serial number: save both before writing the flash.
 
 | UBI          | Volumes |
 | ------------ | ------- |
