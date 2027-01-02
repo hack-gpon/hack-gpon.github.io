@@ -5,7 +5,7 @@ import { configureMarkdown, extractHardwareSpecs } from './markdown'
 import { deviceSummary, firstImage } from './theme/lib/preview.js'
 import { searchOptions, withPageTitle } from './theme/lib/search.js'
 import { pageDrawing } from './theme/lib/sfpDrawings.js'
-import { chipsets, firmwares, isExternal, modules, nav, pages, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
+import { chipsets, firmwares, isExternal, modules, nav, pages, ponChipsetCount, redirects, resolveLink, rewrites, sidebar, srcExclude, systemStats, wifiDevices } from './pages'
 
 const hostname = 'https://hack-gpon.org'
 const repository = 'https://github.com/hack-gpon/hack-gpon.github.io'
@@ -137,6 +137,9 @@ export default defineConfig({
 
     // used by the <ChipsetDevices> and <ChipsetIndex> components
     chipsets,
+
+    // used by the <HomePage> component
+    ponChipsetCount,
 
     // used by the <SystemStats> component
     systemStats,

@@ -11,6 +11,7 @@ const firmwares = (theme.value.firmwares as Firmware[]).filter((f) => f.badge !=
 const numbers = [
   { value: devices.length, label: 'ONTs and PON routers', link: '/find-ont/' },
   ...['GPON', 'XGS-PON', 'EPON'].map((pon) => ({ value: devices.filter((d) => matches(d, { type: pon, kind: '', speed: '', uni: '', settings: [], firmware: false, access: false, text: '' })).length, label: pon, link: `/find-ont/?pon=${pon}` })),
+  { value: theme.value.ponChipsetCount as number, label: 'PON chipsets', link: '/chipset/' },
   { value: firmwares.length, label: 'community firmwares', link: '/firmware/' }
 ]
 
