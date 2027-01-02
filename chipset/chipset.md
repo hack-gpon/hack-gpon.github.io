@@ -70,7 +70,7 @@ BroadLight is now part of Broadcom.
 | ---------------------------------------------------------- | ---------- | --------- | -------------------------------------------------------------------- |
 | [BroadLight BL23570 (Lilac)](/ont-alcatel-lucent-i-240g-d) | GPON       | 1 Gbps    | MIPS 74Kc, 4 Gigabit LAN ports, POTS                                 |
 | [Faraday / GalaChip GC1601](/chipset-galachip)             | GPON, EPON | 1 Gbps    | ARM FA626TE at 533 MHz, 32 MB of RAM, 1 Gigabit port                 |
-| Marvell 88F6601                                            | GPON, EPON | 1 Gbps    | ARM CPU, 1 Gigabit port with internal PHY, 2 POTS channels[^88f6601] |
+| [Marvell 88F6601](/ont-mikrotik-sfponu)                    | GPON, EPON | 1 Gbps    | ARM CPU, 1 Gigabit port with internal PHY, 2 POTS channels[^88f6601] |
 | [Zaram ZX300](/xgs/ont-zaram-zxos11npi)                    | XGS-PON    | 10 Gbps   | SPARC LEON3, 64 MB of RAM, 10GBASE-R link for the SFP+ sticks        |
 
 # Families
