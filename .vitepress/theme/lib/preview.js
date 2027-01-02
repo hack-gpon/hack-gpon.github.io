@@ -42,12 +42,19 @@ export function pageTopics(source) {
     .join(' · ')
 }
 
-// not photos of the device: screenshots, diagrams and connections of the serial console
-const notPhotos = /screenshot|procedure|status page|schema|slide|patch|solder/i
+// not photos of the device: screenshots, diagrams, and details such as the pins of the serial console
+const notPhotos = /screenshot|procedure|status page|vermod|schema|diagram|slide|patch|solder|serial|uart|ttl|pinout|header|molex/i
+const inside = /pcb|board|teardown|internal|inside/i
+const outside = /\bfront|\btop\b|case|cover/i
 
-/** File of the first photo of a page, in `public/assets/img/`. */
+/**
+ * File of the photo that shows a device best, in `public/assets/img/`: its front, or else another photo of the
+ * outside, or else its board.
+ */
 export function firstImage(source) {
-  for (const [tag, file] of source.matchAll(/<ImageFigure\b[^>]*?\sfile="([^"]+\.(?:jpe?g|png))"[^>]*>/gi)) {
-    if (!notPhotos.test(tag)) return file.replace(/\\/g, '/')
-  }
+  const photos = [...source.matchAll(/<ImageFigure\b[^>]*?\sfile="([^"]+\.(?:jpe?g|png))"[^>]*>/gi)].filter(([tag]) => !notPhotos.test(tag))
+  // the underscores and the dots of the file names are not parts of the words
+  const text = ([tag]) => tag.replace(/[_.]/g, ' ')
+  const photo = photos.find((p) => outside.test(text(p)) && !inside.test(text(p))) ?? photos.find((p) => !inside.test(text(p))) ?? photos[0]
+  return photo?.[1].replace(/\\/g, '/')
 }

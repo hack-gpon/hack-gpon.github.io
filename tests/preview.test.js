@@ -19,6 +19,14 @@ test('firstImage skips the screenshots and the diagrams', () => {
     assert.equal(firstImage('<ImageFigure file="a.png" alt="Procedure for changing the SN" />'), undefined);
 });
 
+test('firstImage prefers the front, then the outside, then the board', () => {
+    const tag = (file, alt = '') => `<ImageFigure file="${file}" alt="${alt}" />`;
+    assert.equal(firstImage(tag('x_rear.jpg') + tag('x_inside.jpg') + tag('x_front.jpg')), 'x_front.jpg');
+    assert.equal(firstImage(tag('pcb-top.jpg') + tag('x.jpg')), 'x.jpg');
+    assert.equal(firstImage(tag('x_serial.jpg') + tag('pcb.jpg')), 'pcb.jpg');
+    assert.equal(firstImage(tag('x_ttl.jpg', 'TTL Pads')), undefined);
+});
+
 test('deviceRows leaves empty what is not known', () => {
     const rows = Object.fromEntries(deviceRows({ chips: [{ model: 'ZTE ZX279128S' }], interfaces: '4×1G', wifi: 'Wi-Fi 5/6', flash: '', ram: '256 MB', optics: '', access: ['Web'] }));
     assert.deepEqual(rows, { Chipset: 'ZTE ZX279128S', Ethernet: '4×1G', 'Wi-Fi': '5/6', Memory: '256 MB RAM', Connector: '', Access: 'Web' });
