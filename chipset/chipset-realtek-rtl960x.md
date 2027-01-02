@@ -15,7 +15,7 @@ The 2.5 Gbps chips became more common starting in 2020. Realtek offers an offici
 
 | Die                       | Names on the chip                     | CPU                          | Clock            | Ethernet                  | Linux of the stock firmwares |
 | ------------------------- | ------------------------------------- | ---------------------------- | ---------------- | ------------------------- | ---------------------------- |
-| [RTL9600](#rtl9600) "Apollo MP" | RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607, RTL9607P | Lexra                        | up to 700 MHz    | 1 Gbps                    | 2.6.30                       |
+| [RTL9600](#rtl9600) "ApolloMP" | RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607, RTL9607P | Lexra                        | up to 700 MHz    | 1 Gbps                    | 2.6.30                       |
 | [RTL9601B](#rtl9601b)     | RTL9601B                              | Lexra, 1 core                | 100 MHz          | 1 Gbps                    | 2.6.30                       |
 | [RTL9602C](#rtl9602c) "ApolloFE" | RTL9601C, RTL9601CI, RTL9601D, RTL9602C, RTL9602CP | Lexra RLX5281, 1 core | 112 to 625 MHz | 1 Gbps RJ45 with internal PHY, and SGMII/HSGMII up to 2.5 Gbps | 2.6.30, 3.18          |
 | [RTL9603CVD](#rtl9603cvd) | RTL9602C-VD, RTL9603C-VD, RTL9603CE-VD | MIPS interAptiv, 1 core, 2 VPEs | 1050 MHz     |                           | 4.4                          |
@@ -61,7 +61,7 @@ The RTL9607F and the RTL8277C have the Cortina network engine and not the Luna o
 
 # RTL9600
 
-The first generation of the xPON chips, which the SDK calls "RTL9600 series" and, by code name, "Apollo MP"[^rtk-names]; chip ID `0x96000001`[^rtk-chip]. The names are those of the list of Anime4000[^rtl960x-families]: RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607 and RTL9607P, all without the C of the later chips.
+The first generation of the xPON chips, which the SDK calls "RTL9600 series" and, by code name, "ApolloMP"[^rtk-names]; chip ID `0x96000001`[^rtk-chip]. The names are those of the list of Anime4000[^rtl960x-families]: RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607 and RTL9607P, all without the C of the later chips.
 
 - **CPU and software**: Lexra core; the [CIG G-97X2](/ont-cig-g-97x2), with an RTL9606 at 700 MHz, runs Linux 2.6.30.9 with the CIG build of Luna SDK 1.9.
 - **Ethernet**: 1 Gbps, up to 4 LAN ports.
