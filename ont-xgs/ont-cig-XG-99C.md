@@ -17,7 +17,7 @@ parent: CIG
 | RAM             |                                                |
 | System          |                                                |
 | 10GBaseT        | Yes (1x 10GBase-T, compatible with 5G/2.5G/1G) |
-| Optics          |                                                |
+| Optics          | SC/APC                                         |
 | IP address      |                                                |
 | Web Gui         |                                                |
 | SSH             |                                                |
@@ -35,6 +35,8 @@ The XG-99C is the XGS-PON SFU ONT of the CIG XG-99 series (the SFP+ version is t
 | ------- | --------- | ----------------- |
 | XG-99C1 | 1         | 1                 |
 | XG-99C2 | 1         | 0                 |
+
+The datasheet of AMT says the opposite: only the XG-99C2 has the second port. The model on the label is not enough, look at the ports.
 
 ## Specifications
 

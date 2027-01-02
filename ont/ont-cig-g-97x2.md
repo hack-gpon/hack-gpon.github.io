@@ -15,8 +15,8 @@ sdk: Realtek Luna SDK 1.9
 | Model           | G-97X2                                              |
 | ODM             | ✅                                                  |
 | Chipset         | [Realtek RTL9606](/chipset-realtek-rtl960x)         |
-| DRAM            | 128 MB (MXIC MX30LF1G18AC)                          |
-| Flash Size      | 128 MB (Nanya NT5CC64M16GP-DI)                      |
+| DRAM            | 128 MB (Nanya NT5CC64M16GP-DI)                       |
+| Flash Size      | 128 MB (MXIC MX30LF1G18AC)                          |
 | CPU Arch        | MIPSBE Realtek Lexra                                |
 | CPU Clock       | 700MHz                                              |
 | Bootloader      | U-Boot CIG custom RSDK 2011                         |
@@ -35,6 +35,8 @@ sdk: Realtek Luna SDK 1.9
 | Form Factor     | ONT                                                 |
 
 <OntDrawing name="cig-g-97x2" />
+
+The case is the same as the one of the [Alcatel-Lucent I-240G-D](/ont-alcatel-lucent-i-240g-d).
 
 <ImageFigure file="cig/ont-cig-g-97x2-pcb.jpg" alt="G-97X2 PCB" caption="G-97X2 PCB" />
 

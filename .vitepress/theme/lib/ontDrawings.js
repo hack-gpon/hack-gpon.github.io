@@ -79,7 +79,7 @@ const cases = {
   cigWide: {
     w: 400, h: 288, top: rounded(14), leds: ['Power', 'Optical', 'LAN', 'Update', 'Alarm', 'POTS'], at: ['top', 18], gap: 26, center: 226, tilt: true, side: 84,
     extra: () => grid(14, 20, 3, 16, 40, 13, (x, y) => path(`M${x} ${y}h32`)) + times(11, (i) => path(`M346 ${20 + i * 13}H386`)) + path('M352 288V176H400') + path('M376 212L388 234H364z'),
-    ports: (phone) => [row(phone ? 'GE 1–4' : 'ETH 1–4', rj(), rj(), rj(), rj()), reset, ...(phone ? [row('POTS 1–2', rj11(), rj11())] : []), button('hole'), phone ? power8 : power(), slot]
+    ports: (lan, supply) => [row(`${lan} 1–4`, rj(), rj(), rj(), rj()), reset, row('POTS 1–2', rj11(), rj11()), button('hole'), supply, slot]
   },
   cigG25: {
     w: 400, h: 288, top: rounded(18), leds: ['Power', 'Optical', 'LAN', 'Update', 'Alarm', 'POTS'], at: ['top', 26], gap: 50, center: 250, side: 92,
@@ -190,7 +190,7 @@ export const onts = {
   'adtran-sdx-631': { box: 'adtran630', title: 'Adtran SDX 631', options: ['10GE'] },
   'adtran-sdx-631q': { box: 'adtran630', title: 'Adtran SDX 631q', options: ['2.5GE'] },
   'alcatel-lucent-i-010g-v': { box: 'nokiaBars', title: 'Alcatel-Lucent I-010G-V' },
-  'alcatel-lucent-i-240g-d': { box: 'cigWide', title: 'Alcatel-Lucent I-240G-D', logo: ['Alcatel-Lucent', 76, 254, 17] },
+  'alcatel-lucent-i-240g-d': { box: 'cigWide', title: 'Alcatel-Lucent I-240G-D', options: ['ETH', power()], logo: ['Alcatel-Lucent', 76, 254, 17] },
   'calix-801gt': { box: 'calixSmall', title: 'Calix GigaPoint 801GT' },
   'calix-801gv2': { box: 'calixSmall', title: 'Calix GigaPoint 801Gv2' },
   'calix-gp1000g': { box: 'calixFrame', title: 'Calix GP1000G' },
@@ -198,7 +198,7 @@ export const onts = {
   'cig-g-25e': { box: 'cigG25', title: 'CIG G-25E' },
   'cig-g-97cm': { box: 'zteRound', title: 'CIG G-97CM' },
   'cig-g-97cp': { box: 'cigRound', title: 'CIG G-97CP' },
-  'cig-g-97x2': { box: 'cigWide', title: 'CIG G-97X2', options: [true] },
+  'cig-g-97x2': { box: 'cigWide', title: 'CIG G-97X2', options: ['GE', power8] },
   'cig-xe-99c': { box: 'cigXgs', title: 'CIG XE-99C', options: [true] },
   'cig-xg-99c': { box: 'cigXgs', title: 'CIG XG-99C' },
   'comtrend-grg-4284': { box: 'comtrendLines', title: 'Comtrend GRG-4284' },

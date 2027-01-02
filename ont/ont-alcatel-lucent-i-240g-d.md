@@ -36,6 +36,8 @@ kernel: 2.6.34.8
 
 <OntDrawing name="alcatel-lucent-i-240g-d" />
 
+The case is the same as the one of the [CIG G-97X2](/ont-cig-g-97x2), although the final `D` should mean that the ONT is made by Alcatel-Lucent: see [the names of the ONTs](/ont-nokia#naming).
+
 [^ports]: Tables 33-3 and 33-9 of the [Alcatel-Lucent ONT Product Information Guide](https://fccid.io/m/11725786772840f047decafe1a7e7dab03cbffd072c9634550fa2c289be18a53.pdf#page=128) list Gigabit Ethernet. The text also mentions 10/100Base-T. The test adapter supported up to 100 Mb/s.
 
 ## List of software versions
