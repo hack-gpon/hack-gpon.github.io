@@ -20,6 +20,10 @@ const rj11 = (label) => ({ w: 40, label, svg: rect(0, -17, 40, 34, 'metal') + pa
 const pon = (color = 'green', upright = false) =>
   upright ? { w: 38, label: 'PON', svg: rect(0, -22, 38, 44, color) + rect(9, -13, 20, 26, 'metal', 2) } : { w: 48, label: 'PON', svg: rect(0, -18, 48, 36, color) + rect(11, -10, 26, 20, 'metal', 2) }
 const power = (label = 'Power') => ({ w: 34, label, svg: rect(0, -17, 34, 34, 'metal') + circle(17, 0, 5, 'ink') })
+/** Power connector with 8 pins. */
+const power8 = { w: 46, label: 'Power', svg: rect(2, -15, 42, 30, 'hole') + path('M2 0H44M16 -15V15M30 -15V15') }
+/** Opening for the fibre, when the connector is inside the case. */
+const slot = { w: 40, label: 'PON', svg: path('M40 -8H14a9 9 0 1 0 0 16H24L40 2', 'hole') }
 const button = (color = 'metal') => ({ w: 30, label: 'On/Off', svg: circle(15, 0, 14, color) + circle(15, 0, 8) })
 const reset = { w: 10, label: '', svg: circle(5, 0, 4, 'ink') }
 /** Empty cage for an SFP. */
@@ -72,10 +76,10 @@ const cases = {
     ports: () => [pon(), rj(), power()]
   },
   nokiaXgs: { w: 330, h: 330, top: rounded(56), leds: ['Power', 'PON', 'Alarm', 'Data'], at: ['left', 40], side: 84, ports: (lan) => [pon(), rj('metal', lan), reset, power(), button('hole')] },
-  alcatel240: {
-    w: 400, h: 270, top: rounded(14), leds: ['Power', 'Optical', 'LAN', 'Update', 'Alarm', 'POTS'], at: ['top', 26], gap: 46, center: 216,
-    extra: () => times(14, (i) => path(`M16 ${20 + i * 13}H72`)) + times(9, (i) => path(`M358 ${20 + i * 13}H386`)) + path('M300 156H400M300 156V270'),
-    logo: ['Alcatel-Lucent', 84, 238, 18]
+  cigWide: {
+    w: 400, h: 288, top: rounded(14), leds: ['Power', 'Optical', 'LAN', 'Update', 'Alarm', 'POTS'], at: ['top', 18], gap: 26, center: 226, tilt: true, side: 84,
+    extra: () => grid(14, 20, 3, 16, 40, 13, (x, y) => path(`M${x} ${y}h32`)) + times(11, (i) => path(`M346 ${20 + i * 13}H386`)) + path('M352 288V176H400') + path('M376 212L388 234H364z'),
+    ports: (phone) => [row(phone ? 'GE 1–4' : 'ETH 1–4', rj(), rj(), rj(), rj()), reset, ...(phone ? [row('POTS 1–2', rj11(), rj11())] : []), button('hole'), phone ? power8 : power(), slot]
   },
   cigG25: {
     w: 400, h: 288, top: rounded(18), leds: ['Power', 'Optical', 'LAN', 'Update', 'Alarm', 'POTS'], at: ['top', 26], gap: 50, center: 250, side: 92,
@@ -148,7 +152,7 @@ const cases = {
   calixFrame: {
     w: 350, h: 300, top: (w, h) => rect(0, 0, w, h, 'head', 26) + rect(26, 26, w - 52, h - 52, 'metal', 10), leds: (phone) => (phone ? [...CALIX4, 'Phone'] : CALIX4), at: ['right', 52], side: 96,
     extra: () => [13, 287].map((y) => times(17, (i) => path(`M${32 + i * 18} ${y - 4}v8`))).join('') + [13, 337].map((x) => times(13, (i) => path(`M${x - 4} ${42 + i * 18}h8`))).join(''),
-    ports: (phone) => phone && [row('Power', power(), { w: 46, svg: rect(4, -15, 42, 30, 'hole') + path('M4 0H46M18 -15V15M32 -15V15') }), reset, rj('yellow'), rj11('Phone'), pon()]
+    ports: (phone) => phone && [row('Power', power(), power8), reset, rj('yellow'), rj11('Phone'), pon()]
   },
   adtran610: { w: 320, h: 300, top: (w, h) => rect(0, 0, w, h, 'head', 30) + rect(40, 62, w - 80, h - 120, '', 16), leds: LOS4, at: ['top', 24], side: 88, logo: ['Adtran', 160, 168, 34], ports: (withReset) => [pon(), rj('orange'), ...(withReset ? [reset] : []), power(), button('hole')] },
   adtran620: { w: 350, h: 290, top: (w, h) => rect(0, 0, w, h, 'head', 22) + rect(32, 26, w - 64, h - 88, '', 14), leds: ['', '', '', ''], at: ['bottom', 30], gap: 18 },
@@ -186,7 +190,7 @@ export const onts = {
   'adtran-sdx-631': { box: 'adtran630', title: 'Adtran SDX 631', options: ['10GE'] },
   'adtran-sdx-631q': { box: 'adtran630', title: 'Adtran SDX 631q', options: ['2.5GE'] },
   'alcatel-lucent-i-010g-v': { box: 'nokiaBars', title: 'Alcatel-Lucent I-010G-V' },
-  'alcatel-lucent-i-240g-d': { box: 'alcatel240', title: 'Alcatel-Lucent I-240G-D' },
+  'alcatel-lucent-i-240g-d': { box: 'cigWide', title: 'Alcatel-Lucent I-240G-D', logo: ['Alcatel-Lucent', 76, 254, 17] },
   'calix-801gt': { box: 'calixSmall', title: 'Calix GigaPoint 801GT' },
   'calix-801gv2': { box: 'calixSmall', title: 'Calix GigaPoint 801Gv2' },
   'calix-gp1000g': { box: 'calixFrame', title: 'Calix GP1000G' },
@@ -194,6 +198,7 @@ export const onts = {
   'cig-g-25e': { box: 'cigG25', title: 'CIG G-25E' },
   'cig-g-97cm': { box: 'zteRound', title: 'CIG G-97CM' },
   'cig-g-97cp': { box: 'cigRound', title: 'CIG G-97CP' },
+  'cig-g-97x2': { box: 'cigWide', title: 'CIG G-97X2', options: [true] },
   'cig-xe-99c': { box: 'cigXgs', title: 'CIG XE-99C', options: [true] },
   'cig-xg-99c': { box: 'cigXgs', title: 'CIG XG-99C' },
   'comtrend-grg-4284': { box: 'comtrendLines', title: 'Comtrend GRG-4284' },
@@ -255,7 +260,7 @@ export const onts = {
 }
 
 /** The lights, with their names. The one of the alarm is off. */
-function lights(names, [edge, distance], { w, h, gap = 54, center }) {
+function lights(names, [edge, distance], { w, h, gap = 54, center, tilt }) {
   const upright = edge === 'left' || edge === 'right'
   const middle = center ?? (upright ? h : w) / 2
   const step = upright ? 36 : gap
@@ -266,6 +271,8 @@ function lights(names, [edge, distance], { w, h, gap = 54, center }) {
       if (edge === 'left') return circle(distance, along, 5, color) + write(distance + 14, along + 5, 14, name, 'start')
       if (edge === 'right') return circle(w - distance, along, 5, color) + write(w - distance - 14, along + 5, 14, name, 'end')
       const y = edge === 'top' ? distance : h - distance
+      // names that do not fit next to each other
+      if (tilt) return circle(along, y, 5, color) + `<g transform="translate(${along + 5} ${y + 16}) rotate(-55)">${write(0, 0, 14, name, 'end')}</g>`
       return circle(along, y, 5, color) + write(along, y + 22, 13, name)
     })
     .join('')
@@ -290,7 +297,7 @@ function portSide(box, ports) {
   for (const port of ports) {
     content += `<g transform="translate(${x * scale} ${y}) scale(${scale})">${port.svg}</g>`
     // no space for the longest one among small ports
-    if (port.label && (scale > 0.85 || port.label !== 'On/Off')) content += write((x + port.w / 2) * scale, side + 20, Math.max(11, 14 * scale), port.label)
+    if (port.label && ((32 + gap) * scale > 46 || port.label !== 'On/Off')) content += write((x + port.w / 2) * scale, side + 20, Math.max(11, 14 * scale), port.label)
     x += port.w + gap
   }
   return content

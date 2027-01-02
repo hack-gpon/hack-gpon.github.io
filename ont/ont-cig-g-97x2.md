@@ -34,6 +34,8 @@ sdk: Realtek Luna SDK 1.9
 | Serial encoding | 8-N-1                                               | 
 | Form Factor     | ONT                                                 |
 
+<OntDrawing name="cig-g-97x2" />
+
 <ImageFigure file="cig/ont-cig-g-97x2-pcb.jpg" alt="G-97X2 PCB" caption="G-97X2 PCB" />
 
 <ImageFigure file="cig/ont-cig-g-97x2-power.png" alt="G-97X2 power connector" caption="G-97X2 power connector" />
