@@ -28,6 +28,11 @@ epon: 1/1
 | Serial       |                                                                       |
 | Form Factor  | ONT                                                                   |
 
+<ImageFigure file="vsol-v2802rh/pcb-front.jpg" alt="V-SOL V2802RH PCB front" caption="V-SOL V2802RH PCB front" />
+<ImageFigure file="vsol-v2802rh/pcb-back.jpg" alt="V-SOL V2802RH PCB back" caption="V-SOL V2802RH PCB back" />
+
+Photos by [O3 Labs](https://www.tripleoxygen.net/wiki/ont/vsol/v2802rh), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
 ## List of firmwares and files
 
 - [V-SOL V2802RH | O3 Labs](https://www.tripleoxygen.net/wiki/ont/vsol/v2802rh)
