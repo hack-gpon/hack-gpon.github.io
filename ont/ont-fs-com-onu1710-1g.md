@@ -41,6 +41,8 @@ epon: 1/1
 
 The ONU1710-1G is an XPON (GPON + EPON) dual-mode adaptive ONT with 1x GE Ethernet port. It supports 1.25 Gbps upstream and 2.5 Gbps downstream (GPON mode), complies with ITU-T G.984/G.987/G.988/G.989 standards, and supports network deployment up to 20 km.
 
+It measures 80 x 75 x 24 mm, weighs 0.1 kg and consumes 6 W at most.
+
 *Adapted from vendor's marketing material.*
 
 ## List of software versions
