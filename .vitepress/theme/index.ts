@@ -23,6 +23,7 @@ import ConnectorReflection from './components/ConnectorReflection.vue'
 import NokiaName from './components/NokiaName.vue'
 import OpticalClasses from './components/OpticalClasses.vue'
 import OpticalStatus from './components/OpticalStatus.vue'
+import OnuActivation from './components/OnuActivation.vue'
 import PonDba from './components/PonDba.vue'
 import PonDbaExample from './components/PonDbaExample.vue'
 import PonIdentifiers from './components/PonIdentifiers.vue'
@@ -84,6 +85,7 @@ export default {
     app.component('NokiaName', NokiaName)
     app.component('OpticalClasses', OpticalClasses)
     app.component('OpticalStatus', OpticalStatus)
+    app.component('OnuActivation', OnuActivation)
     app.component('PonDba', PonDba)
     app.component('PonDbaExample', PonDbaExample)
     app.component('PonIdentifiers', PonIdentifiers)
