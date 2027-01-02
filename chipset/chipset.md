@@ -16,7 +16,7 @@ See [Realtek RTL960x](/chipset-realtek-rtl960x). The RTL8290 is not a PON SoC, b
 
 ## Realtek RTL961x (formerly Cortina Access)
 
-See [Realtek RTL961x (formerly Cortina Access)](/chipset-cortina-access). Before Cortina Access the names were Cortina Systems and StorLink. The table also has the Realtek GPON chips with the same network engine.
+See [Realtek RTL961x (formerly Cortina Access)](/chipset-cortina-access). Before Cortina Access the names were Cortina Systems and StorLink.
 
 <!--@partial: ./_partials/cortina.md-->
 

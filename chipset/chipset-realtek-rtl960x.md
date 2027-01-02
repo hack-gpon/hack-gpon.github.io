@@ -7,10 +7,7 @@ The Realtek RTL960x xPON SoCs[^rtl960x], for SFP sticks, SFU ONTs, HGUs and rout
 
 Realtek sells the same piece of silicon, the *die*, under several names: one per market, package or set of enabled features. What matters for a firmware is the die, not the name printed on the chip, so this page is ordered by die.
 
-This page is about the dies with the Luna network engine. The others have the Cortina one and are in [Realtek RTL961x (formerly Cortina Access)](/chipset-cortina-access):
-
-- [RTL8277C "Taurus"](/chipset-cortina-access#rtl8277c): RTL9607DM, RTL9607DQ, RTL9607DS, RTL9615C, RTL9617C, RTL9617CM, RTL9619, RTL9619C, RTL8198XB and RTL8198XBL;
-- [RTL9607F "Elnath"](/chipset-cortina-access#rtl9607f): RTL9607F and RTL9607FS.
+This page is about the GPON and EPON chips; the XGS-PON ones are in [Realtek RTL961x (formerly Cortina Access)](/chipset-cortina-access). The RTL9607DM, RTL9607DQ and RTL9607DS are GPON chips too, but they share their die with the RTL961x, and are described there.
 
 The 2.5 Gbps chips became more common starting in 2020. Realtek offers an official SDK, the Luna SDK, which manages the queues very well, but not all the devices with these chips use it.
 
@@ -23,6 +20,8 @@ The 2.5 Gbps chips became more common starting in 2020. Realtek offers an offici
 | [RTL9602C](#rtl9602c)     | RTL9601C, RTL9601CI, RTL9601D, RTL9602C, RTL9602CP | Lexra RLX5281, 1 core | 112 to 625 MHz | 1 Gbps RJ45 with internal PHY, and SGMII/HSGMII up to 2.5 Gbps | 2.6.30, 3.18          |
 | [RTL9603CVD](#rtl9603cvd) | RTL9602C-VD, RTL9603C-VD, RTL9603CE-VD | MIPS interAptiv, 1 core, 2 VPEs | 1050 MHz     |                           | 4.4                          |
 | [RTL9607C](#rtl9607c)     | RTL9603C, RTL9603CE, RTL9603CP, RTL9603CT, RTL9603CW, RTL9606C, RTL9607C, RTL9607CP, RTL9607E, RTL9607EP, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 300 to 1150 MHz | 1 Gbps, optional 2.5 Gbps | 4.4, 5.10 |
+| [RTL9607F](#rtl9607f) "Elnath" | RTL9607F, RTL9607FS              | ARM Cortex-A55, 2 cores, 3 RISC-V PEs | 1.2 GHz | 1 Gbps, optional 2.5 Gbps | 5.10 |
+| [RTL8277C](/chipset-cortina-access#rtl8277c) "Taurus" | RTL9607DM, RTL9607DQ, RTL9607DS | ARM Cortex-A55, 4 cores | 1 to 1.2 GHz | 1 Gbps, optional 2.5 Gbps | 5.10 |
 
 The names can mislead:
 
@@ -56,7 +55,7 @@ Chip probe result : RTL9602C (ID = 0x96030002)
 RTL9601D-VA3
 ```
 
-The SoCs with the [Cortina network engine](/chipset-cortina-access) can be told from their chip ID: `0x6706` is the RTL8277C, `0x6900` the RTL9607F[^forum-elnath].
+The RTL9607F and the RTL8277C have the Cortina network engine and not the Luna one, and can be told from their chip ID: `0x6900` is the RTL9607F, `0x6706` the RTL8277C[^forum-elnath].
 
 # Apollo MP
 
@@ -257,6 +256,21 @@ All with an SMP kernel built with the Realtek MSDK. There is no open firmware fo
 
 <ChipsetDevices die="RTL9607C" />
 
+# RTL9607F
+
+An ARM SoC of Realtek for GPON and EPON, code name "Elnath", with the Cortina network engine and not the Luna one of the other dies of this page. It is not the "Taurus" of the [RTL8277C](/chipset-cortina-access#rtl8277c), which has several register blocks at other offsets (QM table, NI_HV/MCE, ARB tables)[^forum-elnath]. Measured on the Zyxel PX5311-R1 (sold by Airtel as AOT5222ZY)[^openwrt-plus] and on the Aidata WR854GVR router[^forum-elnath]:
+
+- **SoC**: "Elnath", chip ID `0x6900`, revision 67; the stock Linux of the PX5311-R1 drives it as a Cortina `ca_soc`.
+- **CPU**: two ARM Cortex-A55 at 1.2 GHz (AArch64, ARMv8.2-A), with a clock that can go down to 500 MHz[^openxpon-x400axf], plus three RISC-V packet engines (PE) at 800 MHz for the network offload[^forum-elnath].
+- **Boot chain**: BL1 v1.5 `ELNATH_TAPEOUT_1_0` in ROM, BL2/BL31 TF-A v1.5, U-Boot 2022.10 "Elnath-SoC", which boots a FIT image with `bootm`[^forum-elnath].
+- **Memory and flash**: 512 MB, 512 MB SPI-NAND (Micron MT29F4G01ABAFD) with the system in UBI, A/B slots, a `pon_info` partition with the GPON optical calibration and a `mrd` partition with MACs and serial number.
+- **Other**: USB 3.0 and USB 2.0, a Cortina thermal sensor, two UARTs at 115200.
+- **Software**: the [Nokia G-010G-D](/ont-nokia-g-010g-d) (RTL9607FS) runs the Realtek Unified SDK 2.2.0; the WR854GVR runs Linux 5.10.70[^forum-elnath].
+
+## RTL9607F devices
+
+<ChipsetDevices die="RTL9607F" />
+
 # Devices with an unknown die
 
 <ChipsetDevices die="unknown" />
@@ -335,3 +349,5 @@ If the upload is slow only to the far servers the cause is usually the small buf
 [^openwrt-20064]: *realtek: add a new subtarget rtl9607c/rtl8198d with basic support*, openwrt/openwrt#20064 https://github.com/openwrt/openwrt/pull/20064
 [^uboot-rtl9607c]: *RTL9607Cv2 U-Boot*, martiancomputer/uboot-rtl9607c at 833adc8 https://github.com/martiancomputer/uboot-rtl9607c/tree/833adc8fe6299f809da6681c98c8b599490ce6c9
 [^rtl9607c-dumps]: *rtl9607c-router-dumps*, ProMix0/rtl9607c-router-dumps at c4d6840 https://github.com/ProMix0/rtl9607c-router-dumps/tree/c4d6840e7f6e20fbd710f2830070e4a787c30b34
+[^openwrt-plus]: *docs/HARDWARE.md*, anxkhn/openwrt-plus at 680b086 https://github.com/anxkhn/openwrt-plus/blob/680b0865064c4541f53e2e7bb74cf5046b2da04c/docs/HARDWARE.md
+[^openxpon-x400axf]: *RTL9607F HSGQ X400AXF, Certificate of conformance*, OpenXpon https://openxpon.confiabits.com/RTL9607F/HSGQ/X400AXF/certificate.pdf

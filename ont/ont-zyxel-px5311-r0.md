@@ -34,7 +34,7 @@ kernel: 5.10.138
 | Serial encoding | 8-N-1                                                                         |
 | Form Factor     | ONT                                                                           |
 
-The Zyxel PX5311-R0 is sold by Airtel as AOT5221ZY; the [Zyxel PX5311-R1](/chipset-cortina-access#rtl9607f) is its AOT5222ZY, with an RTL9607F.
+The Zyxel PX5311-R0 is sold by Airtel as AOT5221ZY; the [Zyxel PX5311-R1](/chipset-realtek-rtl960x#rtl9607f) is its AOT5222ZY, with an RTL9607F.
 
 The SoC reads back chip ID `0x6706`, the Realtek/Cortina "Taurus" (CA8277C), and not the `0x6900` of the RTL9607F "Elnath" of the PX5311-R1[^forum-retake][^forum-ultron]. The two chips share most of the network engine, but several register blocks are at other offsets (QM table, NI_HV/MCE, ARB tables), so the device trees and drivers of one do not work unchanged on the other.
 
@@ -73,7 +73,7 @@ From the boot arguments of the stock firmware[^regen]:
 | mtd9  | `piubi`          | `0x0ed80000` | 259.5 MiB |
 | mtd10 | `reserved`       | `0x1f100000` | 15 MiB    |
 
-On the [PX5311-R1](/chipset-cortina-access#rtl9607f) `pon_info` holds the GPON optical calibration and `mrd` the MAC addresses and the serial number: save both before writing the flash.
+On the [PX5311-R1](/chipset-realtek-rtl960x#rtl9607f) `pon_info` holds the GPON optical calibration and `mrd` the MAC addresses and the serial number: save both before writing the flash.
 
 | UBI          | Volumes |
 | ------------ | ------- |

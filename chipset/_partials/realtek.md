@@ -8,3 +8,6 @@
 | [RTL9603CVD](/chipset-realtek-rtl960x#rtl9603cvd) | RTL9603CVD           | GPON, EPON | 1 Gbps    | SFU ONTs and HGUs                                                |
 | [RTL9607C](/chipset-realtek-rtl960x#rtl9607c)     | RTL9603C             | GPON, EPON |           | SFU ONTs and HGUs                                                |
 | [RTL9607C](/chipset-realtek-rtl960x#rtl9607c)     | RTL9607C, RTL9607Cv2 | GPON, EPON | 1 Gbps    | HGUs                                                             |
+| [RTL8277C](/chipset-cortina-access#rtl8277c)      | RTL9607DQ            | GPON, EPON | 2.5 Gbps  | HGUs, the 2.5 Gbps port is optional                              |
+| [RTL8277C](/chipset-cortina-access#rtl8277c)      | RTL9607DM, RTL9607DS | GPON, EPON |           |                                                                  |
+| [RTL9607F](/chipset-realtek-rtl960x#rtl9607f)     | RTL9607F, RTL9607FS  | GPON, EPON | 2.5 Gbps  | SFU ONTs and HGUs                                                |
