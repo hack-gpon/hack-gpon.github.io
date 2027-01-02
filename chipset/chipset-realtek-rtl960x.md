@@ -15,8 +15,8 @@ The 2.5 Gbps chips became more common starting in 2020. Realtek offers an offici
 
 | Die                       | Names on the chip                     | CPU                          | Clock            | Ethernet                  | Linux of the stock firmwares |
 | ------------------------- | ------------------------------------- | ---------------------------- | ---------------- | ------------------------- | ---------------------------- |
-| [RTL9600](#rtl9600) "ApolloMP" | RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607, RTL9607P | Lexra                        | up to 700 MHz    | 1 Gbps                    | 2.6.30                       |
-| [RTL9601B](#rtl9601b)     | RTL9601B                              | Lexra, 1 core                | 100 MHz          | 1 Gbps                    | 2.6.30                       |
+| [RTL9600](#rtl9600) "ApolloMP" | RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607, RTL9607P | Lexra RLX5281 | up to 700 MHz    | 1 Gbps                    | 2.6.30                       |
+| [RTL9601B](#rtl9601b)     | RTL9601B                              | Lexra RLX5281, 1 core | 100 MHz          | 1 Gbps                    | 2.6.30                       |
 | [RTL9602C](#rtl9602c) "ApolloFE" | RTL9601C, RTL9601CI, RTL9601D, RTL9602C, RTL9602CP | Lexra RLX5281, 1 core | 112 to 625 MHz | 1 Gbps RJ45 with internal PHY, and SGMII/HSGMII up to 2.5 Gbps | 2.6.30, 3.18          |
 | [RTL9603CVD](#rtl9603cvd) | RTL9602C-VD, RTL9603C-VD, RTL9603CE-VD | MIPS interAptiv, 1 core, 2 VPEs | 1050 MHz     |                           | 4.4                          |
 | [RTL9607C](#rtl9607c) "ApolloPro" | RTL9603C, RTL9603CE, RTL9603CP, RTL9603CT, RTL9603CW, RTL9606C, RTL9607C, RTL9607CP, RTL9607E, RTL9607EP, RTL8198D | MIPS interAptiv, 2 cores, 4 VPEs | 300 to 1150 MHz | 1 Gbps, optional 2.5 Gbps | 4.4, 5.10 |
@@ -63,7 +63,7 @@ The RTL9607F and the RTL8277C have the Cortina network engine and not the Luna o
 
 The first generation of the xPON chips, which the SDK calls "RTL9600 series" and, by code name, "ApolloMP"[^rtk-names]; chip ID `0x96000001`[^rtk-chip]. The names are those of the list of Anime4000[^rtl960x-families]: RTL9601, RTL9602, RTL9602B, RTL9603, RTL9606, RTL9607 and RTL9607P, all without the C of the later chips.
 
-- **CPU and software**: Lexra core; the [CIG G-97X2](/ont-cig-g-97x2), with an RTL9606 at 700 MHz, runs Linux 2.6.30.9 with the CIG build of Luna SDK 1.9.
+- **CPU and software**: Lexra RLX5281 core[^rlx-config]; the [CIG G-97X2](/ont-cig-g-97x2), with an RTL9606 at 700 MHz, runs Linux 2.6.30.9 with the CIG build of Luna SDK 1.9.
 - **Ethernet**: 1 Gbps, up to 4 LAN ports.
 
 ## RTL9601 datasheet
@@ -92,10 +92,10 @@ This is the first RTL9601, with 128 pins. The pins are not the same on the other
 
 # RTL9601B
 
-The first generation of the GPON SFP sticks, used in box ONTs too, chip ID `0x96010002`[^rtk-chip]. It has its own die: its driver, `dal_rtl9601b`, shares nothing with the later chips. The RTL9601B is End Of Life.
+The first generation of the GPON SFP sticks, used in box ONTs too, chip ID `0x96010002`[^rtk-chip]. It is a die of its own, with the driver `dal_rtl9601b`, but it is close to the RTL9602C: the CPU is the same, and the GPON MAC has almost the same registers. The SerDes, the PON queues and the switch are different[^rtl9601b-regs]. The RTL9601B is End Of Life.
 
-- **CPU**: one Lexra (Realtek RLX) core at 100 MHz[^wikidevi-soc].
-- **Memory**: 32 MB DDR2 at 325 MHz ([Vantiva AFM0002](/ont-technicolor-afm0002), [Nokia G-010G-Q](/ont-nokia-g-010g-q)).
+- **CPU**: one Lexra RLX5281 core[^rlx-config] at 100 MHz, PRId `0x0000dc02` as the RTL9602C, with 64 KB I-Cache and 32 KB D-Cache[^g-010g-p-log].
+- **Memory**: 32 MB on the [Vantiva AFM0002](/ont-technicolor-afm0002); DDR2 at 325 MHz on the [Nokia G-010G-P](/ont-nokia-g-010g-p) and [G-010G-Q](/ont-nokia-g-010g-q).
 - **Ethernet**: 1 Gbps only, no 2.5 Gbps mode.
 - **Software**: Linux 2.6.30.9 with Luna SDK 1.7.1 or with the CIG build of Luna SDK 1.9.
 
@@ -339,7 +339,10 @@ If the upload is slow only to the far servers the cause is usually the small buf
 [^forum-elnath]: Post 9 of *Support for Zyxel AOT-5221Zy (Realtek RTL9607F / Cortina CA8277C) GPON ONT*, OpenWrt Forum https://forum.openwrt.org/t/support-for-zyxel-aot-5221zy-realtek-rtl9607f-cortina-ca8277c-gpon-ont/252848/9
 [^rtk-chip]: *sdk/include/hal/chipdef/chip.h*, jameywine/GPL-for-GP3000 at 5090fbc https://github.com/jameywine/GPL-for-GP3000/blob/5090fbcb6ba743dd7b1314811ef557bad0460147/linux-5.10.x/drivers/net/ethernet/realtek/rtl86900/sdk/include/hal/chipdef/chip.h
 [^rtl960x-families]: *RTL960x Families and their subtypes*, Anime4000/RTL960x at 06d5618 https://github.com/Anime4000/RTL960x/blob/06d561854da8ce4450c6da12266c5fd3bf06d97d/README.md#rtl960x-families-and-their-subtypes
+[^rlx-config]: `CONFIG_CPU_RLX5281=y` in the kernel configurations of the RTL9600, RTL9601B and RTL9602C demo boards of the Realtek SDK, cubieb/2PORTONT at 60dcf39 https://github.com/cubieb/2PORTONT/tree/60dcf39dcc630eb72d2652ccdfebdbcff8a97f05/sdk/vendors/Realtek/luna/conf2630
 [^rtl9601-ds]: *RTL9601-CG Preliminary Datasheet*, Anime4000/RTL960x https://github.com/Anime4000/RTL960x/blob/main/Docs/RTL9601-CG_Datasheet_Pre-1.0.pdf
+[^rtl9601b-regs]: `rtk_rtl9601b_reg_list.c` and `rtk_rtl9602c_reg_list.c`, `sdk/src/hal/chipdef`, jameywine/GPL-for-GP3000 at 5090fbc https://github.com/jameywine/GPL-for-GP3000/tree/5090fbcb6ba743dd7b1314811ef557bad0460147/linux-5.10.x/drivers/net/ethernet/realtek/rtl86900/sdk/src/hal/chipdef
+[^g-010g-p-log]: Boot log in *Nokia G-010G-P ONT*, g1vi/AllTheWriteUps at 2438dc2 https://github.com/g1vi/AllTheWriteUps/blob/2438dc285a9b6a4aa03fc5efa23f623b66e044c3/Hardware%20and%20IoT/Nokia%20G-010G-P%20ONT.MD
 [^rtl9602c-die]: *ODI Realtek DFP-34X-2C2: add the odi-oss open firmware*, hack-gpon/hack-gpon.github.io#538 https://github.com/hack-gpon/hack-gpon.github.io/pull/538#issuecomment-7116400087
 [^rtk-sdk]: *sdk/include/dal*, `dal_rtl*_switch.h`, jameywine/GPL-for-GP3000 at 5090fbc https://github.com/jameywine/GPL-for-GP3000/tree/5090fbcb6ba743dd7b1314811ef557bad0460147/linux-5.10.x/drivers/net/ethernet/realtek/rtl86900/sdk/include/dal
 [^odi-gpio13]: *The module TX-disable line is SoC GPIO 13*, AndreZiviani/odi-oss at 5d93cee https://github.com/AndreZiviani/odi-oss/blob/5d93ceed25865fc870985a5db42cec2c7aa6bc59/docs/kb/dfp34x-laser-tx-disable-is-soc-gpio-13.md
